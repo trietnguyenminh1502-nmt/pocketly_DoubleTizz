@@ -17,3 +17,6 @@ export * from './StatCard';
 export * from './ChartCard';
 export * from './ChartTooltip';
 export * from './FormModal';
+export * from './SummaryStrip';
+export * from './InsightPanel';
+export * from './CategoryIcon';

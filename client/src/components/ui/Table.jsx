@@ -1,14 +1,21 @@
 import React from 'react';
 import { cn } from '@/utils/cn';
 
-export const Table = ({ children, columns, data, className = '' }) => {
+export const Table = ({
+  children,
+  columns,
+  data,
+  className = '',
+  headerVariant = 'default',
+  hoverRows = true
+}) => {
   return (
     <div className="w-full overflow-x-auto">
       <table className={cn('w-full text-left text-sm border-collapse', className)}>
         {columns && data ? (
           <>
-            <TableHeader>
-              <TableRow>
+            <TableHeader variant={headerVariant}>
+              <TableRow hover={hoverRows}>
                 {columns.map((col, idx) => (
                   <TableHead
                     key={col.key || idx}
@@ -25,13 +32,14 @@ export const Table = ({ children, columns, data, className = '' }) => {
             </TableHeader>
             <TableBody>
               {data.map((row, rowIdx) => (
-                <TableRow key={row.id || rowIdx}>
+                <TableRow key={row.id || rowIdx} hover={hoverRows}>
                   {columns.map((col, colIdx) => (
                     <TableCell
                       key={col.key || colIdx}
                       className={cn(
                         col.align === 'right' && 'text-right',
                         col.align === 'center' && 'text-center',
+                        col.isAction && 'opacity-100 transition-opacity duration-150 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100',
                         col.cellClassName
                       )}
                     >
@@ -50,11 +58,12 @@ export const Table = ({ children, columns, data, className = '' }) => {
   );
 };
 
-export const TableHeader = ({ children, className = '' }) => {
+export const TableHeader = ({ children, className = '', variant = 'default' }) => {
   return (
     <thead
       className={cn(
         'border-b border-border text-xs font-medium text-secondary',
+        variant === 'emphasis' && 'bg-sand/30 dark:bg-white/5',
         className
       )}
     >
@@ -71,11 +80,12 @@ export const TableBody = ({ children, className = '' }) => {
   );
 };
 
-export const TableRow = ({ children, className = '', ...props }) => {
+export const TableRow = ({ children, className = '', hover = true, ...props }) => {
   return (
     <tr
       className={cn(
-        'transition-colors duration-150 hover:bg-sand/20 dark:hover:bg-white/5',
+        'group',
+        hover && 'transition-colors duration-150 hover:bg-sand/20 dark:hover:bg-white/5',
         className
       )}
       {...props}

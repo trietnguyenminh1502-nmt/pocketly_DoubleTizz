@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { budgetApi, categoryApi } from '@/api/finance';
+import { budgetApi, categoryApi, transactionApi } from '@/api/finance';
 import {
   PageHeader,
   Button,
@@ -12,15 +12,76 @@ import {
   IconButton,
   FormModal,
   ConfirmDialog,
+  Card,
+  CardHeader,
+  Table,
+  SummaryStrip,
+  StatCard,
+  InsightPanel,
+  CategoryIcon,
+  ChartTooltip,
   Skeleton,
   EmptyState,
   useToast
 } from '@/components/ui';
-import { formatPercent } from '../../../shared/formatters.js';
-import {
-  Plus
-} from 'lucide-react';
+import { formatCompactVND, formatPercent, formatVND } from '../../../shared/formatters.js';
+import { Plus, RefreshCw, Wallet } from 'lucide-react';
 import { useCrudModal } from '@/hooks/useCrudModal';
+import { chartTheme } from '@/utils/chartTheme';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis
+} from 'recharts';
+import {
+  buildWeeklySpending,
+  calculateBudgetUsage,
+  forecastMonthEndSpend,
+  getDaysRemainingInMonth
+} from '@/utils/insights';
+
+const fetchMonthExpenseTransactions = async (year, month) => {
+  const startDate = new Date(year, month - 1, 1).toISOString();
+  const endDate = new Date(year, month, 0, 23, 59, 59, 999).toISOString();
+  const transactions = [];
+  let page = 1;
+  let totalPages = 1;
+
+  do {
+    const response = await transactionApi.list({
+      type: 'EXPENSE',
+      startDate,
+      endDate,
+      page,
+      limit: 100,
+      sortBy: 'date',
+      order: 'asc'
+    });
+    const result = response?.data;
+
+    if (!Array.isArray(result?.transactions) || !Number.isInteger(result?.meta?.totalPages)) {
+      throw new Error('Dữ liệu giao dịch theo tháng không hợp lệ.');
+    }
+
+    transactions.push(...result.transactions);
+    totalPages = result.meta.totalPages;
+    page += 1;
+  } while (page <= totalPages);
+
+  return transactions;
+};
+
+const formatWeeklyAxisTick = (value) => {
+  const amount = Number(value) || 0;
+  return amount >= 1_000_000
+    ? formatCompactVND(amount)
+    : `${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }).format(amount / 1000)}k`;
+};
 
 export const BudgetsPage = () => {
   const queryClient = useQueryClient();
@@ -48,7 +109,7 @@ export const BudgetsPage = () => {
   });
 
   // 1. Fetch Danh sách Ngân sách
-  const { data: res, isLoading } = useQuery({
+  const { data: res, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['budgets', { month: selectedMonth, year: selectedYear }],
     queryFn: () => budgetApi.list({ month: selectedMonth, year: selectedYear })
   });
@@ -59,8 +120,150 @@ export const BudgetsPage = () => {
     queryFn: () => categoryApi.list('EXPENSE')
   });
 
+  const {
+    data: expenseTransactions = [],
+    isLoading: isTransactionsLoading,
+    isError: isTransactionsError,
+    error: transactionsError
+  } = useQuery({
+    queryKey: ['budget-month-expenses', { month: selectedMonth, year: selectedYear }],
+    queryFn: () => fetchMonthExpenseTransactions(selectedYear, selectedMonth),
+    enabled: Boolean(res?.data?.budgets?.length)
+  });
+
   const budgets = res?.data?.budgets || [];
   const expenseCategories = catRes?.data?.categories || [];
+  const overallBudget = budgets.find((budget) => !budget.categoryId);
+  const categoryBudgets = budgets.filter((budget) => budget.categoryId);
+  const summaryBudgets = overallBudget ? [overallBudget] : categoryBudgets;
+  const budgetLimit = summaryBudgets.reduce((sum, budget) => sum + Number(budget.limit || 0), 0);
+  const budgetSpent = summaryBudgets.reduce((sum, budget) => sum + Number(budget.spent || 0), 0);
+  const budgetRemaining = summaryBudgets.reduce(
+    (sum, budget) => sum + Number(budget.remaining || 0),
+    0
+  );
+  const monthlySpent = expenseTransactions.reduce(
+    (sum, transaction) => sum + Math.abs(Number(transaction.amount) || 0),
+    0
+  );
+  const weeklySpending = buildWeeklySpending(
+    expenseTransactions,
+    selectedMonth,
+    selectedYear,
+    now
+  );
+  const isCurrentMonth =
+    selectedMonth === now.getMonth() + 1 &&
+    selectedYear === now.getFullYear();
+  const isFutureMonth =
+    selectedYear > now.getFullYear() ||
+    (selectedYear === now.getFullYear() && selectedMonth > now.getMonth() + 1);
+  const daysRemaining = isCurrentMonth
+    ? getDaysRemainingInMonth(now)
+    : isFutureMonth
+      ? new Date(selectedYear, selectedMonth, 0).getDate()
+      : 0;
+  const monthObservations = isTransactionsLoading
+    ? ['Đang tải dữ liệu chi tiêu trong tháng.']
+    : isTransactionsError
+      ? ['Chưa thể tính nhận xét vì dữ liệu chi tiêu chưa tải được.']
+      : isCurrentMonth
+        ? [
+          `Tháng còn ${daysRemaining} ngày.`,
+          expenseTransactions.length > 0
+            ? `Theo tốc độ chi hiện tại, dự kiến cuối tháng là ${formatVND(forecastMonthEndSpend(monthlySpent, now))}.`
+            : 'Chưa có chi tiêu trong tháng để dự báo.'
+        ]
+        : isFutureMonth
+          ? ['Tháng chưa bắt đầu.', 'Chưa có dữ liệu chi tiêu để dự báo.']
+          : ['Tháng đã kết thúc.', `Tổng chi trong tháng là ${formatVND(monthlySpent)}.`];
+
+  const budgetColumns = [
+    {
+      key: 'category',
+      header: 'Danh mục',
+      className: 'min-w-[180px]',
+      render: (budget) => (
+        <div className="flex items-center gap-3">
+          {budget.category ? (
+            <CategoryIcon category={budget.category} size="sm" />
+          ) : (
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sand/30 text-secondary">
+              <Wallet className="h-4 w-4" aria-hidden="true" />
+            </span>
+          )}
+          <span className="font-medium">{budget.category?.name || 'Ngân sách tổng'}</span>
+        </div>
+      )
+    },
+    {
+      key: 'amount',
+      header: 'Đã chi / Hạn mức',
+      className: 'min-w-[170px]',
+      render: (budget) => (
+        <div className="space-y-0.5">
+          <Money amount={budget.spent} type="expense" className="text-sm" />
+          <span className="text-xs text-secondary">/ <Money amount={budget.limit} type="neutral" /></span>
+        </div>
+      )
+    },
+    {
+      key: 'progress',
+      header: 'Tiến độ',
+      className: 'min-w-[170px]',
+      render: (budget) => {
+        const progress = budget.percentage ?? calculateBudgetUsage(budget.spent, budget.limit);
+        return (
+          <div className="space-y-1.5">
+            <ProgressBar
+              progress={progress}
+              color="auto"
+              threshold={budget.alertThreshold ?? 80}
+              showThreshold
+              label={`Đã dùng ngân sách ${budget.category?.name || 'tổng'}`}
+            />
+            <span className="text-xs tabular-nums text-secondary">{formatPercent(progress)}</span>
+          </div>
+        );
+      }
+    },
+    {
+      key: 'status',
+      header: 'Trạng thái',
+      className: 'min-w-[115px]',
+      render: (budget) => {
+        const isExceeded = budget.status === 'EXCEEDED';
+        const isWarning = budget.status === 'WARNING';
+        return (
+          <StatusPill status={isExceeded ? 'danger' : isWarning ? 'warning' : 'safe'}>
+            {isExceeded ? 'Đã vượt' : isWarning ? 'Sắp vượt' : 'An toàn'}
+          </StatusPill>
+        );
+      }
+    },
+    {
+      key: 'actions',
+      header: '',
+      align: 'right',
+      className: 'w-20',
+      cellClassName: 'w-20',
+      isAction: true,
+      render: (budget) => (
+        <div className="flex items-center justify-end gap-1">
+          <IconButton
+            variant="edit"
+            aria-label={`Sửa ngân sách ${budget.category?.name || 'tổng'}`}
+            onClick={() => crudModal.openEdit(budget)}
+          />
+          <IconButton
+            variant="delete"
+            aria-label={`Xóa ngân sách ${budget.category?.name || 'tổng'}`}
+            onClick={() => crudModal.requestDelete(budget.id)}
+          />
+        </div>
+      )
+    }
+  ];
 
   const saveMutation = useMutation({
     mutationFn: ({ data, record, mode }) => {
@@ -113,39 +316,58 @@ export const BudgetsPage = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       <PageHeader
         title="Ngân sách"
-        description="Hạn mức và khoản đã chi trong tháng."
+        description="Theo dõi hạn mức và khoản đã chi."
         actions={
           <div className="flex items-center gap-2">
-          <Select
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(parseInt(e.target.value, 10))}
-            containerClassName="w-32 sm:w-36"
-            className="py-2 text-sm"
-          >
-            {Array.from({ length: 12 }, (_, i) => (
-              <option key={i + 1} value={i + 1}>
-                Tháng {i + 1}
-              </option>
-            ))}
-          </Select>
-
-          <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()} className="whitespace-nowrap">
-            Tạo ngân sách
-          </Button>
+            <Select
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(parseInt(e.target.value, 10))}
+              containerClassName="w-32 sm:w-36"
+              className="py-2 text-sm"
+              aria-label="Chọn tháng"
+            >
+              {Array.from({ length: 12 }, (_, i) => (
+                <option key={i + 1} value={i + 1}>
+                  Tháng {i + 1}
+                </option>
+              ))}
+            </Select>
+            <Button
+              variant="primary"
+              size="md"
+              icon={Plus}
+              onClick={() => crudModal.openCreate()}
+              className="whitespace-nowrap"
+            >
+              Tạo ngân sách
+            </Button>
           </div>
         }
       />
 
-      {/* Ngân sách theo tháng */}
       {isLoading ? (
-        <div className="divide-y divide-border border-y border-border">
-          <Skeleton className="h-20" />
-          <Skeleton className="h-20" />
-          <Skeleton className="h-20" />
+        <div className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Skeleton className="h-28" />
+            <Skeleton className="h-28" />
+            <Skeleton className="h-28" />
+          </div>
+          <Skeleton className="h-72" />
         </div>
+      ) : isError ? (
+        <EmptyState
+          title="Không tải được ngân sách"
+          description={error?.message || 'Kiểm tra kết nối rồi thử lại.'}
+          action={
+            <Button variant="secondary" size="md" icon={RefreshCw} onClick={() => refetch()}>
+              Thử lại
+            </Button>
+          }
+          className="py-16"
+        />
       ) : budgets.length === 0 ? (
         <EmptyState
           title={`Chưa có ngân sách tháng ${selectedMonth}/${selectedYear}`}
@@ -158,73 +380,86 @@ export const BudgetsPage = () => {
           className="py-16"
         />
       ) : (
-        <div className="divide-y divide-border border-y border-border">
-          {budgets.map((b) => {
-            const isExceeded = b.status === 'EXCEEDED';
-            const isWarning = b.status === 'WARNING';
+        <>
+          <SummaryStrip columns={3}>
+            <StatCard label="Hạn mức" value={budgetLimit} />
+            <StatCard label="Đã chi" value={budgetSpent} valueType="expense" />
+            <StatCard label="Còn lại" value={budgetRemaining} valueType="income" />
+          </SummaryStrip>
 
-            return (
-              <article key={b.id} className="group py-5">
-                <div className="grid gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(240px,1fr)_auto] md:items-center">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base font-semibold text-primary">
-                        {b.category?.name || 'Ngân sách tổng'}
-                      </h3>
-                      <StatusPill status={isExceeded ? 'danger' : isWarning ? 'warning' : 'safe'}>
-                        {isExceeded ? 'Vượt hạn mức' : isWarning ? 'Gần hạn mức' : 'Trong hạn mức'}
-                      </StatusPill>
-                    </div>
-                    <p className="mt-1 text-sm text-secondary">
-                      Tháng {b.month}/{b.year} · Báo ở {formatPercent(b.alertThreshold ?? 0)}
+          <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+            <Card className="min-w-0 overflow-hidden p-0">
+              <CardHeader
+                title="Ngân sách theo danh mục"
+                subtitle={`Tháng ${selectedMonth}/${selectedYear}`}
+                className="mx-5 mt-5"
+              />
+              <div>
+                <Table
+                  columns={budgetColumns}
+                  data={budgets}
+                  headerVariant="emphasis"
+                  className="min-w-[700px]"
+                />
+              </div>
+            </Card>
+
+            <InsightPanel title="Chi tiêu trong tháng" observations={monthObservations}>
+              {isTransactionsLoading ? (
+                <Skeleton className="h-52 w-full" />
+              ) : isTransactionsError ? (
+                <p className="text-sm text-danger" role="alert">
+                  {transactionsError?.message || 'Không tải được biểu đồ chi tiêu theo tuần.'}
+                </p>
+              ) : (
+                <div>
+                  <div className="h-52" role="img" aria-label="Biểu đồ chi tiêu theo tuần trong tháng">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={weeklySpending} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
+                        <CartesianGrid {...chartTheme.grid} />
+                        <XAxis
+                          dataKey="label"
+                          tick={chartTheme.axis.xTick}
+                          tickLine={chartTheme.axis.tickLine}
+                          axisLine={chartTheme.axis.axisLine}
+                        />
+                        <YAxis
+                          width={48}
+                          tick={chartTheme.axis.yTick}
+                          tickLine={chartTheme.axis.tickLine}
+                          axisLine={chartTheme.axis.axisLine}
+                          tickFormatter={formatWeeklyAxisTick}
+                        />
+                        <Tooltip content={<ChartTooltip />} />
+                        <Bar dataKey="spent" name="Đã chi" radius={[2, 2, 0, 0]}>
+                          {weeklySpending.map((week) => (
+                            <Cell
+                              key={week.week}
+                              fill={week.isCurrentWeek ? chartTheme.colors.primary : chartTheme.colors.expense}
+                            />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                  {weeklySpending.some((week) => week.isCurrentWeek) && (
+                    <p className="mt-2 flex items-center gap-2 text-xs text-secondary">
+                      <span className="h-2 w-2 rounded-sm bg-primary" aria-hidden="true" />
+                      Tuần hiện tại
                     </p>
-                  </div>
-
-                  <div>
-                    <div className="mb-2 flex items-baseline justify-between gap-3 text-sm">
-                      <span className="font-medium text-primary">
-                        <Money amount={b.spent} type={isExceeded ? 'expense' : 'neutral'} />
-                      </span>
-                      <span className="text-secondary">/ <Money amount={b.limit} type="neutral" /></span>
-                      <span className="ml-auto tabular-nums text-secondary">{formatPercent(b.percentage ?? 0)}</span>
-                    </div>
-                    <ProgressBar
-                      progress={b.percentage}
-                      color="auto"
-                      threshold={b.alertThreshold ?? 80}
-                      showThreshold
-                      label={`Đã dùng ngân sách ${b.category?.name || 'tổng'}`}
-                    />
-                    <p className="mt-1 text-xs text-secondary">
-                      Còn lại: <Money amount={b.remaining} type="neutral" className="font-medium" />
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-end gap-1">
-                    <IconButton
-                      variant="edit"
-                      aria-label={`Sửa ngân sách ${b.category?.name || 'tổng'}`}
-                      onClick={() => crudModal.openEdit(b)}
-                    />
-                    <IconButton
-                      variant="delete"
-                      aria-label={`Xóa ngân sách ${b.category?.name || 'tổng'}`}
-                      onClick={() => crudModal.requestDelete(b.id)}
-                    />
-                  </div>
+                  )}
                 </div>
-              </article>
-            );
-          })}
-        </div>
+              )}
+            </InsightPanel>
+          </div>
+        </>
       )}
 
-      {/* Modal Thiết Lập / Sửa Ngân Sách */}
       <FormModal
         isOpen={crudModal.isOpen}
         onClose={crudModal.close}
         onSubmit={handleSave}
-        title={crudModal.mode === 'edit' ? 'Chỉnh Sửa Ngân Sách' : 'Thiết Lập Ngân Sách Mới'}
+        title={crudModal.mode === 'edit' ? 'Chỉnh sửa ngân sách' : 'Thiết lập ngân sách mới'}
         maxWidth="max-w-md"
         isSubmitting={crudModal.isSubmitting}
         submitText={crudModal.mode === 'edit' ? 'Lưu thay đổi' : 'Lưu ngân sách'}
@@ -267,7 +502,6 @@ export const BudgetsPage = () => {
 
       </FormModal>
 
-      {/* Confirm Dialog Xóa Ngân Sách */}
       <ConfirmDialog
         isOpen={crudModal.isDeleteConfirmationOpen}
         onClose={crudModal.cancelDelete}

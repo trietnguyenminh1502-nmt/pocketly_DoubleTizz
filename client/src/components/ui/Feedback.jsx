@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/utils/cn';
+import { formatPercent } from '../../../../shared/formatters.js';
 
 // Chuyển đổi đường dẫn ảnh đại diện thành URL tuyệt đối trỏ tới backend server
 const resolveAvatarUrl = (src) => {
@@ -98,8 +99,9 @@ export const ProgressBar = ({
       </div>
       {markerIsVisible && (
         <span
-          aria-hidden="true"
-          className="absolute top-[-2px] bottom-[-2px] z-10 w-px -translate-x-1/2 bg-surface"
+          title={`Ngưỡng báo ${formatPercent(thresholdPosition)}`}
+          aria-label={`Ngưỡng báo ${formatPercent(thresholdPosition)}`}
+          className="absolute top-[-3px] z-10 h-[14px] w-0.5 -translate-x-1/2 rounded-sm border border-surface bg-primary"
           style={{ left: `${thresholdPosition}%` }}
         />
       )}
