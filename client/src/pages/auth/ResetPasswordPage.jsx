@@ -23,10 +23,10 @@ export const ResetPasswordPage = () => {
         title="Liên kết không hợp lệ"
         subtitle="Yêu cầu đặt lại mật khẩu không hợp lệ hoặc đã hết hạn"
       >
-        <div className="text-center space-y-4 p-6 rounded-24 bg-coral/10 border border-coral/30">
-          <XCircle className="w-10 h-10 text-coral mx-auto" />
+        <div className="space-y-4 border border-danger/30 p-6 text-center">
+          <XCircle className="mx-auto h-8 w-8 text-danger" />
           <p className="text-sm text-secondary">
-            Liên kết này không hợp lệ hoặc đã hết hạn (1 giờ). Vui lòng gửi lại yêu cầu.
+            Liên kết không hợp lệ hoặc đã hết hạn. Gửi lại yêu cầu để tiếp tục.
           </p>
           <Link to="/forgot-password">
             <Button variant="primary" size="sm">Gửi lại yêu cầu</Button>
@@ -52,7 +52,7 @@ export const ResetPasswordPage = () => {
 
     try {
       await authApi.resetPassword({ token, password });
-      addToast({ message: 'Đặt lại mật khẩu thành công! Vui lòng đăng nhập lại.', type: 'success' });
+      addToast({ message: 'Đã đặt lại mật khẩu. Vui lòng đăng nhập lại.', type: 'success' });
       navigate('/login');
     } catch (err) {
       setError(err.message || 'Mã xác thực không hợp lệ hoặc đã hết hạn');
@@ -68,7 +68,7 @@ export const ResetPasswordPage = () => {
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="p-3.5 rounded-16 bg-coral/15 border border-coral/30 text-xs text-coral font-medium">
+          <div role="alert" className="border border-danger/30 p-3.5 text-sm text-danger">
             {error}
           </div>
         )}

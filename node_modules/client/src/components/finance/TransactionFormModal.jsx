@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { transactionApi } from '@/api/finance';
-import { Modal, Button, Input, Select, Textarea, useToast } from '@/components/ui';
+import { Modal, Button, Input, Select, Textarea, useToast, SegmentedControl } from '@/components/ui';
 import { formatVND } from '../../../../shared/formatters.js';
 import { Plus, Edit2 } from 'lucide-react';
 
@@ -95,14 +95,14 @@ export const TransactionFormModal = ({
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
 
       addToast({
-        message: `${isEdit ? 'Cập nhật' : 'Thêm'} giao dịch thành công! 🌿`,
+        message: `Đã ${isEdit ? 'cập nhật' : 'thêm'} giao dịch.`,
         type: 'success'
       });
       onClose();
     },
     onError: (err) => {
       addToast({
-        message: err.message || 'Không thể lưu giao dịch. Vui lòng kiểm tra lại!',
+        message: err.message || 'Không thể lưu giao dịch. Vui lòng kiểm tra lại.',
         type: 'error'
       });
     }
@@ -116,43 +116,24 @@ export const TransactionFormModal = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={isEdit ? 'Chỉnh Sửa Giao Dịch' : 'Thêm Giao Dịch Mới'}
+      title={isEdit ? 'Sửa giao dịch' : 'Thêm giao dịch'}
       maxWidth="max-w-md"
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* Toggle Loại giao dịch: Chi tiêu / Thu nhập */}
-        <div className="grid grid-cols-2 p-1 rounded-full bg-border-light/40 dark:bg-surface-dark border border-border">
-          <button
-            type="button"
-            onClick={() => {
-              setValue('type', 'EXPENSE');
-              const firstExp = categories.find((c) => c.type === 'EXPENSE');
-              if (firstExp) setValue('categoryId', firstExp.id);
-            }}
-            className={`py-2 rounded-full text-xs font-bold transition-all ${
-              selectedType === 'EXPENSE'
-                ? 'bg-tangerine text-white shadow-soft'
-                : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark'
-            }`}
-          >
-            Chi tiêu (Expense)
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setValue('type', 'INCOME');
-              const firstInc = categories.find((c) => c.type === 'INCOME');
-              if (firstInc) setValue('categoryId', firstInc.id);
-            }}
-            className={`py-2 rounded-full text-xs font-bold transition-all ${
-              selectedType === 'INCOME'
-                ? 'bg-primary text-white dark:bg-lime dark:text-ink-light shadow-soft'
-                : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark'
-            }`}
-          >
-            Thu nhập (Income)
-          </button>
-        </div>
+        <SegmentedControl
+          variant="filter"
+          activeTab={selectedType}
+          onChange={(type) => {
+            setValue('type', type);
+            const firstMatchingCategory = categories.find((category) => category.type === type);
+            if (firstMatchingCategory) setValue('categoryId', firstMatchingCategory.id);
+          }}
+          tabs={[
+            { id: 'EXPENSE', label: 'Chi tiêu' },
+            { id: 'INCOME', label: 'Thu nhập' }
+          ]}
+        />
 
         {/* Số tiền */}
         <Input
@@ -193,11 +174,12 @@ export const TransactionFormModal = ({
 
         {/* Ngày giao dịch */}
         <div className="flex flex-col gap-1.5 w-full">
-          <label className="text-xs font-semibold uppercase tracking-wider text-secondary dark:text-primary/70">
+          <label htmlFor="transaction-date" className="text-sm font-medium text-secondary">
             Ngày giao dịch (*)
           </label>
           <input
             type="date"
+            id="transaction-date"
             className="w-full bg-surface text-primary border border-border rounded-16 px-4 py-2.5 text-sm outline-none focus:border-primary dark:focus:border-lime"
             {...register('date')}
             required

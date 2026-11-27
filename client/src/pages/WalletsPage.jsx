@@ -4,6 +4,11 @@ import { walletApi } from '@/api/finance';
 import { formatPercent, formatVND } from '../../../shared/formatters.js';
 import {
   Button,
+  PageHeader,
+  ProgressBar,
+  IconButton,
+  EmptyState,
+  Skeleton,
   Input,
   Select,
   Modal,
@@ -28,38 +33,6 @@ const WALLET_ICONS = [
   { name: 'Smartphone', icon: Smartphone, label: 'Ví điện tử' },
   { name: 'Wallet', icon: Wallet, label: 'Ví chung' }
 ];
-
-// Hàm xác định màu thẻ ví theo chuẩn thiết kế
-const getWalletColor = (name = '', index = 0) => {
-  const lower = name.toLowerCase().trim();
-  if (lower.includes('tiền mặt') || lower.includes('cash')) {
-    return '#4A7410';
-  }
-  if (
-    lower.includes('ngân hàng') ||
-    lower.includes('bank') ||
-    lower.includes('tài khoản') ||
-    lower.includes('atm') ||
-    lower.includes('mb') ||
-    lower.includes('vcb') ||
-    lower.includes('bidv') ||
-    lower.includes('techcombank')
-  ) {
-    return '#1F4E9C';
-  }
-  if (
-    lower.includes('ví điện tử') ||
-    lower.includes('momo') ||
-    lower.includes('zalopay') ||
-    lower.includes('shopeepay') ||
-    lower.includes('viettel') ||
-    lower.includes('vnpay')
-  ) {
-    return '#C2185B';
-  }
-  const fallbackList = ['#B45309', '#0F766E', '#7C2D12', '#334155'];
-  return fallbackList[index % fallbackList.length];
-};
 
 export const WalletsPage = () => {
   const queryClient = useQueryClient();
@@ -102,14 +75,12 @@ export const WalletsPage = () => {
   const sortedWallets = [...wallets].sort((a, b) => Number(b.balance || 0) - Number(a.balance || 0));
 
   // Tính tỷ trọng phân bổ cho từng ví
-  const allocatedWallets = sortedWallets.map((w, index) => {
+  const allocatedWallets = sortedWallets.map((w) => {
     const balance = Number(w.balance || 0);
-    const color = getWalletColor(w.name, index);
     const pct = totalBalance > 0 ? (Math.max(0, balance) / totalBalance) * 100 : 0;
     return {
       ...w,
       balance,
-      color,
       pct
     };
   });
@@ -189,233 +160,103 @@ export const WalletsPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* 1. Header đồng bộ các trang */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-            Ví Tài Khoản
-          </h1>
-          <p className="text-xs sm:text-sm text-secondary mt-1">
-            Quản lý số dư tiền mặt, tài khoản ngân hàng và ví điện tử của bạn
-          </p>
-        </div>
+      <PageHeader
+        title="Ví"
+        description="Số dư của các ví bạn đang dùng."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="button" variant="secondary" size="sm" icon={ArrowRightLeft} onClick={openTransferModal}>
+              Chuyển tiền
+            </Button>
+            <Button variant="primary" size="sm" icon={Plus} onClick={openCreateModal}>
+              Thêm ví
+            </Button>
+          </div>
+        }
+      />
 
-        {/* Nút thao tác góc phải */}
-        <div className="flex flex-wrap items-center gap-3 justify-end shrink-0">
-          <button
-            type="button"
-            onClick={openTransferModal}
-            className="px-5 py-2.5 rounded-full bg-warning-bg hover:bg-warning-hover text-ink-light font-semibold text-sm transition-all shadow-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ink focus-visible:ring-offset-2"
-          >
-            Chuyển tiền giữa các ví
-          </button>
-          <Button
-            variant="primary"
-            size="md"
-            icon={Plus}
-            className="font-semibold text-sm"
-            onClick={openCreateModal}
-          >
-            Thêm ví mới
+      {isLoading && (
+        <div role="status" className="space-y-3">
+          <p className="text-sm text-secondary">Đang tải danh sách ví…</p>
+          <Skeleton className="h-14" />
+          <Skeleton className="h-14" />
+        </div>
+      )}
+
+      {!isLoading && isError && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 border-y border-border py-4">
+          <p className="text-sm text-danger">Không tải được danh sách ví.</p>
+          <Button type="button" variant="secondary" size="sm" onClick={() => refetch()}>
+            Tải lại
           </Button>
         </div>
-      </div>
-
-      {/* 2. Loading State */}
-      {isLoading && (
-        <div className="space-y-6 animate-pulse">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center pb-6 border-b border-border/60">
-            <div className="space-y-2">
-              <div className="h-4 w-44 bg-border/60 rounded" />
-              <div className="h-10 w-64 bg-border/60 rounded-xl" />
-            </div>
-            <div className="space-y-2.5">
-              <div className="h-3.5 w-full bg-border/60 rounded-full" />
-              <div className="h-4 w-56 bg-border/60 rounded" />
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="h-60 rounded-24 bg-border/60 p-6" />
-            ))}
-          </div>
-        </div>
       )}
 
-      {/* 3. Error State */}
-      {!isLoading && isError && (
-        <div className="p-8 text-center bg-surface rounded-24 border border-border space-y-3 my-4">
-          <p className="text-sm font-medium text-primary">
-            Không thể tải danh sách ví tài khoản. Vui lòng thử lại.
-          </p>
-          <button
-            type="button"
-            onClick={() => refetch()}
-            className="px-5 py-2 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors"
-          >
-            Thử lại
-          </button>
-        </div>
-      )}
-
-      {/* 4. Main Content */}
       {!isLoading && !isError && (
         <>
-          {/* Khối tổng tài sản (Hero) - Nằm thẳng trên nền trang */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center pb-6 border-b border-border/60">
-            {/* Cột trái: Số tổng */}
-            <div>
-              <span className="text-xs sm:text-sm font-medium text-secondary block">
-                Tổng tài sản trên tất cả các ví
-              </span>
-              <Money
-                amount={totalBalance}
-                type="neutral"
-                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading leading-tight mt-1.5"
-              />
-            </div>
+          <section className="border-b border-border pb-6">
+            <p className="text-sm font-medium text-secondary">Tổng số dư</p>
+            <Money amount={totalBalance} type="neutral" className="mt-1 text-4xl font-semibold tabular-nums" />
+            <p className="mt-2 text-sm text-secondary">{wallets.length} ví</p>
+          </section>
 
-            {/* Cột phải: Thanh phân bổ & Chú thích */}
-            <div>
-              {totalBalance <= 0 || allocatedWallets.length === 0 ? (
-                <div>
-                  <div className="h-3.5 w-full rounded-full bg-border" />
-                  <p className="text-xs sm:text-sm text-secondary mt-2">Chưa có số dư</p>
-                </div>
-              ) : (
-                <div>
-                  {/* Thanh phân bổ cao 14px, bo tròn, các đoạn cách nhau 3px */}
-                  <div className="h-3.5 w-full rounded-full overflow-hidden flex gap-[3px] bg-border">
-                    {allocatedWallets.map((w) => {
-                      if (w.pct <= 0) return null;
-                      return (
-                        <div
-                          key={w.id}
-                          className="h-full transition-all duration-300"
-                          style={{ width: `${w.pct}%`, backgroundColor: w.color }}
-                          title={`${w.name}: ${formatPercent(w.pct)}`}
-                        />
-                      );
-                    })}
-                  </div>
-
-                  {/* Chú thích dạng hàng */}
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-xs sm:text-sm text-secondary">
-                    {allocatedWallets.map((w) => (
-                      <div key={w.id} className="flex items-center gap-2">
-                        <span
-                          className="w-2.5 h-2.5 rounded-[2px] shrink-0"
-                          style={{ backgroundColor: w.color }}
-                        />
-                        <span className="truncate max-w-[160px]" title={w.name}>
-                          {w.name}
-                        </span>
-                        <span className="tabular-nums font-semibold text-primary">
-                          {formatPercent(w.pct)}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Lưới thẻ ví (Grid 4 cột) */}
+          <section aria-labelledby="wallet-list-title">
+            <h2 id="wallet-list-title" className="mb-3 text-base font-semibold">Các ví</h2>
           {wallets.length === 0 ? (
-            <div className="border-2 border-dashed border-border rounded-24 p-12 text-center flex flex-col items-center justify-center gap-3.5 bg-transparent my-4">
-              <p className="text-sm sm:text-base font-semibold text-secondary">Chưa có ví nào</p>
-              <button
-                type="button"
-                onClick={openCreateModal}
-                className="px-5 py-2.5 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors"
-              >
-                + Thêm ví đầu tiên
-              </button>
-            </div>
+            <EmptyState
+              title="Chưa có ví"
+              description="Tạo ví để theo dõi số dư tiền mặt, ngân hàng hoặc ví điện tử."
+              action={<Button variant="primary" size="sm" icon={Plus} onClick={openCreateModal}>Thêm ví</Button>}
+              className="border-y border-border py-10"
+            />
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              {allocatedWallets.map((w) => (
-                <div
-                  key={w.id}
-                  className="rounded-24 p-5 sm:p-6 min-h-[220px] sm:min-h-[240px] text-white flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-card motion-reduce:hover:translate-y-0 relative shadow-soft"
-                  style={{ backgroundColor: w.color }}
-                >
-                  {/* Hàng trên: Tên ví & Chip trang trí */}
-                  <div className="flex items-start justify-between gap-3">
-                    <h3
-                      className="text-base sm:text-lg font-bold font-heading text-white truncate max-w-[calc(100%-48px)] leading-snug"
-                      title={w.name}
-                    >
-                      {w.name}
-                    </h3>
+            <div className="divide-y divide-border border-y border-border">
+              {allocatedWallets.map((w) => {
+                const walletType = WALLET_ICONS.find((item) => item.name === w.icon);
+                const WalletIcon = walletType?.icon || Wallet;
 
-                    {/* Chip trang trí 40x30px */}
-                    <div
-                      className="w-10 h-7 rounded-[7px] bg-white/25 border border-white/20 relative flex items-center justify-center shrink-0"
-                      aria-hidden="true"
-                    >
-                      <div className="w-4 h-5 border border-white/40 rounded-[3px] flex items-center justify-center">
-                        <div className="w-2.5 h-3 border-t border-b border-white/40" />
+                return (
+                  <article key={w.id} className="group py-4">
+                    <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.8fr)_auto] md:items-center">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <WalletIcon className="h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <h3 className="truncate text-sm font-medium text-primary">{w.name}</h3>
+                          <p className="mt-1 text-xs text-secondary">
+                            {w._count?.transactions || 0} giao dịch
+                          </p>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="mb-1.5 flex items-center justify-between gap-3">
+                          <Money amount={w.balance} type="neutral" className="text-base font-semibold" />
+                          <span className="tabular-nums text-xs text-secondary">{formatPercent(w.pct)}</span>
+                        </div>
+                        <ProgressBar progress={w.pct} color="primary" showThreshold={false} label={`Tỷ trọng số dư ví ${w.name}`} />
+                      </div>
+
+                      <div className="flex items-center justify-end gap-1">
+                        <IconButton
+                          variant="edit"
+                          aria-label={`Sửa ví ${w.name}`}
+                          onClick={() => openEditModal(w)}
+                        />
+                        {wallets.length > 1 && (
+                          <IconButton
+                            variant="delete"
+                            aria-label={`Xóa ví ${w.name}`}
+                            onClick={() => crudModal.requestDelete(w)}
+                          />
+                        )}
                       </div>
                     </div>
-                  </div>
-
-                  {/* Phần dưới: Số dư, số giao dịch liên kết và nút Sửa/Xóa */}
-                  <div className="mt-5">
-                    <Money
-                      amount={w.balance}
-                      type="neutral"
-                      className="text-xl sm:text-2xl font-extrabold font-heading tracking-tight text-white leading-tight"
-                    />
-
-                    <p className="text-xs text-white/85 mt-1">
-                      {w._count?.transactions || 0} giao dịch liên kết
-                    </p>
-
-                    <div className="flex items-center gap-3.5 mt-3.5 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => openEditModal(w)}
-                        aria-label={`Sửa ví ${w.name}`}
-                        className="underline underline-offset-4 text-white hover:text-white/80 transition-colors bg-transparent border-0 py-1 px-0 text-xs sm:text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
-                      >
-                        Sửa
-                      </button>
-
-                      {wallets.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            crudModal.requestDelete(w);
-                          }}
-                          aria-label={`Xóa ví ${w.name}`}
-                          className="underline underline-offset-4 text-white hover:text-white/80 transition-colors bg-transparent border-0 py-1 px-0 text-xs sm:text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
-                        >
-                          Xóa
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))}
-
-              {/* Thẻ cuối cùng - "Thêm ví mới" nét đứt */}
-              <button
-                type="button"
-                onClick={openCreateModal}
-                aria-label="Thêm ví mới"
-                className="border-2 border-dashed border-border bg-transparent rounded-24 min-h-[220px] sm:min-h-[240px] p-5 sm:p-6 flex flex-col items-center justify-center gap-2 group hover:border-primary dark:hover:border-lime hover:bg-primary/5 dark:hover:bg-lime/5 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-lime focus-visible:ring-offset-2"
-              >
-                <span className="text-3xl font-bold leading-none text-secondary group-hover:text-brand dark:group-hover:text-lime transition-colors">
-                  +
-                </span>
-                <span className="text-sm sm:text-base font-semibold text-secondary group-hover:text-brand dark:group-hover:text-lime transition-colors">
-                  Thêm ví mới
-                </span>
-              </button>
+                  </article>
+                );
+              })}
             </div>
           )}
+          </section>
         </>
       )}
 
@@ -460,10 +301,10 @@ export const WalletsPage = () => {
                     key={item.name}
                     type="button"
                     onClick={() => crudModal.setField('icon', item.name)}
-                    className={`p-3 rounded-20 flex flex-col items-center gap-1 transition-all border ${
+                    className={`flex flex-col items-center gap-1 rounded-control border p-3 transition-colors duration-150 ${
                       isSelected
-                        ? 'border-primary dark:border-lime bg-primary/10 dark:bg-lime/10 text-brand dark:text-lime shadow-soft'
-                        : 'border-border text-secondary hover:bg-black/5 dark:hover:bg-white/5'
+                        ? 'border-primary text-primary'
+                        : 'border-border text-secondary hover:bg-sand/30 dark:hover:bg-white/5'
                     }`}
                   >
                     <Icon className="w-5 h-5" />

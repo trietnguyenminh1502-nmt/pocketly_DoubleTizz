@@ -33,13 +33,11 @@ export const ForgotPasswordPage = () => {
       subtitle="Nhập email của bạn để nhận liên kết đặt lại mật khẩu"
     >
       {submitted ? (
-        <div className="text-center space-y-4 p-6 rounded-24 bg-surface border border-border">
-          <div className="w-12 h-12 mx-auto rounded-full bg-mint flex items-center justify-center text-brand">
-            <CheckCircle2 className="w-6 h-6" />
-          </div>
-          <h3 className="text-base font-bold text-primary">Đã gửi email khôi phục!</h3>
-          <p className="text-xs text-secondary leading-relaxed">
-            Nếu email <strong>{email}</strong> tồn tại trong hệ thống Pocketly, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu kèm đường link xác nhận. Vui lòng kiểm tra hộp thư đến hoặc hòm thư spam.
+        <div className="space-y-4 border border-border p-6 text-center">
+          <CheckCircle2 className="mx-auto h-6 w-6 text-success" aria-hidden="true" />
+          <h3 className="text-base font-medium text-primary">Kiểm tra email của bạn</h3>
+          <p className="text-sm leading-relaxed text-secondary">
+            Nếu <strong>{email}</strong> có tài khoản, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.
           </p>
           <Link to="/login" className="inline-block mt-2">
             <Button variant="outline" size="sm">Quay về trang đăng nhập</Button>
@@ -48,13 +46,13 @@ export const ForgotPasswordPage = () => {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="p-3.5 rounded-16 bg-coral/15 border border-coral/30 text-xs text-coral font-medium">
+            <div role="alert" className="border border-danger/30 p-3.5 text-sm text-danger">
               {error}
             </div>
           )}
 
           <Input
-            label="Địa chỉ Email tài khoản"
+            label="Email"
             type="email"
             placeholder="student@school.edu.vn"
             icon={Mail}
@@ -70,9 +68,9 @@ export const ForgotPasswordPage = () => {
           <div className="text-center pt-2">
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 text-xs text-secondary hover:text-brand dark:hover:text-lime font-medium"
+              className="inline-flex items-center gap-1.5 text-sm text-secondary transition-colors duration-150 hover:text-primary"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Quay lại Đăng nhập
+              <ArrowLeft className="h-3.5 w-3.5" /> Quay lại đăng nhập
             </Link>
           </div>
         </form>

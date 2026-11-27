@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { Card, CardHeader, Money, Button } from '@/components/ui';
-import { Plus, ArrowUpRight, ArrowDownLeft, Wallet, Bot } from 'lucide-react';
+import { Plus, Bot } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export const DashboardPlaceholder = () => {
@@ -12,7 +12,7 @@ export const DashboardPlaceholder = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-            Xin chào, {user?.fullName}! 🌿
+            Xin chào, {user?.fullName}
           </h1>
           <p className="text-sm text-secondary mt-1">
             Bảng điều khiển tài chính sinh viên của bạn
@@ -53,7 +53,7 @@ export const DashboardPlaceholder = () => {
       <Card>
         <CardHeader
           title="Chào mừng bạn đến với Pocketly"
-          subtitle="Tất cả các module backend và frontend đang sẵn sàng kết nối hoàn chỉnh!"
+          subtitle="Quản lý người dùng, danh mục và nhật ký hệ thống."
         />
         <p className="text-sm text-secondary leading-relaxed">
           Bạn có thể truy cập các trang Giao dịch, Ví tiền, Ngân sách, Mục tiêu tiết kiệm hoặc AI Chatbot thông qua thanh menu bên trái.

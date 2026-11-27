@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { AuthSplitLayout } from '@/layouts/AuthSplitLayout';
-import { useToast } from '@/components/ui';
+import { useToast, Button } from '@/components/ui';
 import { Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react';
 
 const AuthLabel = ({ htmlFor, children }) => (
-  <label htmlFor={htmlFor} className="block mb-2 text-[11px] font-bold tracking-[1px] uppercase text-auth-accent">
+  <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-secondary">
     {children}
   </label>
 );
@@ -14,7 +14,7 @@ const AuthLabel = ({ htmlFor, children }) => (
 const AuthInput = React.forwardRef(({ id, icon: Icon, type = 'text', error, rightSlot, ...props }, ref) => (
   <div className="relative flex items-center">
     {Icon && (
-      <span className="absolute left-[15px] text-auth/60 pointer-events-none flex" aria-hidden="true">
+      <span className="absolute left-3.5 text-secondary pointer-events-none flex" aria-hidden="true">
         <Icon size={18} />
       </span>
     )}
@@ -22,7 +22,7 @@ const AuthInput = React.forwardRef(({ id, icon: Icon, type = 'text', error, righ
       id={id}
       ref={ref}
       type={type}
-      className={`w-full h-[50px] bg-white text-auth-ink rounded-[14px] ${Icon ? 'px-11' : 'px-4'} text-sm font-medium outline-none transition-all border-2 focus:border-auth-accent focus:ring-[3px] focus:ring-auth-accent/40 ${error ? 'border-coral' : 'border-transparent'}`}
+      className={`w-full h-10 bg-surface text-primary rounded-control ${Icon ? 'px-10' : 'px-3.5'} text-sm outline-none transition-colors duration-150 border focus:border-primary focus:ring-2 focus:ring-primary/10 placeholder:text-secondary/60 ${error ? 'border-danger' : 'border-border'}`}
       {...props}
     />
     {rightSlot && (
@@ -33,19 +33,6 @@ const AuthInput = React.forwardRef(({ id, icon: Icon, type = 'text', error, righ
   </div>
 ));
 AuthInput.displayName = 'AuthInput';
-
-const AuthButton = ({ children, isLoading, disabled, icon: Icon, ...props }) => (
-  <button
-    disabled={disabled || isLoading}
-    className="flex items-center justify-center gap-2 w-full h-[52px] bg-auth-accent text-auth-ink border-0 rounded-full text-[15px] font-bold cursor-pointer shadow-auth-button hover:shadow-auth-button-hover hover:-translate-y-px disabled:cursor-not-allowed disabled:bg-auth-accent/50 disabled:shadow-none disabled:translate-y-0 transition-all tracking-[-0.2px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-auth-accent"
-    {...props}
-  >
-    {isLoading ? (
-      <span className="inline-block w-[18px] h-[18px] border-[2.5px] border-auth-ink border-t-transparent rounded-full animate-spin" />
-    ) : Icon ? <Icon size={18} /> : null}
-    {children}
-  </button>
-);
 
 /* ─── LoginPage ──────────────────────────────────────────────── */
 export const LoginPage = () => {
@@ -69,7 +56,7 @@ export const LoginPage = () => {
 
     try {
       const user = await login(formData);
-      addToast({ message: `Chào mừng bạn trở lại, ${user.fullName}! 🌿`, type: 'success' });
+      addToast({ message: `Chào mừng trở lại, ${user.fullName}.`, type: 'success' });
       const from = location.state?.from?.pathname || (user.role === 'ADMIN' ? '/admin' : '/dashboard');
       navigate(from, { replace: true });
     } catch (err) {
@@ -94,7 +81,7 @@ export const LoginPage = () => {
           {error && (
             <div
               role="alert"
-              className="mb-5 p-3 px-4 rounded-[14px] bg-coral/15 border border-coral/40 text-coral text-[13px] font-medium"
+              className="mb-5 rounded-control border border-danger/30 bg-danger/5 px-4 py-3 text-sm font-medium text-danger"
             >
               {error}
             </div>
@@ -112,12 +99,11 @@ export const LoginPage = () => {
               value={formData.email}
               onChange={e => setFormData({ ...formData, email: e.target.value })}
               required
-              aria-label="Địa chỉ email"
             />
           </div>
 
           {/* Mật khẩu */}
-          <div className="mb-[14px]">
+          <div className="mb-4">
             <AuthLabel htmlFor={passwordId}>Mật khẩu</AuthLabel>
             <AuthInput
               id={passwordId}
@@ -128,7 +114,6 @@ export const LoginPage = () => {
               value={formData.password}
               onChange={e => setFormData({ ...formData, password: e.target.value })}
               required
-              aria-label="Mật khẩu"
               rightSlot={
                 <button
                   type="button"
@@ -144,15 +129,15 @@ export const LoginPage = () => {
 
           {/* Ghi nhớ + quên mật khẩu */}
           <div
-            className="flex items-center justify-between mb-5 text-[13px]"
+            className="flex items-center justify-between mb-5 text-sm"
           >
             <label
-              className="flex items-center gap-2 cursor-pointer text-auth select-none"
+              className="flex items-center gap-2 cursor-pointer text-secondary select-none"
             >
               <input
                 type="checkbox"
                 defaultChecked
-                className="accent-auth-accent w-[15px] h-[15px]"
+                className="accent-primary w-4 h-4"
                 aria-label="Ghi nhớ phiên đăng nhập"
               />
               Ghi nhớ phiên đăng nhập
@@ -160,25 +145,25 @@ export const LoginPage = () => {
             <Link
               to="/forgot-password"
               state={{ email: formData.email }}
-              className="text-auth-warm font-semibold no-underline hover:underline"
+              className="font-medium text-primary no-underline hover:underline"
             >
               Quên mật khẩu?
             </Link>
           </div>
 
           {/* Nút đăng nhập */}
-          <AuthButton type="submit" isLoading={isLoading} icon={LogIn}>
-            Đăng nhập ngay
-          </AuthButton>
+          <Button type="submit" variant="primary" className="w-full" isLoading={isLoading} icon={LogIn}>
+            Đăng nhập
+          </Button>
 
           {/* Link đăng ký */}
           <p
-            className="text-center text-[13px] text-auth mt-4"
+            className="text-center text-sm text-secondary mt-4"
           >
             Chưa có tài khoản Pocketly?{' '}
             <Link
               to="/register"
-              className="text-auth-accent font-bold no-underline hover:underline"
+              className="font-medium text-primary no-underline hover:underline"
             >
               Đăng ký miễn phí
             </Link>
@@ -186,23 +171,23 @@ export const LoginPage = () => {
 
           {/* Khung demo */}
           <div
-            className="mt-[18px] p-[14px_16px] rounded-16 bg-black/25 border border-white/10"
+            className="mt-5 rounded-control border border-border bg-background p-4"
           >
             <p
-              className="text-[11px] font-bold tracking-[0.8px] uppercase text-auth-accent mb-2"
+              className="mb-2 text-sm font-medium text-secondary"
             >
               Tài khoản demo
             </p>
-            <div className="text-12 text-auth leading-[1.8]">
+            <div className="text-sm leading-6 text-secondary">
               <div>
                 Sinh viên:{' '}
-                <code className="text-auth-accent text-12">user1@pocketly.com</code>
-                {' '}/ <code className="text-auth-accent text-12">User@123</code>
+                <code className="text-primary">user1@pocketly.com</code>
+                {' '}/ <code className="text-primary">User@123</code>
               </div>
               <div>
                 Quản trị:{' '}
-                <code className="text-auth-warm text-12">admin@pocketly.com</code>
-                {' '}/ <code className="text-auth-warm text-12">Admin@123</code>
+                <code className="text-primary">admin@pocketly.com</code>
+                {' '}/ <code className="text-primary">Admin@123</code>
               </div>
             </div>
           </div>

@@ -22,7 +22,7 @@ export const Dropdown = ({ trigger, items = [], align = 'right', className = '' 
       {isOpen && (
         <div
           className={cn(
-            'absolute z-30 mt-2 min-w-[160px] rounded-20 border border-border bg-surface p-1.5 shadow-modal animate-in fade-in zoom-in-95 duration-150',
+            'absolute z-30 mt-2 min-w-[160px] rounded-control border border-border bg-surface p-1.5',
             align === 'right' ? 'right-0' : 'left-0',
             className
           )}
@@ -36,7 +36,7 @@ export const Dropdown = ({ trigger, items = [], align = 'right', className = '' 
                 setIsOpen(false);
               }}
               className={cn(
-                'w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold rounded-16 transition-colors text-left',
+                'w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-left transition-colors duration-150',
                 item.danger
                   ? 'text-coral hover:bg-coral/10'
                   : 'text-primary hover:bg-black/5 dark:hover:bg-white/5'

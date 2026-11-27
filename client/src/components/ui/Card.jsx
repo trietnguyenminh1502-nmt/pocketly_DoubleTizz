@@ -5,8 +5,8 @@ export const Card = ({ children, className = '', hover = false, ...props }) => {
   return (
     <div
       className={cn(
-        'bg-surface border border-border rounded-24 p-6 shadow-soft transition-all duration-200',
-        hover ? 'hover:-translate-y-1 hover:shadow-card' : '',
+        'bg-surface border border-border rounded-control p-5 shadow-none transition-colors duration-150',
+        hover ? 'hover:border-primary/40' : '',
         className
       )}
       {...props}
@@ -18,10 +18,10 @@ export const Card = ({ children, className = '', hover = false, ...props }) => {
 
 export const CardHeader = ({ title, subtitle, action, className = '' }) => {
   return (
-    <div className={cn('flex items-center justify-between pb-4 border-b border-border/60 mb-5', className)}>
+    <div className={cn('flex items-center justify-between pb-3 border-b border-border mb-4', className)}>
       <div>
-        <h3 className="text-lg font-bold text-primary">{title}</h3>
-        {subtitle && <p className="text-xs text-secondary mt-0.5">{subtitle}</p>}
+        <h3 className="text-base font-semibold text-primary">{title}</h3>
+        {subtitle && <p className="text-sm text-secondary mt-1">{subtitle}</p>}
       </div>
       {action && <div>{action}</div>}
     </div>
@@ -30,18 +30,18 @@ export const CardHeader = ({ title, subtitle, action, className = '' }) => {
 
 export const Badge = ({ children, variant = 'neutral', className = '' }) => {
   const variants = {
-    primary: 'bg-primary/10 text-brand dark:bg-primary/20 dark:text-lime',
-    tangerine: 'bg-tangerine/10 text-tangerine',
-    lime: 'bg-lime/20 text-lime-dark dark:text-lime',
-    coral: 'bg-coral/15 text-coral dark:text-coral',
-    sand: 'bg-sand text-ink-light',
-    neutral: 'bg-border/60 text-secondary dark:text-primary/80'
+    primary: 'text-primary',
+    tangerine: 'text-warning',
+    lime: 'text-secondary',
+    coral: 'text-danger',
+    sand: 'text-secondary',
+    neutral: 'text-secondary'
   };
 
   return (
     <span
       className={cn(
-        'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide',
+        'inline-flex items-center px-2 py-0.5 rounded-md border border-border text-xs font-medium',
         variants[variant],
         className
       )}

@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminApi } from '@/api/admin';
 import {
-  Card,
-  CardHeader,
+  PageHeader,
   Button,
   Input,
   Textarea,
   Select,
-  Badge,
   Skeleton,
   useToast,
   StatCard,
@@ -21,11 +19,7 @@ import {
   ReceiptText,
   Bot,
   UserCheck,
-  UserX,
-  Send,
-  Sparkles,
-  TrendingUp,
-  Megaphone
+  Bell
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -61,7 +55,7 @@ export const AdminDashboardPage = () => {
     mutationFn: (data) => adminApi.broadcastNotification(data),
     onSuccess: () => {
       addToast({
-        message: 'Đã phát sóng thông báo đến toàn bộ người dùng hệ thống! 📢',
+        message: 'Đã gửi thông báo đến người dùng.',
         type: 'success'
       });
       setBroadcastData({ title: '', message: '', type: 'SYSTEM' });
@@ -73,23 +67,15 @@ export const AdminDashboardPage = () => {
   });
 
   const chartData = [
-    { name: 'Người dùng hoạt động', count: stats?.users?.active || 0, fill: chartTheme.colors.primary },
+    { name: 'Người dùng hoạt động', count: stats?.users?.active || 0, fill: chartTheme.colors.success },
     { name: 'Người dùng bị khóa', count: stats?.users?.locked || 0, fill: chartTheme.colors.danger },
-    { name: 'Đăng ký tuần qua', count: stats?.users?.newThisWeek || 0, fill: chartTheme.colors.warning },
-    { name: 'Có giao dịch tháng qua', count: stats?.users?.transactingPast30Days || 0, fill: chartTheme.colors.accent }
+    { name: 'Đăng ký tuần qua', count: stats?.users?.newThisWeek || 0, fill: chartTheme.colors.secondary },
+    { name: 'Có giao dịch tháng qua', count: stats?.users?.transactingPast30Days || 0, fill: chartTheme.colors.primary }
   ];
 
   return (
     <div className="space-y-8">
-      {/* 1. Header */}
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-          Trung Tâm Quản Trị Hệ Thống 🛡️
-        </h1>
-        <p className="text-xs sm:text-sm text-secondary mt-1">
-          Giám sát tình hình hoạt động, tăng trưởng người dùng và thông báo toàn hệ thống
-        </p>
-      </div>
+      <PageHeader title="Quản trị hệ thống" description="Hoạt động người dùng và thông báo." />
 
       {/* 2. Top Metric Cards */}
       {isLoading ? (
@@ -103,12 +89,12 @@ export const AdminDashboardPage = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
             label="Tổng người dùng"
-            labelClassName="text-xs font-bold uppercase tracking-wider"
+            labelClassName="text-sm font-medium"
             value={stats?.users?.total || 0}
             valueFormatter={formatChartCount}
-            valueClassName="text-3xl font-extrabold font-heading text-primary"
+            valueClassName="text-2xl font-semibold text-primary"
             icon={Users}
-            iconClassName="bg-sand/40 text-brand dark:text-lime"
+            iconClassName="text-secondary"
             trend={(stats?.users?.newThisWeek || 0) > 0 ? 'up' : 'neutral'}
             comparison={`+${formatChartCount(stats?.users?.newThisWeek || 0)} sinh viên đăng ký tuần qua`}
             comparisonClassName="text-[11px] font-semibold"
@@ -116,36 +102,36 @@ export const AdminDashboardPage = () => {
           />
           <StatCard
             label="Người dùng Active"
-            labelClassName="text-xs font-bold uppercase tracking-wider"
+            labelClassName="text-sm font-medium"
             value={stats?.users?.active || 0}
             valueFormatter={formatChartCount}
-            valueClassName="text-3xl font-extrabold font-heading text-brand dark:text-lime"
+            valueClassName="text-2xl font-semibold text-primary"
             icon={UserCheck}
-            iconClassName="bg-mint/50 text-brand"
-            comparison="Đang hoạt động bình thường trên hệ thống"
+            iconClassName="text-secondary"
+            comparison="Tài khoản đang hoạt động"
             comparisonClassName="text-[11px]"
             className="p-5"
           />
           <StatCard
             label="Tổng giao dịch"
-            labelClassName="text-xs font-bold uppercase tracking-wider"
+            labelClassName="text-sm font-medium"
             value={stats?.transactions?.total || 0}
             valueFormatter={formatChartCount}
-            valueClassName="text-3xl font-extrabold font-heading text-tangerine"
+            valueClassName="text-2xl font-semibold text-primary"
             icon={ReceiptText}
-            iconClassName="bg-tangerine/15 text-tangerine"
+            iconClassName="text-secondary"
             comparison={`${formatChartCount(stats?.users?.transactingPast30Days || 0)} user có phát sinh chi tiêu gần đây`}
             comparisonClassName="text-[11px]"
             className="p-5"
           />
           <StatCard
             label="Lượt hỏi AI Chatbot"
-            labelClassName="text-xs font-bold uppercase tracking-wider"
+            labelClassName="text-sm font-medium"
             value={stats?.chatbot?.totalMessages || 0}
             valueFormatter={formatChartCount}
-            valueClassName="text-3xl font-extrabold font-heading text-primary"
+            valueClassName="text-2xl font-semibold text-primary"
             icon={Bot}
-            iconClassName="bg-lime/20 text-lime-dark"
+            iconClassName="text-secondary"
             comparison={`Qua ${formatChartCount(stats?.chatbot?.totalSessions || 0)} phiên tư vấn tài chính`}
             comparisonClassName="text-[11px]"
             className="p-5"
@@ -159,8 +145,8 @@ export const AdminDashboardPage = () => {
         <ChartCard
           className="lg:col-span-7 flex flex-col p-6"
           chartClassName="flex flex-col flex-1"
-          title="Phân Bổ Người Dùng & Hoạt Động"
-          description="Tỷ lệ người dùng kích hoạt, bị khóa và mức độ tương tác"
+          title="Người dùng theo trạng thái"
+          description="Số lượng theo từng nhóm."
         >
           {isLoading ? (
             <Skeleton className="h-64 my-auto" />
@@ -193,12 +179,12 @@ export const AdminDashboardPage = () => {
         </ChartCard>
 
         {/* Form Phát Sóng Thông Báo Hệ Thống */}
-        <Card className="lg:col-span-5 p-6 flex flex-col justify-between">
+        <section className="lg:col-span-5 border-y border-border py-5">
           <div>
-            <CardHeader
-              title="Phát Sóng Thông Báo 📢"
-              subtitle="Gửi thông báo tới toàn thể người dùng Pocketly"
-            />
+            <header className="mb-4 border-b border-border pb-3">
+              <h2 className="text-base font-semibold">Gửi thông báo</h2>
+              <p className="mt-1 text-sm text-secondary">Thông báo sẽ được gửi đến toàn bộ người dùng.</p>
+            </header>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -207,7 +193,7 @@ export const AdminDashboardPage = () => {
               className="space-y-3.5"
             >
               <Input
-                label="Tiêu đề thông báo (*)"
+                label="Tiêu đề thông báo"
                 placeholder="VD: Cập nhật tính năng mới / Lịch bảo trì..."
                 value={broadcastData.title}
                 onChange={(e) => setBroadcastData({ ...broadcastData, title: e.target.value })}
@@ -225,7 +211,7 @@ export const AdminDashboardPage = () => {
               </Select>
 
               <Textarea
-                label="Nội dung thông báo (*)"
+                label="Nội dung thông báo"
                 placeholder="Nhập nội dung chi tiết gửi tới toàn thể người dùng..."
                 rows={3}
                 value={broadcastData.message}
@@ -237,15 +223,15 @@ export const AdminDashboardPage = () => {
                 type="submit"
                 variant="primary"
                 size="sm"
-                icon={Send}
+                icon={Bell}
                 className="w-full mt-2"
                 isLoading={broadcastMutation.isPending}
               >
-                Phát sóng ngay
+                Gửi thông báo
               </Button>
             </form>
           </div>
-        </Card>
+        </section>
       </div>
     </div>
   );

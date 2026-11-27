@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { budgetApi, categoryApi } from '@/api/finance';
 import {
-  Card,
-  CardHeader,
+  PageHeader,
   Button,
   Input,
   Select,
   Money,
   ProgressBar,
-  Badge,
+  StatusPill,
+  IconButton,
   FormModal,
   ConfirmDialog,
   Skeleton,
@@ -18,13 +18,7 @@ import {
 } from '@/components/ui';
 import { formatPercent } from '../../../shared/formatters.js';
 import {
-  PiggyBank,
-  Plus,
-  Edit2,
-  Trash2,
-  AlertTriangle,
-  CheckCircle2,
-  BellRing
+  Plus
 } from 'lucide-react';
 import { useCrudModal } from '@/hooks/useCrudModal';
 
@@ -32,9 +26,9 @@ export const BudgetsPage = () => {
   const queryClient = useQueryClient();
   const { addToast } = useToast();
 
-  const now = new Date();
+  const [now] = useState(() => new Date());
   const [selectedMonth, setSelectedMonth] = useState(now.getMonth() + 1);
-  const [selectedYear, setSelectedYear] = useState(now.getFullYear());
+  const [selectedYear] = useState(now.getFullYear());
 
   const crudModal = useCrudModal({
     initialFormData: () => ({
@@ -81,7 +75,7 @@ export const BudgetsPage = () => {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['budgets'] });
       addToast({
-        message: `${variables.mode === 'edit' ? 'Cập nhật' : 'Thiết lập'} ngân sách thành công! 🌿`,
+        message: `Đã ${variables.mode === 'edit' ? 'cập nhật' : 'thiết lập'} ngân sách.`,
         type: 'success'
       });
       crudModal.close();
@@ -92,7 +86,7 @@ export const BudgetsPage = () => {
     mutationFn: (id) => budgetApi.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['budgets'] });
-      addToast({ message: 'Đã xóa ngân sách thành công!', type: 'success' });
+      addToast({ message: 'Đã xóa ngân sách.', type: 'success' });
       crudModal.cancelDelete();
     },
     onError: (err) => {
@@ -120,23 +114,16 @@ export const BudgetsPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* 1. Header & Month Selector */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-            Ngân Sách Chi Tiêu 📊
-          </h1>
-          <p className="text-xs sm:text-sm text-secondary mt-1">
-            Đặt hạn mức chi tiêu hàng tháng và tự động nhận cảnh báo trước khi hết tiền
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+      <PageHeader
+        title="Ngân sách"
+        description="Hạn mức và khoản đã chi trong tháng."
+        actions={
+          <div className="flex items-center gap-2">
           <Select
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(parseInt(e.target.value, 10))}
             containerClassName="w-32 sm:w-36"
-            className="py-2 text-xs sm:text-sm"
+            className="py-2 text-sm"
           >
             {Array.from({ length: 12 }, (_, i) => (
               <option key={i + 1} value={i + 1}>
@@ -145,110 +132,88 @@ export const BudgetsPage = () => {
             ))}
           </Select>
 
-          <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()} className="whitespace-nowrap font-semibold text-sm">
-            Thiết lập ngân sách
+          <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()} className="whitespace-nowrap">
+            Tạo ngân sách
           </Button>
-        </div>
-      </div>
+          </div>
+        }
+      />
 
-      {/* 2. Budget Cards Grid */}
+      {/* Ngân sách theo tháng */}
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <Skeleton className="h-52" />
-          <Skeleton className="h-52" />
-          <Skeleton className="h-52" />
+        <div className="divide-y divide-border border-y border-border">
+          <Skeleton className="h-20" />
+          <Skeleton className="h-20" />
+          <Skeleton className="h-20" />
         </div>
       ) : budgets.length === 0 ? (
         <EmptyState
-          title={`Chưa có ngân sách cho Tháng ${selectedMonth}/${selectedYear}`}
-          description="Bắt đầu thiết lập ngân sách tổng hoặc cho từng mục như Ăn uống, Giải trí..."
+          title={`Chưa có ngân sách tháng ${selectedMonth}/${selectedYear}`}
+          description="Tạo hạn mức tổng hoặc theo từng danh mục."
           action={
-            <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()} className="font-semibold text-sm">
-              Tạo ngân sách đầu tiên
+            <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()}>
+              Tạo ngân sách
             </Button>
           }
           className="py-16"
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="divide-y divide-border border-y border-border">
           {budgets.map((b) => {
             const isExceeded = b.status === 'EXCEEDED';
             const isWarning = b.status === 'WARNING';
-            const progressColor = isExceeded ? 'coral' : isWarning ? 'tangerine' : 'primary';
 
             return (
-              <Card key={b.id} className="p-6 flex flex-col justify-between space-y-4" hover>
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="text-base font-bold text-primary">
-                        {b.category?.name || 'Ngân sách tổng toàn tháng'}
+              <article key={b.id} className="group py-5">
+                <div className="grid gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(240px,1fr)_auto] md:items-center">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-semibold text-primary">
+                        {b.category?.name || 'Ngân sách tổng'}
                       </h3>
-                      <p className="text-xs text-secondary mt-0.5">
-                        Tháng {b.month}/{b.year} • Ngưỡng báo: {formatPercent(b.alertThreshold ?? 0)}
-                      </p>
+                      <StatusPill status={isExceeded ? 'danger' : isWarning ? 'warning' : 'safe'}>
+                        {isExceeded ? 'Vượt hạn mức' : isWarning ? 'Gần hạn mức' : 'Trong hạn mức'}
+                      </StatusPill>
                     </div>
-
-                    <Badge variant={isExceeded ? 'coral' : isWarning ? 'tangerine' : 'primary'}>
-                      {isExceeded ? 'Vượt mức ⚠️' : isWarning ? 'Cảnh báo 🔔' : 'An toàn ✅'}
-                    </Badge>
+                    <p className="mt-1 text-sm text-secondary">
+                      Tháng {b.month}/{b.year} · Báo ở {formatPercent(b.alertThreshold ?? 0)}
+                    </p>
                   </div>
 
-                  {/* Số liệu Đã chi vs Giới hạn */}
-                  <div className="mt-4 flex items-baseline justify-between">
-                    <div>
-                      <span className="text-[11px] text-secondary block">Đã chi tiêu</span>
-                      <Money amount={b.spent} type={isExceeded ? 'expense' : 'neutral'} className="text-xl font-bold" />
-                    </div>
-                    <div className="text-right">
-                      <span className="text-[11px] text-secondary block">Hạn mức</span>
-                      <Money amount={b.limit} type="neutral" className="text-sm font-semibold text-secondary" />
-                    </div>
-                  </div>
-
-                  {/* Progress Bar */}
-                  <div className="mt-3 space-y-1">
-                    <ProgressBar progress={b.percentage} color={progressColor} />
-                    <div className="flex justify-between text-[11px] text-secondary pt-1">
-                      <span>Đã dùng: <strong>{formatPercent(b.percentage ?? 0)}</strong></span>
-                      <span>
-                        Còn lại: <Money amount={b.remaining} type="neutral" className="font-bold" />
+                  <div>
+                    <div className="mb-2 flex items-baseline justify-between gap-3 text-sm">
+                      <span className="font-medium text-primary">
+                        <Money amount={b.spent} type={isExceeded ? 'expense' : 'neutral'} />
                       </span>
+                      <span className="text-secondary">/ <Money amount={b.limit} type="neutral" /></span>
+                      <span className="ml-auto tabular-nums text-secondary">{formatPercent(b.percentage ?? 0)}</span>
                     </div>
-                  </div>
-                </div>
-
-                {/* Footer Action Buttons */}
-                <div className="flex items-center justify-between pt-3 border-t border-border/60 text-xs">
-                  <div className="flex items-center gap-1.5 text-secondary">
-                    {isExceeded ? (
-                      <AlertTriangle className="w-3.5 h-3.5 text-coral" />
-                    ) : (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand dark:text-lime" />
-                    )}
-                    <span>{isExceeded ? 'Đã chi vượt hạn mức' : 'Trong tầm kiểm soát'}</span>
+                    <ProgressBar
+                      progress={b.percentage}
+                      color="auto"
+                      threshold={b.alertThreshold ?? 80}
+                      showThreshold
+                      label={`Đã dùng ngân sách ${b.category?.name || 'tổng'}`}
+                    />
+                    <p className="mt-1 text-xs text-secondary">
+                      Còn lại: <Money amount={b.remaining} type="neutral" className="font-medium" />
+                    </p>
                   </div>
 
-                  <div className="flex items-center gap-1">
-                    <button
+                  <div className="flex items-center justify-end gap-1">
+                    <IconButton
+                      variant="edit"
+                      aria-label={`Sửa ngân sách ${b.category?.name || 'tổng'}`}
                       onClick={() => crudModal.openEdit(b)}
-                      className="p-1.5 rounded-full hover:bg-sand/60 dark:hover:bg-white/10 text-secondary hover:text-ink-light transition-colors"
-                      title="Sửa ngân sách"
-                    >
-                      <Edit2 className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      onClick={() => {
-                        crudModal.requestDelete(b.id);
-                      }}
-                      className="p-1.5 rounded-full hover:bg-coral/15 text-secondary hover:text-coral transition-colors"
-                      title="Xóa ngân sách"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    />
+                    <IconButton
+                      variant="delete"
+                      aria-label={`Xóa ngân sách ${b.category?.name || 'tổng'}`}
+                      onClick={() => crudModal.requestDelete(b.id)}
+                    />
                   </div>
                 </div>
-              </Card>
+              </article>
             );
           })}
         </div>

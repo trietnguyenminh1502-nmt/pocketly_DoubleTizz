@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
@@ -27,14 +27,16 @@ export const Pagination = ({ currentPage = 1, totalPages = 1, onPageChange, clas
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          className="p-1.5 rounded-full border border-border text-primary hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-40"
+          className="rounded-md border border-border p-1.5 text-primary transition-colors duration-150 hover:bg-sand/30 dark:hover:bg-white/5 disabled:opacity-40"
+          aria-label="Trang trước"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          className="p-1.5 rounded-full border border-border text-primary hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-40"
+          className="rounded-md border border-border p-1.5 text-primary transition-colors duration-150 hover:bg-sand/30 dark:hover:bg-white/5 disabled:opacity-40"
+          aria-label="Trang sau"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -88,16 +90,16 @@ export const ProgressBar = ({
       aria-valuemax={100}
       aria-valuenow={clamped}
     >
-      <div className={cn('w-full bg-border/60 rounded-full h-2.5 overflow-hidden', trackClassName)}>
+      <div className={cn('w-full bg-border/60 rounded-sm h-2 overflow-hidden', trackClassName)}>
         <div
-          className={cn('h-full transition-all duration-300 rounded-full', colors[selectedColor] || colors[automaticColor], barClassName)}
+          className={cn('h-full transition-all duration-150 rounded-sm', colors[selectedColor] || colors[automaticColor], barClassName)}
           style={{ width: `${clamped}%`, ...barStyle }}
         />
       </div>
       {markerIsVisible && (
         <span
           aria-hidden="true"
-          className="absolute top-[-2px] bottom-[-2px] z-10 w-0.5 -translate-x-1/2 rounded-full bg-white shadow-sm dark:bg-ink-light"
+          className="absolute top-[-2px] bottom-[-2px] z-10 w-px -translate-x-1/2 bg-surface"
           style={{ left: `${thresholdPosition}%` }}
         />
       )}
@@ -106,12 +108,8 @@ export const ProgressBar = ({
 };
 
 export const Avatar = ({ src, alt = '', fallback = 'U', size = 'md', className = '' }) => {
-  const [imgError, setImgError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState(null);
   const resolvedSrc = resolveAvatarUrl(src);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [src]);
 
   const sizes = {
     sm: 'w-8 h-8 text-xs',
@@ -124,17 +122,17 @@ export const Avatar = ({ src, alt = '', fallback = 'U', size = 'md', className =
   return (
     <div
       className={cn(
-        'rounded-full bg-sand dark:bg-surface-dark border border-border flex items-center justify-center font-bold text-primary overflow-hidden shrink-0 shadow-soft',
+        'flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-sand font-bold text-primary dark:bg-surface-dark',
         sizes[size],
         className
       )}
     >
-      {resolvedSrc && !imgError ? (
+      {resolvedSrc && resolvedSrc !== failedSrc ? (
         <img
           src={resolvedSrc}
           alt={alt}
           className="w-full h-full object-cover"
-          onError={() => setImgError(true)}
+          onError={() => setFailedSrc(resolvedSrc)}
         />
       ) : (
         <span>{fallbackChar}</span>
@@ -147,7 +145,7 @@ export const DatePicker = ({ label, value, onChange, error, className = '' }) =>
   return (
     <div className={cn('flex flex-col gap-1.5 w-full', className)}>
       {label && (
-        <label className="text-xs font-semibold uppercase tracking-wider text-secondary dark:text-primary/70">
+        <label         className="text-sm font-medium text-secondary">
           {label}
         </label>
       )}
@@ -155,7 +153,7 @@ export const DatePicker = ({ label, value, onChange, error, className = '' }) =>
         type="date"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-surface text-primary border border-border rounded-16 px-4 py-2.5 text-sm outline-none focus:border-primary dark:focus:border-lime"
+        className="w-full rounded-control border border-border bg-surface px-3.5 py-2 text-sm text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/10"
       />
       {error && <span className="text-xs text-coral font-medium">{error}</span>}
     </div>

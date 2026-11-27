@@ -11,12 +11,13 @@ import {
   MessageSquare,
   ArrowLeft,
   LogOut,
-  User
+  User,
+  ShieldAlert
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 export const AdminLayout = () => {
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
   const location = useLocation();
 
   const adminUserMenuItems = [
@@ -26,12 +27,12 @@ export const AdminLayout = () => {
   ];
 
   const adminNav = [
-    { name: 'Thống kê Tổng quan', href: '/admin', icon: LayoutDashboard },
-    { name: 'Quản lý Người dùng', href: '/admin/users', icon: Users },
-    { name: 'Danh mục Hệ thống', href: '/admin/categories', icon: Tags },
-    { name: 'Nhật ký Chatbot AI', href: '/admin/chatbot', icon: Bot },
-    { name: 'Hộp thư Hỗ trợ', href: '/admin/support', icon: MessageSquare },
-    { name: 'Audit Logs', href: '/admin/audit-logs', icon: FileSpreadsheet }
+    { name: 'Tổng quan', href: '/admin', icon: LayoutDashboard },
+    { name: 'Người dùng', href: '/admin/users', icon: Users },
+    { name: 'Danh mục hệ thống', href: '/admin/categories', icon: Tags },
+    { name: 'Hội thoại trợ lý', href: '/admin/chatbot', icon: Bot },
+    { name: 'Yêu cầu hỗ trợ', href: '/admin/support', icon: MessageSquare },
+    { name: 'Nhật ký quản trị', href: '/admin/audit-logs', icon: FileSpreadsheet }
   ];
 
   return (
@@ -39,11 +40,11 @@ export const AdminLayout = () => {
       {/* Sidebar Admin */}
       <aside className="w-64 border-r border-border bg-surface flex flex-col shrink-0 sticky top-0 h-screen">
         <div className="h-16 flex items-center gap-2.5 px-6 border-b border-border">
-          <span className="text-2xl">🛡️</span>
-          <span className="font-heading font-extrabold text-lg text-tangerine">Pocketly Admin</span>
+          <ShieldAlert className="h-5 w-5 text-secondary" aria-hidden="true" />
+          <span className="font-semibold text-lg text-primary">Pocketly · Quản trị</span>
         </div>
 
-        <nav className="flex-1 py-6 px-3 space-y-1.5 overflow-y-auto">
+        <nav className="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
           {adminNav.map((item) => {
             const isActive = location.pathname === item.href;
             return (
@@ -51,10 +52,10 @@ export const AdminLayout = () => {
                 key={item.name}
                 to={item.href}
                 className={cn(
-                  'flex items-center gap-3 px-3.5 py-3 rounded-20 text-sm font-semibold transition-all duration-150',
+                  'flex items-center gap-3 px-3 py-2.5 rounded-md border-l-2 text-sm font-medium transition-colors duration-150',
                   isActive
-                    ? 'bg-tangerine text-white shadow-soft'
-                    : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark hover:bg-sand/30 dark:hover:bg-white/5'
+                    ? 'border-primary bg-sand/30 text-primary dark:bg-white/5 dark:text-ink-dark'
+                    : 'border-transparent text-secondary hover:text-primary hover:bg-sand/20 dark:hover:bg-white/5'
                 )}
               >
                 <item.icon className="w-5 h-5 shrink-0" />
@@ -67,13 +68,13 @@ export const AdminLayout = () => {
         <div className="p-3 border-t border-border space-y-2">
           <Link
             to="/dashboard"
-            className="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-brand dark:text-lime hover:underline"
+            className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-secondary hover:text-primary transition-colors duration-150"
           >
             <ArrowLeft className="w-4 h-4" /> Quay lại Ứng dụng
           </Link>
           <button
             onClick={logout}
-            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-coral hover:bg-coral/10 rounded-16 transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-danger hover:bg-danger/5 rounded-md transition-colors duration-150"
           >
             <LogOut className="w-4 h-4" /> Đăng xuất Admin
           </button>
@@ -82,15 +83,15 @@ export const AdminLayout = () => {
 
       {/* Admin Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 border-b border-border bg-surface/80 backdrop-blur-md px-6 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-secondary">Cổng thông tin Quản trị viên Hệ thống</h2>
+        <header className="h-16 border-b border-border bg-surface px-6 flex items-center justify-between">
+          <h2 className="text-sm font-medium text-secondary">Quản trị hệ thống</h2>
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <Dropdown
               trigger={
                 <button
                   type="button"
-                  className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
+                  className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-md hover:bg-sand/20 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer"
                   title="Menu tài khoản Quản trị viên"
                 >
                   <Avatar fallback="A" size="sm" className="bg-tangerine text-white" />

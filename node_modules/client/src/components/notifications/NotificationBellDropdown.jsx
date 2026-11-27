@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { notificationApi } from '@/api/chatNotificationUser';
 import { formatDate } from '../../../../shared/formatters.js';
-import { Bell, Check, CheckCheck, Trash2, Info, AlertTriangle, ShieldAlert } from 'lucide-react';
+import { Bell, CheckCheck, Info, AlertTriangle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export const NotificationBellDropdown = () => {
@@ -59,13 +59,13 @@ export const NotificationBellDropdown = () => {
       {/* Nút Bell */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="p-2.5 rounded-full border border-border bg-surface text-primary hover:scale-105 transition-all shadow-soft relative"
+        className="relative rounded-md border border-border bg-surface p-2 text-secondary transition-colors duration-150 hover:text-primary"
         aria-label="Thông báo"
         title="Xem thông báo"
       >
         <Bell className="w-4 h-4" />
         {unreadCount > 0 && (
-          <span className="min-w-4 h-4 px-1 rounded-full bg-tangerine text-white text-[10px] font-bold flex items-center justify-center absolute -top-1 -right-1 shadow-soft">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium text-white">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -73,22 +73,22 @@ export const NotificationBellDropdown = () => {
 
       {/* Dropdown Box */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-24 border border-border bg-surface p-3 shadow-modal z-50 animate-in fade-in zoom-in-95 duration-150">
-          <div className="flex items-center justify-between pb-2 px-2 border-b border-border/60">
-            <span className="text-xs font-bold text-primary">
+        <div className="absolute right-0 z-50 mt-2 w-80 rounded-control border border-border bg-surface p-3 sm:w-96">
+          <div className="flex items-center justify-between border-b border-border px-2 pb-2">
+            <span className="text-sm font-medium text-primary">
               Thông báo ({unreadCount} chưa đọc)
             </span>
             {unreadCount > 0 && (
               <button
                 onClick={() => markAllMutation.mutate()}
-                className="text-[11px] text-brand dark:text-lime hover:underline font-semibold flex items-center gap-1"
+                className="flex items-center gap-1 text-xs text-secondary transition-colors duration-150 hover:text-primary"
               >
                 <CheckCheck className="w-3.5 h-3.5" /> Đọc tất cả
               </button>
             )}
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-border-light/40 dark:divide-border-dark/40 py-1">
+          <div className="max-h-80 divide-y divide-border overflow-y-auto py-1">
             {isLoading ? (
               <div className="py-4 text-center text-xs text-secondary">Đang tải...</div>
             ) : notifications.length === 0 ? (
@@ -98,22 +98,22 @@ export const NotificationBellDropdown = () => {
                 <div
                   key={n.id}
                   onClick={() => !n.isRead && markOneMutation.mutate(n.id)}
-                  className={`p-2.5 rounded-16 flex items-start gap-2.5 transition-colors cursor-pointer ${
-                    !n.isRead ? 'bg-sand/30 dark:bg-white/5 font-semibold' : 'hover:bg-black/5 dark:hover:bg-white/5'
+                  className={`flex cursor-pointer items-start gap-2.5 py-3 transition-colors duration-150 ${
+                    !n.isRead ? 'border-l-2 border-primary pl-2 font-medium' : 'pl-2 hover:bg-sand/20 dark:hover:bg-white/5'
                   }`}
                 >
-                  <div className="p-1.5 rounded-full shrink-0 mt-0.5 bg-tangerine/10 text-tangerine">
+                  <div className="mt-0.5 shrink-0">
                     {n.type === 'BUDGET_ALERT' ? (
-                      <AlertTriangle className="w-3.5 h-3.5 text-coral" />
+                      <AlertTriangle className="h-4 w-4 text-warning" />
                     ) : (
-                      <Info className="w-3.5 h-3.5 text-brand dark:text-lime" />
+                      <Info className="h-4 w-4 text-secondary" />
                     )}
                   </div>
 
                   <div className="flex-1 min-w-0">
                     <p className="text-xs text-primary leading-snug">{n.title}</p>
                     <p className="text-[11px] text-secondary line-clamp-2 mt-0.5 font-normal">{n.message}</p>
-                    <span className="text-[10px] text-secondary/70 block mt-1">
+                    <span className="mt-1 block text-xs text-secondary">
                       {formatDate(n.createdAt)}
                     </span>
                   </div>
@@ -126,11 +126,11 @@ export const NotificationBellDropdown = () => {
             )}
           </div>
 
-          <div className="pt-2 px-2 border-t border-border/60 text-center">
+          <div className="border-t border-border px-2 pt-2 text-center">
             <Link
               to="/notifications"
               onClick={() => setIsOpen(false)}
-              className="text-xs font-bold text-brand dark:text-lime hover:underline block py-1"
+              className="block py-1 text-xs font-medium text-secondary transition-colors duration-150 hover:text-primary"
             >
               Xem tất cả thông báo →
             </Link>

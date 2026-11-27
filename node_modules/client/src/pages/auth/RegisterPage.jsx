@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { authApi } from '@/api/auth';
 import { AuthSplitLayout } from '@/layouts/AuthSplitLayout';
-import { useToast } from '@/components/ui';
+import { useToast, Button } from '@/components/ui';
 import { Mail, Lock, User, UserPlus, Eye, EyeOff, AlertCircle, RefreshCw, ArrowLeft, CheckCircle2 } from 'lucide-react';
 
 /* ─── Hàm che bớt email (vd: t***t@domain.com) ─── */
@@ -231,7 +231,7 @@ export const RegisterPage = () => {
       }
 
       addToast({
-        message: 'Đăng ký và xác thực tài khoản thành công! 🌿',
+        message: 'Tài khoản đã được xác thực.',
         type: 'success'
       });
       navigate('/dashboard', { replace: true });
@@ -253,7 +253,7 @@ export const RegisterPage = () => {
       await authApi.resendOtp({ email: formData.email.trim().toLowerCase() });
       setResendCooldown(60);
       addToast({
-        message: `Đã gửi mã xác nhận 6 số mới đến ${formData.email}!`,
+        message: `Đã gửi mã xác nhận đến ${formData.email}.`,
         type: 'success'
       });
       setTimeout(() => otpInputRef.current?.focus(), 100);
@@ -272,7 +272,7 @@ export const RegisterPage = () => {
       title={screen === 'form' ? 'Tạo tài khoản mới' : 'Xác nhận email'}
       subtitle={
         screen === 'form'
-          ? 'Bắt đầu hành trình quản lý tài chính thông minh của bạn cùng Pocketly.'
+          ? 'Theo dõi thu chi và quản lý các mục tiêu của bạn.'
           : `Chúng tôi đã gửi mã 6 số tới ${maskEmail(formData.email)}`
       }
       isRegister
@@ -284,12 +284,12 @@ export const RegisterPage = () => {
           <div className="flex flex-col">
             <label
               htmlFor="reg-fullName"
-              className="text-[11px] font-bold tracking-wider uppercase text-auth-accent mb-1.5"
+              className="mb-1.5 text-sm font-medium text-secondary"
             >
               Họ và tên
             </label>
             <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-auth-ink/40 pointer-events-none flex" aria-hidden="true">
+              <span className="absolute left-3.5 text-secondary pointer-events-none flex" aria-hidden="true">
                 <User size={18} />
               </span>
               <input
@@ -302,7 +302,7 @@ export const RegisterPage = () => {
                 onBlur={() => handleBlur('fullName')}
                 aria-describedby={errors.fullName ? 'err-fullName' : undefined}
                 aria-invalid={!!errors.fullName}
-                className={`w-full h-[50px] bg-white text-auth-ink rounded-[14px] pl-11 pr-4 text-sm font-medium outline-none transition-all placeholder:text-auth-ink/40 focus:ring-[3px] focus:ring-auth-accent/50 focus:border-auth-accent border-2 ${errors.fullName ? 'border-coral' : 'border-transparent'}`}
+                className={`w-full h-10 bg-surface text-primary rounded-control border px-11 pr-4 text-sm outline-none transition-colors duration-150 placeholder:text-secondary/60 focus:border-primary focus:ring-2 focus:ring-primary/10 ${errors.fullName ? 'border-danger' : 'border-border'}`}
               />
             </div>
             {touched.fullName && errors.fullName && (
@@ -317,12 +317,12 @@ export const RegisterPage = () => {
           <div className="flex flex-col">
             <label
               htmlFor="reg-email"
-              className="text-[11px] font-bold tracking-wider uppercase text-auth-accent mb-1.5"
+              className="mb-1.5 text-sm font-medium text-secondary"
             >
               Địa chỉ Email
             </label>
             <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-auth-ink/40 pointer-events-none flex" aria-hidden="true">
+              <span className="absolute left-3.5 text-secondary pointer-events-none flex" aria-hidden="true">
                 <Mail size={18} />
               </span>
               <input
@@ -335,7 +335,7 @@ export const RegisterPage = () => {
                 onBlur={() => handleBlur('email')}
                 aria-describedby={errors.email ? 'err-email' : undefined}
                 aria-invalid={!!errors.email}
-                className={`w-full h-[50px] bg-white text-auth-ink rounded-[14px] pl-11 pr-4 text-sm font-medium outline-none transition-all placeholder:text-auth-ink/40 focus:ring-[3px] focus:ring-auth-accent/50 focus:border-auth-accent border-2 ${errors.email ? 'border-coral' : 'border-transparent'}`}
+                className={`w-full h-10 bg-surface text-primary rounded-control border px-11 pr-4 text-sm outline-none transition-colors duration-150 placeholder:text-secondary/60 focus:border-primary focus:ring-2 focus:ring-primary/10 ${errors.email ? 'border-danger' : 'border-border'}`}
               />
             </div>
             {touched.email && errors.email && (
@@ -343,7 +343,7 @@ export const RegisterPage = () => {
                 <AlertCircle size={14} className="shrink-0" />
                 <span>{errors.email}</span>
                 {errors.email.includes('đăng ký') && (
-                  <Link to="/login" className="text-auth-warm font-bold underline ml-1 hover:text-white">
+                  <Link to="/login" className="ml-1 font-medium text-primary underline hover:text-primary-hover">
                     Đăng nhập?
                   </Link>
                 )}
@@ -355,12 +355,12 @@ export const RegisterPage = () => {
           <div className="flex flex-col">
             <label
               htmlFor="reg-password"
-              className="text-[11px] font-bold tracking-wider uppercase text-auth-accent mb-1.5"
+              className="mb-1.5 text-sm font-medium text-secondary"
             >
               Mật khẩu
             </label>
             <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-auth-ink/40 pointer-events-none flex" aria-hidden="true">
+              <span className="absolute left-3.5 text-secondary pointer-events-none flex" aria-hidden="true">
                 <Lock size={18} />
               </span>
               <input
@@ -373,13 +373,13 @@ export const RegisterPage = () => {
                 onBlur={() => handleBlur('password')}
                 aria-describedby={errors.password ? 'err-password' : undefined}
                 aria-invalid={!!errors.password}
-                className={`w-full h-[50px] bg-white text-auth-ink rounded-[14px] pl-11 pr-11 text-sm font-medium outline-none transition-all placeholder:text-auth-ink/40 focus:ring-[3px] focus:ring-auth-accent/50 focus:border-auth-accent border-2 ${errors.password ? 'border-coral' : 'border-transparent'}`}
+                className={`w-full h-10 bg-surface text-primary rounded-control border px-11 pr-11 text-sm outline-none transition-colors duration-150 placeholder:text-secondary/60 focus:border-primary focus:ring-2 focus:ring-primary/10 ${errors.password ? 'border-danger' : 'border-border'}`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                className="absolute right-3 p-1.5 text-auth-ink/50 hover:text-auth-ink transition-colors rounded-lg focus:outline-none focus:ring-2 focus:ring-auth-accent"
+                className="absolute right-3 rounded-md p-1.5 text-secondary hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary/20"
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -396,12 +396,12 @@ export const RegisterPage = () => {
           <div className="flex flex-col">
             <label
               htmlFor="reg-confirmPassword"
-              className="text-[11px] font-bold tracking-wider uppercase text-auth-accent mb-1.5"
+              className="mb-1.5 text-sm font-medium text-secondary"
             >
               Nhập lại mật khẩu
             </label>
             <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-auth-ink/40 pointer-events-none flex" aria-hidden="true">
+              <span className="absolute left-3.5 text-secondary pointer-events-none flex" aria-hidden="true">
                 <Lock size={18} />
               </span>
               <input
@@ -414,13 +414,13 @@ export const RegisterPage = () => {
                 onBlur={() => handleBlur('confirmPassword')}
                 aria-describedby={errors.confirmPassword ? 'err-confirmPassword' : undefined}
                 aria-invalid={!!errors.confirmPassword}
-                className={`w-full h-[50px] bg-white text-auth-ink rounded-[14px] pl-11 pr-11 text-sm font-medium outline-none transition-all placeholder:text-auth-ink/40 focus:ring-[3px] focus:ring-auth-accent/50 focus:border-auth-accent border-2 ${errors.confirmPassword ? 'border-coral' : 'border-transparent'}`}
+                className={`w-full h-10 bg-surface text-primary rounded-control border px-11 pr-11 text-sm outline-none transition-colors duration-150 placeholder:text-secondary/60 focus:border-primary focus:ring-2 focus:ring-primary/10 ${errors.confirmPassword ? 'border-danger' : 'border-border'}`}
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword((prev) => !prev)}
                 aria-label={showConfirmPassword ? 'Ẩn mật khẩu xác nhận' : 'Hiện mật khẩu xác nhận'}
-                className="absolute right-3 p-1.5 text-auth-ink/50 hover:text-auth-ink transition-colors rounded-lg focus:outline-none focus:ring-2 focus:ring-auth-accent"
+                className="absolute right-3 rounded-md p-1.5 text-secondary hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary/20"
               >
                 {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -435,12 +435,12 @@ export const RegisterPage = () => {
 
           {/* 5. Checkbox Điều khoản & Chính sách */}
           <div className="pt-1">
-            <label className="flex items-start gap-2.5 cursor-pointer text-xs sm:text-[13px] text-auth leading-normal select-none">
+            <label className="flex items-start gap-2.5 cursor-pointer text-sm text-secondary leading-normal select-none">
               <input
                 type="checkbox"
                 checked={agreed}
                 onChange={(e) => setAgreed(e.target.checked)}
-                className="mt-0.5 w-4 h-4 rounded accent-auth-accent cursor-pointer shrink-0"
+                className="mt-0.5 w-4 h-4 rounded accent-primary cursor-pointer shrink-0"
                 aria-label="Đồng ý Điều khoản dịch vụ và Chính sách bảo mật"
               />
               <span>
@@ -449,7 +449,7 @@ export const RegisterPage = () => {
                   href="/terms"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-auth-accent font-semibold underline underline-offset-2 hover:text-white"
+                  className="font-medium text-primary underline underline-offset-2 hover:text-primary-hover"
                 >
                   Điều khoản dịch vụ
                 </a>{' '}
@@ -458,7 +458,7 @@ export const RegisterPage = () => {
                   href="/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-auth-accent font-semibold underline underline-offset-2 hover:text-white"
+                  className="font-medium text-primary underline underline-offset-2 hover:text-primary-hover"
                 >
                   Chính sách bảo mật
                 </a>.
@@ -467,29 +467,21 @@ export const RegisterPage = () => {
           </div>
 
           {/* 6. Nút Đăng ký miễn phí */}
-          <button
+          <Button
             type="submit"
             disabled={!isFormValid || isSubmitting}
-            className="w-full h-[52px] rounded-full flex items-center justify-center gap-2 font-bold text-base tracking-wide transition-all mt-2 cursor-pointer bg-auth-accent text-auth-ink shadow-auth-button hover:shadow-auth-button-hover disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+            isLoading={isSubmitting}
+            icon={UserPlus}
+            className="mt-2 w-full"
           >
-            {isSubmitting ? (
-              <span className="inline-flex items-center gap-2">
-                <span className="w-4 h-4 border-2 border-auth-ink border-t-transparent rounded-full animate-spin" />
-                Đang tạo tài khoản...
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-2">
-                <UserPlus size={18} />
-                Đăng ký miễn phí
-              </span>
-            )}
-          </button>
+            {isSubmitting ? 'Đang tạo tài khoản' : 'Tạo tài khoản'}
+          </Button>
 
           {/* Link sang Đăng nhập */}
-          <p className="text-center text-xs sm:text-[13px] text-auth pt-2">
+          <p className="text-center text-sm text-secondary pt-2">
             Đã có tài khoản Pocketly?{' '}
-            <Link to="/login" className="text-auth-accent font-bold hover:underline">
-              Đăng nhập ngay
+            <Link to="/login" className="font-medium text-primary hover:underline">
+              Đăng nhập
             </Link>
           </p>
         </form>
@@ -499,8 +491,8 @@ export const RegisterPage = () => {
       {screen === 'otp' && (
         <div className="flex flex-col gap-5 py-1">
           {/* Thông báo hướng dẫn */}
-          <div className="p-4 rounded-2xl bg-auth-accent/10 border border-auth-accent/20 text-xs sm:text-sm text-auth leading-relaxed">
-            <p className="font-semibold text-auth-accent flex items-center gap-2 mb-1">
+          <div className="rounded-control border border-border bg-background p-4 text-sm leading-relaxed text-secondary">
+            <p className="mb-1 flex items-center gap-2 font-medium text-primary">
               <CheckCircle2 size={16} /> Kiểm tra hòm thư của bạn
             </p>
             <p className="text-xs sm:text-[13px]">
@@ -537,12 +529,12 @@ export const RegisterPage = () => {
               return (
                 <div
                   key={idx}
-                  className={`w-11 h-14 sm:w-14 sm:h-16 flex items-center justify-center text-xl sm:text-2xl font-black bg-white text-auth-ink transition-all select-none relative rounded-16 border-2 box-border ${otpError ? 'border-coral' : isActive || digit ? 'border-auth-accent' : 'border-transparent'} ${isActive ? 'shadow-auth-focus' : ''}`}
+                  className={`relative flex h-12 w-11 select-none items-center justify-center rounded-control border bg-surface text-xl font-semibold text-primary sm:h-14 sm:w-14 ${otpError ? 'border-danger' : isActive || digit ? 'border-primary' : 'border-border'}`}
                 >
                   {digit ? (
                     digit
                   ) : isActive ? (
-                    <span className="w-[2.5px] h-6 bg-auth-ink animate-pulse rounded-full" />
+                    <span className="h-6 w-px bg-primary" />
                   ) : (
                     ''
                   )}
@@ -561,8 +553,8 @@ export const RegisterPage = () => {
 
           {/* Đang xác minh */}
           {isVerifyingOtp && (
-            <div className="flex items-center justify-center gap-2 text-xs text-auth-accent">
-              <span className="w-3.5 h-3.5 border-2 border-auth-accent border-t-transparent rounded-full animate-spin" />
+            <div className="flex items-center justify-center gap-2 text-sm text-secondary">
+              <span className="h-3.5 w-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
               Đang kiểm tra mã...
             </div>
           )}
@@ -573,7 +565,7 @@ export const RegisterPage = () => {
               type="button"
               onClick={handleResendOtp}
               disabled={resendCooldown > 0 || isResending}
-              className="inline-flex items-center gap-1.5 text-auth-accent font-semibold hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 text-primary font-medium hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
             >
               <RefreshCw size={13} className={isResending ? 'animate-spin' : ''} />
               {resendCooldown > 0 ? `Gửi lại mã sau ${resendCooldown}s` : 'Gửi lại mã'}
@@ -586,7 +578,7 @@ export const RegisterPage = () => {
                 setOtpValue('');
                 setOtpError('');
               }}
-              className="inline-flex items-center gap-1 text-auth hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-secondary hover:text-primary transition-colors duration-150"
             >
               <ArrowLeft size={13} />
               Đổi email khác

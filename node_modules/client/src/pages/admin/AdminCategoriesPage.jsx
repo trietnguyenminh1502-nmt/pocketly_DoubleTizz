@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminApi } from '@/api/admin';
 import {
-  Card,
-  CardHeader,
+  PageHeader,
   Button,
   Input,
   Select,
@@ -12,13 +11,13 @@ import {
   ConfirmDialog,
   Skeleton,
   EmptyState,
-  useToast
+  useToast,
+  SegmentedControl,
+  IconButton
 } from '@/components/ui';
 import { CATEGORY_COLOR_OPTIONS, getCategoryColorInfo } from '@/utils/chartTheme';
 import {
   Plus,
-  Edit2,
-  Trash2,
   Tag,
   Utensils,
   Bus,
@@ -33,8 +32,7 @@ import {
   Award,
   Coffee,
   BookOpen,
-  Sparkles,
-  ShieldCheck
+  MoreHorizontal
 } from 'lucide-react';
 
 const ICON_MAP = {
@@ -51,7 +49,7 @@ const ICON_MAP = {
   HandCoins,
   Laptop,
   Award,
-  Sparkles
+  MoreHorizontal
 };
 
 const ICON_OPTIONS = [
@@ -68,7 +66,7 @@ const ICON_OPTIONS = [
   { name: 'HandCoins', icon: HandCoins, label: 'Trợ cấp' },
   { name: 'Laptop', icon: Laptop, label: 'Freelance' },
   { name: 'Award', icon: Award, label: 'Học bổng' },
-  { name: 'Sparkles', icon: Sparkles, label: 'Khác' }
+  { name: 'MoreHorizontal', icon: MoreHorizontal, label: 'Khác' }
 ];
 
 export const AdminCategoriesPage = () => {
@@ -108,7 +106,7 @@ export const AdminCategoriesPage = () => {
     mutationFn: (data) => adminApi.createDefaultCategory(data),
     onSuccess: () => {
       queryClient.invalidateQueries(['adminDefaultCategories']);
-      addToast({ message: 'Tạo danh mục hệ thống thành công! ✨', type: 'success' });
+      addToast({ message: 'Đã tạo danh mục hệ thống.', type: 'success' });
       setIsModalOpen(false);
       resetForm();
     },
@@ -124,7 +122,7 @@ export const AdminCategoriesPage = () => {
     mutationFn: ({ id, data }) => adminApi.updateDefaultCategory(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries(['adminDefaultCategories']);
-      addToast({ message: 'Cập nhật danh mục hệ thống thành công! 🎯', type: 'success' });
+      addToast({ message: 'Đã cập nhật danh mục hệ thống.', type: 'success' });
       setIsModalOpen(false);
       resetForm();
     },
@@ -140,7 +138,7 @@ export const AdminCategoriesPage = () => {
     mutationFn: (id) => adminApi.deleteDefaultCategory(id),
     onSuccess: () => {
       queryClient.invalidateQueries(['adminDefaultCategories']);
-      addToast({ message: 'Đã xóa danh mục hệ thống!', type: 'success' });
+      addToast({ message: 'Đã xóa danh mục hệ thống.', type: 'success' });
       setIsDeleteDialogOpen(false);
       setDeletingId(null);
     },
@@ -211,139 +209,74 @@ export const AdminCategoriesPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl lg:text-3xl font-heading font-extrabold text-primary flex items-center gap-2.5">
-            <span>🏷️</span> Quản lý Danh mục Hệ thống
-          </h1>
-          <p className="text-sm text-secondary mt-1">
-            Các danh mục mặc định dùng chung được cung cấp sẵn cho sinh viên khi đăng ký Pocketly.
-          </p>
-        </div>
+      <PageHeader
+        title="Danh mục hệ thống"
+        description="Danh mục mặc định dùng chung cho tài khoản mới."
+        actions={
+          <Button onClick={handleOpenCreate} variant="primary" size="md" icon={Plus}>
+            Thêm danh mục
+          </Button>
+        }
+      />
 
-        <Button
-          onClick={handleOpenCreate}
-          variant="primary"
-          size="md"
-          icon={Plus}
-          className="shadow-soft self-start sm:self-auto font-semibold text-sm"
-        >
-          Thêm danh mục mới
-        </Button>
-      </div>
-
-      {/* Tabs Filter */}
-      <div className="flex items-center gap-2 border-b border-border pb-3">
-        <button
-          onClick={() => setActiveTab('ALL')}
-          className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
-            activeTab === 'ALL'
-              ? 'bg-tangerine text-white shadow-soft'
-              : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark hover:bg-sand/30 dark:hover:bg-white/5'
-          }`}
-        >
-          Tất cả ({categories.length})
-        </button>
-        <button
-          onClick={() => setActiveTab('EXPENSE')}
-          className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
-            activeTab === 'EXPENSE'
-              ? 'bg-coral text-white shadow-soft'
-              : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark hover:bg-sand/30 dark:hover:bg-white/5'
-          }`}
-        >
-          Chi tiêu ({categories.filter((c) => c.type === 'EXPENSE').length})
-        </button>
-        <button
-          onClick={() => setActiveTab('INCOME')}
-          className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
-            activeTab === 'INCOME'
-              ? 'bg-primary dark:bg-lime text-white dark:text-forest shadow-soft'
-              : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark hover:bg-sand/30 dark:hover:bg-white/5'
-          }`}
-        >
-          Thu nhập ({categories.filter((c) => c.type === 'INCOME').length})
-        </button>
-      </div>
+      <SegmentedControl
+        variant="filter"
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { id: 'ALL', label: `Tất cả (${categories.length})` },
+          { id: 'EXPENSE', label: `Chi tiêu (${categories.filter((c) => c.type === 'EXPENSE').length})` },
+          { id: 'INCOME', label: `Thu nhập (${categories.filter((c) => c.type === 'INCOME').length})` }
+        ]}
+      />
 
       {/* Content Grid */}
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-            <Skeleton key={n} className="h-28 rounded-24" />
-          ))}
+        <div className="divide-y divide-border border-y border-border">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <Skeleton key={n} className="h-14" />)}
         </div>
       ) : filteredCategories.length === 0 ? (
         <EmptyState
           icon={Tag}
           title="Chưa có danh mục hệ thống nào"
-          description="Hãy tạo các danh mục mặc định mẫu cho học sinh, sinh viên như Ăn uống, Tiền trọ, Học phí..."
+          description="Tạo danh mục mặc định để người dùng mới có thể chọn."
           action={
             <Button onClick={handleOpenCreate} variant="primary" size="md" icon={Plus} className="font-semibold text-sm">
-              Tạo danh mục đầu tiên
+              Tạo danh mục
             </Button>
           }
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="divide-y divide-border border-y border-border">
           {filteredCategories.map((cat) => {
-            const color = getCategoryColorInfo(cat);
             return (
-              <Card
-                key={cat.id}
-                className="p-4 flex flex-col justify-between hover:shadow-hover transition-all duration-200 border-border group"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-12 h-12 rounded-20 flex items-center justify-center shrink-0 ${color.softClassName}`}
-                      style={color.hasCustomColor ? { backgroundColor: `${color.color}20` } : undefined}
-                    >
-                      {renderIcon(cat.icon, cat.color, 'w-6 h-6')}
-                    </div>
-                    <div>
-                      <h3 className="font-heading font-bold text-base text-primary line-clamp-1">
-                        {cat.name}
-                      </h3>
-                      <div className="flex items-center gap-1.5 mt-1">
-                        <Badge
-                          variant={cat.type === 'EXPENSE' ? 'coral' : 'lime'}
-                          size="sm"
-                        >
-                          {cat.type === 'EXPENSE' ? 'Chi tiêu' : 'Thu nhập'}
-                        </Badge>
-                        <Badge variant="neutral" size="sm" className="flex items-center gap-1">
-                          <ShieldCheck className="w-3 h-3 text-tangerine" />
-                          Mặc định
-                        </Badge>
-                      </div>
+              <article key={cat.id} className="group flex items-center justify-between gap-4 py-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  {renderIcon(cat.icon, cat.color, 'h-4 w-4 shrink-0')}
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm font-medium text-primary">{cat.name}</h3>
+                    <div className="mt-1 flex items-center gap-2">
+                      <Badge variant="neutral">
+                        {cat.type === 'EXPENSE' ? 'Chi tiêu' : 'Thu nhập'}
+                      </Badge>
+                      <span className="text-xs text-secondary">Mặc định</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex items-center justify-end gap-1.5 pt-3 mt-3 border-t border-border/60">
-                  <Button
-                    size="sm"
-                    variant="ghost"
+                <div className="flex items-center gap-1">
+                  <IconButton
+                    variant="edit"
+                    aria-label={`Sửa danh mục ${cat.name}`}
                     onClick={() => handleOpenEdit(cat)}
-                    leftIcon={<Edit2 className="w-3.5 h-3.5 text-secondary group-hover:text-tangerine" />}
-                    className="text-xs text-secondary hover:text-ink-light dark:hover:text-ink-dark"
-                  >
-                    Sửa
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
+                  />
+                  <IconButton
+                    variant="delete"
+                    aria-label={`Xóa danh mục ${cat.name}`}
                     onClick={() => handleDeletePrompt(cat.id)}
-                    leftIcon={<Trash2 className="w-3.5 h-3.5 text-coral" />}
-                    className="text-xs text-coral hover:bg-coral/10"
-                  >
-                    Xóa
-                  </Button>
+                  />
                 </div>
-              </Card>
+              </article>
             );
           })}
         </div>
@@ -380,7 +313,7 @@ export const AdminCategoriesPage = () => {
             <label className="block text-xs font-bold text-secondary mb-2">
               Biểu tượng đại diện ({formData.icon})
             </label>
-            <div className="grid grid-cols-7 gap-2 max-h-36 overflow-y-auto p-2 bg-sand/20 dark:bg-white/5 rounded-20 border border-border">
+            <div className="grid grid-cols-7 gap-2 max-h-36 overflow-y-auto border-y border-border py-2">
               {ICON_OPTIONS.map((item) => {
                 const isSelected = formData.icon === item.name;
                 const IconCmp = item.icon;
@@ -390,10 +323,10 @@ export const AdminCategoriesPage = () => {
                     type="button"
                     onClick={() => setFormData({ ...formData, icon: item.name })}
                     title={item.label}
-                    className={`h-10 rounded-16 flex items-center justify-center transition-all ${
+                    className={`h-10 rounded-control flex items-center justify-center transition-colors duration-150 ${
                       isSelected
-                        ? 'bg-tangerine text-white shadow-soft scale-105'
-                        : 'text-secondary hover:bg-white/80 dark:hover:bg-white/10 hover:text-ink-light dark:hover:text-ink-dark'
+                        ? 'bg-primary text-white'
+                        : 'text-secondary hover:bg-sand/30 hover:text-primary dark:hover:bg-white/5'
                     }`}
                   >
                     <IconCmp className="w-5 h-5" />
@@ -416,8 +349,9 @@ export const AdminCategoriesPage = () => {
                     key={color.value}
                     type="button"
                     onClick={() => setFormData({ ...formData, color: color.value })}
-                    className={`w-7 h-7 rounded-full transition-transform ${
-                      isSelected ? 'ring-2 ring-tangerine ring-offset-2 scale-110' : 'hover:scale-105'
+                    aria-label={`Chọn màu ${color.name || color.value}`}
+                    className={`h-6 w-6 rounded-full border border-border transition-colors duration-150 ${
+                      isSelected ? 'ring-2 ring-primary ring-offset-2 ring-offset-surface' : ''
                     } ${color.className}`}
                   />
                 );
@@ -426,7 +360,7 @@ export const AdminCategoriesPage = () => {
           </div>
 
           {/* Xem trước */}
-          <div className="p-3 bg-sand/30 dark:bg-white/5 rounded-20 border border-border flex items-center gap-3">
+          <div className="flex items-center gap-3 border-y border-border py-3">
             <div
               className={`w-10 h-10 rounded-16 flex items-center justify-center shrink-0 ${formColor.softClassName}`}
               style={formColor.hasCustomColor ? { backgroundColor: `${formColor.color}20` } : undefined}

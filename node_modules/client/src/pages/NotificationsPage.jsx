@@ -3,22 +3,19 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { notificationApi } from '@/api/chatNotificationUser';
 import { formatDateTime } from '../../../shared/formatters.js';
 import {
-  Card,
-  CardHeader,
+  PageHeader,
   Button,
   Badge,
   Pagination,
   Skeleton,
   EmptyState,
-  useToast
+  useToast,
+  IconButton
 } from '@/components/ui';
 import {
-  Bell,
   CheckCheck,
-  Trash2,
   AlertTriangle,
   Info,
-  ShieldAlert,
   Check
 } from 'lucide-react';
 
@@ -40,7 +37,7 @@ export const NotificationsPage = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
       queryClient.invalidateQueries({ queryKey: ['notificationsUnreadCount'] });
-      addToast({ message: 'Đã đánh dấu tất cả là đã đọc!', type: 'success' });
+      addToast({ message: 'Đã đánh dấu tất cả là đã đọc.', type: 'success' });
     }
   });
 
@@ -57,38 +54,29 @@ export const NotificationsPage = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
       queryClient.invalidateQueries({ queryKey: ['notificationsUnreadCount'] });
-      addToast({ message: 'Đã xóa thông báo!', type: 'info' });
+      addToast({ message: 'Đã xóa thông báo.', type: 'info' });
     }
   });
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
-      {/* 1. Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-            Trung Tâm Thông Báo 🔔
-          </h1>
-          <p className="text-xs sm:text-sm text-secondary mt-1">
-            Cập nhật cảnh báo ngân sách, thông báo phát sóng hệ thống và tin tức từ Pocketly
-          </p>
-        </div>
-
-        {meta.unreadCount > 0 && (
+      <PageHeader
+        title="Thông báo"
+        actions={meta.unreadCount > 0 && (
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
             icon={CheckCheck}
             onClick={() => markAllMutation.mutate()}
             isLoading={markAllMutation.isPending}
           >
-            Đánh dấu tất cả đã đọc
+            Đánh dấu đã đọc
           </Button>
         )}
-      </div>
+      />
 
       {/* 2. Notifications List Card */}
-      <Card className="p-0 overflow-hidden">
+      <section className="overflow-hidden border-y border-border">
         {isLoading ? (
           <div className="p-6 space-y-4">
             <Skeleton className="h-16" />
@@ -98,27 +86,21 @@ export const NotificationsPage = () => {
         ) : notifications.length === 0 ? (
           <EmptyState
             title="Hộp thư thông báo trống"
-            description="Bạn đã đọc hết tất cả thông báo hoặc chưa có cảnh báo mới nào!"
+            description="Thông báo mới sẽ xuất hiện tại đây."
             className="py-16"
           />
         ) : (
           <div>
-            <div className="divide-y divide-border-light/60 dark:divide-border-dark/60">
+            <div className="divide-y divide-border">
               {notifications.map((n) => (
                 <div
                   key={n.id}
-                  className={`p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors ${
-                    !n.isRead ? 'bg-sand/20 dark:bg-white/5' : 'hover:bg-sand/10 dark:hover:bg-white/5'
+                  className={`flex items-start justify-between gap-4 py-4 transition-colors duration-150 ${
+                    !n.isRead ? 'border-l-2 border-primary pl-3' : 'pl-4'
                   }`}
                 >
-                  <div className="flex items-start gap-3.5 flex-1">
-                    <div
-                      className={`p-2 rounded-20 shrink-0 mt-0.5 ${
-                        n.type === 'BUDGET_ALERT'
-                          ? 'bg-coral/15 text-coral'
-                          : 'bg-primary/10 text-brand dark:bg-lime/20 dark:text-lime'
-                      }`}
-                    >
+                  <div className="flex flex-1 items-start gap-3">
+                    <div className={`mt-0.5 shrink-0 ${n.type === 'BUDGET_ALERT' ? 'text-warning' : 'text-secondary'}`}>
                       {n.type === 'BUDGET_ALERT' ? (
                         <AlertTriangle className="w-5 h-5" />
                       ) : (
@@ -132,15 +114,15 @@ export const NotificationsPage = () => {
                           {n.title}
                         </h4>
                         {!n.isRead && (
-                          <Badge variant="tangerine" className="text-[10px]">Mới</Badge>
+                          <Badge variant="neutral">Mới</Badge>
                         )}
                         {!n.userId && (
-                          <Badge variant="sand" className="text-[10px]">Hệ thống</Badge>
+                          <Badge variant="neutral">Hệ thống</Badge>
                         )}
                       </div>
 
                       <p className="text-xs text-secondary leading-relaxed">{n.message}</p>
-                      <span className="text-[10px] text-secondary/70 block pt-1">
+                      <span className="block pt-1 text-xs text-secondary">
                         {formatDateTime(n.createdAt)}
                       </span>
                     </div>
@@ -148,21 +130,18 @@ export const NotificationsPage = () => {
 
                   <div className="flex items-center gap-1 shrink-0">
                     {!n.isRead && (
-                      <button
+                      <IconButton
+                        variant="edit"
+                        icon={Check}
+                        aria-label={`Đánh dấu đã đọc: ${n.title}`}
                         onClick={() => markOneMutation.mutate(n.id)}
-                        className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-secondary hover:text-brand dark:hover:text-lime transition-colors"
-                        title="Đánh dấu đã đọc"
-                      >
-                        <Check className="w-4 h-4" />
-                      </button>
+                      />
                     )}
-                    <button
+                    <IconButton
+                      variant="delete"
+                      aria-label={`Xóa thông báo: ${n.title}`}
                       onClick={() => deleteMutation.mutate(n.id)}
-                      className="p-1.5 rounded-full hover:bg-coral/15 text-secondary hover:text-coral transition-colors"
-                      title="Xóa thông báo"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    />
                   </div>
                 </div>
               ))}
@@ -177,7 +156,7 @@ export const NotificationsPage = () => {
             </div>
           </div>
         )}
-      </Card>
+      </section>
     </div>
   );
 };

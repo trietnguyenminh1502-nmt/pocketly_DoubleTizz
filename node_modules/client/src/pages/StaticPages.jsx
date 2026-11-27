@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Card, Input, Textarea, Select, useToast } from '@/components/ui';
-import { Home, ArrowLeft, Mail, Phone, MapPin, MessageSquare, Send, HelpCircle, CheckCircle2 } from 'lucide-react';
+import { Home, ArrowLeft, Mail, Phone, MapPin, Send, HelpCircle, CheckCircle2 } from 'lucide-react';
 import { supportApi } from '@/api/support';
 
 export const NotFoundPage = () => {
@@ -171,7 +171,7 @@ export const ContactSupportPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.fullName.trim() || !formData.email.trim() || !formData.message.trim()) {
-      addToast({ message: 'Vui lòng điền đầy đủ các thông tin bắt buộc!', type: 'error' });
+      addToast({ message: 'Vui lòng điền đủ thông tin.', type: 'error' });
       return;
     }
 
@@ -180,13 +180,13 @@ export const ContactSupportPage = () => {
       await supportApi.createTicket(formData);
       setSubmitted(true);
       addToast({
-        message: 'Gửi yêu cầu hỗ trợ thành công! Đội ngũ Pocketly sẽ liên hệ qua email trong vòng 24h.',
+        message: 'Đã gửi yêu cầu. Chúng tôi sẽ phản hồi qua email trong vòng 24 giờ.',
         type: 'success'
       });
       setFormData({ fullName: '', email: '', topic: 'general', message: '' });
     } catch (error) {
       addToast({
-        message: error?.response?.data?.message || error.message || 'Không thể gửi yêu cầu lúc này, vui lòng thử lại sau!',
+        message: error?.response?.data?.message || error.message || 'Không thể gửi yêu cầu lúc này. Vui lòng thử lại sau.',
         type: 'error'
       });
     } finally {
@@ -197,7 +197,7 @@ export const ContactSupportPage = () => {
   const faqs = [
     {
       q: 'Pocketly có hoàn toàn miễn phí cho sinh viên không?',
-      a: 'Có, Pocketly là dự án ứng dụng tài chính cá nhân dành riêng cho sinh viên với 100% tính năng hoàn toàn miễn phí, bao gồm ghi chép thu chi, báo cáo trực quan, quản lý ngân sách và trợ lý AI.'
+      a: 'Các tính năng hiện tại miễn phí, gồm ghi chép thu chi, báo cáo, ngân sách và trợ lý AI.'
     },
     {
       q: 'Làm thế nào để tôi xuất dữ liệu chi tiêu ra file Excel?',
@@ -205,7 +205,7 @@ export const ContactSupportPage = () => {
     },
     {
       q: 'Trợ lý Pocket Assistant AI có bảo mật thông tin ví của tôi không?',
-      a: 'Hoàn toàn bảo mật. Dữ liệu tài chính chỉ được trích xuất tạm thời làm ngữ cảnh cục bộ trong phiên hỏi đáp của bạn. Pocketly cam kết không bán và không chia sẻ dữ liệu ví/chi tiêu cho bất kỳ bên thứ ba nào.'
+      a: 'Dữ liệu tài chính được trích xuất tạm thời làm ngữ cảnh cho phiên hỏi đáp. Pocketly không bán hoặc chia sẻ dữ liệu ví và chi tiêu cho bên thứ ba.'
     },
     {
       q: 'Tôi quên mật khẩu thì phải làm sao?',
@@ -216,15 +216,10 @@ export const ContactSupportPage = () => {
   return (
     <div className="max-w-5xl mx-auto py-12 px-4 space-y-12">
       {/* 1. Header */}
-      <div className="text-center space-y-3 max-w-2xl mx-auto">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-lime/10 text-brand dark:text-lime text-xs font-bold uppercase tracking-wider">
-          <MessageSquare className="w-3.5 h-3.5" /> Trung Tâm Trợ Giúp
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold font-heading text-primary tracking-tight">
-          Liên Hệ & Hỗ Trợ Kỹ Thuật
-        </h1>
+      <div className="mx-auto max-w-2xl space-y-2">
+        <h1 className="text-2xl font-bold font-heading text-primary">Liên hệ hỗ trợ</h1>
         <p className="text-sm text-secondary">
-          Bạn gặp khó khăn trong quá trình sử dụng, cần giải đáp thắc mắc hoặc có ý tưởng đóng góp cho Pocketly? Đội ngũ chúng mình luôn sẵn sàng lắng nghe bạn!
+          Gửi câu hỏi hoặc báo sự cố khi sử dụng Pocketly.
         </p>
       </div>
 
@@ -239,9 +234,7 @@ export const ContactSupportPage = () => {
 
             <div className="space-y-4 text-sm">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-16 bg-primary/10 dark:bg-lime/10 text-brand dark:text-lime shrink-0">
-                  <Mail className="w-5 h-5" />
-                </div>
+                <Mail className="mt-1 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
                 <div>
                   <h3 className="font-semibold text-primary">Email hỗ trợ</h3>
                   <p className="text-xs text-secondary mt-0.5">Phản hồi nhanh trong vòng 24 giờ</p>
@@ -252,9 +245,7 @@ export const ContactSupportPage = () => {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-16 bg-tangerine/10 text-tangerine shrink-0">
-                  <Phone className="w-5 h-5" />
-                </div>
+                <Phone className="mt-1 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
                 <div>
                   <h3 className="font-semibold text-primary">Đường dây nóng</h3>
                   <p className="text-xs text-secondary mt-0.5">Thứ 2 - Thứ 7 (8:00 - 18:00)</p>
@@ -265,9 +256,7 @@ export const ContactSupportPage = () => {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-16 bg-sand dark:bg-surface-dark text-secondary shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
                 <div>
                   <h3 className="font-semibold text-primary">Địa chỉ nghiên cứu & phát triển</h3>
                   <p className="text-xs text-secondary mt-0.5 leading-relaxed">
@@ -277,9 +266,9 @@ export const ContactSupportPage = () => {
               </div>
             </div>
 
-            <div className="p-4 rounded-16 bg-sand/60 dark:bg-surface-dark text-xs text-secondary space-y-1">
-              <span className="font-bold text-primary block">⚡ Hỗ trợ trực tuyến:</span>
-              Bạn cũng có thể mở thanh <strong>"Hỏi Pocket Assistant"</strong> ở góc dưới bên phải màn hình để được trợ lý AI giải đáp tức thì về các thao tác sử dụng ví, ngân sách hay tra cứu giao dịch.
+            <div className="space-y-1 border-t border-border pt-4 text-sm text-secondary">
+              <span className="font-medium text-primary block">Trợ lý tài chính</span>
+              Mở chat ở góc dưới bên phải để hỏi về ví, ngân sách hoặc giao dịch.
             </div>
           </Card>
         </div>
@@ -294,9 +283,9 @@ export const ContactSupportPage = () => {
             {submitted ? (
               <div className="text-center py-8 space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-brand dark:text-lime mx-auto" />
-                <h3 className="text-lg font-bold text-primary">Cảm ơn bạn đã liên hệ!</h3>
-                <p className="text-xs text-secondary max-w-md mx-auto">
-                  Chúng mình đã tiếp nhận tin nhắn và sẽ phản hồi đến địa chỉ email của bạn sớm nhất. Chúc bạn có một ngày học tập và quản lý chi tiêu hiệu quả!
+                  <h3 className="text-base font-medium text-primary">Đã nhận yêu cầu hỗ trợ</h3>
+                  <p className="mx-auto max-w-md text-sm text-secondary">
+                    Chúng tôi sẽ phản hồi qua email bạn đã cung cấp.
                 </p>
                 <Button variant="secondary" size="sm" onClick={() => setSubmitted(false)}>
                   Gửi yêu cầu khác
@@ -362,24 +351,20 @@ export const ContactSupportPage = () => {
 
       {/* 3. FAQ Section */}
       <div className="space-y-6 pt-6 border-t border-border">
-        <div className="text-center space-y-1">
-          <h2 className="text-xl font-bold font-heading text-primary flex items-center justify-center gap-2">
-            <HelpCircle className="w-5 h-5 text-brand dark:text-lime" /> Câu Hỏi Thường Gặp (FAQ)
+        <div className="space-y-1">
+          <h2 className="text-lg font-bold font-heading text-primary flex items-center gap-2">
+            <HelpCircle className="h-4 w-4 text-secondary" /> Câu hỏi thường gặp
           </h2>
-          <p className="text-xs text-secondary">Giải đáp nhanh các thắc mắc phổ biến nhất của sinh viên</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="divide-y divide-border border-y border-border">
           {faqs.map((faq, idx) => (
-            <Card key={idx} className="p-5 space-y-2">
-              <h3 className="text-sm font-bold text-primary flex items-start gap-2">
-                <span className="text-brand dark:text-lime font-mono">Q:</span>
-                {faq.q}
-              </h3>
-              <p className="text-xs text-secondary leading-relaxed pl-5">
+            <article key={idx} className="space-y-2 py-4">
+              <h3 className="text-sm font-medium text-primary">{faq.q}</h3>
+              <p className="text-sm leading-relaxed text-secondary">
                 {faq.a}
               </p>
-            </Card>
+            </article>
           ))}
         </div>
       </div>

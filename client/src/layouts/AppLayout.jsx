@@ -11,7 +11,6 @@ import {
   PiggyBank,
   Target,
   Bot,
-  Bell,
   Search,
   ChevronLeft,
   ChevronRight,
@@ -50,7 +49,7 @@ export const AppLayout = () => {
       {/* Desktop Collapsible Sidebar */}
       <aside
         className={cn(
-          'hidden md:flex flex-col border-r border-border bg-surface transition-all duration-300 z-30 shrink-0 sticky top-0 h-screen',
+          'hidden md:flex flex-col border-r border-border bg-surface transition-[width] duration-150 z-30 shrink-0 sticky top-0 h-screen',
           collapsed ? 'w-20' : 'w-64'
         )}
       >
@@ -58,18 +57,18 @@ export const AppLayout = () => {
         <div className="h-16 flex items-center justify-between px-4 border-b border-border">
           {!collapsed && (
             <Link to="/dashboard" className="flex items-center gap-2.5">
-              <span className="text-2xl">🌿</span>
-              <span className="font-heading font-extrabold text-xl text-brand dark:text-lime">Pocketly</span>
+              <Wallet className="h-5 w-5 text-brand" aria-hidden="true" />
+              <span className="font-semibold text-lg text-primary">Pocketly</span>
             </Link>
           )}
           {collapsed && (
-            <Link to="/dashboard" className="mx-auto text-2xl">
-              🌿
+            <Link to="/dashboard" className="mx-auto" aria-label="Pocketly">
+              <Wallet className="h-5 w-5 text-brand" aria-hidden="true" />
             </Link>
           )}
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="p-1.5 rounded-full text-secondary hover:text-ink-light dark:hover:text-ink-dark hover:bg-black/5 dark:hover:bg-white/5 ml-auto"
+            className="p-1.5 rounded-md text-secondary hover:text-primary hover:bg-sand/30 dark:hover:bg-white/5 ml-auto transition-colors duration-150"
             title={collapsed ? 'Mở rộng sidebar' : 'Thu gọn sidebar'}
           >
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -77,7 +76,7 @@ export const AppLayout = () => {
         </div>
 
         {/* Nav Links */}
-        <nav className="flex-1 py-6 px-3 space-y-1.5 overflow-y-auto">
+        <nav         className="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
           {navigation.map((item) => {
             const isActive = location.pathname.startsWith(item.href);
             return (
@@ -85,10 +84,10 @@ export const AppLayout = () => {
                 key={item.name}
                 to={item.href}
                 className={cn(
-                  'flex items-center gap-3 px-3.5 py-3 rounded-20 text-sm font-semibold transition-all duration-150',
+                  'flex items-center gap-3 px-3 py-2.5 rounded-md border-l-2 text-sm font-medium transition-colors duration-150',
                   isActive
-                    ? 'bg-primary text-white shadow-soft dark:bg-lime dark:text-ink-light'
-                    : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark hover:bg-sand/30 dark:hover:bg-white/5'
+                    ? 'border-primary bg-sand/30 text-primary dark:bg-white/5 dark:text-ink-dark'
+                    : 'border-transparent text-secondary hover:text-primary hover:bg-sand/20 dark:hover:bg-white/5'
                 )}
                 title={collapsed ? item.name : undefined}
               >
@@ -103,7 +102,7 @@ export const AppLayout = () => {
         <div className="p-3 border-t border-border">
           <Link
             to="/profile"
-            className="flex items-center gap-3 p-2 rounded-20 bg-sand/30 dark:bg-surface-dark hover:bg-sand/60 dark:hover:bg-white/10 transition-colors group cursor-pointer"
+            className="flex items-center gap-3 p-2 rounded-md hover:bg-sand/20 dark:hover:bg-white/5 transition-colors duration-150 group cursor-pointer"
             title="Chỉnh sửa thông tin hồ sơ"
           >
             <Avatar src={user?.avatarUrl} fallback={user?.fullName?.charAt(0) || 'U'} size="sm" />
@@ -122,14 +121,14 @@ export const AppLayout = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Sticky Top Bar */}
-        <header className="sticky top-0 z-20 h-16 bg-surface/80 backdrop-blur-md border-b border-border px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 h-16 bg-surface border-b border-border px-4 sm:px-6 flex items-center justify-between gap-4">
           {/* Quick Search */}
           <div className="relative flex-1 max-w-md hidden sm:block">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary" />
             <input
               type="text"
               placeholder="Tìm kiếm giao dịch, ghi chú, hóa đơn..."
-              className="w-full bg-sand/40 dark:bg-surface-dark border border-border rounded-full pl-10 pr-4 py-2 text-xs outline-none focus:border-primary dark:focus:border-lime"
+              className="w-full bg-background border border-border rounded-control pl-10 pr-4 py-2 text-sm outline-none focus:border-primary"
             />
           </div>
 
@@ -143,7 +142,7 @@ export const AppLayout = () => {
             {/* User Dropdown */}
             <Dropdown
               trigger={
-                <button className="flex items-center gap-2 p-1 rounded-full hover:ring-2 hover:ring-primary/20 transition-all">
+                <button className="flex items-center gap-2 p-1 rounded-md hover:bg-sand/20 dark:hover:bg-white/5 transition-colors duration-150" aria-label="Mở menu tài khoản">
                   <Avatar src={user?.avatarUrl} fallback={user?.fullName?.charAt(0) || 'U'} size="sm" />
                 </button>
               }
@@ -161,7 +160,7 @@ export const AppLayout = () => {
         <FloatingChatWidget />
 
         {/* Mobile Bottom Navigation Bar */}
-        <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface/95 backdrop-blur-md border-t border-border flex items-center justify-around py-2 px-1">
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-border flex items-center justify-around py-2 px-1">
           {navigation.map((item) => {
             const isActive = location.pathname.startsWith(item.href);
             return (
@@ -169,7 +168,7 @@ export const AppLayout = () => {
                 key={item.name}
                 to={item.href}
                 className={cn(
-                  'flex flex-col items-center gap-1 py-1 px-2.5 rounded-16 text-[10px] font-bold transition-colors',
+                  'flex flex-col items-center gap-1 py-1 px-2.5 rounded-md text-[10px] font-medium transition-colors duration-150',
                   isActive
                     ? 'text-brand dark:text-lime'
                     : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark'

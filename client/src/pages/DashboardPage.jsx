@@ -2,12 +2,10 @@ import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { reportApi, budgetApi, savingGoalApi, transactionApi, categoryApi, walletApi } from '@/api/finance';
 import {
-  Card,
-  CardHeader,
+  PageHeader,
   Money,
   Button,
   ProgressBar,
-  Badge,
   Skeleton,
   EmptyState,
   StatCard,
@@ -36,8 +34,6 @@ import {
   ArrowUpRight,
   ArrowDownLeft,
   Plus,
-  PiggyBank,
-  Target,
   Clock,
   ChevronRight,
   Bot
@@ -104,34 +100,26 @@ export const DashboardPage = () => {
 
   return (
     <div className="space-y-8">
-      {/* 1. Header & Quick Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-            Tổng quan tài chính 🌿
-          </h1>
-          <p className="text-xs sm:text-sm text-secondary mt-1">
-            Theo dõi dòng tiền, ngân sách và mục tiêu tiết kiệm thông minh
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
+      <PageHeader
+        title="Tổng quan"
+        actions={
+          <div className="flex items-center gap-2">
           <Link to="/chat">
-            <Button variant="lime" size="sm" icon={Bot}>
-              Hỏi Pocketly AI
+            <Button variant="secondary" size="sm" icon={Bot}>
+              Trợ lý tài chính
             </Button>
           </Link>
           <Button
             variant="primary"
             size="md"
             icon={Plus}
-            className="font-semibold text-sm"
             onClick={() => setIsQuickAddOpen(true)}
           >
             Thêm giao dịch
           </Button>
-        </div>
-      </div>
+          </div>
+        }
+      />
 
       {/* 2. Top Summary Metric Cards */}
       {loadingSummary ? (
@@ -145,21 +133,21 @@ export const DashboardPage = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
             label="Tổng số dư khả dụng"
-            labelClassName="text-xs font-bold uppercase tracking-wider"
+            labelClassName="text-sm font-medium"
             value={summary?.totalBalance || 0}
             icon={Wallet}
-            iconClassName="bg-sand/40 text-brand dark:text-lime"
+            iconClassName="text-secondary"
             valueClassName="font-extrabold font-heading"
             comparison="Tổng từ tất cả ví cá nhân"
           />
           <StatCard
             label="Thu nhập tháng"
-            labelClassName="text-xs font-bold uppercase tracking-wider"
+            labelClassName="text-sm font-medium"
             value={summary?.currentMonth?.income || 0}
             valueType="income"
             showSign
             icon={ArrowDownLeft}
-            iconClassName="bg-mint/50 text-brand"
+            iconClassName="text-secondary"
             valueClassName="font-extrabold font-heading"
             trend={(summary?.momComparison?.incomeGrowthPercentage ?? 0) >= 0 ? 'up' : 'down'}
             comparison={(
@@ -174,12 +162,12 @@ export const DashboardPage = () => {
           />
           <StatCard
             label="Chi tiêu tháng"
-            labelClassName="text-xs font-bold uppercase tracking-wider"
+            labelClassName="text-sm font-medium"
             value={summary?.currentMonth?.expense || 0}
             valueType="expense"
             showSign
             icon={ArrowUpRight}
-            iconClassName="bg-tangerine/15 text-tangerine"
+            iconClassName="text-secondary"
             valueClassName="font-extrabold font-heading"
             trend={(summary?.momComparison?.expenseGrowthPercentage ?? 0) >= 0 ? 'down' : 'up'}
             comparison={(
@@ -194,12 +182,12 @@ export const DashboardPage = () => {
           />
           <StatCard
             label="Tiết kiệm ròng"
-            labelClassName="text-xs font-bold uppercase tracking-wider"
+            labelClassName="text-sm font-medium"
             value={summary?.currentMonth?.netSavings || 0}
             valueType={summary?.currentMonth?.netSavings >= 0 ? 'income' : 'expense'}
             showSign
             icon={TrendingUp}
-            iconClassName="bg-lime/20 text-lime-dark"
+            iconClassName="text-secondary"
             valueClassName="font-extrabold font-heading"
             comparison={(
               <>
@@ -219,8 +207,8 @@ export const DashboardPage = () => {
         <ChartCard
           className="lg:col-span-5 flex flex-col p-6 sm:p-7"
           chartClassName="flex flex-col flex-1"
-          title="Cơ Cấu Chi Tiêu Tháng Này"
-          description="Phân bổ tiền theo các danh mục ăn uống, học tập..."
+          title="Chi tiêu theo danh mục"
+          description="Tháng này"
         >
           {loadingCategory ? (
             <Skeleton className="h-64 my-auto" />
@@ -279,8 +267,8 @@ export const DashboardPage = () => {
         <ChartCard
           className="lg:col-span-7 flex flex-col"
           chartClassName="flex flex-col flex-1"
-          title="Xu Hướng Thu - Chi 6 Tháng"
-          description="So sánh tổng thu nhập và chi phí sinh hoạt qua từng tháng"
+          title="Thu và chi 6 tháng gần đây"
+          description="So sánh dòng tiền theo tháng."
         >
           {loadingTrends ? (
             <Skeleton className="h-64 my-auto" />
@@ -322,17 +310,13 @@ export const DashboardPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Budgets & Saving Goals Column */}
         <div className="lg:col-span-6 space-y-6">
-          {/* Ngân Sách Tháng Này */}
-          <Card>
-            <CardHeader
-              title="Tiến Độ Ngân Sách Tháng"
-              subtitle="Cảnh báo khi chi tiêu vượt hạn mức an toàn"
-              action={
-                <Link to="/budgets" className="text-xs font-bold text-brand dark:text-lime hover:underline flex items-center">
-                  Xem tất cả <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
-              }
-            />
+          <section>
+            <header className="mb-3 flex items-center justify-between gap-3">
+              <h2 className="text-base font-semibold">Tiến độ ngân sách</h2>
+              <Link to="/budgets" className="inline-flex items-center gap-1 text-sm text-secondary hover:text-primary">
+                Xem tất cả <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </header>
 
             {loadingBudgets ? (
               <div className="space-y-4">
@@ -340,47 +324,39 @@ export const DashboardPage = () => {
                 <Skeleton className="h-10" />
               </div>
             ) : budgets.length === 0 ? (
-              <EmptyState title="Chưa tạo ngân sách tháng" description="Thiết lập ngân sách để kiểm soát chi tiêu tốt hơn!" className="py-6" />
+              <EmptyState title="Chưa có ngân sách tháng này" description="Tạo hạn mức để theo dõi chi tiêu." className="py-6" />
             ) : (
-              <div className="space-y-4">
+              <div className="divide-y divide-border border-y border-border">
                 {budgets.slice(0, 3).map((b) => (
-                  <div key={b.id} className="space-y-1.5 p-3 rounded-16 bg-sand/20 dark:bg-white/5 border border-border/60">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-primary">
+                  <div key={b.id} className="space-y-2 py-3">
+                    <div className="flex items-center justify-between gap-3 text-sm">
+                      <span className="font-medium text-primary">
                         {b.category?.name || 'Ngân sách tổng toàn tháng'}
                       </span>
-                      <div className="flex items-center gap-1.5">
-                        <span className="tabular-nums font-semibold">
-                          <Money amount={b.spent} type="neutral" className="font-semibold" /> / <Money amount={b.limit} type="neutral" className="font-semibold" />
-                        </span>
-                        <Badge
-                          variant={b.status === 'EXCEEDED' ? 'coral' : b.status === 'WARNING' ? 'tangerine' : 'primary'}
-                        >
-                          {formatPercent(b.percentage ?? 0)}
-                        </Badge>
-                      </div>
+                      <span className="tabular-nums text-secondary">{formatPercent(b.percentage ?? 0)}</span>
                     </div>
                     <ProgressBar
                       progress={b.percentage}
-                      color={b.status === 'EXCEEDED' ? 'coral' : b.status === 'WARNING' ? 'tangerine' : 'primary'}
+                      color="auto"
+                      threshold={b.alertThreshold ?? 80}
+                      showThreshold
                     />
+                    <p className="text-xs text-secondary">
+                      <Money amount={b.spent} type="neutral" /> / <Money amount={b.limit} type="neutral" />
+                    </p>
                   </div>
                 ))}
               </div>
             )}
-          </Card>
+          </section>
 
-          {/* Mục Tiêu Tiết Kiệm */}
-          <Card>
-            <CardHeader
-              title="Mục Tiêu Tiết Kiệm"
-              subtitle="Tích lũy cho các dự định lớn của sinh viên"
-              action={
-                <Link to="/goals" className="text-xs font-bold text-brand dark:text-lime hover:underline flex items-center">
-                  Xem tất cả <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
-              }
-            />
+          <section>
+            <header className="mb-3 flex items-center justify-between gap-3">
+              <h2 className="text-base font-semibold">Mục tiêu tiết kiệm</h2>
+              <Link to="/goals" className="inline-flex items-center gap-1 text-sm text-secondary hover:text-primary">
+                Xem tất cả <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </header>
 
             {loadingGoals ? (
               <div className="space-y-4">
@@ -388,48 +364,42 @@ export const DashboardPage = () => {
                 <Skeleton className="h-10" />
               </div>
             ) : savingGoals.length === 0 ? (
-              <EmptyState title="Chưa có mục tiêu tiết kiệm" description="Đặt mục tiêu mua laptop, du lịch hè ngay!" className="py-6" />
+              <EmptyState title="Chưa có mục tiêu tiết kiệm" description="Tạo mục tiêu để theo dõi khoản đang dành dụm." className="py-6" />
             ) : (
-              <div className="space-y-4">
+              <div className="divide-y divide-border border-y border-border">
                 {savingGoals.slice(0, 2).map((g) => (
-                  <div key={g.id} className="space-y-1.5 p-3 rounded-16 bg-sand/20 dark:bg-white/5 border border-border/60">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-primary truncate max-w-[200px]">
+                  <div key={g.id} className="space-y-2 py-3">
+                    <div className="flex items-center justify-between gap-3 text-sm">
+                      <span className="font-medium text-primary truncate max-w-[200px]">
                         {g.title}
                       </span>
-                      <div className="flex items-center gap-1.5">
-                        <span className="tabular-nums font-semibold">
-                          <Money amount={g.currentAmount} type="neutral" className="font-semibold" /> / <Money amount={g.targetAmount} type="neutral" className="font-semibold" />
-                        </span>
-                        <Badge variant="lime">{formatPercent(g.progress ?? 0)}</Badge>
-                      </div>
+                      <span className="tabular-nums text-secondary">{formatPercent(g.progress ?? 0)}</span>
                     </div>
-                    <ProgressBar progress={g.progress} color="lime" />
+                    <ProgressBar progress={g.progress} color="primary" showThreshold={false} />
+                    <p className="text-xs text-secondary">
+                      <Money amount={g.currentAmount} type="neutral" /> / <Money amount={g.targetAmount} type="neutral" />
+                    </p>
                     {g.projectedCompletionDate && (
-                      <p className="text-[10px] text-secondary flex items-center gap-1 pt-1">
-                        <Clock className="w-3 h-3 text-tangerine" />
-                        Dự kiến hoàn thành: <strong>{g.projectedCompletionDate}</strong>
+                      <p className="text-xs text-secondary flex items-center gap-1 pt-1">
+                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        Dự kiến hoàn thành {g.projectedCompletionDate}
                       </p>
                     )}
                   </div>
                 ))}
               </div>
             )}
-          </Card>
+          </section>
         </div>
 
         {/* Recent Transactions Column */}
-        <div className="lg:col-span-6">
-          <Card className="h-full flex flex-col">
-            <CardHeader
-              title="Giao Dịch Gần Đây"
-              subtitle="5 khoản chi tiêu/thu nhập mới nhất"
-              action={
-                <Link to="/transactions" className="text-xs font-bold text-brand dark:text-lime hover:underline flex items-center">
-                  Tất cả giao dịch <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
-              }
-            />
+        <section className="lg:col-span-6">
+            <header className="mb-3 flex items-center justify-between gap-3">
+              <h2 className="text-base font-semibold">Giao dịch gần đây</h2>
+              <Link to="/transactions" className="inline-flex items-center gap-1 text-sm text-secondary hover:text-primary">
+                Tất cả <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </header>
 
             {loadingRecentTxs ? (
               <div className="space-y-3 flex-1">
@@ -439,27 +409,27 @@ export const DashboardPage = () => {
                 <Skeleton className="h-12" />
               </div>
             ) : recentTransactions.length === 0 ? (
-              <EmptyState title="Chưa có giao dịch" description="Bấm 'Thêm giao dịch' để bắt đầu ghi chép" className="my-auto py-8" />
+              <EmptyState title="Chưa có giao dịch" description="Thêm giao dịch đầu tiên để xem lịch sử tại đây." className="my-auto py-8" />
             ) : (
-              <div className="divide-y divide-border-light/60 dark:divide-border-dark/60 flex-1">
+              <div className="divide-y divide-border border-y border-border">
                 {recentTransactions.map((tx) => {
                   const color = getCategoryColorInfo(tx.category);
                   return (
                     <div key={tx.id} className="py-3 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div
-                          className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-sm shadow-soft ${color.softClassName} ${color.textClassName}`}
-                          style={color.hasCustomColor
-                            ? { backgroundColor: `${color.color}20`, color: color.color }
-                            : undefined}
-                        >
-                          {tx.type === 'INCOME' ? '+' : '-'}
-                        </div>
+                        <span className={tx.type === 'INCOME' ? 'font-medium text-success' : 'font-medium text-danger'}>
+                          {tx.type === 'INCOME' ? '+' : '−'}
+                        </span>
                         <div className="overflow-hidden">
                           <p className="text-sm font-bold text-primary truncate">
                             {tx.note || tx.category?.name || 'Giao dịch'}
                           </p>
-                          <p className="text-[11px] text-secondary">
+                          <p className="flex items-center gap-1.5 text-xs text-secondary">
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${color.className}`}
+                              style={color.hasCustomColor ? { backgroundColor: color.color } : undefined}
+                              aria-hidden="true"
+                            />
                             {formatDate(tx.date)} • {tx.wallet?.name}
                           </p>
                         </div>
@@ -472,15 +442,14 @@ export const DashboardPage = () => {
                           showSign
                           className="text-sm font-bold"
                         />
-                        <span className="block text-[10px] text-secondary uppercase">{tx.category?.name}</span>
+                        <span className="block text-xs text-secondary">{tx.category?.name}</span>
                       </div>
                     </div>
                   );
                 })}
               </div>
             )}
-          </Card>
-        </div>
+        </section>
       </div>
 
       {/* Quick Add Modal */}

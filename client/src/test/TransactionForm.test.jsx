@@ -39,22 +39,22 @@ describe('TransactionForm Component', () => {
   it('renders form fields: type tabs, amount, category, wallet, date, note', () => {
     renderComponent();
 
-    expect(screen.getByRole('button', { name: /khoản chi tiêu/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /khoản thu nhập/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /chi tiêu/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /thu nhập/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/số tiền/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/danh mục/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/ví thanh toán/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/ngày giao dịch/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /lưu giao dịch/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /tạo giao dịch/i })).toBeInTheDocument();
   });
 
   it('switches between Expense and Income tabs', () => {
     renderComponent();
 
-    const expenseTab = screen.getByRole('button', { name: /khoản chi tiêu/i });
-    const incomeTab = screen.getByRole('button', { name: /khoản thu nhập/i });
+    const expenseTab = screen.getByRole('button', { name: /chi tiêu/i });
+    const incomeTab = screen.getByRole('button', { name: /thu nhập/i });
 
-    expect(expenseTab).toHaveClass('bg-tangerine');
+    expect(expenseTab).toHaveClass('bg-primary');
 
     fireEvent.click(incomeTab);
     expect(incomeTab).toHaveClass('bg-primary');
@@ -64,7 +64,7 @@ describe('TransactionForm Component', () => {
     renderComponent();
 
     const amountInput = screen.getByLabelText(/số tiền/i);
-    const submitBtn = screen.getByRole('button', { name: /lưu giao dịch/i });
+    const submitBtn = screen.getByRole('button', { name: /tạo giao dịch/i });
 
     fireEvent.change(amountInput, { target: { value: '-1000' } });
     fireEvent.click(submitBtn);
@@ -87,7 +87,7 @@ describe('TransactionForm Component', () => {
 
     renderComponent({ initialData });
 
-    expect(screen.getByText(/chỉnh sửa giao dịch/i)).toBeInTheDocument();
+    expect(screen.getByText(/sửa giao dịch/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/số tiền/i).value).toBe('45000');
     expect(screen.getByLabelText(/ghi chú/i).value).toBe('Trà sữa trân châu');
     expect(screen.getByRole('button', { name: /lưu thay đổi/i })).toBeInTheDocument();

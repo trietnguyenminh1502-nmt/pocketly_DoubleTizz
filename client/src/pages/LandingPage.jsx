@@ -1,193 +1,127 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Button, Card, Money } from '@/components/ui';
+import { Button, Money } from '@/components/ui';
 import { formatPercent } from '../../../shared/formatters.js';
-import {
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  TrendingUp,
-  Bot,
-  Zap,
-  CheckCircle,
-  HelpCircle
-} from 'lucide-react';
+import { ArrowRight, BarChart3, PiggyBank, Wallet } from 'lucide-react';
 
 export const LandingPage = () => {
   const faqs = [
     {
-      q: 'Pocketly có hoàn toàn miễn phí cho sinh viên không?',
-      a: 'Hoàn toàn miễn phí! Tất cả các tính năng ghi chép giao dịch, lập ngân sách, biểu đồ phân tích và hỏi đáp cùng trợ lý AI đều miễn phí 100% cho sinh viên.'
+      q: 'Pocketly có mất phí không?',
+      a: 'Các tính năng ghi chép giao dịch, ngân sách, báo cáo và chatbot hiện miễn phí.'
     },
     {
-      q: 'AI Chatbot của Pocketly hoạt động như thế nào?',
-      a: 'Chatbot được phát triển trên nền tảng Google Gemini API trực tiếp từ máy chủ backend. AI sẽ tóm tắt số liệu thu chi thực tế của riêng bạn và gợi ý mẹo tiết kiệm thông minh mà không bao giờ bịa đặt con số.'
+      q: 'Chatbot dùng dữ liệu nào?',
+      a: 'Chatbot trả lời dựa trên số liệu thu chi trong tài khoản Pocketly của bạn.'
     },
     {
-      q: 'Dữ liệu tài chính của tôi có an toàn không?',
-      a: 'Dữ liệu được lưu trữ an toàn trong PostgreSQL với mã hóa mật khẩu, bảo mật xác thực 2 lớp qua JWT + httpOnly cookie và không bao giờ chia sẻ cho bên thứ ba.'
+      q: 'Dữ liệu tài chính có được chia sẻ không?',
+      a: 'Thông tin tài khoản được lưu trên hệ thống Pocketly và không chia sẻ cho bên thứ ba.'
     }
   ];
 
   return (
-    <div className="space-y-24 py-12 md:py-20">
-      {/* 1. HERO SECTION (Editorial look) */}
-      <section className="max-w-5xl mx-auto px-4 text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand/60 dark:bg-surface-dark border border-border text-xs font-bold text-brand dark:text-lime shadow-soft">
-          <Sparkles className="w-4 h-4 text-tangerine" />
-          <span>Giải pháp quản lý tài chính thế hệ mới cho Gen-Z</span>
-        </div>
-
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold font-heading text-primary tracking-tight leading-[1.08]">
-          Học cách tiêu tiền thông minh,<br />
-          <span className="text-brand dark:text-lime">không còn lo “cháy túi”.</span>
-        </h1>
-
-        <p className="text-base sm:text-lg text-secondary max-w-2xl mx-auto leading-relaxed">
-          Theo dõi từng ly cà phê, bữa cơm căn tin, chia nhỏ ngân sách và nhận tư vấn chi tiêu cực thực tế từ AI Chatbot tích hợp.
-        </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-          <Link to="/register">
-            <Button variant="primary" size="lg" icon={ArrowRight}>
-              Bắt đầu miễn phí ngay
-            </Button>
-          </Link>
-          <Link to="/login">
-            <Button variant="secondary" size="lg">
-              Xem thử Demo tài khoản
-            </Button>
-          </Link>
-        </div>
-
-        {/* Dashboard Mock Preview Card */}
-        <div className="pt-10">
-          <div className="relative mx-auto rounded-24 p-3 bg-gradient-to-b from-border-light/60 to-transparent dark:from-border-dark shadow-modal max-w-4xl">
-            <div className="rounded-20 bg-surface border border-border p-6 md:p-8 text-left space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-border">
-                <div>
-                  <span className="text-xs text-secondary uppercase font-bold tracking-wider">Tổng số dư khả dụng</span>
-                  <div className="flex items-baseline gap-3 mt-1">
-                    <Money amount={12450000} type="neutral" className="text-3xl md:text-4xl" />
-                    <span className="text-xs font-bold text-brand dark:text-lime bg-mint/50 px-2 py-0.5 rounded-full">+{formatPercent(12)} so với tháng trước</span>
-                  </div>
-                </div>
-                <div className="p-3 rounded-20 bg-sand/40 dark:bg-surface-dark text-brand dark:text-lime">
-                  <TrendingUp className="w-6 h-6" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 rounded-16 bg-sand/20 dark:bg-white/5 border border-border/60">
-                  <span className="text-xs text-secondary">Thu nhập tháng</span>
-                  <Money amount={4500000} type="income" showSign className="text-lg mt-1" />
-                </div>
-                <div className="p-4 rounded-16 bg-sand/20 dark:bg-white/5 border border-border/60">
-                  <span className="text-xs text-secondary">Chi tiêu tháng</span>
-                  <Money amount={2150000} type="expense" showSign className="text-lg mt-1" />
-                </div>
-                <div className="p-4 rounded-16 bg-sand/20 dark:bg-white/5 border border-border/60">
-                  <span className="text-xs text-secondary">Tiết kiệm ròng</span>
-                  <Money amount={2350000} type="neutral" className="text-lg mt-1" />
-                </div>
-              </div>
-            </div>
+    <div className="space-y-16 py-10 md:py-14">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2 md:px-6">
+        <div className="space-y-5">
+          <h1 className="max-w-xl text-3xl font-semibold leading-tight text-primary sm:text-4xl">
+            Quản lý tiền cá nhân, bắt đầu từ từng khoản thu chi.
+          </h1>
+          <p className="max-w-xl text-base leading-7 text-secondary">
+            Ghi lại chi tiêu, đặt ngân sách theo tháng và theo dõi số dư các ví trong một nơi.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/register">
+              <Button variant="primary" size="md" icon={ArrowRight}>Tạo tài khoản</Button>
+            </Link>
+            <Link to="/login">
+              <Button variant="secondary" size="md">Đăng nhập</Button>
+            </Link>
           </div>
+        </div>
+
+        <section aria-label="Ví dụ báo cáo tài chính" className="rounded-control border border-border bg-surface p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
+            <div>
+              <p className="text-sm text-secondary">Tổng số dư khả dụng</p>
+              <Money amount={12450000} type="neutral" className="mt-1 text-2xl font-semibold" />
+            </div>
+            <p className="text-sm text-secondary">+{formatPercent(12)} so với tháng trước</p>
+          </div>
+
+          <dl className="mt-4 divide-y divide-border">
+            <div className="flex items-center justify-between gap-3 py-3">
+              <dt className="text-sm text-secondary">Thu nhập tháng</dt>
+              <dd><Money amount={4500000} type="income" showSign className="font-medium" /></dd>
+            </div>
+            <div className="flex items-center justify-between gap-3 py-3">
+              <dt className="text-sm text-secondary">Chi tiêu tháng</dt>
+              <dd><Money amount={2150000} type="expense" showSign className="font-medium" /></dd>
+            </div>
+            <div className="flex items-center justify-between gap-3 py-3">
+              <dt className="text-sm text-secondary">Tiết kiệm ròng</dt>
+              <dd><Money amount={2350000} type="neutral" className="font-medium" /></dd>
+            </div>
+          </dl>
+        </section>
+      </section>
+
+      <section id="features" className="mx-auto max-w-6xl space-y-5 px-4 md:px-6">
+        <h2 className="text-2xl font-semibold">Các công cụ quản lý tiền</h2>
+        <div className="grid gap-5 border-y border-border py-5 md:grid-cols-3 md:divide-x md:divide-border">
+          <article className="space-y-2 md:pr-5">
+            <Wallet className="h-5 w-5 text-secondary" aria-hidden="true" />
+            <h3 className="text-base font-semibold">Ghi chép giao dịch</h3>
+            <p className="text-sm leading-6 text-secondary">
+              Thêm khoản thu hoặc chi và chọn ví liên quan.
+            </p>
+          </article>
+          <article className="space-y-2 md:px-5">
+            <PiggyBank className="h-5 w-5 text-secondary" aria-hidden="true" />
+            <h3 className="text-base font-semibold">Theo dõi ngân sách</h3>
+            <p className="text-sm leading-6 text-secondary">
+              Đặt hạn mức theo tháng và xem phần đã sử dụng.
+            </p>
+          </article>
+          <article className="space-y-2 md:pl-5">
+            <BarChart3 className="h-5 w-5 text-secondary" aria-hidden="true" />
+            <h3 className="text-base font-semibold">Xem báo cáo</h3>
+            <p className="text-sm leading-6 text-secondary">
+              So sánh thu chi theo tháng và theo danh mục.
+            </p>
+          </article>
         </div>
       </section>
 
-      {/* 2. FEATURES GRID */}
-      <section id="features" className="max-w-6xl mx-auto px-4 space-y-12">
-        <div className="text-center space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-tangerine">Tính năng vượt trội</span>
-          <h2 className="text-3xl font-extrabold font-heading text-primary">
-            Mọi thứ bạn cần để kiểm soát tài chính
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card hover className="space-y-3">
-            <div className="w-12 h-12 rounded-20 bg-mint/50 text-brand flex items-center justify-center">
-              <Zap className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold">Ghi chép giao dịch siêu tốc</h3>
-            <p className="text-sm text-secondary leading-relaxed">
-              Nhập chi tiêu chỉ mất 3 giây. Tự động trừ ví tiền mặt, thẻ ngân hàng hoặc ví MoMo đồng thời.
-            </p>
-          </Card>
-
-          <Card hover className="space-y-3">
-            <div className="w-12 h-12 rounded-20 bg-tangerine/15 text-tangerine flex items-center justify-center">
-              <Bot className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold">Cố vấn AI Chatbot thông minh</h3>
-            <p className="text-sm text-secondary leading-relaxed">
-              Trò chuyện cùng AI để biết tháng này tiêu lố ở đâu, có nên mua đồ công nghệ mới hay cách cắt giảm tiền ăn vặt.
-            </p>
-          </Card>
-
-          <Card hover className="space-y-3">
-            <div className="w-12 h-12 rounded-20 bg-lime/20 text-lime-dark flex items-center justify-center">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold">Cảnh báo ngân sách tự động</h3>
-            <p className="text-sm text-secondary leading-relaxed">
-              Hệ thống tự động nhắc nhở khi chi tiêu chạm ngưỡng 80% hạn mức, giúp bạn luôn chủ động trước ngày cuối tháng.
-            </p>
-          </Card>
-        </div>
+      <section id="how-it-works" className="mx-auto max-w-6xl space-y-5 px-4 md:px-6">
+        <h2 className="text-2xl font-semibold">Bắt đầu sử dụng</h2>
+        <ol className="grid gap-5 border-y border-border py-5 sm:grid-cols-3 sm:divide-x sm:divide-border">
+          <li className="space-y-2 sm:pr-5">
+            <span className="text-sm font-medium text-secondary">01</span>
+            <h3 className="text-base font-semibold">Tạo tài khoản</h3>
+            <p className="text-sm leading-6 text-secondary">Đăng ký bằng địa chỉ email của bạn.</p>
+          </li>
+          <li className="space-y-2 sm:px-5">
+            <span className="text-sm font-medium text-secondary">02</span>
+            <h3 className="text-base font-semibold">Thêm ví và giao dịch</h3>
+            <p className="text-sm leading-6 text-secondary">Nhập số dư ban đầu và ghi lại các khoản phát sinh.</p>
+          </li>
+          <li className="space-y-2 sm:pl-5">
+            <span className="text-sm font-medium text-secondary">03</span>
+            <h3 className="text-base font-semibold">Theo dõi ngân sách</h3>
+            <p className="text-sm leading-6 text-secondary">Đặt hạn mức và xem báo cáo thu chi.</p>
+          </li>
+        </ol>
       </section>
 
-      {/* 3. HOW IT WORKS */}
-      <section id="how-it-works" className="max-w-5xl mx-auto px-4 space-y-12">
-        <div className="text-center space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand dark:text-lime">Quy trình đơn giản</span>
-          <h2 className="text-3xl font-extrabold font-heading">Chỉ 3 bước để bắt đầu</h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
-          <div className="space-y-3">
-            <div className="w-12 h-12 rounded-full bg-primary text-white dark:bg-lime dark:text-ink-light mx-auto flex items-center justify-center font-bold text-lg">
-              1
-            </div>
-            <h4 className="font-bold text-base">Đăng ký tài khoản</h4>
-            <p className="text-xs text-secondary">Tạo tài khoản miễn phí bằng email sinh viên chỉ trong 30 giây.</p>
-          </div>
-
-          <div className="space-y-3">
-            <div className="w-12 h-12 rounded-full bg-primary text-white dark:bg-lime dark:text-ink-light mx-auto flex items-center justify-center font-bold text-lg">
-              2
-            </div>
-            <h4 className="font-bold text-base">Ghi chép & Đặt ngân sách</h4>
-            <p className="text-xs text-secondary">Tạo các ví tiền bạn dùng và đặt hạn mức chi tiêu hàng tháng.</p>
-          </div>
-
-          <div className="space-y-3">
-            <div className="w-12 h-12 rounded-full bg-primary text-white dark:bg-lime dark:text-ink-light mx-auto flex items-center justify-center font-bold text-lg">
-              3
-            </div>
-            <h4 className="font-bold text-base">Nhận tư vấn từ AI</h4>
-            <p className="text-xs text-secondary">Mở chatbot bất cứ lúc nào để hỏi về bức tranh tài chính của mình.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. FAQ SECTION */}
-      <section id="faq" className="max-w-4xl mx-auto px-4 space-y-8">
-        <div className="text-center space-y-2">
-          <h2 className="text-3xl font-extrabold font-heading">Câu hỏi thường gặp</h2>
-          <p className="text-sm text-secondary">Giải đáp các thắc mắc phổ biến về ứng dụng Pocketly</p>
-        </div>
-
-        <div className="space-y-4">
-          {faqs.map((f, i) => (
-            <Card key={i} className="space-y-2">
-              <h4 className="font-bold text-base flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-tangerine shrink-0" />
-                {f.q}
-              </h4>
-              <p className="text-sm text-secondary leading-relaxed pl-6">{f.a}</p>
-            </Card>
+      <section id="faq" className="mx-auto max-w-4xl space-y-5 px-4 md:px-6">
+        <h2 className="text-2xl font-semibold">Câu hỏi thường gặp</h2>
+        <div className="divide-y divide-border border-y border-border">
+          {faqs.map((faq) => (
+            <article key={faq.q} className="py-4">
+              <h3 className="text-base font-medium">{faq.q}</h3>
+              <p className="mt-1 text-sm leading-6 text-secondary">{faq.a}</p>
+            </article>
           ))}
         </div>
       </section>

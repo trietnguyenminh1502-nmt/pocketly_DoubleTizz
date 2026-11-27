@@ -38,9 +38,9 @@ describe('Button Component', () => {
 
   it('applies custom variant classes correctly', () => {
     const { rerender } = render(<Button variant="danger">Xóa dữ liệu</Button>);
-    expect(screen.getByRole('button', { name: /xóa dữ liệu/i })).toHaveClass('bg-coral');
+    expect(screen.getByRole('button', { name: /xóa dữ liệu/i })).toHaveClass('border-danger/40');
 
     rerender(<Button variant="lime">Tạo mới</Button>);
-    expect(screen.getByRole('button', { name: /tạo mới/i })).toHaveClass('bg-lime');
+    expect(screen.getByRole('button', { name: /tạo mới/i })).toHaveClass('border-border');
   });
 });

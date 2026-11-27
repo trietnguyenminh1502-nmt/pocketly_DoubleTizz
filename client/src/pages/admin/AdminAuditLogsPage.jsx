@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { adminApi } from '@/api/admin';
 import {
-  Card,
-  CardHeader,
+  PageHeader,
   Badge,
   Input,
   Select,
@@ -11,15 +10,11 @@ import {
   Pagination,
   Skeleton,
   EmptyState,
-  Avatar,
-  Button
+  Avatar
 } from '@/components/ui';
 import {
-  FileSpreadsheet,
   ShieldAlert,
   Search,
-  Clock,
-  User,
   Copy,
   Check
 } from 'lucide-react';
@@ -120,7 +115,8 @@ export const AdminAuditLogsPage = () => {
             <button
               onClick={() => handleCopyTarget(log.targetId)}
               title="Sao chép ID"
-              className="p-1 hover:text-ink-light dark:hover:text-ink-dark transition-colors"
+              aria-label="Sao chép mã đối tượng"
+              className="rounded-md p-1 transition-colors duration-150 hover:text-primary"
             >
               {copiedId === log.targetId ? (
                 <Check className="w-3.5 h-3.5 text-lime" />
@@ -144,18 +140,10 @@ export const AdminAuditLogsPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl lg:text-3xl font-heading font-extrabold text-primary flex items-center gap-2.5">
-          <span>🛡️</span> Nhật ký Thao tác Quản trị (Audit Logs)
-        </h1>
-        <p className="text-sm text-secondary mt-1">
-          Hệ thống ghi nhận minh bạch và không thể chỉnh sửa mọi hành động của quản trị viên để bảo mật.
-        </p>
-      </div>
+      <PageHeader title="Nhật ký quản trị" description="Các thao tác quản trị gần đây." />
 
       {/* Filter and Search Bar */}
-      <Card className="p-4">
+      <section className="border-y border-border py-4">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="w-full sm:w-80">
             <Input
@@ -167,8 +155,9 @@ export const AdminAuditLogsPage = () => {
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <span className="text-xs font-bold text-secondary whitespace-nowrap">Loại hành động:</span>
+            <label htmlFor="audit-action-filter" className="text-sm text-secondary whitespace-nowrap">Hành động</label>
             <Select
+              id="audit-action-filter"
               value={actionFilter}
               onChange={(e) => setActionFilter(e.target.value)}
               options={[
@@ -186,23 +175,21 @@ export const AdminAuditLogsPage = () => {
             />
           </div>
         </div>
-      </Card>
+      </section>
 
       {/* Audit Log Table */}
-      <Card className="overflow-hidden">
-        <CardHeader
-          title={`Danh sách sự kiện ghi nhận (${meta.total} bản ghi)`}
-          description="Sắp xếp theo thứ tự mới nhất được thực hiện trên hệ thống."
-        />
+      <section className="overflow-hidden border-y border-border">
+        <div className="flex items-center justify-between border-b border-border py-3">
+          <h2 className="text-sm font-medium text-primary">Sự kiện ({meta.total})</h2>
+          <span className="text-xs text-secondary">Mới nhất trước</span>
+        </div>
 
         {isLoading ? (
-          <div className="p-6 space-y-3">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <Skeleton key={n} className="h-12 rounded-16" />
-            ))}
+          <div className="divide-y divide-border">
+            {[1, 2, 3, 4, 5].map((n) => <Skeleton key={n} className="h-12" />)}
           </div>
         ) : filteredLogs.length === 0 ? (
-          <div className="p-8">
+          <div className="py-8">
             <EmptyState
               icon={ShieldAlert}
               title="Không tìm thấy nhật ký kiểm tra"
@@ -215,7 +202,7 @@ export const AdminAuditLogsPage = () => {
 
             {/* Pagination */}
             {meta.totalPages > 1 && (
-              <div className="p-4 border-t border-border flex justify-center">
+              <div className="border-t border-border py-4 flex justify-center">
                 <Pagination
                   currentPage={page}
                   totalPages={meta.totalPages}
@@ -225,7 +212,7 @@ export const AdminAuditLogsPage = () => {
             )}
           </div>
         )}
-      </Card>
+      </section>
     </div>
   );
 };

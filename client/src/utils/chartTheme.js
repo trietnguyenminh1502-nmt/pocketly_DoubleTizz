@@ -116,7 +116,7 @@ export const chartTheme = {
     wrapperStyle: { fontSize: 11, paddingBottom: 10 }
   },
   tooltip: {
-    containerClassName: 'bg-surface border border-border p-3 rounded-16 shadow-modal text-xs',
+    containerClassName: 'bg-surface border border-border p-3 rounded-control text-xs',
     labelClassName: 'font-bold text-primary mb-1',
     itemClassName: 'flex items-center gap-2',
     markerClassName: 'w-2 h-2 rounded-full shrink-0'

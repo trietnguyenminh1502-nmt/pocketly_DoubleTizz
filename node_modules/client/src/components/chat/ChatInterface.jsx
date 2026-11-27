@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { chatApi } from '@/api/chatNotificationUser';
 import BotMessage from './BotMessage';
@@ -9,11 +9,8 @@ import {
   Trash2,
   Plus,
   MessageSquare,
-  Sparkles,
   Loader2,
-  X,
-  Maximize2,
-  Minimize2
+  X
 } from 'lucide-react';
 
 const SUGGESTED_CHIPS = [
@@ -22,6 +19,7 @@ const SUGGESTED_CHIPS = [
   'Có mẹo nào tiết kiệm tiền ăn uống cho sinh viên không?',
   'Tình hình ngân sách tháng này của mình thế nào?'
 ];
+const EMPTY_LIST = [];
 
 export const ChatInterface = ({
   isWidget = false,
@@ -32,7 +30,7 @@ export const ChatInterface = ({
   const { addToast } = useToast();
   const messagesEndRef = useRef(null);
 
-  const [activeSessionId, setActiveSessionId] = useState(null);
+  const [selectedSessionId, setSelectedSessionId] = useState(null);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [pendingUserMessage, setPendingUserMessage] = useState(null);
@@ -43,14 +41,8 @@ export const ChatInterface = ({
     queryFn: () => chatApi.listSessions()
   });
 
-  const sessions = sessionsRes?.data?.sessions || [];
-
-  // Tự động chọn session đầu tiên nếu có
-  useEffect(() => {
-    if (sessions.length > 0 && !activeSessionId) {
-      setActiveSessionId(sessions[0].id);
-    }
-  }, [sessions, activeSessionId]);
+  const sessions = sessionsRes?.data?.sessions ?? EMPTY_LIST;
+  const activeSessionId = selectedSessionId || sessions[0]?.id || null;
 
   // 2. Fetch tin nhắn trong session hiện tại
   const { data: messagesRes, isLoading: loadingMessages } = useQuery({
@@ -59,11 +51,11 @@ export const ChatInterface = ({
     enabled: !!activeSessionId
   });
 
-  const messages = messagesRes?.data?.messages || [];
-  const displayedMessages = [
-    ...messages,
-    ...(pendingUserMessage ? [pendingUserMessage] : [])
-  ];
+  const messages = messagesRes?.data?.messages ?? EMPTY_LIST;
+  const displayedMessages = useMemo(
+    () => [...messages, ...(pendingUserMessage ? [pendingUserMessage] : [])],
+    [messages, pendingUserMessage]
+  );
 
   // Tự động scroll xuống cuối khi có tin nhắn mới hoặc đang suy nghĩ
   useEffect(() => {
@@ -72,11 +64,11 @@ export const ChatInterface = ({
 
   // 3. Mutation Tạo session mới
   const createSessionMutation = useMutation({
-    mutationFn: () => chatApi.createSession({ title: 'Phiên tư vấn mới' }),
+    mutationFn: () => chatApi.createSession({ title: 'Cuộc trò chuyện mới' }),
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['chatSessions'] });
-      setActiveSessionId(res.data.session.id);
-      addToast({ message: 'Đã mở phiên tư vấn mới!', type: 'success' });
+      setSelectedSessionId(res.data.session.id);
+      addToast({ message: 'Đã tạo cuộc trò chuyện.', type: 'success' });
     }
   });
 
@@ -89,7 +81,7 @@ export const ChatInterface = ({
     },
     onError: (err) => {
       addToast({
-        message: err.message || 'Lỗi khi gửi tin nhắn. Vui lòng thử lại!',
+        message: err.message || 'Không thể gửi tin nhắn. Vui lòng thử lại.',
         type: 'error'
       });
     },
@@ -104,7 +96,7 @@ export const ChatInterface = ({
     mutationFn: (sessionId) => chatApi.clearSession(sessionId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['chatMessages', activeSessionId] });
-      addToast({ message: 'Đã dọn dẹp lịch sử phiên chat!', type: 'info' });
+      addToast({ message: 'Đã xóa nội dung hội thoại.', type: 'info' });
     }
   });
 
@@ -128,12 +120,12 @@ export const ChatInterface = ({
         // Tạo session mới rồi gửi
         const res = await chatApi.createSession({ title: text.substring(0, 30) });
         targetSessionId = res.data.session.id;
-        setActiveSessionId(targetSessionId);
+        setSelectedSessionId(targetSessionId);
         queryClient.invalidateQueries({ queryKey: ['chatSessions'] });
       }
 
       await sendMessageMutation.mutateAsync({ sessionId: targetSessionId, content: text });
-    } catch (err) {
+    } catch {
       setPendingUserMessage(null);
       setIsTyping(false);
       setInputText(text); // Phục hồi lại câu người dùng vừa nhập nếu gửi thất bại
@@ -142,14 +134,14 @@ export const ChatInterface = ({
 
   return (
     <div
-      className={`flex bg-surface border border-border rounded-24 overflow-hidden shadow-modal ${
+      className={`flex overflow-hidden rounded-control border border-border bg-surface ${
         isWidget ? 'h-[520px] w-full max-w-[420px]' : 'h-[calc(100vh-140px)] w-full'
       } ${className}`}
     >
       {/* Session Sidebar (chỉ hiển thị trên full view hoặc khi cần) */}
       {!isWidget && (
-        <aside className="w-64 border-r border-border bg-sand/20 dark:bg-black/20 flex flex-col shrink-0">
-          <div className="p-3 border-b border-border">
+        <aside className="flex w-64 shrink-0 flex-col border-r border-border bg-surface">
+          <div className="border-b border-border p-3">
             <Button
               variant="primary"
               size="md"
@@ -175,10 +167,10 @@ export const ChatInterface = ({
               sessions.map((s) => (
                 <button
                   key={s.id}
-                  onClick={() => setActiveSessionId(s.id)}
+                  onClick={() => setSelectedSessionId(s.id)}
                   className={`w-full text-left px-3 py-2.5 rounded-16 text-xs flex items-center gap-2 transition-colors ${
                     activeSessionId === s.id
-                      ? 'bg-primary text-white dark:bg-lime dark:text-ink-light font-bold shadow-soft'
+                      ? 'bg-primary text-white font-medium'
                       : 'text-secondary hover:bg-black/5 dark:hover:bg-white/5'
                   }`}
                 >
@@ -196,14 +188,10 @@ export const ChatInterface = ({
         {/* Chat Top Header */}
         <div className="h-14 px-4 border-b border-border flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-lime/20 text-lime-dark dark:text-lime flex items-center justify-center font-bold">
-              <Bot className="w-4 h-4" />
-            </div>
+            <Bot className="h-4 w-4 text-secondary" aria-hidden="true" />
             <div>
-              <h3 className="text-xs font-bold text-primary flex items-center gap-1">
-                Pocket Assistant AI 🌿
-              </h3>
-              <p className="text-[10px] text-secondary">Cố vấn tài chính sinh viên thông minh</p>
+            <h3 className="text-sm font-medium text-primary">Pocketly</h3>
+            <p className="text-xs text-secondary">Hỗ trợ về thu chi và ngân sách</p>
             </div>
           </div>
 
@@ -211,8 +199,9 @@ export const ChatInterface = ({
             {activeSessionId && messages.length > 0 && (
               <button
                 onClick={() => clearSessionMutation.mutate(activeSessionId)}
-                className="p-1.5 rounded-full hover:bg-coral/15 text-secondary hover:text-coral transition-colors"
-                title="Xóa lịch sử cuộc trò chuyện"
+                className="rounded-md p-1.5 text-secondary transition-colors duration-150 hover:bg-danger/5 hover:text-danger"
+                title="Xóa nội dung hội thoại"
+                aria-label="Xóa nội dung hội thoại"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -221,7 +210,8 @@ export const ChatInterface = ({
             {isWidget && onClose && (
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 text-secondary hover:text-ink-light"
+                className="rounded-md p-1.5 text-secondary transition-colors duration-150 hover:bg-sand/30 hover:text-primary"
+                aria-label="Đóng cửa sổ chat"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -238,16 +228,12 @@ export const ChatInterface = ({
               <Skeleton className="h-12 w-1/2" />
             </div>
           ) : displayedMessages.length === 0 ? (
-            <div className="py-8 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-mint/50 text-brand mx-auto flex items-center justify-center">
-                <Sparkles className="w-6 h-6" />
-              </div>
+            <div className="space-y-4 py-8 text-center">
+              <Bot className="mx-auto h-6 w-6 text-secondary" aria-hidden="true" />
               <div className="space-y-1">
-                <h4 className="text-sm font-bold text-primary">
-                  Chào bạn! Mình có thể giúp gì cho ví tiền của bạn hôm nay?
-                </h4>
-                <p className="text-xs text-secondary max-w-xs mx-auto">
-                  Hãy hỏi về tổng tiền hiện có, danh mục chi tiêu nhiều nhất hoặc cách lên kế hoạch tiết kiệm!
+                <h4 className="text-sm font-medium text-primary">Bạn muốn xem nội dung nào?</h4>
+                <p className="mx-auto max-w-xs text-xs text-secondary">
+                  Hỏi về số dư, khoản chi hoặc ngân sách.
                 </p>
               </div>
 
@@ -257,9 +243,9 @@ export const ChatInterface = ({
                   <button
                     key={idx}
                     onClick={() => handleSend(chip)}
-                    className="text-left text-xs px-3 py-1.5 rounded-full bg-sand/30 dark:bg-white/5 border border-border text-secondary hover:text-brand dark:hover:text-lime hover:border-primary/40 transition-colors"
+                    className="rounded-control border border-border px-3 py-1.5 text-left text-xs text-secondary transition-colors duration-150 hover:border-primary hover:text-primary"
                   >
-                    💡 {chip}
+                    {chip}
                   </button>
                 ))}
               </div>
@@ -273,16 +259,16 @@ export const ChatInterface = ({
                   className={`flex items-start gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
                 >
                   {!isUser && (
-                    <div className="w-7 h-7 rounded-full bg-primary text-white dark:bg-lime dark:text-ink-light flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center text-secondary">
                       <Bot className="w-3.5 h-3.5" />
                     </div>
                   )}
 
                   <div
-                    className={`max-w-[85%] rounded-20 px-4 py-2.5 text-xs sm:text-sm leading-relaxed ${
+                    className={`max-w-[85%] rounded-control px-4 py-2.5 text-xs sm:text-sm leading-relaxed ${
                       isUser
-                        ? 'bg-primary text-white dark:bg-lime dark:text-ink-light rounded-br-none shadow-soft whitespace-pre-wrap'
-                        : 'bg-sand/30 dark:bg-surface-dark border border-border text-primary rounded-bl-none shadow-sm'
+                        ? 'bg-primary text-white whitespace-pre-wrap'
+                        : 'border border-border text-primary'
                     } [overflow-wrap:anywhere]`}
                   >
                     {isUser ? (
@@ -298,13 +284,13 @@ export const ChatInterface = ({
 
           {/* Typing Indicator: Hiển thị ngay bên dưới tin nhắn vừa gửi */}
           {isTyping && (
-            <div className="flex items-start gap-2.5 justify-start animate-in fade-in duration-200">
-              <div className="w-7 h-7 rounded-full bg-primary/20 text-brand dark:bg-lime/20 dark:text-lime flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">
+            <div className="flex items-start justify-start gap-2.5">
+              <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center text-secondary">
                 <Bot className="w-3.5 h-3.5" />
               </div>
-              <div className="bg-sand/30 dark:bg-surface-dark border border-border text-secondary rounded-20 rounded-bl-none px-4 py-2.5 text-xs flex items-center gap-2">
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-brand dark:text-lime" />
-                <span>Pocket Assistant đang suy nghĩ và phân tích dữ liệu...</span>
+              <div className="flex items-center gap-2 rounded-control border border-border px-4 py-2.5 text-xs text-secondary">
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <span>Đang trả lời</span>
               </div>
             </div>
           )}
@@ -313,7 +299,7 @@ export const ChatInterface = ({
         </div>
 
         {/* Input Bar */}
-        <div className="p-3 border-t border-border bg-surface">
+        <div className="border-t border-border bg-surface p-3">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -321,13 +307,15 @@ export const ChatInterface = ({
             }}
             className="flex items-center gap-2"
           >
-            <input
+            <Input
               type="text"
               placeholder="Nhập câu hỏi tài chính cho AI..."
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               disabled={isTyping}
-              className="flex-1 bg-sand/30 dark:bg-surface-dark text-primary border border-border rounded-full px-4 py-2.5 text-xs outline-none focus:border-primary dark:focus:border-lime"
+              containerClassName="min-w-0 flex-1"
+              className="py-2.5"
+              aria-label="Nhập câu hỏi"
             />
             <Button
               type="submit"
@@ -335,7 +323,8 @@ export const ChatInterface = ({
               size="sm"
               icon={Send}
               disabled={!inputText.trim() || isTyping}
-              className="p-2.5 rounded-full"
+              className="rounded-control p-2.5"
+              aria-label="Gửi tin nhắn"
             />
           </form>
         </div>

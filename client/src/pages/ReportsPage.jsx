@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { reportApi } from '@/api/finance';
-import { cn } from '@/utils/cn';
 import {
-  Card,
+  PageHeader,
   Button,
   Money,
   Select,
@@ -13,15 +12,14 @@ import {
   ProgressBar,
   StatCard,
   ChartCard,
-  ChartTooltip
+  ChartTooltip,
+  SegmentedControl
 } from '@/components/ui';
 import { formatCompactVND, formatPercent } from '../../../shared/formatters.js';
 import { chartTheme, getCategoryColorInfo } from '@/utils/chartTheme';
 import {
   FileSpreadsheet,
-  TrendingUp,
-  Calendar,
-  Filter
+  Calendar
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -36,7 +34,7 @@ import {
 
 export const ReportsPage = () => {
   const { addToast } = useToast();
-  const now = new Date();
+  const [now] = useState(() => new Date());
 
   // Bộ lọc: Năm và Khoảng tháng (Mặc định 6 tháng gần nhất: Tháng 6 -> Tháng 11/2026)
   const [selectedYear, setSelectedYear] = useState(now.getFullYear());
@@ -49,7 +47,7 @@ export const ReportsPage = () => {
     queryFn: () => reportApi.getSummary()
   });
 
-  const { data: categorySpendingRes, isLoading: loadingCategory } = useQuery({
+  useQuery({
     queryKey: ['categorySpending', { year: selectedYear, fromMonth, toMonth }],
     queryFn: () => reportApi.getSpendingByCategory({ year: selectedYear, fromMonth, toMonth })
   });
@@ -97,7 +95,7 @@ export const ReportsPage = () => {
       document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
 
-      addToast({ message: 'Xuất báo cáo Excel thành công! 🌿', type: 'success' });
+      addToast({ message: 'Đã xuất báo cáo Excel.', type: 'success' });
     } catch {
       addToast({ message: 'Không thể xuất tệp báo cáo', type: 'error' });
     }
@@ -108,32 +106,26 @@ export const ReportsPage = () => {
     setToMonth(end);
   };
 
+  const periodOptions = [
+    { id: '1-3', label: 'Quý 1', start: 1, end: 3 },
+    { id: '4-6', label: 'Quý 2', start: 4, end: 6 },
+    { id: '7-9', label: 'Quý 3', start: 7, end: 9 },
+    { id: '10-12', label: 'Quý 4', start: 10, end: 12 },
+    { id: '1-12', label: 'Cả năm', start: 1, end: 12 }
+  ];
+
   return (
     <div className="space-y-6">
-      {/* 1. Header & Bộ lọc thời gian linh hoạt */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-            Báo Cáo & Phân Tích 📈
-          </h1>
-          <p className="text-xs sm:text-sm text-secondary mt-1">
-            Báo cáo chi tiết theo năm, theo quý hoặc khoảng tháng tuỳ chọn và xuất file Excel
-          </p>
-        </div>
+      <PageHeader
+        title="Báo cáo"
+        actions={
+          <Button variant="secondary" size="sm" icon={FileSpreadsheet} onClick={handleExportReportExcel}>
+            Xuất Excel
+          </Button>
+        }
+      />
 
-        <Button
-          variant="outline"
-          size="sm"
-          icon={FileSpreadsheet}
-          onClick={handleExportReportExcel}
-          className="self-start md:self-auto shrink-0 font-semibold"
-        >
-          Xuất Báo Cáo Excel
-        </Button>
-      </div>
-
-      {/* Filter Bar: Chọn Năm, Từ tháng, Đến tháng & Chọn nhanh theo Quý */}
-      <Card className="p-4 bg-surface border-border">
+      <section className="space-y-4 border-y border-border py-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             {/* Lọc Năm */}
@@ -195,71 +187,24 @@ export const ReportsPage = () => {
           </div>
 
           {/* Chọn nhanh theo Quý (3 tháng) và Cả năm */}
-          <div className="flex items-center gap-1 p-1 rounded-full bg-border-light/40 dark:bg-surface-dark border border-border overflow-x-auto">
-            <button
-              onClick={() => setQuarter(1, 3)}
-              className={cn(
-                'px-2.5 py-1 rounded-full text-xs font-bold transition-all whitespace-nowrap',
-                fromMonth === 1 && toMonth === 3
-                  ? 'bg-primary text-white dark:bg-lime dark:text-ink-light shadow-soft'
-                  : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark'
-              )}
-            >
-              Quý 1 (T1-3)
-            </button>
-            <button
-              onClick={() => setQuarter(4, 6)}
-              className={cn(
-                'px-2.5 py-1 rounded-full text-xs font-bold transition-all whitespace-nowrap',
-                fromMonth === 4 && toMonth === 6
-                  ? 'bg-primary text-white dark:bg-lime dark:text-ink-light shadow-soft'
-                  : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark'
-              )}
-            >
-              Quý 2 (T4-6)
-            </button>
-            <button
-              onClick={() => setQuarter(7, 9)}
-              className={cn(
-                'px-2.5 py-1 rounded-full text-xs font-bold transition-all whitespace-nowrap',
-                fromMonth === 7 && toMonth === 9
-                  ? 'bg-primary text-white dark:bg-lime dark:text-ink-light shadow-soft'
-                  : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark'
-              )}
-            >
-              Quý 3 (T7-9)
-            </button>
-            <button
-              onClick={() => setQuarter(10, 12)}
-              className={cn(
-                'px-2.5 py-1 rounded-full text-xs font-bold transition-all whitespace-nowrap',
-                fromMonth === 10 && toMonth === 12
-                  ? 'bg-primary text-white dark:bg-lime dark:text-ink-light shadow-soft'
-                  : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark'
-              )}
-            >
-              Quý 4 (T10-12)
-            </button>
-            <button
-              onClick={() => setQuarter(1, 12)}
-              className={cn(
-                'px-2.5 py-1 rounded-full text-xs font-bold transition-all whitespace-nowrap',
-                fromMonth === 1 && toMonth === 12
-                  ? 'bg-primary text-white dark:bg-lime dark:text-ink-light shadow-soft'
-                  : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark'
-              )}
-            >
-              Cả năm
-            </button>
-          </div>
+          <SegmentedControl
+            variant="filter"
+            activeTab={periodOptions.find((option) => option.start === fromMonth && option.end === toMonth)?.id}
+            onChange={(id) => {
+              const period = periodOptions.find((option) => option.id === id);
+              if (period) setQuarter(period.start, period.end);
+            }}
+            tabs={periodOptions}
+            className="max-w-full overflow-x-auto"
+          />
         </div>
-      </Card>
+      </section>
 
       {/* 2. Month-over-Month Comparison Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           label="Tổng thu nhập tháng"
-          labelClassName="text-xs uppercase font-bold tracking-wider"
+          labelClassName="text-sm font-medium"
           value={summary?.currentMonth?.income || 0}
           valueType="income"
           showSign
@@ -279,7 +224,7 @@ export const ReportsPage = () => {
         />
         <StatCard
           label="Tổng chi tiêu tháng"
-          labelClassName="text-xs uppercase font-bold tracking-wider"
+          labelClassName="text-sm font-medium"
           value={summary?.currentMonth?.expense || 0}
           valueType="expense"
           showSign
@@ -299,7 +244,7 @@ export const ReportsPage = () => {
         />
         <StatCard
           label="Tiền tiết kiệm ròng"
-          labelClassName="text-xs uppercase font-bold tracking-wider"
+          labelClassName="text-sm font-medium"
           value={summary?.currentMonth?.netSavings || 0}
           valueType={summary?.currentMonth?.netSavings >= 0 ? 'income' : 'expense'}
           showSign
@@ -310,10 +255,10 @@ export const ReportsPage = () => {
         />
         <StatCard
           label="Tỷ lệ tiết kiệm (%)"
-          labelClassName="text-xs uppercase font-bold tracking-wider"
+          labelClassName="text-sm font-medium"
           value={summary?.currentMonth?.savingsRate ?? 0}
           valueFormatter={formatPercent}
-          valueClassName="font-extrabold font-heading text-brand dark:text-lime"
+          valueClassName="font-semibold text-primary"
           comparisonClassName="text-[11px]"
           className="p-5"
           comparison="Mục tiêu khuyến nghị sinh viên: ≥ 20%"
@@ -328,10 +273,10 @@ export const ReportsPage = () => {
           chartClassName="flex flex-col flex-1"
           title={
             fromMonth === toMonth
-              ? `Biểu Đồ Xu Hướng (Tháng ${fromMonth}/${selectedYear})`
-              : `Biểu Đồ Xu Hướng (Tháng ${fromMonth} - ${toMonth}/${selectedYear})`
+              ? `Xu hướng tháng ${fromMonth}/${selectedYear}`
+              : `Xu hướng tháng ${fromMonth}–${toMonth}/${selectedYear}`
           }
-          description="Tương quan giữa dòng tiền vào và dòng tiền ra"
+          description="Thu nhập và chi tiêu."
         >
           {loadingTrends ? (
             <Skeleton className="h-72 my-auto" />
@@ -370,7 +315,7 @@ export const ReportsPage = () => {
         <ChartCard
           className="lg:col-span-4 flex flex-col p-6"
           chartClassName="flex flex-col flex-1"
-          title="Top 5 Chi Phí Lớn Nhất"
+          title="5 khoản chi cao nhất"
           description={
             fromMonth === toMonth
               ? `Chiếm tỷ trọng cao nhất trong Tháng ${fromMonth}/${selectedYear}`
@@ -386,9 +331,9 @@ export const ReportsPage = () => {
           ) : topCategories.length === 0 ? (
             <EmptyState title="Chưa có dữ liệu" className="my-auto py-8" />
           ) : (
-            <div className="space-y-4 my-auto">
+            <div className="divide-y divide-border border-y border-border">
               {topCategories.map((category, index) => (
-                <div key={category.categoryId} className="space-y-1">
+                <div key={category.categoryId} className="space-y-2 py-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold flex items-center gap-1.5">
                       <span
@@ -399,8 +344,8 @@ export const ReportsPage = () => {
                       />
                       {index + 1}. {category.name}
                     </span>
-                    <strong className="text-tangerine">
-                      <Money amount={category.amount} type="expense" className="text-tangerine font-extrabold" /> ({formatPercent(category.percentage ?? 0)})
+                    <strong className="text-danger">
+                      <Money amount={category.amount} type="expense" className="text-danger font-semibold" /> ({formatPercent(category.percentage ?? 0)})
                     </strong>
                   </div>
                   <ProgressBar

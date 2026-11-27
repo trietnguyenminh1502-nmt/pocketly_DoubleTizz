@@ -2,9 +2,7 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminApi } from '@/api/admin';
 import {
-  Card,
-  CardHeader,
-  Button,
+  PageHeader,
   Input,
   Select,
   Table,
@@ -20,7 +18,8 @@ import {
   ConfirmDialog,
   Skeleton,
   EmptyState,
-  useToast
+  useToast,
+  IconButton
 } from '@/components/ui';
 import { formatDate } from '../../../../shared/formatters.js';
 import {
@@ -28,13 +27,8 @@ import {
   Lock,
   Unlock,
   Shield,
-  Trash2,
   Eye,
   X,
-  Mail,
-  Calendar,
-  Wallet,
-  ReceiptText
 } from 'lucide-react';
 
 export const AdminUsersPage = () => {
@@ -80,13 +74,13 @@ export const AdminUsersPage = () => {
       queryClient.invalidateQueries({ queryKey: ['adminUsers'] });
       queryClient.invalidateQueries({ queryKey: ['adminDashboardStats'] });
       addToast({
-        message: `Đã ${res.data.user.status === 'LOCKED' ? 'khóa' : 'mở khóa'} tài khoản thành công!`,
+        message: `Đã ${res.data.user.status === 'LOCKED' ? 'khóa' : 'mở khóa'} tài khoản.`,
         type: 'success'
       });
       setConfirmAction(null);
     },
     onError: (err) => {
-      addToast({ message: err.message || 'Lỗi khi cập nhật trạng thái user', type: 'error' });
+      addToast({       message: err.message || 'Không thể cập nhật trạng thái tài khoản.', type: 'error' });
     }
   });
 
@@ -96,13 +90,13 @@ export const AdminUsersPage = () => {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['adminUsers'] });
       addToast({
-        message: `Đã cập nhật vai trò người dùng thành ${res.data.user.role}!`,
+        message: `Đã đổi vai trò thành ${res.data.user.role}.`,
         type: 'success'
       });
       setConfirmAction(null);
     },
     onError: (err) => {
-      addToast({ message: err.message || 'Lỗi khi đổi vai trò user', type: 'error' });
+      addToast({ message: err.message || 'Không thể đổi vai trò người dùng.', type: 'error' });
     }
   });
 
@@ -112,7 +106,7 @@ export const AdminUsersPage = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminUsers'] });
       queryClient.invalidateQueries({ queryKey: ['adminDashboardStats'] });
-      addToast({ message: 'Đã xóa người dùng khỏi hệ thống!', type: 'success' });
+      addToast({ message: 'Đã xóa người dùng khỏi hệ thống.', type: 'success' });
       setConfirmAction(null);
       if (detailDrawerOpen) setDetailDrawerOpen(false);
     },
@@ -123,18 +117,13 @@ export const AdminUsersPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* 1. Header */}
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-          Quản Lý Người Dùng 👥
-        </h1>
-        <p className="text-xs sm:text-sm text-secondary mt-1">
-          Xem thông tin, phân quyền, khóa tài khoản hoặc kiểm tra chi tiết sinh viên
-        </p>
-      </div>
+      <PageHeader
+        title="Người dùng"
+        description="Tìm tài khoản, cập nhật vai trò hoặc trạng thái."
+      />
 
       {/* 2. Filter & Search Bar */}
-      <Card className="p-4">
+      <section className="border-y border-border py-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <Input
             placeholder="Tìm theo tên hoặc email..."
@@ -161,10 +150,10 @@ export const AdminUsersPage = () => {
             <option value="LOCKED">Bị khóa (LOCKED)</option>
           </Select>
         </div>
-      </Card>
+      </section>
 
       {/* 3. Users Table */}
-      <Card className="p-0 overflow-hidden">
+      <section className="overflow-hidden border-y border-border">
         {isLoading ? (
           <div className="p-6 space-y-3">
             <Skeleton className="h-10" />
@@ -225,42 +214,36 @@ export const AdminUsersPage = () => {
 
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-1.5">
-                        <button
+                        <IconButton
+                          variant="edit"
+                          icon={Eye}
+                          aria-label={`Xem hồ sơ ${u.fullName}`}
                           onClick={() => {
                             setSelectedUser(u);
                             setDetailDrawerOpen(true);
                           }}
-                          className="p-1.5 rounded-full hover:bg-sand/60 dark:hover:bg-white/10 text-secondary hover:text-ink-light"
-                          title="Xem chi tiết"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                        </button>
+                        />
 
-                        <button
+                        <IconButton
+                          variant="edit"
+                          icon={u.status === 'ACTIVE' ? Lock : Unlock}
+                          aria-label={u.status === 'ACTIVE' ? `Khóa ${u.fullName}` : `Mở khóa ${u.fullName}`}
                           onClick={() => setConfirmAction({ type: 'STATUS', user: u })}
-                          className={`p-1.5 rounded-full hover:bg-sand/60 dark:hover:bg-white/10 ${
-                            u.status === 'ACTIVE' ? 'text-coral' : 'text-brand dark:text-lime'
-                          }`}
-                          title={u.status === 'ACTIVE' ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}
-                        >
-                          {u.status === 'ACTIVE' ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-                        </button>
+                          className={u.status === 'ACTIVE' ? 'text-danger' : 'text-success'}
+                        />
 
-                        <button
+                        <IconButton
+                          variant="edit"
+                          icon={Shield}
+                          aria-label={`Đổi vai trò ${u.fullName}`}
                           onClick={() => setConfirmAction({ type: 'ROLE', user: u })}
-                          className="p-1.5 rounded-full hover:bg-sand/60 dark:hover:bg-white/10 text-tangerine"
-                          title="Đổi vai trò USER / ADMIN"
-                        >
-                          <Shield className="w-3.5 h-3.5" />
-                        </button>
+                        />
 
-                        <button
+                        <IconButton
+                          variant="delete"
+                          aria-label={`Xóa ${u.fullName}`}
                           onClick={() => setConfirmAction({ type: 'DELETE', user: u })}
-                          className="p-1.5 rounded-full hover:bg-coral/15 text-coral"
-                          title="Xóa người dùng"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        />
                       </div>
                     </TableCell>
                   </TableRow>
@@ -277,24 +260,25 @@ export const AdminUsersPage = () => {
             </div>
           </div>
         )}
-      </Card>
+      </section>
 
       {/* 4. User Detail Drawer (Side Panel) */}
       {detailDrawerOpen && selectedUser && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/40"
             onClick={() => setDetailDrawerOpen(false)}
           />
 
-          <div className="relative w-full max-w-md bg-surface border-l border-border h-full shadow-modal p-6 overflow-y-auto space-y-6 z-10 animate-in slide-in-from-right duration-200">
+          <div className="relative z-10 h-full w-full max-w-md space-y-6 overflow-y-auto border-l border-border bg-surface p-6">
             <div className="flex items-center justify-between pb-4 border-b border-border">
               <h3 className="text-base font-bold text-primary">
-                Chi Tiết Người Dùng
+                Chi tiết người dùng
               </h3>
               <button
                 onClick={() => setDetailDrawerOpen(false)}
-                className="p-1 rounded-full text-secondary hover:text-ink-light"
+                aria-label="Đóng hồ sơ"
+                className="rounded-md p-1 text-secondary transition-colors duration-150 hover:text-primary"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -309,7 +293,7 @@ export const AdminUsersPage = () => {
             ) : userDetail ? (
               <div className="space-y-6">
                 {/* Profile header */}
-                <div className="flex items-center gap-3.5 p-4 rounded-20 bg-sand/20 dark:bg-white/5 border border-border/60">
+                <div className="flex items-center gap-3.5 border-b border-border pb-4">
                   <Avatar
                     src={userDetail.avatarUrl ? `http://localhost:5000${userDetail.avatarUrl}` : null}
                     fallback={userDetail.fullName?.charAt(0) || 'U'}
@@ -330,14 +314,14 @@ export const AdminUsersPage = () => {
                 </div>
 
                 {/* Thống kê hoạt động */}
-                <div className="grid grid-cols-2 gap-3 text-center">
-                  <div className="p-3 rounded-16 bg-sand/20 dark:bg-white/5 border border-border/60">
+                <div className="grid grid-cols-2 divide-x divide-border border-y border-border py-3 text-center">
+                  <div className="px-3">
                     <span className="text-xs text-secondary block">Tổng giao dịch</span>
                     <strong className="text-lg text-brand dark:text-lime">
                       {userDetail._count?.transactions || 0}
                     </strong>
                   </div>
-                  <div className="p-3 rounded-16 bg-sand/20 dark:bg-white/5 border border-border/60">
+                  <div className="px-3">
                     <span className="text-xs text-secondary block">Phiên Chatbot AI</span>
                     <strong className="text-lg text-tangerine">
                       {userDetail._count?.chatSessions || 0}
@@ -350,11 +334,11 @@ export const AdminUsersPage = () => {
                   <span className="text-xs font-bold uppercase tracking-wider text-secondary">
                     Ví cá nhân ({userDetail.wallets?.length || 0})
                   </span>
-                  <div className="space-y-1.5">
+                  <div className="divide-y divide-border border-t border-border">
                     {userDetail.wallets?.map((w) => (
                       <div
                         key={w.id}
-                        className="p-2.5 rounded-16 bg-sand/20 dark:bg-white/5 flex items-center justify-between text-xs"
+                        className="flex items-center justify-between py-2.5 text-xs"
                       >
                         <span className="font-semibold">{w.name}</span>
                         <strong className="text-brand dark:text-lime">
@@ -370,11 +354,11 @@ export const AdminUsersPage = () => {
                   <span className="text-xs font-bold uppercase tracking-wider text-secondary">
                     Mục tiêu tiết kiệm ({userDetail.savingGoals?.length || 0})
                   </span>
-                  <div className="space-y-1.5">
+                  <div className="divide-y divide-border border-t border-border">
                     {userDetail.savingGoals?.map((g) => (
                       <div
                         key={g.id}
-                        className="p-2.5 rounded-16 bg-sand/20 dark:bg-white/5 flex items-center justify-between text-xs"
+                        className="flex items-center justify-between py-2.5 text-xs"
                       >
                         <span className="font-semibold truncate max-w-[180px]">{g.title}</span>
                         <span>
@@ -419,7 +403,7 @@ export const AdminUsersPage = () => {
               ? `Bạn có chắc chắn muốn ${confirmAction.user.status === 'ACTIVE' ? 'khóa' : 'mở khóa'} tài khoản "${confirmAction.user.fullName}"?`
               : confirmAction.type === 'ROLE'
               ? `Chuyển vai trò của "${confirmAction.user.fullName}" thành ${confirmAction.user.role === 'ADMIN' ? 'USER' : 'ADMIN'}?`
-              : `Hành động này sẽ xóa vĩnh viễn tài khoản "${confirmAction.user.fullName}" cùng toàn bộ dữ liệu giao dịch liên kết. Không thể hoàn tác!`
+              : `Hành động này sẽ xóa vĩnh viễn tài khoản "${confirmAction.user.fullName}" cùng toàn bộ dữ liệu giao dịch liên kết. Không thể hoàn tác.`
           }
           confirmText="Xác nhận thực hiện"
           isDanger={confirmAction.type === 'DELETE' || (confirmAction.type === 'STATUS' && confirmAction.user.status === 'ACTIVE')}

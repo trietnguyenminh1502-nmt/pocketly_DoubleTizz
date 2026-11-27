@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supportApi } from '@/api/support';
-import { Card, Button, Input, Select, Modal, Textarea, useToast, Pagination } from '@/components/ui';
+import { PageHeader, StatCard, Button, Input, Select, Modal, Textarea, useToast, Pagination, Badge, IconButton } from '@/components/ui';
 import {
   MessageSquare,
   Search,
-  Filter,
   CheckCircle2,
   Clock,
   AlertCircle,
@@ -13,11 +12,11 @@ import {
   Eye,
   Mail,
   RefreshCw,
-  ExternalLink,
-  Tag
+  ExternalLink
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { formatDateTime } from '../../../../shared/formatters.js';
+import { formatChartCount } from '@/utils/chartTheme';
 
 const TOPIC_LABELS = {
   general: 'Hỏi đáp chung',
@@ -29,18 +28,18 @@ const TOPIC_LABELS = {
 };
 
 const TOPIC_COLORS = {
-  general: 'bg-sand text-ink-light dark:bg-surface-dark dark:text-ink-dark',
-  account: 'bg-coral/10 text-coral',
-  transaction: 'bg-primary/10 text-brand dark:bg-lime/10 dark:text-lime',
-  ai: 'bg-tangerine/10 text-tangerine',
-  feedback: 'bg-success-bg/10 text-success dark:text-success',
-  other: 'bg-status-neutral-bg/10 text-status-neutral dark:text-status-neutral'
+  general: 'text-secondary',
+  account: 'text-danger',
+  transaction: 'text-primary',
+  ai: 'text-secondary',
+  feedback: 'text-success',
+  other: 'text-secondary'
 };
 
 const STATUS_LABELS = {
-  PENDING: { label: 'Chờ xử lý', color: 'bg-warning-bg/10 text-warning dark:text-warning border-warning-bg/20' },
-  IN_PROGRESS: { label: 'Đang xử lý', color: 'bg-info-bg/10 text-info dark:text-info border-info-bg/20' },
-  RESOLVED: { label: 'Đã giải quyết', color: 'bg-success-bg/10 text-success dark:text-success border-success-bg/20' }
+  PENDING: { label: 'Chờ xử lý', color: 'text-warning' },
+  IN_PROGRESS: { label: 'Đang xử lý', color: 'text-secondary' },
+  RESOLVED: { label: 'Đã giải quyết', color: 'text-success' }
 };
 
 export const AdminSupportPage = () => {
@@ -73,7 +72,7 @@ export const AdminSupportPage = () => {
   const updateMutation = useMutation({
     mutationFn: ({ id, status, notes }) => supportApi.updateTicket(id, { status, notes }),
     onSuccess: (res) => {
-      addToast({ message: 'Cập nhật yêu cầu hỗ trợ thành công!', type: 'success' });
+      addToast({ message: 'Đã cập nhật yêu cầu hỗ trợ.', type: 'success' });
       queryClient.invalidateQueries(['admin-support-tickets']);
       if (selectedTicket) {
         setSelectedTicket(res?.data?.ticket || res?.ticket || null);
@@ -88,7 +87,7 @@ export const AdminSupportPage = () => {
   const deleteMutation = useMutation({
     mutationFn: (id) => supportApi.deleteTicket(id),
     onSuccess: () => {
-      addToast({ message: 'Đã xóa yêu cầu hỗ trợ!', type: 'info' });
+      addToast({ message: 'Đã xóa yêu cầu hỗ trợ.', type: 'info' });
       queryClient.invalidateQueries(['admin-support-tickets']);
       if (selectedTicket) setSelectedTicket(null);
     },
@@ -120,82 +119,26 @@ export const AdminSupportPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* 1. Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary flex items-center gap-2.5">
-            <span className="p-2 rounded-16 bg-tangerine/10 text-tangerine text-xl">📬</span>
-            Hộp Thư Yêu Cầu & Hỗ Trợ
-          </h1>
-          <p className="text-xs sm:text-sm text-secondary mt-1">
-            Theo dõi, phân loại và phản hồi các yêu cầu trợ giúp từ sinh viên sử dụng Pocketly
-          </p>
-        </div>
-
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={RefreshCw}
-          onClick={() => refetch()}
-          disabled={isFetching}
-        >
-          Làm mới
-        </Button>
-      </div>
+      <PageHeader
+        title="Yêu cầu hỗ trợ"
+        description="Theo dõi và phản hồi yêu cầu từ người dùng."
+        actions={
+          <Button variant="secondary" size="sm" icon={RefreshCw} onClick={() => refetch()} disabled={isFetching}>
+            Làm mới
+          </Button>
+        }
+      />
 
       {/* 2. Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-4 sm:p-5 flex items-center gap-4">
-          <div className="p-3 rounded-20 bg-primary/10 dark:bg-lime/10 text-brand dark:text-lime">
-            <MessageSquare className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs text-secondary font-medium">Tổng số yêu cầu</p>
-            <p className="text-xl sm:text-2xl font-black font-heading text-primary mt-0.5">
-              {stats.total}
-            </p>
-          </div>
-        </Card>
-
-        <Card className="p-4 sm:p-5 flex items-center gap-4 border-warning-bg/30">
-          <div className="p-3 rounded-20 bg-warning-bg/10 text-warning dark:text-warning">
-            <Clock className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs text-secondary font-medium">Chờ xử lý</p>
-            <p className="text-xl sm:text-2xl font-black font-heading text-warning dark:text-warning mt-0.5">
-              {stats.pending}
-            </p>
-          </div>
-        </Card>
-
-        <Card className="p-4 sm:p-5 flex items-center gap-4 border-info-bg/30">
-          <div className="p-3 rounded-20 bg-info-bg/10 text-info dark:text-info">
-            <AlertCircle className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs text-secondary font-medium">Đang xử lý</p>
-            <p className="text-xl sm:text-2xl font-black font-heading text-info dark:text-info mt-0.5">
-              {stats.in_progress}
-            </p>
-          </div>
-        </Card>
-
-        <Card className="p-4 sm:p-5 flex items-center gap-4 border-success-bg/30">
-          <div className="p-3 rounded-20 bg-success-bg/10 text-success dark:text-success">
-            <CheckCircle2 className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs text-secondary font-medium">Đã giải quyết</p>
-            <p className="text-xl sm:text-2xl font-black font-heading text-success dark:text-success mt-0.5">
-              {stats.resolved}
-            </p>
-          </div>
-        </Card>
+        <StatCard label="Tổng yêu cầu" value={stats.total} valueFormatter={formatChartCount} icon={MessageSquare} />
+        <StatCard label="Chờ xử lý" value={stats.pending} valueFormatter={formatChartCount} icon={Clock} />
+        <StatCard label="Đang xử lý" value={stats.in_progress} valueFormatter={formatChartCount} icon={AlertCircle} />
+        <StatCard label="Đã giải quyết" value={stats.resolved} valueFormatter={formatChartCount} icon={CheckCircle2} />
       </div>
 
       {/* 3. Filter Bar */}
-      <Card className="p-4 flex flex-col md:flex-row items-center gap-3">
+      <section className="flex flex-col gap-3 border-y border-border py-4 md:flex-row md:items-center">
         <div className="w-full md:flex-1 relative">
           <Input
             placeholder="Tìm theo họ tên, email hoặc từ khóa nội dung..."
@@ -217,9 +160,9 @@ export const AdminSupportPage = () => {
             }}
             options={[
               { value: 'ALL', label: 'Tất cả trạng thái' },
-              { value: 'PENDING', label: '⏳ Chờ xử lý' },
-              { value: 'IN_PROGRESS', label: '🔄 Đang xử lý' },
-              { value: 'RESOLVED', label: '✅ Đã giải quyết' }
+              { value: 'PENDING', label: 'Chờ xử lý' },
+              { value: 'IN_PROGRESS', label: 'Đang xử lý' },
+              { value: 'RESOLVED', label: 'Đã giải quyết' }
             ]}
           />
         </div>
@@ -242,12 +185,12 @@ export const AdminSupportPage = () => {
             ]}
           />
         </div>
-      </Card>
+      </section>
 
       {/* 4. Tickets Table */}
-      <Card className="overflow-hidden">
+      <section className="overflow-hidden border-y border-border">
         {isLoading ? (
-          <div className="p-12 text-center text-secondary text-sm animate-pulse">
+          <div role="status" className="p-12 text-center text-secondary text-sm">
             Đang tải danh sách yêu cầu hỗ trợ...
           </div>
         ) : tickets.length === 0 ? (
@@ -263,7 +206,7 @@ export const AdminSupportPage = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-sand/40 dark:bg-surface-dark border-b border-border text-xs uppercase tracking-wider text-secondary">
+              <thead className="border-b border-border text-xs font-medium text-secondary">
                 <tr>
                   <th className="py-3.5 px-4 font-semibold">Người gửi</th>
                   <th className="py-3.5 px-4 font-semibold">Chủ đề</th>
@@ -273,7 +216,7 @@ export const AdminSupportPage = () => {
                   <th className="py-3.5 px-4 font-semibold text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border-light dark:divide-border-dark">
+              <tbody className="divide-y divide-border">
                 {tickets.map((t) => {
                   const statusInfo = STATUS_LABELS[t.status] || STATUS_LABELS.PENDING;
                   const topicLabel = TOPIC_LABELS[t.topic] || t.topic;
@@ -282,7 +225,7 @@ export const AdminSupportPage = () => {
                   return (
                     <tr
                       key={t.id}
-                      className="hover:bg-sand/20 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                      className="group cursor-pointer transition-colors duration-150 hover:bg-sand/20 dark:hover:bg-white/5"
                       onClick={() => handleOpenDetail(t)}
                     >
                       <td className="py-3.5 px-4">
@@ -291,9 +234,9 @@ export const AdminSupportPage = () => {
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <span className={cn('px-2.5 py-1 rounded-full text-xs font-semibold inline-block', topicColor)}>
+                        <Badge className={topicColor}>
                           {topicLabel}
-                        </span>
+                        </Badge>
                       </td>
 
                       <td className="py-3.5 px-4 max-w-xs">
@@ -316,37 +259,30 @@ export const AdminSupportPage = () => {
                           value={t.status}
                           onChange={(e) => updateMutation.mutate({ id: t.id, status: e.target.value })}
                           className={cn(
-                            'text-xs font-bold px-2.5 py-1 rounded-full border outline-none cursor-pointer bg-transparent',
+                            'text-xs font-medium px-2.5 py-1 rounded-control border border-border outline-none cursor-pointer bg-surface',
                             statusInfo.color
                           )}
                         >
-                          <option value="PENDING">⏳ Chờ xử lý</option>
-                          <option value="IN_PROGRESS">🔄 Đang xử lý</option>
-                          <option value="RESOLVED">✅ Đã giải quyết</option>
+                          <option value="PENDING">Chờ xử lý</option>
+                          <option value="IN_PROGRESS">Đang xử lý</option>
+                          <option value="RESOLVED">Đã giải quyết</option>
                         </select>
                       </td>
 
                       <td className="py-3.5 px-4 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center justify-end gap-1.5">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="p-1.5 hover:text-brand dark:hover:text-lime"
-                            title="Xem chi tiết"
+                          <IconButton
+                            variant="edit"
+                            icon={Eye}
+                            aria-label={`Xem yêu cầu của ${t.fullName}`}
                             onClick={() => handleOpenDetail(t)}
-                          >
-                            <Eye className="w-4 h-4" />
-                          </Button>
+                          />
 
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="p-1.5 hover:text-coral"
-                            title="Xóa yêu cầu"
+                          <IconButton
+                            variant="delete"
+                            aria-label={`Xóa yêu cầu của ${t.fullName}`}
                             onClick={() => handleDelete(t.id)}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
+                          />
                         </div>
                       </td>
                     </tr>
@@ -370,18 +306,18 @@ export const AdminSupportPage = () => {
             />
           </div>
         )}
-      </Card>
+      </section>
 
       {/* 5. Modal Xem Chi Tiết & Xử Lý */}
       {selectedTicket && (
         <Modal
           isOpen={!!selectedTicket}
           onClose={() => setSelectedTicket(null)}
-          title="Chi Tiết Yêu Cầu Hỗ Trợ"
+          title="Chi tiết yêu cầu hỗ trợ"
         >
           <div className="space-y-5">
             {/* Người gửi & Thông tin cơ bản */}
-            <div className="p-4 rounded-16 bg-sand/40 dark:bg-surface-dark border border-border space-y-2.5">
+            <div className="space-y-2.5 border-b border-border pb-4">
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-bold text-primary text-base">{selectedTicket.fullName}</h3>
@@ -393,9 +329,9 @@ export const AdminSupportPage = () => {
                   </a>
                 </div>
 
-                <span className={cn('px-2.5 py-1 rounded-full text-xs font-semibold', TOPIC_COLORS[selectedTicket.topic])}>
+                <Badge className={TOPIC_COLORS[selectedTicket.topic]}>
                   {TOPIC_LABELS[selectedTicket.topic] || selectedTicket.topic}
-                </span>
+                </Badge>
               </div>
 
               <div className="text-xs text-secondary">
@@ -405,10 +341,10 @@ export const AdminSupportPage = () => {
 
             {/* Nội dung tin nhắn người dùng */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-secondary uppercase tracking-wider block">
-                Nội dung yêu cầu từ sinh viên:
+              <label className="text-sm font-medium text-secondary block">
+                Nội dung yêu cầu
               </label>
-              <div className="p-4 rounded-16 bg-surface border border-border text-sm text-primary whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto font-sans">
+              <div className="border-y border-border py-3 text-sm text-primary whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto font-sans">
                 {selectedTicket.message}
               </div>
             </div>
@@ -420,15 +356,15 @@ export const AdminSupportPage = () => {
                 value={editStatus}
                 onChange={(e) => setEditStatus(e.target.value)}
                 options={[
-                  { value: 'PENDING', label: '⏳ Chờ xử lý' },
-                  { value: 'IN_PROGRESS', label: '🔄 Đang xử lý' },
-                  { value: 'RESOLVED', label: '✅ Đã giải quyết xong' }
+                  { value: 'PENDING', label: 'Chờ xử lý' },
+                  { value: 'IN_PROGRESS', label: 'Đang xử lý' },
+                  { value: 'RESOLVED', label: 'Đã giải quyết' }
                 ]}
               />
 
               <Textarea
-                label="Ghi chú nội bộ cho Quản trị viên (Admin Notes)"
-                placeholder="Ghi lại tiến trình xử lý, cách khắc phục hoặc nội dung đã gửi mail cho sinh viên..."
+                label="Ghi chú nội bộ"
+                placeholder="Ghi lại nội dung đã xử lý hoặc phản hồi đã gửi."
                 rows={3}
                 value={editNotes}
                 onChange={(e) => setEditNotes(e.target.value)}

@@ -9,14 +9,14 @@ export const ThemeToggle = () => {
     <button
       onClick={toggleTheme}
       type="button"
-      className="p-2.5 rounded-full border border-border bg-surface text-primary hover:scale-105 transition-all shadow-soft"
-      aria-label="Toggle theme"
+      className="rounded-md border border-border bg-surface p-2 text-secondary transition-colors duration-150 hover:text-primary"
+      aria-label="Đổi giao diện"
       title={theme === 'dark' ? 'Chuyển sang chế độ Sáng' : 'Chuyển sang chế độ Tối'}
     >
       {theme === 'dark' ? (
-        <Sun className="w-5 h-5 text-lime" />
+        <Sun className="h-4 w-4" />
       ) : (
-        <Moon className="w-5 h-5 text-brand" />
+        <Moon className="h-4 w-4" />
       )}
     </button>
   );

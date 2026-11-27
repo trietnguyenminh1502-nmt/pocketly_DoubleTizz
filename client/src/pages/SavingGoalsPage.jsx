@@ -2,13 +2,12 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { savingGoalApi, walletApi } from '@/api/finance';
 import {
-  Card,
-  CardHeader,
+  PageHeader,
   Button,
   Input,
   Select,
   Money,
-  Badge,
+  IconButton,
   Modal,
   FormModal,
   ConfirmDialog,
@@ -18,15 +17,10 @@ import {
 } from '@/components/ui';
 import { formatDate, formatPercent, formatVND } from '../../../shared/formatters.js';
 import {
-  Target,
   Plus,
   Coins,
-  Edit2,
-  Trash2,
   Calendar,
-  Clock,
-  CheckCircle2,
-  Sparkles
+  Clock
 } from 'lucide-react';
 import { useCrudModal } from '@/hooks/useCrudModal';
 
@@ -58,7 +52,7 @@ const ProgressRing = ({ progress = 0, size = 80, strokeWidth = 8, color = 'rgb(v
           strokeDashoffset={strokeDashoffset}
           strokeLinecap="round"
           fill="transparent"
-          className="transition-all duration-500 ease-out"
+          className="transition-all duration-150 ease-out"
         />
       </svg>
       <div className="absolute text-center">
@@ -120,7 +114,7 @@ export const SavingGoalsPage = () => {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['savingGoals'] });
       addToast({
-        message: `${variables.mode === 'edit' ? 'Cập nhật' : 'Tạo'} mục tiêu tiết kiệm thành công! 🎯`,
+        message: `${variables.mode === 'edit' ? 'Đã cập nhật' : 'Đã tạo'} mục tiêu tiết kiệm.`,
         type: 'success'
       });
       crudModal.close();
@@ -133,7 +127,7 @@ export const SavingGoalsPage = () => {
       queryClient.invalidateQueries({ queryKey: ['savingGoals'] });
       queryClient.invalidateQueries({ queryKey: ['wallets'] });
       queryClient.invalidateQueries({ queryKey: ['reportSummary'] });
-      addToast({ message: 'Đã tích lũy thêm vào quỹ mục tiêu thành công! 💰', type: 'success' });
+      addToast({ message: 'Đã cập nhật khoản tích lũy.', type: 'success' });
       setIsContributeOpen(false);
       setContributeGoal(null);
       setContributeData({ amount: '', walletId: '' });
@@ -150,7 +144,7 @@ export const SavingGoalsPage = () => {
       queryClient.invalidateQueries({ queryKey: ['wallets'] });
       queryClient.invalidateQueries({ queryKey: ['reportSummary'] });
       addToast({
-        message: res?.message || 'Đã xóa mục tiêu tiết kiệm thành công!',
+        message: res?.message || 'Đã xóa mục tiêu tiết kiệm.',
         type: 'success'
       });
       crudModal.cancelDelete();
@@ -189,126 +183,94 @@ export const SavingGoalsPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* 1. Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-            Mục Tiêu Tiết Kiệm 🎯
-          </h1>
-          <p className="text-xs sm:text-sm text-secondary mt-1">
-            Đặt kế hoạch mua sắm, dự phòng hoặc tích lũy tài chính cho các dự định quan trọng
-          </p>
-        </div>
-
-        <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()} className="font-semibold text-sm">
-          Tạo mục tiêu mới
-        </Button>
-      </div>
+      <PageHeader
+        title="Tiết kiệm"
+        description="Theo dõi số tiền đã dành cho từng mục tiêu."
+        actions={
+          <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()}>
+            Tạo mục tiêu
+          </Button>
+        }
+      />
 
       {/* 2. Goals Grid */}
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <Skeleton className="h-56" />
-          <Skeleton className="h-56" />
-          <Skeleton className="h-56" />
+        <div className="divide-y divide-border border-y border-border">
+          <Skeleton className="h-20" />
+          <Skeleton className="h-20" />
+          <Skeleton className="h-20" />
         </div>
       ) : goals.length === 0 ? (
         <EmptyState
-          title="Chưa có mục tiêu tiết kiệm nào"
-          description="Bắt đầu đặt mục tiêu mua Laptop, học thêm chứng chỉ hoặc du lịch hè cùng bạn bè!"
+          title="Chưa có mục tiêu tiết kiệm"
+          description="Tạo mục tiêu để theo dõi khoản tiền bạn đang dành dụm."
           action={
             <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()} className="font-semibold text-sm">
-              Tạo mục tiêu đầu tiên
+              Tạo mục tiêu
             </Button>
           }
           className="py-16"
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="divide-y divide-border border-y border-border">
           {goals.map((g) => {
             const isFinished = g.isCompleted;
 
             return (
-              <Card key={g.id} className="p-6 flex flex-col justify-between space-y-4" hover>
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-1">
-                    <h3 className="text-base font-bold text-primary line-clamp-2">
-                      {g.title}
-                    </h3>
+              <article key={g.id} className="group py-5">
+                <div className="grid gap-4 md:grid-cols-[minmax(0,1.3fr)_auto_minmax(220px,1fr)_auto] md:items-center">
+                  <div className="min-w-0">
+                    <h3 className="truncate text-base font-semibold text-primary">{g.title}</h3>
                     {g.deadline && (
-                      <p className="text-xs text-secondary flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-tangerine" />
-                        Hạn chót: {formatDate(g.deadline)}
+                      <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary">
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        Hạn chót {formatDate(g.deadline)}
+                      </p>
+                    )}
+                    {g.projectedCompletionDate && (
+                      <p className="mt-1 flex items-center gap-1.5 text-xs text-secondary">
+                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        Dự kiến hoàn thành {g.projectedCompletionDate}
                       </p>
                     )}
                   </div>
 
-                  {/* Vòng tròn Progress Ring SVG */}
                   <ProgressRing
                     progress={g.progress}
-                    color={isFinished ? 'rgb(var(--color-accent))' : 'rgb(var(--color-chart-primary))'}
-                    size={76}
+                    color={isFinished ? 'rgb(var(--color-success))' : 'rgb(var(--color-chart-primary))'}
+                    size={64}
+                    strokeWidth={6}
                   />
-                </div>
 
-                {/* Tiền đã tích lũy vs Mục tiêu */}
-                <div className="space-y-2 p-3.5 rounded-20 bg-sand/20 dark:bg-white/5 border border-border/60">
-                  <div className="flex justify-between text-xs">
-                    <span className="text-secondary">Đã tích lũy:</span>
-                    <Money amount={g.currentAmount} type="income" className="font-bold" />
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+                    <span className="text-secondary">Đã tích lũy</span>
+                    <Money amount={g.currentAmount} type="income" className="justify-self-end font-medium" />
+                    <span className="text-secondary">Mục tiêu</span>
+                    <Money amount={g.targetAmount} type="neutral" className="justify-self-end" />
+                    <span className="text-secondary">Còn thiếu</span>
+                    <Money amount={g.remainingAmount} type="neutral" className="justify-self-end" />
                   </div>
-                  <div className="flex justify-between text-xs">
-                    <span className="text-secondary">Mục tiêu:</span>
-                    <Money amount={g.targetAmount} type="neutral" className="font-semibold" />
-                  </div>
-                  <div className="flex justify-between text-xs pt-1 border-t border-border/40">
-                    <span className="text-secondary">Còn thiếu:</span>
-                    <Money amount={g.remainingAmount} type="expense" className="font-bold" />
-                  </div>
-                </div>
 
-                {/* Ngày hoàn thành dự kiến */}
-                {g.projectedCompletionDate && (
-                  <div className="text-[11px] text-secondary flex items-center gap-1.5 bg-mint/30 dark:bg-white/5 px-3 py-1.5 rounded-full w-fit">
-                    <Clock className="w-3.5 h-3.5 text-brand dark:text-lime" />
-                    <span>
-                      Dự kiến hoàn thành: <strong className="text-primary">{g.projectedCompletionDate}</strong>
-                    </span>
-                  </div>
-                )}
-
-                {/* Action Buttons */}
-                <div className="flex items-center justify-between pt-3 border-t border-border/60">
-                  <Button
-                    variant="lime"
-                    size="sm"
-                    icon={Coins}
-                    onClick={() => openContributeModal(g)}
-                  >
-                    Tích lũy thêm
-                  </Button>
-
-                  <div className="flex items-center gap-1">
-                    <button
+                  <div className="flex flex-wrap items-center justify-end gap-1">
+                    <Button variant="secondary" size="sm" icon={Coins} onClick={() => openContributeModal(g)}>
+                      Tích lũy
+                    </Button>
+                    <IconButton
+                      variant="edit"
+                      aria-label={`Sửa mục tiêu ${g.title}`}
                       onClick={() => crudModal.openEdit(g)}
-                      className="p-1.5 rounded-full hover:bg-sand/60 dark:hover:bg-white/10 text-secondary hover:text-ink-light transition-colors"
-                      title="Sửa mục tiêu"
-                    >
-                      <Edit2 className="w-3.5 h-3.5" />
-                    </button>
-                    <button
+                    />
+                    <IconButton
+                      variant="delete"
+                      aria-label={`Xóa mục tiêu ${g.title}`}
                       onClick={() => {
                         crudModal.requestDelete(g);
                         setRefundWalletId(wallets[0]?.id || '');
                       }}
-                      className="p-1.5 rounded-full hover:bg-coral/15 text-secondary hover:text-coral transition-colors"
-                      title="Xóa mục tiêu"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    />
                   </div>
                 </div>
-              </Card>
+              </article>
             );
           })}
         </div>

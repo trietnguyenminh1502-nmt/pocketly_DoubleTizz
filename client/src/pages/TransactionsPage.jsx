@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { transactionApi, categoryApi, walletApi } from '@/api/finance';
 import {
-  Card,
-  CardHeader,
+  PageHeader,
   Button,
   Input,
   Select,
@@ -14,10 +13,10 @@ import {
   TableHead,
   TableCell,
   Pagination,
-  Badge,
   Money,
   Skeleton,
   EmptyState,
+  IconButton,
   ConfirmDialog,
   useToast
 } from '@/components/ui';
@@ -27,12 +26,9 @@ import { getCategoryColorInfo } from '@/utils/chartTheme';
 import {
   Search,
   Plus,
-  Trash2,
-  Edit2,
   FileSpreadsheet,
   FileText,
   Filter,
-  ArrowUpDown,
   RotateCcw
 } from 'lucide-react';
 
@@ -65,7 +61,7 @@ export const TransactionsPage = () => {
   const [isBulkDeleteDialogOpen, setIsBulkDeleteDialogOpen] = useState(false);
 
   // 1. Fetch Danh sách Giao dịch
-  const { data: txRes, isLoading, isFetching, isError, error, refetch } = useQuery({
+  const { data: txRes, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['transactions', filters],
     queryFn: () => transactionApi.list(filters)
   });
@@ -94,7 +90,7 @@ export const TransactionsPage = () => {
       queryClient.invalidateQueries({ queryKey: ['reportSummary'] });
       queryClient.invalidateQueries({ queryKey: ['wallets'] });
       queryClient.invalidateQueries({ queryKey: ['budgets'] });
-      addToast({ message: 'Đã xóa giao dịch thành công!', type: 'success' });
+      addToast({ message: 'Đã xóa giao dịch.', type: 'success' });
       setIsDeleteDialogOpen(false);
       setDeletingId(null);
     },
@@ -111,7 +107,7 @@ export const TransactionsPage = () => {
       queryClient.invalidateQueries({ queryKey: ['reportSummary'] });
       queryClient.invalidateQueries({ queryKey: ['wallets'] });
       queryClient.invalidateQueries({ queryKey: ['budgets'] });
-      addToast({ message: `Đã xóa thành công ${res.data?.deletedCount} giao dịch!`, type: 'success' });
+      addToast({ message: `Đã xóa ${res.data?.deletedCount} giao dịch.`, type: 'success' });
       setSelectedIds([]);
       setIsBulkDeleteDialogOpen(false);
     },
@@ -145,7 +141,7 @@ export const TransactionsPage = () => {
       document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
 
-      addToast({ message: `Xuất file ${type.toUpperCase()} thành công! 🌿`, type: 'success' });
+      addToast({ message: `Đã xuất file ${type.toUpperCase()}.`, type: 'success' });
     } catch {
       addToast({ message: 'Có lỗi xảy ra khi tải file', type: 'error' });
     }
@@ -185,18 +181,10 @@ export const TransactionsPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* 1. Page Header & Primary Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-            Sổ Giao Dịch 🧾
-          </h1>
-          <p className="text-xs sm:text-sm text-secondary mt-1">
-            Quản lý chi tiết các khoản thu, chi và lịch sử biến động số dư
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
+      <PageHeader
+        title="Giao dịch"
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -215,31 +203,30 @@ export const TransactionsPage = () => {
           </Button>
           <Button
             variant="primary"
-            size="md"
+            size="sm"
             icon={Plus}
-            className="font-semibold text-sm"
             onClick={() => {
               setEditingTransaction(null);
               setIsFormModalOpen(true);
             }}
           >
-            Thêm mới
+            Thêm giao dịch
           </Button>
-        </div>
-      </div>
+          </div>
+        }
+      />
 
-      {/* 2. Filter & Search Card */}
-      <Card className="space-y-4">
-        <div className="flex items-center justify-between border-b border-border/60 pb-3">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-secondary">
-            <Filter className="w-4 h-4 text-tangerine" />
-            <span>Bộ Lọc Tìm Kiếm Nâng Cao</span>
+      <section className="space-y-4 border-y border-border py-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-sm font-medium text-secondary">
+            <Filter className="h-4 w-4" aria-hidden="true" />
+            <span>Lọc giao dịch</span>
           </div>
           <button
             onClick={resetFilters}
-            className="text-xs text-secondary hover:text-brand dark:hover:text-lime flex items-center gap-1 font-semibold"
+            className="flex items-center gap-1 text-sm text-secondary transition-colors duration-150 hover:text-primary"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Đặt lại
+            <RotateCcw className="h-4 w-4" aria-hidden="true" /> Đặt lại
           </button>
         </div>
 
@@ -295,7 +282,7 @@ export const TransactionsPage = () => {
             <span className="text-xs text-secondary whitespace-nowrap">Từ:</span>
             <input
               type="date"
-              className="w-full bg-sand/30 dark:bg-surface-dark border border-border rounded-16 px-3 py-1.5 text-xs outline-none"
+              className="w-full rounded-control border border-border bg-surface px-3 py-2 text-sm outline-none focus:border-primary"
               value={filters.startDate}
               onChange={(e) => setFilters({ ...filters, startDate: e.target.value, page: 1 })}
             />
@@ -305,7 +292,7 @@ export const TransactionsPage = () => {
             <span className="text-xs text-secondary whitespace-nowrap">Đến:</span>
             <input
               type="date"
-              className="w-full bg-sand/30 dark:bg-surface-dark border border-border rounded-16 px-3 py-1.5 text-xs outline-none"
+              className="w-full rounded-control border border-border bg-surface px-3 py-2 text-sm outline-none focus:border-primary"
               value={filters.endDate}
               onChange={(e) => setFilters({ ...filters, endDate: e.target.value, page: 1 })}
             />
@@ -328,11 +315,11 @@ export const TransactionsPage = () => {
             </Select>
           </div>
         </div>
-      </Card>
+      </section>
 
       {/* 3. Bulk Action Bar */}
       {selectedIds.length > 0 && (
-        <div className="flex items-center justify-between p-3.5 rounded-20 bg-sand dark:bg-surface-dark border border-border animate-in fade-in">
+        <div className="flex items-center justify-between gap-3 border-y border-border py-3">
           <span className="text-xs font-bold text-primary">
             Đã chọn <strong>{selectedIds.length}</strong> giao dịch
           </span>
@@ -348,7 +335,7 @@ export const TransactionsPage = () => {
       )}
 
       {/* 4. Transactions Table */}
-      <Card className="p-0 overflow-hidden">
+      <section className="overflow-hidden border-y border-border">
         {isLoading ? (
           <div className="p-6 space-y-3">
             <Skeleton className="h-10" />
@@ -374,7 +361,7 @@ export const TransactionsPage = () => {
         ) : transactions.length === 0 ? (
           <EmptyState
             title="Không tìm thấy giao dịch nào"
-            description="Thử thay đổi bộ lọc hoặc thêm giao dịch mới để hiển thị"
+            description="Thử đổi bộ lọc hoặc thêm giao dịch mới."
             className="py-16"
           />
         ) : (
@@ -402,7 +389,7 @@ export const TransactionsPage = () => {
                 {transactions.map((tx) => {
                   const color = getCategoryColorInfo(tx.category);
                   return (
-                    <TableRow key={tx.id}>
+                    <TableRow key={tx.id} className="group">
                       <TableCell className="text-center">
                         <input
                           type="checkbox"
@@ -437,26 +424,22 @@ export const TransactionsPage = () => {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-1.5">
-                          <button
+                          <IconButton
+                            variant="edit"
+                            aria-label={`Sửa giao dịch ${tx.note || tx.category?.name || ''}`}
                             onClick={() => {
                               setEditingTransaction(tx);
                               setIsFormModalOpen(true);
                             }}
-                            className="p-1.5 rounded-full hover:bg-sand/60 dark:hover:bg-white/10 text-secondary hover:text-ink-light transition-colors"
-                            title="Sửa giao dịch"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                          </button>
-                          <button
+                          />
+                          <IconButton
+                            variant="delete"
+                            aria-label={`Xóa giao dịch ${tx.note || tx.category?.name || ''}`}
                             onClick={() => {
                               setDeletingId(tx.id);
                               setIsDeleteDialogOpen(true);
                             }}
-                            className="p-1.5 rounded-full hover:bg-coral/15 text-secondary hover:text-coral transition-colors"
-                            title="Xóa giao dịch"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          />
                         </div>
                       </TableCell>
                     </TableRow>
@@ -475,7 +458,7 @@ export const TransactionsPage = () => {
             </div>
           </div>
         )}
-      </Card>
+      </section>
 
       {/* Modal Thêm / Chỉnh sửa Giao dịch */}
       <TransactionFormModal
@@ -510,7 +493,7 @@ export const TransactionsPage = () => {
         onClose={() => setIsBulkDeleteDialogOpen(false)}
         onConfirm={() => bulkDeleteMutation.mutate(selectedIds)}
         title="Xóa hàng loạt giao dịch"
-        message={`Bạn đang chọn xóa ${selectedIds.length} giao dịch. Toàn bộ số dư ví sẽ được tự động hoàn trả chính xác. Hành động này không thể hoàn tác!`}
+        message={`Bạn đang chọn xóa ${selectedIds.length} giao dịch. Số dư ví sẽ được cập nhật theo các giao dịch đã chọn. Thao tác này không thể hoàn tác.`}
         confirmText={`Xóa ${selectedIds.length} giao dịch`}
         isDanger
         isLoading={bulkDeleteMutation.isPending}

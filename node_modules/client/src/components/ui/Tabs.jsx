@@ -8,8 +8,8 @@ export const Tabs = ({ tabs = [], activeTab, onChange, variant = 'default', clas
     <div
       className={cn(
         isFilter
-          ? 'inline-flex flex-wrap items-center gap-1 p-1 bg-surface border border-border rounded-16'
-          : 'inline-flex p-1 bg-border-light/40 dark:bg-surface-dark border border-border rounded-full',
+          ? 'inline-flex flex-wrap items-center gap-1 p-1 bg-surface border border-border rounded-control'
+          : 'inline-flex p-1 bg-surface border border-border rounded-control',
         className
       )}
     >
@@ -22,10 +22,10 @@ export const Tabs = ({ tabs = [], activeTab, onChange, variant = 'default', clas
             onClick={() => onChange(tab.id)}
             className={cn(
               isFilter
-                ? 'px-3 py-1.5 rounded-control text-xs font-semibold transition-all duration-200 flex items-center gap-1.5'
-                : 'px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 flex items-center gap-1.5',
+                ? 'px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 flex items-center gap-1.5'
+                : 'px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 flex items-center gap-1.5',
               isActive
-                ? 'bg-primary text-white shadow-soft dark:bg-lime dark:text-ink-light'
+                ? 'bg-primary text-white'
                 : isFilter
                   ? 'text-secondary hover:text-primary hover:bg-primary/5 dark:hover:text-ink-dark dark:hover:bg-white/5'
                   : 'text-secondary hover:text-ink-light dark:hover:text-ink-dark'

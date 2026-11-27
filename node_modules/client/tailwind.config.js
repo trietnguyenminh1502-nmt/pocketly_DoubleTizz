@@ -106,11 +106,11 @@ export default {
         secondary: 'rgb(var(--color-text-secondary) / <alpha-value>)'
       },
       borderRadius: {
-        card: '16px',
-        control: '12px',
-        '16': '16px',
-        '20': '20px',
-        '24': '24px'
+        card: '12px',
+        control: '10px',
+        '16': '12px',
+        '20': '12px',
+        '24': '12px'
       },
       boxShadow: {
         'token-card': 'var(--shadow-soft)',
@@ -131,9 +131,9 @@ export default {
         36: '36px'
       },
       fontFamily: {
-        heading: ['"Bricolage Grotesque"', 'sans-serif'],
+        heading: ['"DM Sans"', 'sans-serif'],
         body: ['"DM Sans"', 'sans-serif'],
-        jakarta: ['"Plus Jakarta Sans"', '"DM Sans"', 'sans-serif']
+        jakarta: ['"DM Sans"', 'sans-serif']
       }
     }
   },

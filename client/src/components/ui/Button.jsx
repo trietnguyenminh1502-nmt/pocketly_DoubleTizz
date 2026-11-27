@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '@/utils/cn';
 
 /**
- * Reusable Button Component (Pill buttons, không dùng default blue)
+ * Reusable Button Component
  */
 export const Button = ({
   children,
@@ -16,22 +16,22 @@ export const Button = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center font-medium rounded-full transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100';
+    'inline-flex items-center justify-center font-medium rounded-control transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none';
 
   const variants = {
-    primary: 'bg-primary hover:bg-primary-hover text-white shadow-soft dark:bg-lime dark:text-ink-light dark:hover:bg-lime-hover',
-    secondary: 'border border-border bg-transparent text-primary hover:bg-primary/5 dark:border-border-dark dark:text-ink-dark dark:hover:bg-white/5',
-    outline: 'border border-border bg-transparent text-primary hover:bg-primary/5 dark:border-border-dark dark:text-ink-dark dark:hover:bg-white/5',
-    ghost: 'text-primary hover:bg-black/5 dark:hover:bg-white/5',
-    danger: 'bg-coral text-white hover:bg-coral-dark shadow-soft',
-    lime: 'bg-lime text-ink-light hover:bg-lime-hover shadow-soft',
-    auth: 'bg-auth-accent text-auth-ink hover:brightness-105 shadow-auth-button hover:shadow-auth-button-hover'
+    primary: 'bg-primary text-white hover:bg-primary-hover',
+    secondary: 'border border-border bg-transparent text-primary hover:bg-sand/30 dark:hover:bg-white/5',
+    outline: 'border border-border bg-transparent text-primary hover:bg-sand/30 dark:hover:bg-white/5',
+    ghost: 'text-primary hover:bg-sand/30 dark:hover:bg-white/5',
+    danger: 'border border-danger/40 bg-transparent text-danger hover:bg-danger/5',
+    lime: 'border border-border bg-transparent text-primary hover:bg-sand/30 dark:hover:bg-white/5',
+    auth: 'bg-auth-accent text-auth-ink hover:bg-auth-accent/90'
   };
 
   const sizes = {
-    sm: 'text-xs px-3.5 py-1.5 gap-1.5',
-    md: 'text-sm px-5 py-2.5 gap-2',
-    lg: 'text-base px-6 py-3 gap-2.5'
+    sm: 'text-xs px-3 py-1.5 gap-1.5',
+    md: 'text-sm px-4 py-2 gap-2',
+    lg: 'text-base px-5 py-2.5 gap-2'
   };
 
   return (

@@ -3,7 +3,7 @@ import { cn } from '@/utils/cn';
 
 export const Table = ({ children, columns, data, className = '' }) => {
   return (
-    <div className="w-full overflow-x-auto rounded-16 border border-border">
+    <div className="w-full overflow-x-auto">
       <table className={cn('w-full text-left text-sm border-collapse', className)}>
         {columns && data ? (
           <>
@@ -54,7 +54,7 @@ export const TableHeader = ({ children, className = '' }) => {
   return (
     <thead
       className={cn(
-        'bg-sand/40 dark:bg-surface-dark border-b border-border text-xs uppercase font-bold text-secondary dark:text-primary/70 tracking-wider',
+        'border-b border-border text-xs font-medium text-secondary',
         className
       )}
     >
@@ -65,7 +65,7 @@ export const TableHeader = ({ children, className = '' }) => {
 
 export const TableBody = ({ children, className = '' }) => {
   return (
-    <tbody className={cn('divide-y divide-border-light/60 dark:divide-border-dark/60 bg-surface', className)}>
+    <tbody className={cn('divide-y divide-border bg-transparent', className)}>
       {children}
     </tbody>
   );
@@ -75,7 +75,7 @@ export const TableRow = ({ children, className = '', ...props }) => {
   return (
     <tr
       className={cn(
-        'transition-colors hover:bg-sand/20 dark:hover:bg-white/5',
+        'transition-colors duration-150 hover:bg-sand/20 dark:hover:bg-white/5',
         className
       )}
       {...props}
@@ -87,7 +87,7 @@ export const TableRow = ({ children, className = '', ...props }) => {
 
 export const TableHead = ({ children, className = '', ...props }) => {
   return (
-    <th className={cn('px-4 py-3.5 font-bold', className)} {...props}>
+    <th className={cn('px-3 py-3 font-medium', className)} {...props}>
       {children}
     </th>
   );
@@ -95,7 +95,7 @@ export const TableHead = ({ children, className = '', ...props }) => {
 
 export const TableCell = ({ children, className = '', ...props }) => {
   return (
-    <td className={cn('px-4 py-3.5 text-primary', className)} {...props}>
+    <td className={cn('px-3 py-3 text-primary', className)} {...props}>
       {children}
     </td>
   );

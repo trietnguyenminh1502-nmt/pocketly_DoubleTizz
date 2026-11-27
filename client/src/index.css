@@ -1,11 +1,7 @@
-@import '@fontsource/bricolage-grotesque/400.css';
-@import '@fontsource/bricolage-grotesque/600.css';
-@import '@fontsource/bricolage-grotesque/700.css';
-@import '@fontsource/bricolage-grotesque/800.css';
 @import '@fontsource/dm-sans/400.css';
 @import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
 @import '@fontsource/dm-sans/700.css';
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -17,23 +13,23 @@
     --color-surface: 255 255 255;
     --color-border: 232 226 214;
     --color-text-primary: 22 33 28;
-    --color-text-secondary: 92 107 100;
+    --color-text-secondary: 91 103 97;
     --color-ink-light: 22 33 28;
     --color-ink-dark: 241 245 243;
     --color-primary: 18 61 47;
     --color-primary-hover: 14 48 37;
     --color-primary-light: 233 240 236;
     --color-primary-dark: 133 212 182;
-    --color-accent: 212 240 90;
-    --color-accent-hover: 194 223 69;
-    --color-lime-dark: 147 171 37;
-    --color-success: 5 150 105;
+    --color-accent: 190 201 138;
+    --color-accent-hover: 174 187 119;
+    --color-lime-dark: 110 128 55;
+    --color-success: 42 122 90;
     --color-success-bg: 16 185 129;
-    --color-warning: 217 119 6;
-    --color-warning-bg: 245 158 11;
-    --color-warning-hover: 217 119 6;
-    --color-danger: 239 68 68;
-    --color-danger-soft: 248 113 113;
+    --color-warning: 153 103 35;
+    --color-warning-bg: 185 142 68;
+    --color-warning-hover: 161 117 50;
+    --color-danger: 175 74 68;
+    --color-danger-soft: 188 89 82;
     --color-info: 2 132 199;
     --color-info-bg: 14 165 233;
     --color-chart-border: 232 226 214;
@@ -71,11 +67,11 @@
     --color-sand-light: 248 245 238;
     --color-mint: 191 232 214;
     --color-mint-light: 234 247 241;
-    --shadow-soft: 0 4px 20px -2px rgba(18, 61, 47, 0.06);
-    --shadow-card: 0 8px 30px -4px rgba(22, 33, 28, 0.08);
-    --shadow-overlay: 0 20px 40px -6px rgba(18, 61, 47, 0.16);
-    --shadow-auth-button: 0 0 24px rgb(var(--color-auth-accent) / 0.35);
-    --shadow-auth-button-hover: 0 0 36px rgb(var(--color-auth-accent) / 0.5);
+    --shadow-soft: 0 1px 2px rgba(22, 33, 28, 0.04);
+    --shadow-card: 0 1px 2px rgba(22, 33, 28, 0.04);
+    --shadow-overlay: 0 8px 24px rgba(22, 33, 28, 0.12);
+    --shadow-auth-button: none;
+    --shadow-auth-button-hover: none;
     --bg-color: rgb(var(--color-background));
     --surface-color: rgb(var(--color-surface));
     --border-color: rgb(var(--color-border));
@@ -96,23 +92,23 @@
     --color-surface: 23 33 28;
     --color-border: 36 51 44;
     --color-text-primary: 241 245 243;
-    --color-text-secondary: 92 107 100;
+    --color-text-secondary: 157 169 162;
     --color-ink-light: 22 33 28;
     --color-ink-dark: 241 245 243;
     --color-primary: 18 61 47;
     --color-primary-hover: 14 48 37;
     --color-primary-light: 233 240 236;
     --color-primary-dark: 133 212 182;
-    --color-accent: 212 240 90;
-    --color-accent-hover: 194 223 69;
-    --color-lime-dark: 147 171 37;
-    --color-success: 52 211 153;
+    --color-accent: 166 181 116;
+    --color-accent-hover: 180 194 132;
+    --color-lime-dark: 166 181 116;
+    --color-success: 97 174 137;
     --color-success-bg: 16 185 129;
-    --color-warning: 251 191 36;
-    --color-warning-bg: 245 158 11;
-    --color-warning-hover: 217 119 6;
-    --color-danger: 239 68 68;
-    --color-danger-soft: 248 113 113;
+    --color-warning: 210 166 91;
+    --color-warning-bg: 185 142 68;
+    --color-warning-hover: 217 176 106;
+    --color-danger: 214 121 112;
+    --color-danger-soft: 188 89 82;
     --color-info: 56 189 248;
     --color-info-bg: 14 165 233;
     --color-chart-border: 232 226 214;
@@ -158,12 +154,12 @@
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: normal;
   }
 
   .tabular-nums {
@@ -203,25 +199,15 @@
     font-weight: 600;
   }
 
-  .font-fraunces {
-    font-family: 'Fraunces', Georgia, serif;
-  }
 }
 
 @layer utilities {
   .bg-auth-gradient {
-    background: radial-gradient(
-      ellipse at 30% 20%,
-      rgb(var(--auth-gradient-start)) 0%,
-      rgb(var(--auth-gradient-mid)) 55%,
-      rgb(var(--auth-gradient-end)) 100%
-    );
+    background-color: rgb(var(--color-primary));
   }
 
   .auth-glass {
-    background: rgb(var(--auth-glass) / 0.07);
-    background-color: rgb(var(--auth-glass-fallback) / 0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgb(var(--auth-glass-fallback));
+    border-color: rgb(var(--color-auth-text) / 0.2);
   }
 }

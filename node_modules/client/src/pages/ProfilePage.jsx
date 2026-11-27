@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { userApi } from '@/api/chatNotificationUser';
@@ -10,26 +10,15 @@ import {
   Input,
   Select,
   Avatar,
-  Modal,
   ConfirmDialog,
-  useToast
+  useToast,
+  PageHeader
 } from '@/components/ui';
-import {
-  User,
-  Lock,
-  Camera,
-  Moon,
-  Sun,
-  Coins,
-  Trash2,
-  Save,
-  ShieldAlert
-} from 'lucide-react';
+import { Lock, Camera, Moon, Sun, Trash2, Save } from 'lucide-react';
 
 export const ProfilePage = () => {
   const { user, updateUserState, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const queryClient = useQueryClient();
   const { addToast } = useToast();
 
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -52,7 +41,7 @@ export const ProfilePage = () => {
     mutationFn: (data) => userApi.updateProfile(data),
     onSuccess: (res) => {
       updateUserState(res.data.user);
-      addToast({ message: 'Cập nhật thông tin cá nhân thành công! 🌿', type: 'success' });
+      addToast({ message: 'Đã cập nhật thông tin cá nhân.', type: 'success' });
     },
     onError: (err) => {
       addToast({ message: err.message || 'Lỗi khi cập nhật thông tin', type: 'error' });
@@ -68,7 +57,7 @@ export const ProfilePage = () => {
     },
     onSuccess: (res) => {
       updateUserState({ avatarUrl: res.data.user.avatarUrl });
-      addToast({ message: 'Cập nhật ảnh đại diện thành công!', type: 'success' });
+      addToast({ message: 'Đã cập nhật ảnh đại diện.', type: 'success' });
     },
     onError: (err) => {
       addToast({ message: err.message || 'Lỗi khi tải ảnh đại diện', type: 'error' });
@@ -79,7 +68,7 @@ export const ProfilePage = () => {
   const changePasswordMutation = useMutation({
     mutationFn: (data) => userApi.changePassword(data),
     onSuccess: () => {
-      addToast({ message: 'Đổi mật khẩu thành công! Vui lòng đăng nhập lại.', type: 'success' });
+      addToast({ message: 'Đã đổi mật khẩu. Vui lòng đăng nhập lại.', type: 'success' });
       setPasswordData({ currentPassword: '', newPassword: '', confirmNewPassword: '' });
       setTimeout(() => logout(), 1500);
     },
@@ -114,11 +103,11 @@ export const ProfilePage = () => {
   const handlePasswordSubmit = (e) => {
     e.preventDefault();
     if (passwordData.newPassword !== passwordData.confirmNewPassword) {
-      addToast({ message: 'Mật khẩu xác nhận không trùng khớp!', type: 'error' });
+      addToast({ message: 'Mật khẩu xác nhận không trùng khớp.', type: 'error' });
       return;
     }
     if (passwordData.newPassword.length < 6) {
-      addToast({ message: 'Mật khẩu mới phải có ít nhất 6 ký tự!', type: 'error' });
+      addToast({ message: 'Mật khẩu mới phải có ít nhất 6 ký tự.', type: 'error' });
       return;
     }
 
@@ -130,15 +119,7 @@ export const ProfilePage = () => {
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
-      {/* 1. Header */}
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-primary">
-          Hồ Sơ & Cài Đặt Cá Nhân ⚙️
-        </h1>
-        <p className="text-xs sm:text-sm text-secondary mt-1">
-          Quản lý tài khoản, thay đổi ảnh đại diện, mật khẩu và tùy chọn giao diện
-        </p>
-      </div>
+      <PageHeader title="Hồ sơ và cài đặt" />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         {/* Left Column: Avatar & Account Info Card */}
@@ -150,7 +131,7 @@ export const ProfilePage = () => {
               size="lg"
               className="w-24 h-24 text-2xl border-2 border-primary/20 dark:border-lime/30"
             />
-            <label className="absolute bottom-0 right-0 p-2 rounded-full bg-primary text-white dark:bg-lime dark:text-ink-light cursor-pointer shadow-soft hover:scale-105 active:scale-95 transition-all">
+            <label className="absolute bottom-0 right-0 rounded-md bg-primary p-2 text-white transition-colors duration-150 hover:bg-primary-hover cursor-pointer">
               <Camera className="w-4 h-4" />
               <input
                 type="file"
@@ -165,20 +146,20 @@ export const ProfilePage = () => {
           <div>
             <h3 className="text-lg font-bold text-primary">{user?.fullName}</h3>
             <p className="text-xs text-secondary mt-0.5">{user?.email}</p>
-            <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand/60 dark:bg-surface-dark text-xs font-bold text-brand dark:text-lime">
-              Vai trò: {user?.role === 'ADMIN' ? 'Quản trị viên (ADMIN)' : 'Sinh viên (USER)'}
+            <div className="mt-2 text-xs text-secondary">
+              Vai trò: {user?.role === 'ADMIN' ? 'Quản trị viên' : 'Sinh viên'}
             </div>
           </div>
 
           <div className="w-full pt-4 border-t border-border/60 text-left space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-secondary">Tùy chọn giao diện</span>
-            <div className="flex items-center justify-between p-3 rounded-20 bg-sand/20 dark:bg-white/5 border border-border/60">
-              <div className="flex items-center gap-2.5 text-xs font-semibold">
+            <span className="text-sm font-medium text-secondary">Giao diện</span>
+            <div className="flex items-center justify-between border-y border-border py-3">
+              <div className="flex items-center gap-2.5 text-sm">
                 {theme === 'dark' ? <Moon className="w-4 h-4 text-lime" /> : <Sun className="w-4 h-4 text-brand" />}
                 <span>Chế độ: {theme === 'dark' ? 'Tối (Dark)' : 'Sáng (Light)'}</span>
               </div>
-              <Button variant="outline" size="sm" onClick={toggleTheme} className="text-xs py-1 px-3">
-                Chuyển đổi
+              <Button variant="secondary" size="sm" onClick={toggleTheme}>
+                Đổi giao diện
               </Button>
             </div>
           </div>
@@ -189,8 +170,8 @@ export const ProfilePage = () => {
           {/* Form 1: Cập nhật Thông Tin Cá Nhân & Tiền tệ */}
           <Card className="p-6">
             <CardHeader
-              title="Thông Tin Tài Khoản"
-              subtitle="Cập nhật họ tên hiển thị và loại tiền tệ mặc định"
+              title="Thông tin tài khoản"
+              subtitle="Cập nhật tên hiển thị và tiền tệ mặc định."
             />
             <form
               onSubmit={(e) => {
@@ -200,18 +181,18 @@ export const ProfilePage = () => {
               className="space-y-4"
             >
               <Input
-                label="Họ và tên sinh viên (*)"
+                label="Họ và tên"
                 value={profileData.fullName}
                 onChange={(e) => setProfileData({ ...profileData, fullName: e.target.value })}
                 required
               />
 
               <Input
-                label="Địa chỉ Email"
+                label="Email"
                 value={user?.email || ''}
                 readOnly
                 disabled
-                helperText="Email không thể thay đổi để đảm bảo tính xác thực của tài khoản"
+                helperText="Email không thể thay đổi."
               />
 
               <Select
@@ -240,12 +221,12 @@ export const ProfilePage = () => {
           {/* Form 2: Đổi Mật Khẩu */}
           <Card className="p-6">
             <CardHeader
-              title="Đổi Mật Khẩu"
-              subtitle="Nên đặt mật khẩu từ 6 ký tự trở lên kèm chữ hoa và số"
+              title="Đổi mật khẩu"
+              subtitle="Mật khẩu cần có ít nhất 6 ký tự."
             />
             <form onSubmit={handlePasswordSubmit} className="space-y-4">
               <Input
-                label="Mật khẩu hiện tại (*)"
+                label="Mật khẩu hiện tại"
                 type="password"
                 placeholder="••••••••"
                 icon={Lock}
@@ -255,7 +236,7 @@ export const ProfilePage = () => {
               />
 
               <Input
-                label="Mật khẩu mới (*)"
+                label="Mật khẩu mới"
                 type="password"
                 placeholder="Tối thiểu 6 ký tự"
                 icon={Lock}
@@ -265,7 +246,7 @@ export const ProfilePage = () => {
               />
 
               <Input
-                label="Xác nhận mật khẩu mới (*)"
+                label="Xác nhận mật khẩu mới"
                 type="password"
                 placeholder="Nhập lại mật khẩu mới"
                 icon={Lock}
@@ -288,13 +269,13 @@ export const ProfilePage = () => {
           </Card>
 
           {/* Khu Vực Nguy Hiểm: Xóa Tài Khoản */}
-          <Card className="p-6 border-coral/40 bg-coral/5">
+          <Card className="p-6 border-danger/40">
             <CardHeader
-              title="Xóa Tài Khoản Vĩnh Viễn"
-              subtitle="Toàn bộ lịch sử chi tiêu, ví và mục tiêu sẽ bị xóa sạch"
+              title="Xóa tài khoản"
+              subtitle="Thao tác này sẽ xóa dữ liệu tài chính của bạn."
             />
             <p className="text-xs text-secondary leading-relaxed mb-4">
-              Hành động này không thể hoàn tác. Một khi đã xóa, toàn bộ dữ liệu tài chính của bạn trong hệ thống Pocketly sẽ bị hủy vĩnh viễn.
+              Không thể hoàn tác sau khi xóa tài khoản.
             </p>
             <Button
               variant="danger"
@@ -313,8 +294,8 @@ export const ProfilePage = () => {
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}
         onConfirm={() => deleteAccountMutation.mutate()}
-        title="Xác nhận xóa tài khoản Pocketly"
-        message="Bạn có chắc chắn 100% muốn xóa tài khoản của mình? Mọi dữ liệu giao dịch, ví tiền và mục tiêu tiết kiệm sẽ bị xóa hoàn toàn khỏi cơ sở dữ liệu."
+        title="Xóa tài khoản"
+        message="Tất cả giao dịch, ví và mục tiêu tiết kiệm sẽ bị xóa. Thao tác này không thể hoàn tác."
         confirmText="Xóa tài khoản của tôi"
         isDanger
         isLoading={deleteAccountMutation.isPending}

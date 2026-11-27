@@ -27,7 +27,7 @@ vi.mock('@/components/ui', async (importOriginal) => {
 
 describe('LoginPage Component', () => {
   beforeEach(() => {
-    vi.clearMocks();
+    vi.clearAllMocks();
   });
 
   it('renders login form with inputs and submit button', () => {
@@ -38,7 +38,7 @@ describe('LoginPage Component', () => {
     );
 
     expect(screen.getByLabelText(/địa chỉ email/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/mật khẩu/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^mật khẩu$/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /đăng nhập/i })).toBeInTheDocument();
   });
 
@@ -50,7 +50,7 @@ describe('LoginPage Component', () => {
     );
 
     const emailInput = screen.getByLabelText(/địa chỉ email/i);
-    const passwordInput = screen.getByLabelText(/mật khẩu/i);
+    const passwordInput = screen.getByLabelText(/^mật khẩu$/i);
 
     fireEvent.change(emailInput, { target: { value: 'student@pocketly.vn' } });
     fireEvent.change(passwordInput, { target: { value: 'Student@123' } });
@@ -74,7 +74,7 @@ describe('LoginPage Component', () => {
     );
 
     const emailInput = screen.getByLabelText(/địa chỉ email/i);
-    const passwordInput = screen.getByLabelText(/mật khẩu/i);
+    const passwordInput = screen.getByLabelText(/^mật khẩu$/i);
     const submitButton = screen.getByRole('button', { name: /đăng nhập/i });
 
     fireEvent.change(emailInput, { target: { value: 'student@pocketly.vn' } });
@@ -98,6 +98,12 @@ describe('LoginPage Component', () => {
       </BrowserRouter>
     );
 
+    fireEvent.change(screen.getByLabelText(/địa chỉ email/i), {
+      target: { value: 'student@pocketly.vn' }
+    });
+    fireEvent.change(screen.getByLabelText(/^mật khẩu$/i), {
+      target: { value: 'wrong-password' }
+    });
     const submitButton = screen.getByRole('button', { name: /đăng nhập/i });
     fireEvent.click(submitButton);
 

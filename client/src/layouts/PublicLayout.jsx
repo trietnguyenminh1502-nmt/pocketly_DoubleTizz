@@ -6,11 +6,10 @@ export const PublicLayout = () => {
   return (
     <div className="min-h-screen bg-background text-primary flex flex-col transition-colors">
       {/* Top Navbar */}
-      <nav className="sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-border">
+      <nav className="sticky top-0 z-40 bg-surface border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="text-2xl">🌿</span>
-            <span className="font-heading font-extrabold text-xl text-brand dark:text-lime">
+            <span className="font-semibold text-lg text-primary">
               Pocketly
             </span>
           </Link>
@@ -19,7 +18,6 @@ export const PublicLayout = () => {
             <a href="/#features" className="hover:text-brand dark:hover:text-lime transition-colors">Tính năng</a>
             <a href="/#how-it-works" className="hover:text-brand dark:hover:text-lime transition-colors">Cách hoạt động</a>
             <a href="/#faq" className="hover:text-brand dark:hover:text-lime transition-colors">Hỏi đáp (FAQ)</a>
-            <Link to="/design-preview" className="text-tangerine font-semibold hover:underline">UI Kit Preview</Link>
           </div>
 
           <div className="flex items-center gap-3">
@@ -28,7 +26,7 @@ export const PublicLayout = () => {
               <Button variant="ghost" size="sm">Đăng nhập</Button>
             </Link>
             <Link to="/register">
-              <Button variant="primary" size="sm">Đăng ký ngay</Button>
+              <Button variant="primary" size="sm">Tạo tài khoản</Button>
             </Link>
           </div>
         </div>
@@ -43,9 +41,8 @@ export const PublicLayout = () => {
       <footer className="border-t border-border bg-surface py-12 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2">
-            <span className="text-2xl">🌿</span>
-            <span className="font-heading font-extrabold text-lg text-brand dark:text-lime">Pocketly</span>
-            <span className="text-xs text-secondary ml-2">© 2026 Quản lý chi tiêu thông minh cho sinh viên.</span>
+            <span className="font-semibold text-primary">Pocketly</span>
+            <span className="text-xs text-secondary ml-2">© 2026</span>
           </div>
 
           <div className="flex items-center gap-6 text-xs text-secondary">

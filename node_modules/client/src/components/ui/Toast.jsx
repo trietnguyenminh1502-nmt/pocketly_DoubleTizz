@@ -29,8 +29,9 @@ export const ToastProvider = ({ children }) => {
           {toasts.map((toast) => (
             <div
               key={toast.id}
+              role={toast.type === 'error' ? 'alert' : 'status'}
               className={cn(
-                'pointer-events-auto flex items-center justify-between gap-3 p-4 rounded-20 border shadow-card animate-in slide-in-from-bottom-5 duration-200',
+                'pointer-events-auto flex items-center justify-between gap-3 rounded-control border bg-surface p-4',
                 toast.type === 'success'
                   ? 'bg-surface border-mint text-brand dark:text-lime'
                   : toast.type === 'error'
@@ -46,7 +47,8 @@ export const ToastProvider = ({ children }) => {
               </div>
               <button
                 onClick={() => removeToast(toast.id)}
-                className="text-secondary hover:text-ink-light dark:hover:text-ink-dark"
+                aria-label="Đóng thông báo"
+                className="text-secondary transition-colors duration-150 hover:text-primary"
               >
                 <X className="w-4 h-4" />
               </button>

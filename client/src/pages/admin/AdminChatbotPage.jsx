@@ -3,8 +3,9 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import BotMessage from '@/components/chat/BotMessage';
 import { adminApi } from '@/api/admin';
 import {
-  Card,
-  CardHeader,
+  PageHeader,
+  StatCard,
+  IconButton,
   Button,
   Badge,
   Input,
@@ -20,20 +21,13 @@ import {
 import {
   Bot,
   MessageSquare,
-  Sparkles,
   BarChart3,
-  User,
   Search,
-  ExternalLink,
-  Cpu,
-  Trash2,
-  Calendar,
-  Clock,
-  MessageCircle,
-  Eye
+  MessageCircle
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
+import { formatChartCount } from '@/utils/chartTheme';
 
 export const AdminChatbotPage = () => {
   const [page, setPage] = useState(1);
@@ -64,7 +58,7 @@ export const AdminChatbotPage = () => {
   const deleteMutation = useMutation({
     mutationFn: (id) => adminApi.deleteChatSession(id),
     onSuccess: () => {
-      showSuccess('Xóa cuộc trò chuyện thành công!');
+      showSuccess('Đã xóa cuộc trò chuyện.');
       setSessionToDelete(null);
       if (selectedSession?.id === sessionToDelete?.id) {
         setSelectedSession(null);
@@ -117,12 +111,12 @@ export const AdminChatbotPage = () => {
           <div className="max-w-md py-1">
             <div className="flex items-center gap-1.5 font-bold text-xs text-primary line-clamp-1">
               <MessageSquare className="w-3.5 h-3.5 text-brand dark:text-lime shrink-0" />
-              <span>{s.title || 'Trò chuyện tài chính thông minh'}</span>
+              <span>{s.title || 'Cuộc trò chuyện'}</span>
             </div>
             {lastMsg ? (
               <p className="text-[11px] text-secondary line-clamp-1 mt-1 font-sans">
                 <span className="font-semibold text-primary">
-                  {isAiRole(lastMsg.role) ? 'Pocket AI: ' : 'Sinh viên: '}
+                  {isAiRole(lastMsg.role) ? 'Pocketly: ' : 'Người dùng: '}
                 </span>
                 {lastMsg.content}
               </p>
@@ -140,7 +134,7 @@ export const AdminChatbotPage = () => {
         const count = s._count?.messages ?? s.messages?.length ?? 0;
         return (
           <Badge
-            variant={count > 0 ? 'lime' : 'neutral'}
+            variant={count > 0 ? 'primary' : 'neutral'}
             size="sm"
             className="font-bold text-xs px-2.5 py-0.5"
           >
@@ -169,20 +163,16 @@ export const AdminChatbotPage = () => {
         <div className="flex items-center justify-end gap-1.5">
           <Button
             size="sm"
-            variant="ghost"
+            variant="secondary"
             onClick={() => setSelectedSession(s)}
-            leftIcon={<Eye className="w-3.5 h-3.5" />}
-            className="text-xs text-brand dark:text-lime hover:underline whitespace-nowrap font-bold"
           >
             Xem hội thoại
           </Button>
-          <button
+          <IconButton
+            variant="delete"
+            aria-label={`Xóa cuộc trò chuyện của ${s.user?.fullName || 'người dùng'}`}
             onClick={() => setSessionToDelete(s)}
-            title="Xóa cuộc trò chuyện này"
-            className="p-1.5 text-secondary hover:text-danger hover:bg-danger/10 rounded-8 transition-colors"
-          >
-            <Trash2 className="w-4 h-4" />
-          </button>
+          />
         </div>
       )
     }
@@ -190,70 +180,22 @@ export const AdminChatbotPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl lg:text-3xl font-heading font-extrabold text-primary flex items-center gap-2.5">
-          <span>🤖</span> Nhật ký & Thống kê AI Chatbot
-        </h1>
-        <p className="text-sm text-secondary mt-1">
-          Theo dõi các cuộc hội thoại tài chính sinh viên được lưu trữ theo từng phiên tương tác với Pocket AI.
-        </p>
-      </div>
+      <PageHeader title="Hội thoại trợ lý" description="Xem nội dung và hoạt động theo từng phiên." />
 
       {/* Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-5 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-20 bg-tangerine/15 flex items-center justify-center text-tangerine shrink-0">
-            <MessageSquare className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-secondary uppercase">Tổng tin nhắn AI</p>
-            <h3 className="text-2xl font-heading font-extrabold text-primary mt-0.5">
-              {stats.totalMessages.toLocaleString('vi-VN')}
-            </h3>
-          </div>
-        </Card>
-
-        <Card className="p-5 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-20 bg-lime/25 flex items-center justify-center text-brand dark:text-lime shrink-0">
-            <Sparkles className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-secondary uppercase">Số cuộc trò chuyện</p>
-            <h3 className="text-2xl font-heading font-extrabold text-primary mt-0.5">
-              {stats.totalSessions.toLocaleString('vi-VN')}
-            </h3>
-          </div>
-        </Card>
-
-        <Card className="p-5 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-20 bg-coral/15 flex items-center justify-center text-coral shrink-0">
-            <BarChart3 className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-secondary uppercase">TB Tin nhắn / Phiên</p>
-            <h3 className="text-2xl font-heading font-extrabold text-primary mt-0.5">
-              {stats.averageMessagesPerSession}
-            </h3>
-          </div>
-        </Card>
-
-        <Card className="p-5 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-20 bg-primary/10 dark:bg-white/10 flex items-center justify-center text-brand dark:text-lime shrink-0">
-            <Cpu className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-secondary uppercase">Mô hình AI</p>
-            <h3 className="text-base font-heading font-extrabold text-primary mt-0.5">
-              Gemini 2.5 Flash
-            </h3>
-            <span className="text-[10px] text-secondary font-bold">Google DeepMind</span>
-          </div>
-        </Card>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard label="Tin nhắn" value={stats.totalMessages} valueFormatter={formatChartCount} icon={MessageSquare} />
+        <StatCard label="Cuộc trò chuyện" value={stats.totalSessions} valueFormatter={formatChartCount} icon={MessageCircle} />
+        <StatCard
+          label="Trung bình tin nhắn mỗi phiên"
+          value={stats.averageMessagesPerSession}
+          valueFormatter={(value) => Number(value || 0).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}
+          icon={BarChart3}
+        />
       </div>
 
       {/* Filters & Search */}
-      <Card className="p-4">
+      <section className="border-y border-border py-4">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="w-full sm:w-80">
             <Input
@@ -281,14 +223,13 @@ export const AdminChatbotPage = () => {
             />
           </div>
         </div>
-      </Card>
+      </section>
 
       {/* Sessions Table */}
-      <Card className="overflow-hidden">
-        <CardHeader
-          title={`Danh sách các cuộc trò chuyện AI (${meta.total || filteredSessions.length} phiên)`}
-          description="Lưu vết đầy đủ nội dung hỏi đáp của sinh viên và câu trả lời tư vấn của Pocket AI."
-        />
+      <section className="overflow-hidden border-y border-border">
+        <h2 className="border-b border-border py-3 text-sm font-medium text-primary">
+          Cuộc trò chuyện ({meta.total || filteredSessions.length})
+        </h2>
 
         {isLoading ? (
           <div className="p-6 space-y-3">
@@ -320,19 +261,19 @@ export const AdminChatbotPage = () => {
             )}
           </div>
         )}
-      </Card>
+      </section>
 
       {/* Modal Xem toàn bộ nội dung cuộc trò chuyện */}
       <Modal
         isOpen={Boolean(selectedSession)}
         onClose={() => setSelectedSession(null)}
-        title="Nội dung Cuộc trò chuyện AI"
+        title="Nội dung cuộc trò chuyện"
         size="xl"
       >
         {selectedSession && (
           <div className="space-y-4">
             {/* Header info bar */}
-            <div className="p-4 bg-sand/30 dark:bg-white/5 rounded-20 border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="flex flex-col items-start justify-between gap-3 border-b border-border pb-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3">
                 <Avatar
                   fallback={selectedSession.user?.fullName?.[0] || 'U'}
@@ -349,7 +290,7 @@ export const AdminChatbotPage = () => {
               </div>
 
               <div className="flex items-center gap-2 flex-wrap">
-                <Badge variant="lime" size="sm" className="font-bold">
+                <Badge variant="neutral" size="sm" className="font-medium">
                   {selectedSession.messages?.length || 0} tin nhắn
                 </Badge>
                 <span className="text-xs text-secondary">
@@ -363,14 +304,14 @@ export const AdminChatbotPage = () => {
 
             {/* Tiêu đề phiên */}
             <div className="px-1 flex items-center gap-2">
-              <span className="text-xs font-bold text-secondary uppercase">Chủ đề:</span>
-              <span className="text-sm font-semibold text-brand dark:text-lime">
-                {selectedSession.title || 'Trò chuyện tài chính thông minh'}
+              <span className="text-xs font-medium text-secondary">Chủ đề</span>
+              <span className="text-sm font-medium text-primary">
+                {selectedSession.title || 'Cuộc trò chuyện'}
               </span>
             </div>
 
             {/* Khung chat trực quan hiển thị toàn bộ luồng hội thoại */}
-            <div className="max-h-[62vh] overflow-y-auto space-y-4 p-4 bg-sand/15 dark:bg-black/25 rounded-20 border border-border">
+            <div className="max-h-[62vh] space-y-4 overflow-y-auto border-y border-border py-4">
               {!selectedSession.messages || selectedSession.messages.length === 0 ? (
                 <div className="py-12 text-center text-secondary">
                   <Bot className="w-10 h-10 mx-auto text-secondary/50 mb-2" />
@@ -394,7 +335,7 @@ export const AdminChatbotPage = () => {
                             className="bg-primary text-white font-bold"
                           />
                         ) : (
-                          <div className="w-8 h-8 rounded-full bg-lime/30 text-forest dark:text-lime flex items-center justify-center font-bold text-xs border border-lime/40 shadow-sm">
+                          <div className="flex h-8 w-8 items-center justify-center text-secondary">
                             <Bot className="w-4 h-4" />
                           </div>
                         )}
@@ -417,12 +358,9 @@ export const AdminChatbotPage = () => {
                             </>
                           ) : (
                             <>
-                              <span className="font-bold text-brand dark:text-lime flex items-center gap-1">
-                                Pocket AI
+                              <span className="font-medium text-primary">
+                                                Pocketly
                               </span>
-                              <Badge variant="lime" size="xs" className="text-[9px] py-0 px-1 font-semibold">
-                                Gemini 2.5 Flash
-                              </Badge>
                               <span>•</span>
                               <span>
                                 {m.createdAt
@@ -434,10 +372,10 @@ export const AdminChatbotPage = () => {
                         </div>
 
                         <div
-                          className={`max-w-[85%] sm:max-w-[85%] rounded-20 px-4 py-3 text-xs sm:text-sm leading-relaxed ${
+                          className={`max-w-[85%] sm:max-w-[85%] rounded-md px-4 py-3 text-xs sm:text-sm leading-relaxed ${
                             isUser
-                              ? 'bg-primary text-white dark:bg-lime dark:text-ink-light rounded-tr-none shadow-sm text-left whitespace-pre-wrap'
-                              : 'bg-surface border border-border text-primary rounded-tl-none shadow-sm'
+                              ? 'bg-primary text-white text-left whitespace-pre-wrap'
+                              : 'border border-border text-primary'
                           } [overflow-wrap:anywhere]`}
                         >
                           {isUser ? (
@@ -456,7 +394,7 @@ export const AdminChatbotPage = () => {
             {/* Modal Footer */}
             <div className="flex items-center justify-between pt-3 border-t border-border">
               <span className="text-xs text-secondary">
-                Toàn bộ luồng hội thoại gồm <b>{selectedSession.messages?.length || 0}</b> tin nhắn.
+                {selectedSession.messages?.length || 0} tin nhắn
               </span>
               <Button variant="ghost" onClick={() => setSelectedSession(null)}>
                 Đóng

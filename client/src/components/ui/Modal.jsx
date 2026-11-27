@@ -25,14 +25,14 @@ export const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-md',
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-ink-light/40 dark:bg-black/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-ink-light/40 transition-opacity duration-150 dark:bg-black/60"
         onClick={onClose}
       />
 
       {/* Modal Box */}
       <div
         className={cn(
-          'relative w-full bg-surface border border-border rounded-24 p-6 shadow-modal z-10 animate-in fade-in zoom-in-95 duration-200',
+          'relative z-10 w-full rounded-control border border-border bg-surface p-6',
           maxWidth,
           className
         )}
@@ -41,7 +41,8 @@ export const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-md',
           <h3 className="text-lg font-bold text-primary">{title}</h3>
           <button
             onClick={onClose}
-            className="p-1 rounded-full text-secondary hover:text-ink-light dark:hover:text-ink-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+            className="rounded-md p-1 text-secondary transition-colors duration-150 hover:bg-sand/30 hover:text-primary dark:hover:bg-white/5"
+            aria-label="Đóng hộp thoại"
           >
             <X className="w-5 h-5" />
           </button>
@@ -70,9 +71,7 @@ export const ConfirmDialog = ({
       <div className="flex flex-col gap-4">
         <div className="flex items-start gap-3">
           {isDanger && (
-            <div className="p-2.5 rounded-full bg-coral/15 text-coral shrink-0">
-              <AlertTriangle className="w-5 h-5" />
-            </div>
+            <AlertTriangle className="mt-1 h-5 w-5 shrink-0 text-danger" aria-hidden="true" />
           )}
           <p className="text-sm text-secondary dark:text-primary/80 mt-1">{message}</p>
         </div>

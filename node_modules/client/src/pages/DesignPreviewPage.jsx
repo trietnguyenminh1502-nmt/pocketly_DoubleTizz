@@ -30,13 +30,11 @@ import {
 import { formatPercent } from '../../../shared/formatters.js';
 import {
   Wallet,
-  Sparkles,
+  LayoutDashboard,
   ArrowUpRight,
-  ArrowDownLeft,
   Settings,
   Trash2,
   Share2,
-  Check,
   Plus
 } from 'lucide-react';
 
@@ -49,13 +47,13 @@ export const DesignPreviewPage = () => {
   const [date, setDate] = useState('2026-11-16');
 
   const demoTabs = [
-    { id: 'overview', label: 'Tổng quan', icon: Sparkles },
+    { id: 'overview', label: 'Tổng quan', icon: LayoutDashboard },
     { id: 'transactions', label: 'Giao dịch', icon: ArrowUpRight },
     { id: 'settings', label: 'Cài đặt', icon: Settings }
   ];
 
   const dropdownItems = [
-    { label: 'Chia sẻ ví', icon: Share2, onClick: () => addToast({ message: 'Đã copy link chia sẻ!', type: 'info' }) },
+    { label: 'Chia sẻ ví', icon: Share2, onClick: () => addToast({ message: 'Đã sao chép liên kết chia sẻ.', type: 'info' }) },
     { label: 'Cài đặt ví', icon: Settings, onClick: () => setIsModalOpen(true) },
     { label: 'Xóa ví này', icon: Trash2, danger: true, onClick: () => setIsConfirmOpen(true) }
   ];
@@ -67,7 +65,6 @@ export const DesignPreviewPage = () => {
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-2xl">🌿</span>
               <h1 className="text-3xl font-extrabold font-heading text-brand dark:text-lime">
                 Pocketly Design System
               </h1>
@@ -83,7 +80,7 @@ export const DesignPreviewPage = () => {
               variant="primary"
               size="sm"
               icon={Plus}
-              onClick={() => addToast({ message: 'Chào mừng bạn đến với Pocketly! 🌿', type: 'success' })}
+              onClick={() => addToast({ message: 'Chào mừng bạn đến với Pocketly.', type: 'success' })}
             >
               Test Toast
             </Button>
@@ -256,7 +253,7 @@ export const DesignPreviewPage = () => {
 
             <EmptyState
               title="Chưa có thông báo mới"
-              description="Hộp thư của bạn đang hoàn toàn trống trải. Hệ thống sẽ báo khi có cập nhật mới!"
+              description="Thông báo mới sẽ xuất hiện tại đây."
               action={<Button variant="outline" size="sm">Làm mới</Button>}
             />
           </div>
@@ -275,7 +272,7 @@ export const DesignPreviewPage = () => {
           <Input label="Tên ví hiển thị" defaultValue="Ví Tiền Mặt" />
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="secondary" size="sm" onClick={() => setIsModalOpen(false)}>Hủy</Button>
-            <Button variant="primary" size="sm" onClick={() => { setIsModalOpen(false); addToast({ message: 'Đã lưu thay đổi!', type: 'success' }); }}>Lưu lại</Button>
+            <Button variant="primary" size="sm" onClick={() => { setIsModalOpen(false); addToast({ message: 'Đã lưu thay đổi.', type: 'success' }); }}>Lưu lại</Button>
           </div>
         </div>
       </Modal>
