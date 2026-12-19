@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { summarizeBudgets } from '../../../shared/budgets.js';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { budgetApi, categoryApi, transactionApi } from '@/api/finance';
 import {
@@ -133,15 +134,11 @@ export const BudgetsPage = () => {
 
   const budgets = res?.data?.budgets || [];
   const expenseCategories = catRes?.data?.categories || [];
-  const overallBudget = budgets.find((budget) => !budget.categoryId);
-  const categoryBudgets = budgets.filter((budget) => budget.categoryId);
-  const summaryBudgets = overallBudget ? [overallBudget] : categoryBudgets;
-  const budgetLimit = summaryBudgets.reduce((sum, budget) => sum + Number(budget.limit || 0), 0);
-  const budgetSpent = summaryBudgets.reduce((sum, budget) => sum + Number(budget.spent || 0), 0);
-  const budgetRemaining = summaryBudgets.reduce(
-    (sum, budget) => sum + Number(budget.remaining || 0),
-    0
-  );
+  const {
+    limit: budgetLimit,
+    spent: budgetSpent,
+    remaining: budgetRemaining
+  } = summarizeBudgets(budgets);
   const monthlySpent = expenseTransactions.reduce(
     (sum, transaction) => sum + Math.abs(Number(transaction.amount) || 0),
     0

@@ -1,3 +1,4 @@
+import { invalidateRelated } from '@/api/invalidate';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import BotMessage from '@/components/chat/BotMessage';
@@ -63,7 +64,7 @@ export const AdminChatbotPage = () => {
       if (selectedSession?.id === sessionToDelete?.id) {
         setSelectedSession(null);
       }
-      queryClient.invalidateQueries(['adminChatbotSessions']);
+      invalidateRelated(queryClient, 'adminChat');
     },
     onError: (err) => {
       showError(err.response?.data?.message || 'Không thể xóa cuộc trò chuyện');

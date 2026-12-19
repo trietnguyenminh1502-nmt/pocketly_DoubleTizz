@@ -55,6 +55,7 @@ model User {
   budgets             Budget[]
   savingGoals         SavingGoal[]
   notifications       Notification[]
+  broadcastReceipts   BroadcastReceipt[]
   chatSessions        ChatSession[]
   auditLogs           AuditLog[]
 
@@ -134,7 +135,7 @@ model Transaction {
   id          String          @id @default(uuid()) @db.Uuid
   userId      String          @db.Uuid
   categoryId  String          @db.Uuid
-  walletId    String          @db.Uuid
+  walletId    String?         @db.Uuid
   type        TransactionType
   amount      Decimal         @db.Decimal(15, 2)
   note        String?
@@ -144,7 +145,7 @@ model Transaction {
 
   user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  wallet   Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  wallet   Wallet?  @relation(fields: [walletId], references: [id], onDelete: SetNull)
 
   @@index([userId, date])
   @@index([categoryId])
@@ -199,10 +200,24 @@ model Notification {
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
 
-  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user     User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  receipts BroadcastReceipt[]
 
   @@index([userId, isRead])
   @@map("notifications")
+}
+
+model BroadcastReceipt {
+  userId         String  @db.Uuid
+  notificationId String  @db.Uuid
+  deleted        Boolean @default(false)
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notification Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@id([userId, notificationId])
+  @@index([notificationId])
+  @@map("broadcast_receipts")
 }
 
 // -------------------------------------------------------------
@@ -256,7 +271,7 @@ model AuditLog {
 // 6. SUPPORT TICKET MODEL
 // -------------------------------------------------------------
 model SupportTicket {
-  id        String   @id @default(uuid()) @db.Uuid
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   fullName  String
   email     String
   topic     String   @default("general")
@@ -264,8 +279,8 @@ model SupportTicket {
   status    String   @default("PENDING") // PENDING, IN_PROGRESS, RESOLVED
   notes     String?  @db.Text
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @default(now()) @updatedAt
 
-  @@index([status, createdAt])
+  @@index([status, createdAt(sort: Desc)], map: "idx_support_tickets_status")
   @@map("support_tickets")
 }

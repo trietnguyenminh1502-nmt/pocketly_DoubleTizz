@@ -1,4 +1,6 @@
 import { prisma } from '../config/prisma.js';
+import { BudgetService } from './budget.service.js';
+import { summarizeBudgets } from '../../../shared/budgets.js';
 import { formatDate, formatPercent, formatVND } from '../../../shared/formatters.js';
 
 const fmt = formatVND;
@@ -100,15 +102,14 @@ export class ChatContextBuilder {
       include: { category: { select: { name: true } } }
     });
 
-    const budgetList = budgets.map((b) => {
-      const limit = Number(b.amount);
-      const spent = b.categoryId ? catMap[b.category?.name] || 0 : currentExpense;
-      const remaining = Math.max(0, limit - spent);
-      const pct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
-      const targetName = b.category ? `mục "${b.category.name}"` : 'toàn tháng';
-      const statusText = pct >= 100 ? 'ĐÃ VƯỢT HẠN MỨC' : pct >= b.alertThreshold ? 'SẮP CHẠM HẠN MỨC' : 'Trong hạn mức';
+    const statuses = BudgetService.calculateStatuses(budgets, categoryExpenses);
+    const budgetList = statuses.map((budget) => {
+      const { categoryId, limit, spent, remaining, percentage: pct, status } = budget;
+      const targetName = budget.category ? `mục "${budget.category.name}"` : 'toàn tháng';
+      const statusText = status === 'EXCEEDED' ? 'ĐÃ VƯỢT HẠN MỨC' : status === 'WARNING' ? 'ĐÃ ĐẠT NGƯỠNG CẢNH BÁO' : 'Trong hạn mức';
 
       return {
+        categoryId,
         targetName,
         limit,
         spent,
@@ -137,7 +138,7 @@ export class ChatContextBuilder {
       const sign = tx.type === 'INCOME' ? '+' : '-';
       const cat = tx.category?.name || 'Khác';
       const note = tx.note ? ` ("${tx.note}")` : '';
-      return `- ${d}: [${tx.type === 'INCOME' ? 'Thu' : 'Chi'}] ${sign}${fmt(tx.amount)} | ${cat} qua ${tx.wallet?.name}${note}`;
+      return `- ${d}: [${tx.type === 'INCOME' ? 'Thu' : 'Chi'}] ${sign}${fmt(tx.amount)} | ${cat} qua ${tx.wallet?.name || 'Ví đã xóa'}${note}`;
     });
 
     // 7. Các mục tiêu tiết kiệm hiện có
@@ -210,18 +211,12 @@ export class ChatContextBuilder {
     const income = data.currentIncome;
     const actualSpend = data.currentExpense;
     const netSavings = data.netSavings;
-    const totalBalance = data.totalBalance;
 
     // 2. Tính toán ngân sách từ dữ liệu thật
-    const categoryBudgets = (data.budgets || []).filter((b) => b.targetName !== 'toàn tháng');
-    const overallBudget = (data.budgets || []).find((b) => b.targetName === 'toàn tháng');
-    const totalBudgetLimit = categoryBudgets.length > 0
-      ? categoryBudgets.reduce((s, b) => s + b.limit, 0)
-      : (overallBudget?.limit || 0);
-
+    const { limit: totalBudgetLimit, spent: budgetSpent, remaining } = summarizeBudgets(data.budgets);
     const plannedSaving = income - totalBudgetLimit;
     const budgetStatus = totalBudgetLimit > 0
-      ? (actualSpend <= totalBudgetLimit ? `TRONG HẠN MỨC (còn ${fmt(totalBudgetLimit - actualSpend)})` : `VƯỢT HẠN MỨC ${fmt(actualSpend - totalBudgetLimit)}`)
+      ? (budgetSpent <= totalBudgetLimit ? `TRONG HẠN MỨC (còn ${fmt(remaining)})` : `VƯỢT HẠN MỨC ${fmt(budgetSpent - totalBudgetLimit)}`)
       : 'Chưa đặt hạn mức';
 
     // 3. Tính toán mục tiêu tiết kiệm từ dữ liệu thật
@@ -380,7 +375,7 @@ ${computedSection}
 
     // Truy xuất số liệu tài chính thực tế từ database
     const data = await this.getFinancialSummary(userId);
-    const { user, currentMonth, currentYear, totalBalance, wallets, currentIncome, currentExpense, netSavings, sortedCatsList, budgets, savingGoals, expenseCategories, incomeCategories } = data;
+    const { currentMonth, currentYear, totalBalance, wallets, currentIncome, currentExpense, netSavings, sortedCatsList, budgets, savingGoals, expenseCategories, incomeCategories } = data;
 
     // Trả lời CHỈ đúng intent khớp
     if (isAllCategories) {

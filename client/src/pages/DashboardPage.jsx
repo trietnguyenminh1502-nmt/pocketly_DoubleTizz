@@ -430,7 +430,7 @@ export const DashboardPage = () => {
                               style={color.hasCustomColor ? { backgroundColor: color.color } : undefined}
                               aria-hidden="true"
                             />
-                            {formatDate(tx.date)} • {tx.wallet?.name}
+                            {formatDate(tx.date)} • {tx.wallet?.name || 'Ví đã xóa'}
                           </p>
                         </div>
                       </div>

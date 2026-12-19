@@ -1,3 +1,4 @@
+import { invalidateRelated } from '@/api/invalidate';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -32,7 +33,7 @@ export const TransactionFormModal = ({
     type: initialData?.type || 'EXPENSE',
     amount: initialData ? Number(initialData.amount) : '',
     categoryId: initialData?.categoryId || (categories[0]?.id || ''),
-    walletId: initialData?.walletId || (wallets[0]?.id || ''),
+    walletId: isEdit ? initialData.walletId ?? 'deleted' : wallets[0]?.id || '',
     date: initialData?.date
       ? new Date(initialData.date).toISOString().split('T')[0]
       : new Date().toISOString().split('T')[0],
@@ -59,7 +60,7 @@ export const TransactionFormModal = ({
         type: initialData.type,
         amount: Number(initialData.amount),
         categoryId: initialData.categoryId,
-        walletId: initialData.walletId,
+        walletId: initialData.walletId ?? 'deleted',
         date: new Date(initialData.date).toISOString().split('T')[0],
         note: initialData.note || ''
       });
@@ -81,18 +82,15 @@ export const TransactionFormModal = ({
   const mutation = useMutation({
     mutationFn: (data) => {
       if (isEdit) {
-        return transactionApi.update(initialData.id, data);
+        return transactionApi.update(initialData.id, {
+          ...data,
+          walletId: data.walletId === 'deleted' ? undefined : data.walletId
+        });
       }
       return transactionApi.create(data);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['transactions'] });
-      queryClient.invalidateQueries({ queryKey: ['reportSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['wallets'] });
-      queryClient.invalidateQueries({ queryKey: ['budgets'] });
-      queryClient.invalidateQueries({ queryKey: ['categorySpending'] });
-      queryClient.invalidateQueries({ queryKey: ['trends'] });
-      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      invalidateRelated(queryClient, 'transactions');
 
       addToast({
         message: `Đã ${isEdit ? 'cập nhật' : 'thêm'} giao dịch.`,
@@ -165,6 +163,7 @@ export const TransactionFormModal = ({
           error={errors.walletId?.message}
           {...register('walletId')}
         >
+          {isEdit && !initialData.walletId && <option value="deleted">Ví đã xóa</option>}
           {wallets.map((w) => (
             <option key={w.id} value={w.id}>
               {w.name} (Số dư: {formatVND(w.balance)})

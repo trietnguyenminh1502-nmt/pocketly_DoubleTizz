@@ -65,14 +65,16 @@ export class TransactionService {
       return newTx;
     });
 
-    // 5. Kiểm tra ngân sách nếu là chi tiêu (chạy bất đồng bộ an toàn sau khi commit transaction)
-    if (transaction.type === 'EXPENSE') {
-      BudgetService.checkBudgetAlerts(userId, transaction).catch((err) => {
-        console.error('Lỗi khi kiểm tra ngân sách tự động:', err);
-      });
-    }
-
+    await this.checkAlerts(userId, transaction);
     return transaction;
+  }
+
+  static async checkAlerts(userId, transaction) {
+    try {
+      await BudgetService.checkBudgetAlerts(userId, transaction);
+    } catch (err) {
+      console.error('Lỗi khi kiểm tra ngân sách tự động:', err);
+    }
   }
 
   /**
@@ -195,7 +197,7 @@ export class TransactionService {
    * Cập nhật giao dịch & điều chỉnh lại số dư ví tự động
    */
   static async updateTransaction(userId, transactionId, data) {
-    return await prisma.$transaction(async (tx) => {
+    const transaction = await prisma.$transaction(async (tx) => {
       // 1. Kiểm tra giao dịch cũ
       const oldTx = await tx.transaction.findFirst({
         where: { id: transactionId, userId }
@@ -208,13 +210,13 @@ export class TransactionService {
       }
 
       // 2. Hoàn lại số dư ví cũ trước khi cập nhật
-      const oldRevertDelta = oldTx.type === 'INCOME' ? -Number(oldTx.amount) : Number(oldTx.amount);
-      await tx.wallet.update({
-        where: { id: oldTx.walletId },
-        data: {
-          balance: { increment: oldRevertDelta }
-        }
-      });
+      if (oldTx.walletId) {
+        const oldRevertDelta = oldTx.type === 'INCOME' ? -Number(oldTx.amount) : Number(oldTx.amount);
+        await tx.wallet.update({
+          where: { id: oldTx.walletId },
+          data: { balance: { increment: oldRevertDelta } }
+        });
+      }
 
       // 3. Xác định thông tin mới
       const targetWalletId = data.walletId || oldTx.walletId;
@@ -234,13 +236,13 @@ export class TransactionService {
       }
 
       // 4. Áp dụng số dư mới vào ví mới
-      const newDelta = targetType === 'INCOME' ? targetAmount : -targetAmount;
-      await tx.wallet.update({
-        where: { id: targetWalletId },
-        data: {
-          balance: { increment: newDelta }
-        }
-      });
+      if (targetWalletId) {
+        const newDelta = targetType === 'INCOME' ? targetAmount : -targetAmount;
+        await tx.wallet.update({
+          where: { id: targetWalletId },
+          data: { balance: { increment: newDelta } }
+        });
+      }
 
       // 5. Cập nhật bản ghi giao dịch
       const updated = await tx.transaction.update({
@@ -265,6 +267,8 @@ export class TransactionService {
 
       return updated;
     });
+    await this.checkAlerts(userId, transaction);
+    return transaction;
   }
 
   /**
@@ -283,14 +287,13 @@ export class TransactionService {
       }
 
       // Hoàn lại tiền vào ví
-      const revertDelta = transaction.type === 'INCOME' ? -Number(transaction.amount) : Number(transaction.amount);
-      await tx.wallet.update({
-        where: { id: transactionId },
-        where: { id: transaction.walletId },
-        data: {
-          balance: { increment: revertDelta }
-        }
-      });
+      if (transaction.walletId) {
+        const revertDelta = transaction.type === 'INCOME' ? -Number(transaction.amount) : Number(transaction.amount);
+        await tx.wallet.update({
+          where: { id: transaction.walletId },
+          data: { balance: { increment: revertDelta } }
+        });
+      }
 
       await tx.transaction.delete({
         where: { id: transactionId }
@@ -319,6 +322,7 @@ export class TransactionService {
       // Nhóm hoàn trả số dư theo từng ví
       const walletAdjustments = {};
       transactions.forEach((t) => {
+        if (!t.walletId) return;
         const delta = t.type === 'INCOME' ? -Number(t.amount) : Number(t.amount);
         walletAdjustments[t.walletId] = (walletAdjustments[t.walletId] || 0) + delta;
       });
@@ -384,7 +388,7 @@ export class TransactionService {
         date: formatDate(tx.date),
         type: tx.type === 'INCOME' ? 'Thu nhập' : 'Chi tiêu',
         category: tx.category?.name || 'Chưa phân loại',
-        wallet: tx.wallet?.name || '',
+        wallet: tx.wallet?.name || 'Ví đã xóa',
         amount: Number(tx.amount),
         note: tx.note || ''
       });
@@ -414,7 +418,7 @@ export class TransactionService {
       `"${formatDate(tx.date)}"`,
       `"${tx.type === 'INCOME' ? 'Thu nhập' : 'Chi tiêu'}"`,
       `"${tx.category?.name || ''}"`,
-      `"${tx.wallet?.name || ''}"`,
+      `"${tx.wallet?.name || 'Ví đã xóa'}"`,
       tx.amount,
       `"${(tx.note || '').replace(/"/g, '""')}"`
     ]);

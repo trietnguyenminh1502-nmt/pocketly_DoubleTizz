@@ -1,3 +1,4 @@
+import { invalidateRelated } from '@/api/invalidate';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { walletApi } from '@/api/finance';
@@ -93,8 +94,7 @@ export const WalletsPage = () => {
       return walletApi.create(data);
     },
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['wallets'] });
-      queryClient.invalidateQueries({ queryKey: ['reportSummary'] });
+      invalidateRelated(queryClient, 'wallets');
       addToast({
         message: `${variables.mode === 'edit' ? 'Cập nhật' : 'Thêm'} ví thành công.`,
         type: 'success'
@@ -106,8 +106,7 @@ export const WalletsPage = () => {
   const transferMutation = useMutation({
     mutationFn: (data) => walletApi.transfer(data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['wallets'] });
-      queryClient.invalidateQueries({ queryKey: ['reportSummary'] });
+      invalidateRelated(queryClient, 'wallets');
       addToast({ message: 'Chuyển tiền giữa các ví thành công.', type: 'success' });
       setIsTransferOpen(false);
       setTransferData({ fromWalletId: '', toWalletId: '', amount: '', note: '' });
@@ -120,8 +119,7 @@ export const WalletsPage = () => {
   const deleteMutation = useMutation({
     mutationFn: (id) => walletApi.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['wallets'] });
-      queryClient.invalidateQueries({ queryKey: ['reportSummary'] });
+      invalidateRelated(queryClient, 'wallets');
       addToast({ message: 'Đã xóa ví thành công.', type: 'success' });
       crudModal.cancelDelete();
     },

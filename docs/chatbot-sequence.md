@@ -18,7 +18,7 @@ sequenceDiagram
     Note over Server: Kiểm tra JWT Token & Scoped User ID
 
     Server->>RateLimiter: Kiểm tra hạn mức gọi tin nhắn của người dùng
-    alt Vượt quá rate limit (e.g. > 15 req/phút)
+    alt Vượt quá 20 tin nhắn/phút
         RateLimiter-->>Server: Rate limit exceeded
         Server-->>ChatUI: 429 Too Many Requests (Vui lòng đợi vài giây)
         ChatUI-->>Student: Hiển thị thông báo giới hạn tốc độ
@@ -36,7 +36,7 @@ sequenceDiagram
             ContextBuilder->>Database: Lấy Top danh mục chi tiêu nhiều nhất
             ContextBuilder->>Database: Lấy trạng thái cảnh báo ngân sách
             ContextBuilder->>Database: Lấy tiến độ các mục tiêu tiết kiệm
-            ContextBuilder->>Database: Lấy 20 giao dịch gần nhất
+            ContextBuilder->>Database: Lấy 10 giao dịch gần nhất
         end
         Database-->>ContextBuilder: Trả về tập dữ liệu tài chính thực tế
         ContextBuilder-->>Server: Trả về context summary (dưới dạng văn bản có cấu trúc)
@@ -67,4 +67,4 @@ sequenceDiagram
 2. **Không ảo giác số liệu (Grounding / Anti-hallucination)**:
    - Hệ thống nghiêm cấm Gemini API tự suy đoán số dư hoặc số tiền ngoài các số liệu đã được `ContextBuilder` tổng hợp từ PostgreSQL.
 3. **Phục hồi lỗi êm dịu (Graceful Degradation)**:
-   - Khi Gemini API gặp sự cố mạng hoặc quá tải quota, hệ thống bắt lỗi và trả về phản hồi lịch sự, không làm treo ứng dụng client.
+   - Khi nhà cung cấp chính (Gemini hoặc Groq) gặp sự cố, hệ thống thử nhà cung cấp còn lại rồi dùng quy tắc nội bộ nếu cả hai đều lỗi.

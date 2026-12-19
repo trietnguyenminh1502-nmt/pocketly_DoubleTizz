@@ -1,3 +1,4 @@
+import { invalidateRelated } from '@/api/invalidate';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { transactionApi, categoryApi, walletApi } from '@/api/finance';
@@ -86,10 +87,7 @@ export const TransactionsPage = () => {
   const deleteMutation = useMutation({
     mutationFn: (id) => transactionApi.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['transactions'] });
-      queryClient.invalidateQueries({ queryKey: ['reportSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['wallets'] });
-      queryClient.invalidateQueries({ queryKey: ['budgets'] });
+      invalidateRelated(queryClient, 'transactions');
       addToast({ message: 'Đã xóa giao dịch.', type: 'success' });
       setIsDeleteDialogOpen(false);
       setDeletingId(null);
@@ -103,10 +101,7 @@ export const TransactionsPage = () => {
   const bulkDeleteMutation = useMutation({
     mutationFn: (ids) => transactionApi.bulkDelete(ids),
     onSuccess: (res) => {
-      queryClient.invalidateQueries({ queryKey: ['transactions'] });
-      queryClient.invalidateQueries({ queryKey: ['reportSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['wallets'] });
-      queryClient.invalidateQueries({ queryKey: ['budgets'] });
+      invalidateRelated(queryClient, 'transactions');
       addToast({ message: `Đã xóa ${res.data?.deletedCount} giao dịch.`, type: 'success' });
       setSelectedIds([]);
       setIsBulkDeleteDialogOpen(false);
@@ -413,7 +408,7 @@ export const TransactionsPage = () => {
                       <TableCell className="max-w-[200px] truncate text-xs text-primary">
                         {tx.note || <span className="text-secondary/50 italic">Không có ghi chú</span>}
                       </TableCell>
-                      <TableCell className="text-xs text-secondary">{tx.wallet?.name}</TableCell>
+                      <TableCell className="text-xs text-secondary">{tx.wallet?.name || 'Ví đã xóa'}</TableCell>
                       <TableCell>
                         <Money
                           amount={Number(tx.amount)}

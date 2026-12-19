@@ -85,33 +85,21 @@ export class WalletService {
    * Xóa ví
    */
   static async deleteWallet(userId, walletId) {
-    const wallet = await prisma.wallet.findFirst({
-      where: { id: walletId, userId },
-      include: {
-        _count: { select: { transactions: true } }
+    return prisma.$transaction(async (tx) => {
+      const wallet = await tx.wallet.findFirst({ where: { id: walletId, userId } });
+      if (!wallet) {
+        const err = new Error('Ví không tồn tại');
+        err.statusCode = 404;
+        throw err;
       }
-    });
-
-    if (!wallet) {
-      const err = new Error('Ví không tồn tại');
-      err.statusCode = 404;
-      throw err;
-    }
-
-    // Đảm bảo user giữ ít nhất 1 ví
-    const walletCount = await prisma.wallet.count({ where: { userId } });
-    if (walletCount <= 1) {
-      const err = new Error('Bạn cần giữ lại ít nhất 1 ví trong hệ thống');
-      err.statusCode = 400;
-      throw err;
-    }
-
-    // Xóa ví
-    await prisma.wallet.delete({
-      where: { id: walletId }
-    });
-
-    return true;
+      if (await tx.wallet.count({ where: { userId } }) <= 1) {
+        const err = new Error('Bạn cần giữ lại ít nhất 1 ví trong hệ thống');
+        err.statusCode = 400;
+        throw err;
+      }
+      await tx.wallet.delete({ where: { id: walletId, userId } });
+      return true;
+    }, { isolationLevel: 'Serializable' });
   }
 
   /**

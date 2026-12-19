@@ -1,128 +1,109 @@
 import { prisma } from '../config/prisma.js';
 
+const visibleTo = (userId) => ({
+  OR: [
+    { userId },
+    { userId: null, receipts: { none: { userId, deleted: true } } }
+  ]
+});
+
+const unreadBy = (userId) => ({
+  OR: [
+    { userId, isRead: false },
+    { userId: null, receipts: { none: { userId } } }
+  ]
+});
+
+const findVisible = async (userId, id) => {
+  const notification = await prisma.notification.findFirst({
+    where: { id, ...visibleTo(userId) }
+  });
+  if (!notification) {
+    const err = new Error('Thông báo không tồn tại');
+    err.statusCode = 404;
+    throw err;
+  }
+  return notification;
+};
+
+const saveReceipt = (userId, notificationId, deleted = false) =>
+  prisma.broadcastReceipt.upsert({
+    where: { userId_notificationId: { userId, notificationId } },
+    create: { userId, notificationId, deleted },
+    update: deleted ? { deleted: true } : {}
+  });
+
 export class NotificationService {
-  /**
-   * Lấy danh sách thông báo của user + thông báo broadcast hệ thống (userId = null)
-   */
   static async listNotifications(userId, { page = 1, limit = 20 } = {}) {
-    const where = {
-      OR: [
-        { userId },
-        { userId: null }
-      ]
-    };
-
-    const skip = (page - 1) * limit;
-
-    const [total, notifications, unreadCount] = await Promise.all([
+    const where = visibleTo(userId);
+    const [total, rows, unreadCount] = await Promise.all([
       prisma.notification.count({ where }),
       prisma.notification.findMany({
         where,
-        skip,
+        skip: (page - 1) * limit,
         take: limit,
-        orderBy: { createdAt: 'desc' }
+        orderBy: { createdAt: 'desc' },
+        include: { receipts: { where: { userId }, select: { userId: true } } }
       }),
-      prisma.notification.count({
-        where: {
-          ...where,
-          isRead: false
-        }
-      })
+      prisma.notification.count({ where: unreadBy(userId) })
     ]);
 
     return {
-      notifications,
-      meta: {
-        total,
-        unreadCount,
-        page,
-        limit,
-        totalPages: Math.ceil(total / limit)
-      }
+      notifications: rows.map(({ receipts, ...notification }) => ({
+        ...notification,
+        isRead: notification.userId === null ? receipts.length > 0 : notification.isRead
+      })),
+      meta: { total, unreadCount, page, limit, totalPages: Math.ceil(total / limit) }
     };
   }
 
-  /**
-   * Đếm số lượng thông báo chưa đọc
-   */
   static async getUnreadCount(userId) {
-    const count = await prisma.notification.count({
-      where: {
-        OR: [{ userId }, { userId: null }],
-        isRead: false
-      }
-    });
-
-    return { unreadCount: count };
+    const unreadCount = await prisma.notification.count({ where: unreadBy(userId) });
+    return { unreadCount };
   }
 
-  /**
-   * Đánh dấu 1 thông báo là đã đọc
-   */
   static async markAsRead(userId, notificationId) {
-    const notification = await prisma.notification.findFirst({
-      where: {
-        id: notificationId,
-        OR: [{ userId }, { userId: null }]
-      }
-    });
-
-    if (!notification) {
-      const err = new Error('Thông báo không tồn tại');
-      err.statusCode = 404;
-      throw err;
+    const notification = await findVisible(userId, notificationId);
+    if (notification.userId === null) {
+      await saveReceipt(userId, notificationId);
+      return { ...notification, isRead: true };
     }
-
-    const updated = await prisma.notification.update({
-      where: { id: notificationId },
+    return prisma.notification.update({
+      where: { id: notificationId, userId },
       data: { isRead: true }
     });
-
-    return updated;
   }
 
-  /**
-   * Đánh dấu tất cả thông báo là đã đọc
-   */
   static async markAllAsRead(userId) {
-    const result = await prisma.notification.updateMany({
-      where: {
-        OR: [{ userId }, { userId: null }],
-        isRead: false
-      },
-      data: { isRead: true }
-    });
+    return prisma.$transaction(async (tx) => {
+      const personal = await tx.notification.updateMany({
+        where: { userId, isRead: false },
+        data: { isRead: true }
+      });
+      const broadcasts = await tx.notification.findMany({
+        where: { userId: null, receipts: { none: { userId } } },
+        select: { id: true }
+      });
+      if (!broadcasts.length) return { updatedCount: personal.count };
 
-    return { updatedCount: result.count };
+      const receipts = await tx.broadcastReceipt.createMany({
+        data: broadcasts.map(({ id }) => ({ userId, notificationId: id })),
+        skipDuplicates: true
+      });
+      return { updatedCount: personal.count + receipts.count };
+    });
   }
 
-  /**
-   * Xóa 1 thông báo
-   */
   static async deleteNotification(userId, notificationId) {
-    const notification = await prisma.notification.findFirst({
-      where: {
-        id: notificationId,
-        OR: [{ userId }, { userId: null }]
-      }
-    });
-
-    if (!notification) {
-      const err = new Error('Thông báo không tồn tại');
-      err.statusCode = 404;
-      throw err;
+    const notification = await findVisible(userId, notificationId);
+    if (notification.userId === null) {
+      await saveReceipt(userId, notificationId, true);
+    } else {
+      await prisma.notification.delete({ where: { id: notificationId, userId } });
     }
-
-    await prisma.notification.delete({
-      where: { id: notificationId }
-    });
-
     return true;
   }
 
-  /**
-   * Tạo thông báo cảnh báo ngân sách (chống trùng lặp trong cùng tháng)
-   */
   static async createBudgetAlertIfNotExists({ userId, title, message, type = 'BUDGET_ALERT', month, year }) {
     // Kiểm tra xem trong tháng này đã gửi thông báo tương tự chưa để tránh spam
     const startOfMonth = new Date(year, month - 1, 1);

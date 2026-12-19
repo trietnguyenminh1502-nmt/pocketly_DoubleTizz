@@ -11,11 +11,13 @@ erDiagram
     users ||--o{ transactions : "performs"
     users ||--o{ budgets : "defines"
     users ||--o{ saving_goals : "targets"
-    users ||--o{ notifications : "receives"
+    users |o--o{ notifications : "receives"
+    users ||--o{ broadcast_receipts : "owns"
+    notifications ||--o{ broadcast_receipts : "tracks"
     users ||--o{ chat_sessions : "starts"
     users ||--o{ audit_logs : "records_admin_actions"
 
-    wallets ||--o{ transactions : "records"
+    wallets |o--o{ transactions : "records"
     categories ||--o{ transactions : "classifies"
     categories ||--o{ budgets : "limits"
 
@@ -79,7 +81,7 @@ erDiagram
         uuid id PK
         uuid userId FK
         uuid categoryId FK
-        uuid walletId FK
+        uuid walletId FK "null after wallet deletion"
         string type "INCOME | EXPENSE"
         decimal amount
         string note
@@ -121,6 +123,24 @@ erDiagram
         datetime createdAt
     }
 
+    broadcast_receipts {
+        uuid userId PK, FK
+        uuid notificationId PK, FK
+        boolean deleted
+    }
+
+    support_tickets {
+        uuid id PK
+        string fullName
+        string email
+        string topic
+        string message
+        string status
+        string notes
+        datetime createdAt
+        datetime updatedAt
+    }
+
     chat_sessions {
         uuid id PK
         uuid userId FK
@@ -154,12 +174,13 @@ erDiagram
    - Nếu `userId` là `null`, đây là **Danh mục Mặc định của Hệ thống** (do Admin quản lý).
    - Nếu `userId` có giá trị, đây là **Danh mục Tùy chỉnh** do sinh viên tự tạo.
 3. **Transaction (Giao dịch)**:
-   - Thuộc về một người dùng, liên kết với một `Wallet` (để cộng/trừ số dư theo cơ chế transaction) và một `Category`.
+   - Thuộc về một người dùng và một danh mục. Khi xóa ví, khóa ngoại `walletId` được đặt thành `null` để giữ lịch sử.
 4. **Budget (Ngân sách)**:
    - Hỗ trợ ngân sách theo từng danh mục hoặc ngân sách tổng toàn tháng (`categoryId` = null).
    - Có `alertThreshold` (mặc định 80%) để kích hoạt thông báo tự động khi sinh viên sắp vượt giới hạn.
 5. **Notification (Thông báo)**:
    - Hỗ trợ cả thông báo cá nhân (`userId` cụ thể) và thông báo phát sóng toàn hệ thống (`userId` = null).
+   - Với thông báo chung, chưa có bản ghi `broadcast_receipts` là chưa đọc. Bản ghi của người nhận biểu thị đã đọc hoặc đã ẩn (`deleted = true`).
 6. **ChatSession & ChatMessage**:
    - Lưu trữ lịch sử hội thoại tài chính với Google Gemini AI, giúp duy trì ngữ cảnh khi sinh viên đặt câu hỏi liên tiếp.
 7. **AuditLog**:

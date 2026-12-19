@@ -1,3 +1,4 @@
+import { invalidateRelated } from '@/api/invalidate';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminApi } from '@/api/admin';
@@ -105,7 +106,7 @@ export const AdminCategoriesPage = () => {
   const createMutation = useMutation({
     mutationFn: (data) => adminApi.createDefaultCategory(data),
     onSuccess: () => {
-      queryClient.invalidateQueries(['adminDefaultCategories']);
+      invalidateRelated(queryClient, 'adminCategories');
       addToast({ message: 'Đã tạo danh mục hệ thống.', type: 'success' });
       setIsModalOpen(false);
       resetForm();
@@ -121,7 +122,7 @@ export const AdminCategoriesPage = () => {
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => adminApi.updateDefaultCategory(id, data),
     onSuccess: () => {
-      queryClient.invalidateQueries(['adminDefaultCategories']);
+      invalidateRelated(queryClient, 'adminCategories');
       addToast({ message: 'Đã cập nhật danh mục hệ thống.', type: 'success' });
       setIsModalOpen(false);
       resetForm();
@@ -137,7 +138,7 @@ export const AdminCategoriesPage = () => {
   const deleteMutation = useMutation({
     mutationFn: (id) => adminApi.deleteDefaultCategory(id),
     onSuccess: () => {
-      queryClient.invalidateQueries(['adminDefaultCategories']);
+      invalidateRelated(queryClient, 'adminCategories');
       addToast({ message: 'Đã xóa danh mục hệ thống.', type: 'success' });
       setIsDeleteDialogOpen(false);
       setDeletingId(null);

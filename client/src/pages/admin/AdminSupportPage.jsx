@@ -73,7 +73,7 @@ export const AdminSupportPage = () => {
     mutationFn: ({ id, status, notes }) => supportApi.updateTicket(id, { status, notes }),
     onSuccess: (res) => {
       addToast({ message: 'Đã cập nhật yêu cầu hỗ trợ.', type: 'success' });
-      queryClient.invalidateQueries(['admin-support-tickets']);
+      queryClient.invalidateQueries({ queryKey: ['admin-support-tickets'] });
       if (selectedTicket) {
         setSelectedTicket(res?.data?.ticket || res?.ticket || null);
       }
@@ -88,7 +88,7 @@ export const AdminSupportPage = () => {
     mutationFn: (id) => supportApi.deleteTicket(id),
     onSuccess: () => {
       addToast({ message: 'Đã xóa yêu cầu hỗ trợ.', type: 'info' });
-      queryClient.invalidateQueries(['admin-support-tickets']);
+      queryClient.invalidateQueries({ queryKey: ['admin-support-tickets'] });
       if (selectedTicket) setSelectedTicket(null);
     },
     onError: (err) => {

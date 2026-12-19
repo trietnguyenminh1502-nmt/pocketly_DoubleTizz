@@ -8,7 +8,7 @@ Thư mục `/docs` chứa toàn bộ sơ đồ kiến trúc, cơ sở dữ liệ
 
 1. **[Sơ đồ Cơ sở Dữ liệu (ERD)](file:///c:/Nam4/CNPMM/pocketly/docs/erd.md)**:
    - Mô hình dữ liệu PostgreSQL quản lý bởi Prisma ORM.
-   - Chi tiết các bảng: `users`, `wallets`, `categories`, `transactions`, `budgets`, `saving_goals`, `notifications`, `chat_sessions`, `chat_messages`, `audit_logs`.
+   - Bao gồm các bảng tài chính, xác thực, hội thoại, thông báo, trạng thái từng người nhận (`broadcast_receipts`) và yêu cầu hỗ trợ (`support_tickets`).
    
 2. **[Sơ đồ Ca sử dụng (Use Cases)](file:///c:/Nam4/CNPMM/pocketly/docs/use-cases.md)**:
    - Bản đồ các tính năng nghiệp vụ của 2 nhóm đối tượng chính: **Sinh viên (User)** và **Quản trị viên (Admin)**.
@@ -22,5 +22,5 @@ Thư mục `/docs` chứa toàn bộ sơ đồ kiến trúc, cơ sở dữ liệ
 
 ### Nguyên tắc Kiến trúc
 - **Backend**: Kiến trúc 3 tầng chuẩn `Routes -> Controllers -> Services` với Prisma Data Access Layer.
-- **Frontend**: Single Page Application (React 18 + Vite), quản lý state từ xa qua TanStack React Query và bảo mật thông tin với Token Interceptors.
-- **Bảo mật**: JWT Access Token (15 phút, lưu trong bộ nhớ) kết hợp Refresh Token (7 ngày, lưu trong HttpOnly Cookie chống XSS), mật khẩu băm với Salt Rounds bằng `bcryptjs`.
+- **Frontend**: React 19 + Vite, quản lý dữ liệu API bằng TanStack React Query.
+- **Phiên đăng nhập**: Yêu cầu xác minh OTP. Access token chỉ lưu trong bộ nhớ, refresh token chỉ qua cookie HttpOnly.

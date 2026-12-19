@@ -89,8 +89,8 @@ export class ChatbotService {
       throw err;
     }
 
-    await prisma.chatMessage.delete({
-      where: { id: sessionId }
+    await prisma.chatSession.delete({
+      where: { id: sessionId, userId }
     });
 
     return true;

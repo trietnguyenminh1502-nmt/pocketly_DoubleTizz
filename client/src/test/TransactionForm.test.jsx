@@ -74,6 +74,16 @@ describe('TransactionForm Component', () => {
     });
   });
 
+  it('does not silently assign a new wallet for historical transactions', () => {
+    renderComponent({
+      initialData: {
+        id: 'tx-old', type: 'EXPENSE', amount: 1000, categoryId: 'cat-1',
+        walletId: null, date: '2026-12-01'
+      }
+    });
+    expect(screen.getByLabelText(/ví thanh toán/i)).toHaveDisplayValue('Ví đã xóa');
+  });
+
   it('fills inputs when initialData is provided for edit mode', () => {
     const initialData = {
       id: 'tx-123',

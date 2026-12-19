@@ -23,12 +23,14 @@
 ### 🎓 Phân hệ Sinh viên (User)
 - **Xác thực & Bảo mật chuẩn Enterprise**:
   - Đăng ký tài khoản với thanh đo độ mạnh mật khẩu trực quan theo thời gian thực (Zod validation).
-  - Đăng nhập bảo mật với JWT Access Token (15 phút, lưu trong bộ nhớ) và Refresh Token (7 ngày, lưu trong `httpOnly` Cookie chống XSS).
-  - Quên mật khẩu & đặt lại mật khẩu an toàn thông qua email token.
+  - Xác thực email bằng OTP 6 chữ số (10 phút, tối đa 5 lần nhập sai). Đăng nhập với tài khoản chưa xác thực sẽ gửi mã mới.
+  - Access token chỉ nằm trong bộ nhớ của ứng dụng. Refresh token chỉ được gửi qua cookie HttpOnly và được thay thế sau mỗi lần làm mới phiên.
+  - Liên kết đặt lại mật khẩu được gửi qua email, có hiệu lực 1 giờ và chỉ dùng được một lần. Đặt lại mật khẩu thu hồi các refresh token cũ.
   - Quản lý hồ sơ cá nhân: Cập nhật thông tin, tải avatar, đổi tiền tệ hiển thị (`VND`, `USD`), đổi mật khẩu, xóa tài khoản.
 - **Quản lý Ví tiền Đa năng (Wallets)**:
   - Khởi tạo không giới hạn ví: Tiền mặt, Tài khoản Ngân hàng, Ví điện tử (MoMo, ZaloPay, ShopeePay).
   - Chuyển tiền qua lại giữa các ví (sử dụng Prisma Database Transaction tự động cân bằng số dư).
+  - Xóa ví vẫn giữ lịch sử giao dịch. Các giao dịch này chỉ tác động tới số dư của ví khác nếu người dùng chủ động gán lại ví.
 - **Phân loại Chi tiêu Linh hoạt (Categories)**:
   - Danh mục mặc định hệ thống cùng khả năng tự do tạo danh mục cá nhân.
   - Tự chọn Icon Lucide và bảng màu sắc đặc trưng theo sở thích.
@@ -39,6 +41,7 @@
   - Xuất dữ liệu giao dịch sang **Excel (.xlsx)** chuyên nghiệp với ExcelJS và file **CSV (.csv)**.
 - **Kế hoạch Ngân sách Thông minh (Budgets)**:
   - Thiết lập ngân sách định kỳ theo từng tháng (ngân sách tổng hoặc chi tiết theo từng danh mục).
+  - Trang Ngân sách và chatbot ưu tiên ngân sách tổng. Nếu không có, chỉ cộng hạn mức và số đã chi của các danh mục có ngân sách.
   - Theo dõi tỷ lệ đã chi tiêu trực quan qua thanh tiến độ đổi màu (An toàn: Xanh/Cam $\rightarrow$ Nguy cơ: Cam $\rightarrow$ Vượt hạn mức: Đỏ san hô).
   - **Tự động kích hoạt thông báo cảnh báo** ngay khi sinh viên phát sinh giao dịch đạt ngưỡng cảnh báo (mặc định 80%) hoặc vượt quá ngân sách.
 - **Hũ Tiết kiệm & Tích lũy (Saving Goals)**:
@@ -52,11 +55,12 @@
   - Xuất báo cáo tài chính định dạng Excel.
 - **Trợ lý Tài chính AI "Pocket Assistant" (Google Gemini 2.5 Flash)**:
   - Widget nổi (Floating Widget) truy cập mọi nơi kèm trang hội thoại toàn màn hình (`/chat`).
-  - **Context Builder Engine**: Tự động tổng hợp dữ liệu tài chính thật của sinh viên (số dư, thu chi tháng này, cảnh báo ngân sách, mục tiêu tiết kiệm, 20 giao dịch gần nhất) nạp vào prompt.
+  - **Context Builder Engine**: Tổng hợp số dư, thu chi trong tháng, cảnh báo ngân sách, mục tiêu tiết kiệm và 10 giao dịch gần nhất.
   - **Strict Grounding Rules**: Chỉ tư vấn tài chính sinh viên, tuyệt đối không bịa đặt số liệu không có trong hồ sơ, từ chối khéo léo các chủ đề ngoài lề, phản hồi theo đúng ngôn ngữ của người dùng.
 - **Trung tâm Thông báo (Notifications)**:
   - Chuông thông báo hiển thị số lượng chưa đọc, hỗ trợ đánh dấu đọc từng tin hoặc đọc tất cả.
   - Nhận các thông báo cá nhân (cảnh báo ngân sách) và thông báo phát sóng toàn hệ sinh thái từ Admin.
+  - Đọc hoặc xóa thông báo chung chỉ ảnh hưởng đến hộp thư của chính người thao tác.
 
 ---
 
@@ -110,7 +114,7 @@ Hệ thống giao diện tuân thủ triệt để tinh thần **Editorial Gen-Z
 - **Kiểm thử**: Jest + Supertest
 
 ### Phía Máy khách (Client)
-- **Nền tảng**: React 18 + Vite
+- **Nền tảng**: React 19 + Vite
 - **Định kiểu (Styling)**: Tailwind CSS v3 với Custom Color Tokens + Hỗ trợ Dark Mode chuẩn
 - **Quản lý Dữ liệu Máy chủ**: TanStack React Query v5 (Caching, Automatic Background Refetching)
 - **Biểu mẫu (Forms)**: React Hook Form + Zod Resolvers
@@ -125,7 +129,7 @@ Hệ thống giao diện tuân thủ triệt để tinh thần **Editorial Gen-Z
 
 ```
 pocketly/
-├── client/                     # Ứng dụng Frontend (React 18 + Vite)
+├── client/                     # Ứng dụng Frontend (React 19 + Vite)
 │   ├── src/
 │   │   ├── api/                # Cấu hình Axios Interceptors & Service Endpoints
 │   │   ├── components/
@@ -176,7 +180,7 @@ pocketly/
 ## 🚀 Hướng dẫn Cài đặt & Chạy Dự án
 
 ### 1. Yêu cầu Tiên quyết
-- **Node.js**: v18.0.0 hoặc v20+ trở lên.
+- **Node.js**: khuyến nghị Node 24 từ 24.15.0 để chạy cả bộ test frontend.
 - **Docker & Docker Desktop**: Để chạy cơ sở dữ liệu PostgreSQL cục bộ.
 
 ### 2. Khởi động Cơ sở Dữ liệu PostgreSQL
@@ -187,25 +191,19 @@ docker compose up -d
 Container PostgreSQL sẽ được tạo và lắng nghe tại cổng `5432`.
 
 ### 3. Cài đặt & Khởi tạo Máy chủ (Server)
+Chạy từ thư mục gốc. Chỉ sao chép các file cấu hình nếu chưa có. Kiểm tra `DATABASE_URL`, cấu hình SMTP để gửi OTP và dùng cùng hostname cho client/API (ví dụ cùng dùng `localhost`).
+
 ```bash
+npm ci
+cp -n client/.env.example client/.env
+cp -n server/.env.example server/.env
 cd server
-
-# Cài đặt các thư viện phụ thuộc
-npm install
-
-# Tạo file cấu hình môi trường từ mẫu
-cp .env.example .env
-
-# Sinh mã Prisma Client và chạy Migration
 npm run db:generate
-npm run db:migrate
-
-# Nạp dữ liệu mẫu phong phú (~160 giao dịch, ví tiền, ngân sách, mục tiêu, admin)
-npm run db:seed
-
-# Khởi chạy server ở chế độ phát triển
+npx prisma migrate deploy
 npm run dev
 ```
+**Không dùng `npm run db:seed` khi nâng cấp.** Lệnh này xóa dữ liệu trước khi tạo dữ liệu mẫu, chỉ chạy trên database demo riêng. Migration giữ bảng `support_tickets` đã có. Do thông báo chung trước đây không lưu người đọc, thông báo cũ sẽ hiển thị chưa đọc cho tới khi từng người đánh dấu.
+
 Máy chủ API sẽ hoạt động tại địa chỉ: `http://localhost:5000`
 
 Kiểm tra trạng thái server:
@@ -217,11 +215,6 @@ curl http://localhost:5000/api/v1/health
 Tại một cửa sổ terminal mới:
 ```bash
 cd client
-
-# Cài đặt các thư viện phụ thuộc
-npm install
-
-# Khởi chạy giao diện React Vite
 npm run dev
 ```
 Ứng dụng giao diện sẽ sẵn sàng tại: `http://localhost:5173`
@@ -309,12 +302,11 @@ Tài liệu tương tác trực quan Swagger UI (OpenAPI 3.0) tích hợp sẵn 
 Dự án áp dụng chiến lược kiểm thử tự động toàn diện trên cả 2 tầng:
 
 ### 1. Kiểm thử Backend (`/server`) với Jest & Supertest
-Kiểm thử tích hợp các endpoint xác thực (`Auth`), xử lý giao dịch (`Transactions`) và ngân sách (`Budgets`):
+Đặt `DATABASE_URL` trỏ tới PostgreSQL **riêng cho test**, đã chạy migration và seed. Các test tích hợp thay đổi dữ liệu, không dùng database cá nhân. Email trong test phiên đăng nhập được mô phỏng.
 ```bash
 cd server
 npm test
 ```
-*Kết quả:* **17/17 test cases vượt qua thành công 100%**.
 
 ### 2. Kiểm thử Frontend (`/client`) với Vitest & React Testing Library
 Kiểm thử Unit & Component đối với các thành phần cốt lõi:

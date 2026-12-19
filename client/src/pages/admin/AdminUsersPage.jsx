@@ -1,3 +1,4 @@
+import { invalidateRelated } from '@/api/invalidate';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminApi } from '@/api/admin';
@@ -71,8 +72,7 @@ export const AdminUsersPage = () => {
   const statusMutation = useMutation({
     mutationFn: ({ id, status }) => adminApi.updateUserStatus(id, status),
     onSuccess: (res) => {
-      queryClient.invalidateQueries({ queryKey: ['adminUsers'] });
-      queryClient.invalidateQueries({ queryKey: ['adminDashboardStats'] });
+      invalidateRelated(queryClient, 'adminUsers');
       addToast({
         message: `Đã ${res.data.user.status === 'LOCKED' ? 'khóa' : 'mở khóa'} tài khoản.`,
         type: 'success'
@@ -88,7 +88,7 @@ export const AdminUsersPage = () => {
   const roleMutation = useMutation({
     mutationFn: ({ id, role }) => adminApi.updateUserRole(id, role),
     onSuccess: (res) => {
-      queryClient.invalidateQueries({ queryKey: ['adminUsers'] });
+      invalidateRelated(queryClient, 'adminUsers');
       addToast({
         message: `Đã đổi vai trò thành ${res.data.user.role}.`,
         type: 'success'
@@ -104,8 +104,7 @@ export const AdminUsersPage = () => {
   const deleteMutation = useMutation({
     mutationFn: (id) => adminApi.deleteUser(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['adminUsers'] });
-      queryClient.invalidateQueries({ queryKey: ['adminDashboardStats'] });
+      invalidateRelated(queryClient, 'adminUsers');
       addToast({ message: 'Đã xóa người dùng khỏi hệ thống.', type: 'success' });
       setConfirmAction(null);
       if (detailDrawerOpen) setDetailDrawerOpen(false);

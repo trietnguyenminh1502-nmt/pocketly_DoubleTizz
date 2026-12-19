@@ -1,3 +1,4 @@
+import { invalidateRelated } from '@/api/invalidate';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminApi } from '@/api/admin';
@@ -59,7 +60,7 @@ export const AdminDashboardPage = () => {
         type: 'success'
       });
       setBroadcastData({ title: '', message: '', type: 'SYSTEM' });
-      queryClient.invalidateQueries({ queryKey: ['adminAuditLogs'] });
+      invalidateRelated(queryClient, 'broadcast');
     },
     onError: (err) => {
       addToast({ message: err.message || 'Lỗi khi gửi thông báo', type: 'error' });

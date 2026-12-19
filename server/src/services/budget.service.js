@@ -44,7 +44,14 @@ export class BudgetService {
       }
     });
 
-    // Tổng chi tiêu toàn tháng
+    return {
+      month: targetMonth,
+      year: targetYear,
+      budgets: this.calculateStatuses(budgets, expenses)
+    };
+  }
+
+  static calculateStatuses(budgets, expenses) {
     const totalSpentOverall = expenses.reduce((sum, e) => sum + Number(e.amount), 0);
 
     // Tổng chi tiêu theo từng danh mục
@@ -54,13 +61,13 @@ export class BudgetService {
     });
 
     // 3. Ghép nối dữ liệu tính % và trạng thái
-    const budgetStatusList = budgets.map((b) => {
+    return budgets.map((b) => {
       const limit = Number(b.amount);
       const spent = b.categoryId ? spentByCategory[b.categoryId] || 0 : totalSpentOverall;
       const percentage = limit > 0 ? Math.round((spent / limit) * 100 * 10) / 10 : 0;
       const remaining = Math.max(0, limit - spent);
       const isOverBudget = spent > limit;
-      const isNearThreshold = percentage >= b.alertThreshold && !isOverBudget;
+      const isNearThreshold = spent * 100 >= limit * b.alertThreshold;
 
       return {
         id: b.id,
@@ -76,12 +83,6 @@ export class BudgetService {
         status: isOverBudget ? 'EXCEEDED' : isNearThreshold ? 'WARNING' : 'HEALTHY'
       };
     });
-
-    return {
-      month: targetMonth,
-      year: targetYear,
-      budgets: budgetStatusList
-    };
   }
 
   /**
@@ -230,7 +231,7 @@ export class BudgetService {
       const percentage = (spent / limit) * 100;
       const budgetName = b.category ? `mục "${b.category.name}"` : 'toàn tháng';
 
-      if (percentage >= 100) {
+      if (spent > limit) {
         // Cảnh báo vượt ngân sách
         await NotificationService.createBudgetAlertIfNotExists({
           userId,
@@ -240,7 +241,7 @@ export class BudgetService {
           month,
           year
         });
-      } else if (percentage >= b.alertThreshold) {
+      } else if (spent * 100 >= limit * b.alertThreshold) {
         // Cảnh báo chạm ngưỡng
         await NotificationService.createBudgetAlertIfNotExists({
           userId,

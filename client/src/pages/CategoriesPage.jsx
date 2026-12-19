@@ -1,3 +1,4 @@
+import { invalidateRelated } from '@/api/invalidate';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { categoryApi } from '@/api/finance';
@@ -93,7 +94,7 @@ export const CategoriesPage = () => {
       return categoryApi.create(data);
     },
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['categories'] });
+      invalidateRelated(queryClient, 'categories');
       addToast({
         message: `${variables.mode === 'edit' ? 'Đã cập nhật' : 'Đã tạo'} danh mục.`,
         type: 'success'
@@ -105,7 +106,7 @@ export const CategoriesPage = () => {
   const deleteMutation = useMutation({
     mutationFn: (id) => categoryApi.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['categories'] });
+      invalidateRelated(queryClient, 'categories');
       addToast({ message: 'Đã xóa danh mục.', type: 'success' });
       crudModal.cancelDelete();
     },
