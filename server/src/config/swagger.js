@@ -80,7 +80,36 @@ export const swaggerDocument = {
             }
           }
         },
-        responses: { 200: { description: 'Đăng nhập thành công, trả về Access Token và httpOnly Cookie' } }
+        responses: {
+          200: { description: 'Trả về access token và đặt cookie HttpOnly cho refresh token' },
+          403: { description: 'Tài khoản bị khóa hoặc cần xác thực OTP (EMAIL_NOT_VERIFIED)' }
+        }
+      }
+    },
+    '/auth/verify-otp': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Xác thực email và đăng nhập',
+        security: [],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['email', 'otp'],
+                properties: {
+                  email: { type: 'string', format: 'email' },
+                  otp: { type: 'string', pattern: '^[0-9]{6}$' }
+                }
+              }
+            }
+          }
+        },
+        responses: {
+          200: { description: 'Trả về access token và đặt cookie HttpOnly cho refresh token' },
+          400: { description: 'OTP không hợp lệ hoặc đã hết hạn' }
+        }
       }
     },
     '/auth/refresh-token': {

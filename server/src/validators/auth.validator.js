@@ -20,15 +20,15 @@ export const forgotPasswordSchema = z.object({
 });
 
 export const resetPasswordSchema = z.object({
-  token: z.string().min(1, 'Token đặt lại mật khẩu là bắt buộc'),
+  token: z.string().regex(/^[a-f0-9]{64}$/, 'Token đặt lại mật khẩu không hợp lệ'),
   password: z
     .string()
     .min(6, 'Mật khẩu mới phải có ít nhất 6 ký tự')
     .max(50, 'Mật khẩu tối đa 50 ký tự')
 });
 
-export const verifyEmailSchema = z.object({
-  token: z.string().min(1, 'Token xác thực email là bắt buộc')
+export const verifyOtpSchema = forgotPasswordSchema.extend({
+  otp: z.string().regex(/^\d{6}$/, 'Mã xác thực phải có 6 chữ số')
 });
 
 export const updateProfileSchema = z.object({

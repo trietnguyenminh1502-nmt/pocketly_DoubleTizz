@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { authApi } from '@/api/auth';
 import { AuthSplitLayout } from '@/layouts/AuthSplitLayout';
@@ -18,14 +18,15 @@ export const RegisterPage = () => {
   const { register: registerUser, handleAuthSuccess } = useAuth();
   const { addToast } = useToast();
   const navigate = useNavigate();
+  const verifyEmail = useLocation().state?.verifyEmail;
 
   // Màn hình: 'form' (Form đăng ký) | 'otp' (Xác nhận email 6 số)
-  const [screen, setScreen] = useState('form');
+  const [screen, setScreen] = useState(verifyEmail ? 'otp' : 'form');
 
   // Form state
   const [formData, setFormData] = useState({
     fullName: '',
-    email: '',
+    email: verifyEmail || '',
     password: '',
     confirmPassword: '',
   });
@@ -159,21 +160,10 @@ export const RegisterPage = () => {
       setOtpValue('');
       setOtpError('');
     } catch (err) {
-      const msg = err?.message || '';
-      // Bắt lỗi email đã tồn tại từ backend
-      if (
-        msg.toLowerCase().includes('email') &&
-        (msg.includes('tồn tại') || msg.includes('exist') || msg.includes('already'))
-      ) {
-        setErrors((prev) => ({
-          ...prev,
-          email: 'Email này đã được đăng ký'
-        }));
-      } else {
-        // Nếu lỗi hệ thống khác, hoặc backend trả 200 nhưng cần verify OTP
-        setScreen('otp');
-        setResendCooldown(60);
-      }
+      setErrors((prev) => ({
+        ...prev,
+        email: err.message || 'Không thể đăng ký tài khoản. Vui lòng thử lại.'
+      }));
     } finally {
       setIsSubmitting(false);
     }

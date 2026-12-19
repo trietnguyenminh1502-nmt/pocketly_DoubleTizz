@@ -38,7 +38,13 @@ export const authenticate = async (req, res, next) => {
     }
 
     // Gắn thông tin user vào request
+    if (!user.emailVerified) {
+      return errorResponse(res, { status: 403, message: 'Vui lòng xác thực email trước khi tiếp tục.' });
+    }
+
     req.user = {
+      emailVerified: user.emailVerified,
+      avatarUrl: user.avatarUrl,
       id: user.id,
       email: user.email,
       fullName: user.fullName,

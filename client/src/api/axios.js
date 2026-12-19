@@ -10,96 +10,65 @@ export const api = axios.create({
   }
 });
 
-let isRefreshing = false;
-let failedQueue = [];
+let accessToken = null;
+let pendingRefresh = null;
+let sessionVersion = 0;
 
-const processQueue = (error, token = null) => {
-  failedQueue.forEach((prom) => {
-    if (error) {
-      prom.reject(error);
-    } else {
-      prom.resolve(token);
-    }
-  });
-  failedQueue = [];
+export const setSession = (token) => {
+  sessionVersion += 1;
+  accessToken = token;
+  if (token) {
+    localStorage.setItem('pocketly_session', 'active');
+  } else {
+    localStorage.removeItem('pocketly_session');
+  }
 };
 
-// Request Interceptor: Gắn Access Token vào Header nếu có
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('pocketly_access_token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+export const refreshAccess = () => {
+  if (!pendingRefresh) {
+    const version = sessionVersion;
+    pendingRefresh = axios.post(`${baseURL}/auth/refresh-token`, {}, { withCredentials: true })
+      .then(({ data }) => {
+        if (version !== sessionVersion || !data.data?.accessToken) {
+          throw new Error('Phiên đăng nhập đã thay đổi.');
+        }
+        accessToken = data.data.accessToken;
+        return accessToken;
+      })
+      .finally(() => {
+        pendingRefresh = null;
+      });
+  }
+  return pendingRefresh;
+};
 
-// Response Interceptor: Tự động gọi Refresh Token khi gặp lỗi 401
+api.interceptors.request.use((config) => {
+  if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
+  config.sessionVersion = sessionVersion;
+  return config;
+});
+
 api.interceptors.response.use(
   (response) => response.data,
   async (error) => {
-    const originalRequest = error.config;
-
-    // Không làm mới token đối với các request đăng nhập / đăng ký / refresh-token
-    if (
-      originalRequest.url?.includes('/auth/login') ||
-      originalRequest.url?.includes('/auth/register') ||
-      originalRequest.url?.includes('/auth/refresh-token')
-    ) {
-      return Promise.reject(error.response?.data || error);
+    const request = error.config;
+    if (error.response?.status !== 401 || !request || request._retry ||
+        request.url?.startsWith('/auth/') || !accessToken || request.sessionVersion !== sessionVersion) {
+      throw error.response?.data || error;
     }
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
-      if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          failedQueue.push({ resolve, reject });
-        })
-          .then((token) => {
-            originalRequest.headers.Authorization = `Bearer ${token}`;
-            return api(originalRequest);
-          })
-          .catch((err) => Promise.reject(err));
+    request._retry = true;
+    try {
+      if (request.headers.Authorization === `Bearer ${accessToken}`) {
+        await refreshAccess();
       }
-
-      originalRequest._retry = true;
-      isRefreshing = true;
-
-      try {
-        // Gửi refreshToken từ localStorage dự phòng kèm cookie httpOnly
-        const storedRefreshToken = localStorage.getItem('pocketly_refresh_token');
-        const res = await axios.post(
-          `${baseURL}/auth/refresh-token`,
-          { refreshToken: storedRefreshToken },
-          { withCredentials: true }
-        );
-
-        const newAccessToken = res.data.data?.accessToken;
-        const newRefreshToken = res.data.data?.refreshToken;
-        if (newAccessToken) {
-          localStorage.setItem('pocketly_access_token', newAccessToken);
-          api.defaults.headers.common.Authorization = `Bearer ${newAccessToken}`;
-          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-        }
-        if (newRefreshToken) {
-          localStorage.setItem('pocketly_refresh_token', newRefreshToken);
-        }
-
-        processQueue(null, newAccessToken);
-        return api(originalRequest);
-      } catch (refreshError) {
-        processQueue(refreshError, null);
-        localStorage.removeItem('pocketly_access_token');
-        localStorage.removeItem('pocketly_refresh_token');
-        localStorage.removeItem('pocketly_user');
-        window.location.href = '/login?expired=true';
-        return Promise.reject(refreshError);
-      } finally {
-        isRefreshing = false;
+    } catch (refreshError) {
+      if (request.sessionVersion === sessionVersion && [401, 403].includes(refreshError.response?.status)) {
+        setSession(null);
+        window.location.replace('/login?expired=true');
       }
+      throw refreshError.response?.data || refreshError;
     }
-
-    return Promise.reject(error.response?.data || error);
+    return api(request);
   }
 );

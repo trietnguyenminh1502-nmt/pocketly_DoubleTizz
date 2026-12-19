@@ -1,14 +1,20 @@
-import React, { useState } from 'react';
-import { useSearchParams, useNavigate, Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { authApi } from '@/api/auth';
+import { setSession } from '@/api/axios';
 import { AuthSplitLayout } from '@/layouts/AuthSplitLayout';
 import { Input, Button, useToast } from '@/components/ui';
 import { Lock, Check, XCircle } from 'lucide-react';
 
 export const ResetPasswordPage = () => {
-  const [searchParams] = useSearchParams();
-  const token = searchParams.get('token') || '';
+  const { hash, search, pathname } = useLocation();
+  const [token] = useState(() =>
+    new URLSearchParams(hash.slice(1)).get('token') || new URLSearchParams(search).get('token')
+  );
   const navigate = useNavigate();
+  useEffect(() => {
+    if (token && (hash || search)) navigate(pathname, { replace: true });
+  }, [token, hash, search, pathname, navigate]);
   const { addToast } = useToast();
 
   const [password, setPassword] = useState('');
@@ -53,7 +59,8 @@ export const ResetPasswordPage = () => {
     try {
       await authApi.resetPassword({ token, password });
       addToast({ message: 'Đã đặt lại mật khẩu. Vui lòng đăng nhập lại.', type: 'success' });
-      navigate('/login');
+      setSession(null);
+      window.location.replace('/login');
     } catch (err) {
       setError(err.message || 'Mã xác thực không hợp lệ hoặc đã hết hạn');
     } finally {
@@ -72,9 +79,6 @@ export const ResetPasswordPage = () => {
             {error}
           </div>
         )}
-
-        {/* Token ẩn – lấy từ URL, không hiển thị cho người dùng */}
-        <input type="hidden" value={token} />
 
         <Input
           label="Mật khẩu mới"

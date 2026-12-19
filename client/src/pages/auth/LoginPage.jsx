@@ -60,6 +60,10 @@ export const LoginPage = () => {
       const from = location.state?.from?.pathname || (user.role === 'ADMIN' ? '/admin' : '/dashboard');
       navigate(from, { replace: true });
     } catch (err) {
+      if (err.errors?.code === 'EMAIL_NOT_VERIFIED') {
+        navigate('/register', { state: { verifyEmail: formData.email.trim().toLowerCase() } });
+        return;
+      }
       setError(err.message || 'Đăng nhập không thành công');
     } finally {
       setIsLoading(false);

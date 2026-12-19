@@ -1,95 +1,70 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { authApi } from '@/api/auth';
+import { refreshAccess, setSession } from '@/api/axios';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(() => {
-    try {
-      const saved = localStorage.getItem('pocketly_user');
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
-
+  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
 
-  // Khởi tạo kiểm tra session khi load trang
   useEffect(() => {
+    let active = true;
     const initAuth = async () => {
-      const token = localStorage.getItem('pocketly_access_token');
-      if (token) {
-        try {
-          const res = await authApi.getMe();
-          if (res.data?.user) {
-            setUser(res.data.user);
-            localStorage.setItem('pocketly_user', JSON.stringify(res.data.user));
-          }
-        } catch {
-          setUser(null);
-          localStorage.removeItem('pocketly_access_token');
-          localStorage.removeItem('pocketly_user');
-        }
+      if (localStorage.getItem('pocketly_user')) {
+        localStorage.setItem('pocketly_session', 'active');
       }
-      setLoading(false);
+      localStorage.removeItem('pocketly_access_token');
+      localStorage.removeItem('pocketly_refresh_token');
+      localStorage.removeItem('pocketly_user');
+      try {
+        if (localStorage.getItem('pocketly_session')) {
+          await refreshAccess();
+          if (!active) return;
+          const res = await authApi.getMe();
+          if (active) setUser(res.data.user);
+        }
+      } catch (error) {
+        if (active && [401, 403].includes(error.response?.status)) setSession(null);
+      } finally {
+        if (active) setLoading(false);
+      }
     };
-
     initAuth();
+    return () => { active = false; };
   }, []);
 
-  const login = async (credentials) => {
-    const res = await authApi.login(credentials);
-    const { user: userData, accessToken, refreshToken } = res.data;
-
-    localStorage.setItem('pocketly_access_token', accessToken);
-    if (refreshToken) {
-      localStorage.setItem('pocketly_refresh_token', refreshToken);
-    }
-    localStorage.setItem('pocketly_user', JSON.stringify(userData));
+  const handleAuthSuccess = ({ user: userData, accessToken }) => {
+    queryClient.clear();
+    setSession(accessToken);
     setUser(userData);
     return userData;
   };
 
-  const register = async (formData) => {
-    return await authApi.register(formData);
+  const login = async (credentials) => {
+    const res = await authApi.login(credentials);
+    return handleAuthSuccess(res.data);
   };
+
+  const register = (formData) => authApi.register(formData);
 
   const logout = async () => {
     try {
       await authApi.logout();
     } catch (err) {
-      console.warn('Logout API error:', err);
+      console.warn('Logout API error:', err.message);
     } finally {
-      localStorage.removeItem('pocketly_access_token');
-      localStorage.removeItem('pocketly_refresh_token');
-      localStorage.removeItem('pocketly_user');
+      setSession(null);
       setUser(null);
+      queryClient.clear();
       window.location.href = '/login';
     }
   };
 
   const updateUserState = (newUserData) => {
-    setUser((prev) => {
-      const updated = { ...prev, ...newUserData };
-      localStorage.setItem('pocketly_user', JSON.stringify(updated));
-      return updated;
-    });
-  };
-
-  const handleAuthSuccess = (authData) => {
-    const { user: userData, accessToken, refreshToken } = authData;
-    if (accessToken) {
-      localStorage.setItem('pocketly_access_token', accessToken);
-    }
-    if (refreshToken) {
-      localStorage.setItem('pocketly_refresh_token', refreshToken);
-    }
-    if (userData) {
-      localStorage.setItem('pocketly_user', JSON.stringify(userData));
-      setUser(userData);
-    }
-    return userData;
+    setUser((prev) => ({ ...prev, ...newUserData }));
   };
 
   return (

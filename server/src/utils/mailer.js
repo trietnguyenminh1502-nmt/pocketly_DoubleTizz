@@ -19,52 +19,9 @@ const transporter = nodemailer.createTransport({
   }
 });
 
-// Kiểm tra kết nối khi khởi động
-transporter.verify((error) => {
-  if (error) {
-    console.error('❌ Lỗi kết nối SMTP:', error.message);
-  } else {
-    console.info('✅ SMTP mailer sẵn sàng gửi email thật!');
-  }
-});
-
-export const sendVerificationEmail = async ({ to, fullName, token }) => {
-  try {
-    const verifyUrl = `${process.env.CLIENT_URL || 'http://localhost:5173'}/verify-email?token=${token}`;
-
-    const info = await transporter.sendMail({
-      from: `"Pocketly 🌿" <${process.env.SMTP_USER}>`,
-      to,
-      subject: 'Xác thực tài khoản Pocketly của bạn',
-      html: `
-        <div style="font-family: sans-serif; max-width: 540px; margin: 0 auto; padding: 24px; border: 1px solid #E8E2D6; border-radius: 16px; background-color: #F6F2EA;">
-          <h2 style="color: #123D2F;">Chào ${fullName}! 🌿</h2>
-          <p style="color: #16211C; font-size: 15px;">Cảm ơn bạn đã đăng ký tài khoản Pocketly - Ứng dụng quản lý tài chính sinh viên thông minh.</p>
-          <p style="color: #16211C; font-size: 15px;">Vui lòng nhấn vào nút bên dưới để xác thực địa chỉ email:</p>
-          <div style="text-align: center; margin: 28px 0;">
-            <a href="${verifyUrl}" style="background-color: #123D2F; color: #FFFFFF; padding: 12px 28px; text-decoration: none; border-radius: 9999px; font-weight: bold; display: inline-block;">
-              Xác thực email ngay
-            </a>
-          </div>
-          <p style="color: #666; font-size: 13px;">Hoặc copy đường link này vào trình duyệt:<br/><a href="${verifyUrl}" style="color: #FF6A2B;">${verifyUrl}</a></p>
-          <p style="color: #aaa; font-size: 12px; margin-top: 24px;">Nếu bạn không đăng ký tài khoản này, vui lòng bỏ qua email.</p>
-        </div>
-      `
-    });
-
-    console.info(`\n📧 [VERIFICATION EMAIL SENT]`);
-    console.info(`To: ${to}`);
-    console.info(`MessageId: ${info.messageId}\n`);
-
-    return { messageId: info.messageId };
-  } catch (error) {
-    console.error('❌ Lỗi khi gửi email xác thực:', error.message);
-  }
-};
-
 export const sendPasswordResetEmail = async ({ to, fullName, token }) => {
   try {
-    const resetUrl = `${process.env.CLIENT_URL || 'http://localhost:5173'}/reset-password?token=${token}`;
+    const resetUrl = `${process.env.CLIENT_URL || 'http://localhost:5173'}/reset-password#token=${token}`;
 
     const info = await transporter.sendMail({
       from: `"Pocketly 🌿" <${process.env.SMTP_USER}>`,
@@ -126,7 +83,7 @@ export const sendOtpEmail = async ({ to, fullName, otp }) => {
       `
     });
 
-    console.info(`\n📧 [OTP EMAIL SENT] To: ${to} | Code: ${otp} | MessageId: ${info.messageId}\n`);
+    console.info('Đã gửi email OTP.');
     return { messageId: info.messageId };
   } catch (error) {
     console.error('❌ Lỗi khi gửi email OTP:', error.message);
