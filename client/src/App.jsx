@@ -21,22 +21,24 @@ import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage';
 import { NotFoundPage, ForbiddenPage, LegalPage, ContactSupportPage } from '@/pages/StaticPages';
 import { DesignPreviewPage } from '@/pages/DesignPreviewPage';
-import { DashboardPage } from '@/pages/DashboardPage';
-import { TransactionsPage } from '@/pages/TransactionsPage';
-import { CategoriesPage } from '@/pages/CategoriesPage';
-import { WalletsPage } from '@/pages/WalletsPage';
-import { BudgetsPage } from '@/pages/BudgetsPage';
-import { SavingGoalsPage } from '@/pages/SavingGoalsPage';
-import { ReportsPage } from '@/pages/ReportsPage';
-import { ChatPage } from '@/pages/ChatPage';
-import { NotificationsPage } from '@/pages/NotificationsPage';
-import { ProfilePage } from '@/pages/ProfilePage';
-import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
-import { AdminUsersPage } from '@/pages/admin/AdminUsersPage';
-import { AdminCategoriesPage } from '@/pages/admin/AdminCategoriesPage';
-import { AdminChatbotPage } from '@/pages/admin/AdminChatbotPage';
-import { AdminAuditLogsPage } from '@/pages/admin/AdminAuditLogsPage';
-import { AdminSupportPage } from '@/pages/admin/AdminSupportPage';
+
+const lazyPage = (load, name) => React.lazy(async () => ({ default: (await load())[name] }));
+const DashboardPage = lazyPage(() => import('@/pages/DashboardPage'), 'DashboardPage');
+const TransactionsPage = lazyPage(() => import('@/pages/TransactionsPage'), 'TransactionsPage');
+const CategoriesPage = lazyPage(() => import('@/pages/CategoriesPage'), 'CategoriesPage');
+const WalletsPage = lazyPage(() => import('@/pages/WalletsPage'), 'WalletsPage');
+const BudgetsPage = lazyPage(() => import('@/pages/BudgetsPage'), 'BudgetsPage');
+const SavingGoalsPage = lazyPage(() => import('@/pages/SavingGoalsPage'), 'SavingGoalsPage');
+const ReportsPage = lazyPage(() => import('@/pages/ReportsPage'), 'ReportsPage');
+const ChatPage = lazyPage(() => import('@/pages/ChatPage'), 'ChatPage');
+const NotificationsPage = lazyPage(() => import('@/pages/NotificationsPage'), 'NotificationsPage');
+const ProfilePage = lazyPage(() => import('@/pages/ProfilePage'), 'ProfilePage');
+const AdminDashboardPage = lazyPage(() => import('@/pages/admin/AdminDashboardPage'), 'AdminDashboardPage');
+const AdminUsersPage = lazyPage(() => import('@/pages/admin/AdminUsersPage'), 'AdminUsersPage');
+const AdminCategoriesPage = lazyPage(() => import('@/pages/admin/AdminCategoriesPage'), 'AdminCategoriesPage');
+const AdminChatbotPage = lazyPage(() => import('@/pages/admin/AdminChatbotPage'), 'AdminChatbotPage');
+const AdminAuditLogsPage = lazyPage(() => import('@/pages/admin/AdminAuditLogsPage'), 'AdminAuditLogsPage');
+const AdminSupportPage = lazyPage(() => import('@/pages/admin/AdminSupportPage'), 'AdminSupportPage');
 
 // Khởi tạo React Query Client
 const queryClient = new QueryClient({

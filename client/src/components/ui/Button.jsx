@@ -29,13 +29,14 @@ export const Button = ({
   };
 
   const sizes = {
-    sm: 'text-xs px-3 py-1.5 gap-1.5',
-    md: 'text-sm px-4 py-2 gap-2',
+    sm: 'text-sm min-h-9 px-3 py-1.5 gap-1.5',
+    md: 'text-sm min-h-10 px-4 py-2 gap-2',
     lg: 'text-base px-5 py-2.5 gap-2'
   };
 
   return (
     <button
+      data-variant={variant}
       className={cn(baseStyles, variants[variant], sizes[size], className)}
       disabled={disabled || isLoading}
       {...props}

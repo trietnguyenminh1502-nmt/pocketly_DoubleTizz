@@ -49,11 +49,12 @@ export const CategoryIcon = ({ category, size = 'md', className = '' }) => {
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-lg',
+        'category-icon inline-flex shrink-0 items-center justify-center rounded-lg',
         colorInfo.softClassName,
         sizes[size] || sizes.md,
         className
       )}
+      style={{ '--category-color': colorInfo.color }}
       aria-hidden="true"
     >
       <Icon className={cn('h-4 w-4', colorInfo.textClassName)} />

@@ -3,15 +3,17 @@
 @import '@fontsource/dm-sans/600.css';
 @import '@fontsource/dm-sans/700.css';
 
+@import '@fontsource/bricolage-grotesque/600.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --color-background: 246 242 234;
+    --color-background: 247 247 242;
     --color-surface: 255 255 255;
-    --color-border: 232 226 214;
+    --color-border: 224 227 218;
     --color-text-primary: 22 33 28;
     --color-text-secondary: 91 103 97;
     --color-ink-light: 22 33 28;
@@ -90,7 +92,8 @@
   .dark {
     --color-background: 14 21 18;
     --color-surface: 23 33 28;
-    --color-border: 36 51 44;
+    --color-border: 51 67 59;
+    color-scheme: dark;
     --color-text-primary: 241 245 243;
     --color-text-secondary: 157 169 162;
     --color-ink-light: 22 33 28;
@@ -108,13 +111,13 @@
     --color-warning-bg: 185 142 68;
     --color-warning-hover: 217 176 106;
     --color-danger: 214 121 112;
-    --color-danger-soft: 188 89 82;
+    --color-danger-soft: 240 149 138;
     --color-info: 56 189 248;
     --color-info-bg: 14 165 233;
-    --color-chart-border: 232 226 214;
-    --color-chart-primary: 18 61 47;
-    --color-chart-expense: 255 138 122;
-    --color-chart-secondary: 92 107 100;
+    --color-chart-border: 51 67 59;
+    --color-chart-primary: 133 212 182;
+    --color-chart-expense: 255 153 139;
+    --color-chart-secondary: 175 191 182;
     --color-focus-ink: 20 32 26;
     --color-status-neutral: 148 163 184;
     --color-status-neutral-bg: 100 116 139;
@@ -162,6 +165,12 @@
     letter-spacing: normal;
   }
 
+  h1, .wordmark {
+    font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
@@ -169,7 +178,7 @@
 
 @layer components {
   .chat-md {
-    font-size: 14px;
+    font-size: 0.9375rem;
     line-height: 1.65;
     color: var(--ink-color);
     overflow-wrap: anywhere;
@@ -195,6 +204,19 @@
   .chat-md li {
     margin: 4px 0;
   }
+  .chat-md table, .chat-md pre {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-block: 0.75rem;
+  }
+
+  .chat-md th, .chat-md td {
+    padding: 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+
   .chat-md strong {
     font-weight: 600;
   }
@@ -209,5 +231,29 @@
   .auth-glass {
     background: rgb(var(--auth-glass-fallback));
     border-color: rgb(var(--color-auth-text) / 0.2);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--color-success));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (pointer: coarse) {
+  button, select, input:not([type=checkbox], [type=radio]) {
+    min-height: 44px;
+  }
+
+  input:not([type=checkbox], [type=radio]), select, textarea {
+    font-size: 1rem;
   }
 }

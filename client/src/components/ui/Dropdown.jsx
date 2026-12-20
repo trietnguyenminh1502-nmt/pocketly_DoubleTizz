@@ -16,13 +16,18 @@ export const Dropdown = ({ trigger, items = [], align = 'right', className = '' 
   }, []);
 
   return (
-    <div className="relative inline-block text-left" ref={dropdownRef}>
-      <div onClick={() => setIsOpen(!isOpen)}>{trigger}</div>
+    <div className="relative inline-block text-left" ref={dropdownRef} onKeyDown={(event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        dropdownRef.current.querySelector('button')?.focus();
+      }
+    }}>
+      <div onClick={() => setIsOpen(!isOpen)}>{React.cloneElement(trigger, { 'aria-expanded': isOpen })}</div>
 
       {isOpen && (
         <div
           className={cn(
-            'absolute z-30 mt-2 min-w-[160px] rounded-control border border-border bg-surface p-1.5',
+            'absolute z-30 mt-2 min-w-[160px] rounded-control border border-border bg-surface p-1.5 shadow-modal',
             align === 'right' ? 'right-0' : 'left-0',
             className
           )}
@@ -38,7 +43,7 @@ export const Dropdown = ({ trigger, items = [], align = 'right', className = '' 
               className={cn(
                 'w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-left transition-colors duration-150',
                 item.danger
-                  ? 'text-coral hover:bg-coral/10'
+                  ? 'text-danger hover:bg-danger/10'
                   : 'text-primary hover:bg-black/5 dark:hover:bg-white/5'
               )}
             >

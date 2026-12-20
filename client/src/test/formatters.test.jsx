@@ -1,3 +1,6 @@
+import React from 'react';
+import { render } from '@testing-library/react';
+import { Money } from '@/components/ui/Money';
 import { describe, expect, it } from 'vitest';
 import { formatDate, formatPercent, formatVND } from '../../../shared/formatters.js';
 
@@ -12,5 +15,9 @@ describe('shared locale formatters', () => {
 
   it('formats percentages with a decimal comma', () => {
     expect(formatPercent(41.7)).toBe('41,7%');
+  });
+  it.each(['income', 'expense'])('renders a neutral zero for %s', (type) => {
+    const { container } = render(<Money type={type} amount={0} showSign />);
+    expect(container.textContent).toBe('0 ₫');
   });
 });

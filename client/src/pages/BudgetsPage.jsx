@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FinanceMetrics } from '@/components/finance/FinanceMetrics';
 import { summarizeBudgets } from '../../../shared/budgets.js';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { budgetApi, categoryApi, transactionApi } from '@/api/finance';
@@ -16,8 +17,6 @@ import {
   Card,
   CardHeader,
   Table,
-  SummaryStrip,
-  StatCard,
   InsightPanel,
   CategoryIcon,
   ChartTooltip,
@@ -26,7 +25,7 @@ import {
   useToast
 } from '@/components/ui';
 import { formatCompactVND, formatPercent, formatVND } from '../../../shared/formatters.js';
-import { Plus, RefreshCw, Wallet } from 'lucide-react';
+import { Plus, RefreshCw, Wallet, Gauge } from 'lucide-react';
 import { useCrudModal } from '@/hooks/useCrudModal';
 import { chartTheme } from '@/utils/chartTheme';
 import {
@@ -79,6 +78,7 @@ const fetchMonthExpenseTransactions = async (year, month) => {
 
 const formatWeeklyAxisTick = (value) => {
   const amount = Number(value) || 0;
+  if (amount === 0) return 0;
   return amount >= 1_000_000
     ? formatCompactVND(amount)
     : `${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }).format(amount / 1000)}k`;
@@ -139,6 +139,9 @@ export const BudgetsPage = () => {
     spent: budgetSpent,
     remaining: budgetRemaining
   } = summarizeBudgets(budgets);
+  const usage = calculateBudgetUsage(budgetSpent, budgetLimit);
+  const overallBudget = budgets.find((budget) => !budget.categoryId);
+  const usageColor = usage > 100 ? 'danger' : overallBudget?.status === 'WARNING' ? 'warning' : 'primary';
   const monthlySpent = expenseTransactions.reduce(
     (sum, transaction) => sum + Math.abs(Number(transaction.amount) || 0),
     0
@@ -179,9 +182,9 @@ export const BudgetsPage = () => {
     {
       key: 'category',
       header: 'Danh mục',
-      className: 'min-w-[180px]',
+      className: 'min-w-[146px]',
       render: (budget) => (
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {budget.category ? (
             <CategoryIcon category={budget.category} size="sm" />
           ) : (
@@ -189,17 +192,18 @@ export const BudgetsPage = () => {
               <Wallet className="h-4 w-4" aria-hidden="true" />
             </span>
           )}
-          <span className="font-medium">{budget.category?.name || 'Ngân sách tổng'}</span>
+          <span className="font-semibold [overflow-wrap:anywhere]">{budget.category?.name || 'Ngân sách tổng'}</span>
         </div>
       )
     },
     {
       key: 'amount',
       header: 'Đã chi / Hạn mức',
-      className: 'min-w-[170px]',
+      align: 'right',
+      className: 'min-w-[134px]',
       render: (budget) => (
-        <div className="space-y-0.5">
-          <Money amount={budget.spent} type="expense" className="text-sm" />
+        <div className="budget-amounts space-y-0.5 tabular-nums">
+          <Money amount={budget.spent} type="expense" className="block text-sm" />
           <span className="text-xs text-secondary">/ <Money amount={budget.limit} type="neutral" /></span>
         </div>
       )
@@ -207,7 +211,7 @@ export const BudgetsPage = () => {
     {
       key: 'progress',
       header: 'Tiến độ',
-      className: 'min-w-[170px]',
+      className: 'min-w-[110px]',
       render: (budget) => {
         const progress = budget.percentage ?? calculateBudgetUsage(budget.spent, budget.limit);
         return (
@@ -219,7 +223,7 @@ export const BudgetsPage = () => {
               showThreshold
               label={`Đã dùng ngân sách ${budget.category?.name || 'tổng'}`}
             />
-            <span className="text-xs tabular-nums text-secondary">{formatPercent(progress)}</span>
+            <span className="block text-right text-xs tabular-nums text-secondary">{formatPercent(progress)}</span>
           </div>
         );
       }
@@ -227,7 +231,7 @@ export const BudgetsPage = () => {
     {
       key: 'status',
       header: 'Trạng thái',
-      className: 'min-w-[115px]',
+      className: 'min-w-[98px]',
       render: (budget) => {
         const isExceeded = budget.status === 'EXCEEDED';
         const isWarning = budget.status === 'WARNING';
@@ -244,9 +248,8 @@ export const BudgetsPage = () => {
       align: 'right',
       className: 'w-20',
       cellClassName: 'w-20',
-      isAction: true,
       render: (budget) => (
-        <div className="flex items-center justify-end gap-1">
+        <div className="row-actions">
           <IconButton
             variant="edit"
             aria-label={`Sửa ngân sách ${budget.category?.name || 'tổng'}`}
@@ -316,9 +319,8 @@ export const BudgetsPage = () => {
     <div className="mx-auto w-full max-w-7xl space-y-6">
       <PageHeader
         title="Ngân sách"
-        description="Theo dõi hạn mức và khoản đã chi."
         actions={
-          <div className="flex items-center gap-2">
+          <div className="budget-actions flex items-center gap-2">
             <Select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(parseInt(e.target.value, 10))}
@@ -332,15 +334,11 @@ export const BudgetsPage = () => {
                 </option>
               ))}
             </Select>
-            <Button
-              variant="primary"
-              size="md"
-              icon={Plus}
-              onClick={() => crudModal.openCreate()}
-              className="whitespace-nowrap"
-            >
-              Tạo ngân sách
-            </Button>
+            {(isLoading || isError || budgets.length > 0) && (
+              <Button icon={Plus} onClick={() => crudModal.openCreate()} className="whitespace-nowrap">
+                Tạo ngân sách
+              </Button>
+            )}
           </div>
         }
       />
@@ -363,45 +361,59 @@ export const BudgetsPage = () => {
               Thử lại
             </Button>
           }
-          className="py-16"
+          className="finance-panel py-16"
         />
       ) : budgets.length === 0 ? (
         <EmptyState
+          icon={Gauge}
           title={`Chưa có ngân sách tháng ${selectedMonth}/${selectedYear}`}
-          description="Tạo hạn mức tổng hoặc theo từng danh mục."
+          description="Đặt hạn mức cho cả tháng hoặc từng danh mục. Pocketly sẽ nhắc khi bạn chạm ngưỡng cảnh báo."
           action={
             <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()}>
               Tạo ngân sách
             </Button>
           }
-          className="py-16"
+          className="finance-panel budget-empty px-5 py-16"
         />
       ) : (
         <>
-          <SummaryStrip columns={3}>
-            <StatCard label="Hạn mức" value={budgetLimit} />
-            <StatCard label="Đã chi" value={budgetSpent} valueType="expense" />
-            <StatCard label="Còn lại" value={budgetRemaining} valueType="income" />
-          </SummaryStrip>
+          <section className="finance-panel budget-overview" aria-label="Tổng quan ngân sách">
+            <FinanceMetrics label="Ngân sách tháng" items={[
+              { name: 'Hạn mức', value: budgetLimit },
+              { name: 'Đã chi', value: budgetSpent, type: 'expense' },
+              { name: 'Còn lại', value: budgetRemaining, type: 'income' }
+            ]} />
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border px-4 py-3 sm:px-5">
+              <ProgressBar
+                progress={usage}
+                label="Tỷ lệ ngân sách đã chi"
+                threshold={overallBudget?.alertThreshold}
+                showThreshold={overallBudget?.alertThreshold != null}
+                color={usageColor}
+                className="min-w-24 flex-1"
+              />
+              <span className="text-xs font-medium text-secondary">
+                {usage > 100 ? 'Vượt hạn mức ' : 'Đã dùng '}
+                <strong className={usage > 100 ? 'tabular-nums text-danger' : 'tabular-nums text-primary'}>
+                  {formatPercent(usage > 100 ? usage - 100 : usage)}
+                </strong>
+              </span>
+            </div>
+          </section>
 
-          <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-            <Card className="min-w-0 overflow-hidden p-0">
+          <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.95fr)_minmax(0,1fr)]">
+            <Card className="budget-table min-w-0 overflow-hidden p-0">
               <CardHeader
-                title="Ngân sách theo danh mục"
+                title="Chi tiết ngân sách"
                 subtitle={`Tháng ${selectedMonth}/${selectedYear}`}
-                className="mx-5 mt-5"
+                className="mx-5 mt-5 mb-0 border-b-0"
               />
               <div>
-                <Table
-                  columns={budgetColumns}
-                  data={budgets}
-                  headerVariant="emphasis"
-                  className="min-w-[700px]"
-                />
+                <Table columns={budgetColumns} data={budgets} headerVariant="emphasis" />
               </div>
             </Card>
 
-            <InsightPanel title="Chi tiêu trong tháng" observations={monthObservations}>
+            <InsightPanel className="budget-insights" title="Chi tiêu theo tuần" observations={monthObservations}>
               {isTransactionsLoading ? (
                 <Skeleton className="h-52 w-full" />
               ) : isTransactionsError ? (
@@ -416,6 +428,7 @@ export const BudgetsPage = () => {
                         <CartesianGrid {...chartTheme.grid} />
                         <XAxis
                           dataKey="label"
+                          tickFormatter={(label) => label.replace(/^Tuần /, '')}
                           tick={chartTheme.axis.xTick}
                           tickLine={chartTheme.axis.tickLine}
                           axisLine={chartTheme.axis.axisLine}
@@ -427,8 +440,8 @@ export const BudgetsPage = () => {
                           axisLine={chartTheme.axis.axisLine}
                           tickFormatter={formatWeeklyAxisTick}
                         />
-                        <Tooltip content={<ChartTooltip />} />
-                        <Bar dataKey="spent" name="Đã chi" radius={[2, 2, 0, 0]}>
+                        <Tooltip cursor={{ fill: 'var(--finance-hover)' }} content={<ChartTooltip />} />
+                        <Bar dataKey="spent" maxBarSize={44} name="Đã chi" radius={[5, 5, 0, 0]}>
                           {weeklySpending.map((week) => (
                             <Cell
                               key={week.week}

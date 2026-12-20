@@ -11,6 +11,7 @@ export const ThemeToggle = () => {
       type="button"
       className="rounded-md border border-border bg-surface p-2 text-secondary transition-colors duration-150 hover:text-primary"
       aria-label="Đổi giao diện"
+      aria-pressed={theme === 'dark'}
       title={theme === 'dark' ? 'Chuyển sang chế độ Sáng' : 'Chuyển sang chế độ Tối'}
     >
       {theme === 'dark' ? (

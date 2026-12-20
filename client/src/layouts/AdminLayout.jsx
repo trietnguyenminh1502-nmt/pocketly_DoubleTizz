@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { ThemeToggle, Avatar, Dropdown } from '@/components/ui';
 import {
@@ -19,10 +19,11 @@ import { cn } from '@/utils/cn';
 export const AdminLayout = () => {
   const { logout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const adminUserMenuItems = [
-    { label: 'Hồ sơ cá nhân', icon: User, onClick: () => window.location.href = '/profile' },
-    { label: 'Quay lại Ứng dụng', icon: ArrowLeft, onClick: () => window.location.href = '/dashboard' },
+    { label: 'Hồ sơ cá nhân', icon: User, onClick: () => navigate('/profile') },
+    { label: 'Quay lại Ứng dụng', icon: ArrowLeft, onClick: () => navigate('/dashboard') },
     { label: 'Đăng xuất Admin', icon: LogOut, danger: true, onClick: logout }
   ];
 
@@ -38,7 +39,7 @@ export const AdminLayout = () => {
   return (
     <div className="min-h-screen bg-background text-primary flex transition-colors">
       {/* Sidebar Admin */}
-      <aside className="w-64 border-r border-border bg-surface flex flex-col shrink-0 sticky top-0 h-screen">
+      <aside className="hidden w-64 border-r border-border bg-surface lg:flex flex-col shrink-0 sticky top-0 h-screen">
         <div className="h-16 flex items-center gap-2.5 px-6 border-b border-border">
           <ShieldAlert className="h-5 w-5 text-secondary" aria-hidden="true" />
           <span className="font-semibold text-lg text-primary">Pocketly · Quản trị</span>
@@ -83,8 +84,17 @@ export const AdminLayout = () => {
 
       {/* Admin Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 border-b border-border bg-surface px-6 flex items-center justify-between">
-          <h2 className="text-sm font-medium text-secondary">Quản trị hệ thống</h2>
+        <header className="h-16 border-b border-border bg-surface px-4 sm:px-6 flex items-center justify-between gap-3">
+          <h2 className="hidden text-sm font-medium text-secondary lg:block">Quản trị hệ thống</h2>
+          <select
+            aria-label="Điều hướng quản trị"
+            value={location.pathname}
+            onChange={(event) => navigate(event.target.value)}
+            className="min-w-0 rounded-control border border-border bg-surface px-2 py-2 text-sm font-medium lg:hidden"
+          >
+            {adminNav.map((item) => <option key={item.href} value={item.href}>{item.name}</option>)}
+            <option value="/dashboard">Quay lại Pocketly</option>
+          </select>
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <Dropdown
@@ -103,8 +113,10 @@ export const AdminLayout = () => {
           </div>
         </header>
 
-        <main className="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          <Outlet />
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+          <React.Suspense fallback={<p role="status" className="p-4 text-sm text-secondary">Đang tải…</p>}>
+            <Outlet />
+          </React.Suspense>
         </main>
       </div>
     </div>

@@ -6,7 +6,6 @@ import { formatPercent, formatVND } from '../../../shared/formatters.js';
 import {
   Button,
   PageHeader,
-  ProgressBar,
   IconButton,
   EmptyState,
   Skeleton,
@@ -19,21 +18,54 @@ import {
   useToast
 } from '@/components/ui';
 import { useCrudModal } from '@/hooks/useCrudModal';
-import {
-  Wallet,
-  Plus,
-  ArrowRightLeft,
-  CreditCard,
-  Banknote,
-  Smartphone
-} from 'lucide-react';
+import { Plus, ArrowRightLeft } from 'lucide-react';
+import { WALLET_ICONS } from '@/components/finance/walletIcons';
+import { WalletIcon } from '@/components/finance/WalletIcon';
 
-const WALLET_ICONS = [
-  { name: 'Banknote', icon: Banknote, label: 'Tiền mặt' },
-  { name: 'CreditCard', icon: CreditCard, label: 'Thẻ ngân hàng' },
-  { name: 'Smartphone', icon: Smartphone, label: 'Ví điện tử' },
-  { name: 'Wallet', icon: Wallet, label: 'Ví chung' }
-];
+const WalletOverview = ({ wallets, total, showShares }) => {
+  const totals = new Map(WALLET_ICONS.map(({ name }) => [name, 0]));
+  for (const wallet of wallets) {
+    const type = totals.has(wallet.icon) ? wallet.icon : 'Wallet';
+    totals.set(type, totals.get(type) + wallet.balance);
+  }
+  const byType = WALLET_ICONS
+    .map(({ name, label }) => ({ name, label, balance: totals.get(name) }))
+    .filter((type) => type.balance !== 0)
+    .sort((left, right) => right.balance - left.balance);
+
+  return (
+    <section className="finance-panel wallet-overview" aria-label="Tổng quan số dư">
+      <div className="wallet-total">
+        <h2 className="text-base text-secondary">Tổng số dư</h2>
+        <Money amount={total} type={total < 0 ? 'expense' : 'income'} className="mt-2 block font-semibold" />
+        <p className="mt-2 text-sm text-secondary">{wallets.length} ví</p>
+      </div>
+      {byType.length > 0 && (
+        <div className="wallet-distribution">
+          <h2 className="text-base">Phân bổ theo loại ví</h2>
+          {showShares && (
+            <div className="wallet-track" aria-hidden="true">
+              {byType.map(({ name, balance }) => (
+                <span key={name} data-wallet={name} style={{ flexGrow: balance / total }} />
+              ))}
+            </div>
+          )}
+          <dl className="mt-3 grid gap-2 text-sm">
+            {byType.map(({ name, label, balance }) => (
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1" key={name}>
+                <dt className="flex items-center gap-2 text-secondary"><WalletIcon compact icon={name} />{label}</dt>
+                <dd className="ml-auto flex flex-wrap justify-end gap-x-3">
+                  <Money amount={balance} type={balance < 0 ? 'expense' : 'neutral'} />
+                  {showShares && <span className="w-[7ch] text-right tabular-nums text-secondary">{formatPercent(balance / total * 100)}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </section>
+  );
+};
 
 export const WalletsPage = () => {
   const queryClient = useQueryClient();
@@ -76,6 +108,7 @@ export const WalletsPage = () => {
   const sortedWallets = [...wallets].sort((a, b) => Number(b.balance || 0) - Number(a.balance || 0));
 
   // Tính tỷ trọng phân bổ cho từng ví
+  const showShares = totalBalance > 0 && wallets.every((wallet) => Number(wallet.balance) >= 0);
   const allocatedWallets = sortedWallets.map((w) => {
     const balance = Number(w.balance || 0);
     const pct = totalBalance > 0 ? (Math.max(0, balance) / totalBalance) * 100 : 0;
@@ -159,8 +192,7 @@ export const WalletsPage = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Ví"
-        description="Số dư của các ví bạn đang dùng."
+        title="Ví tiền"
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Button type="button" variant="secondary" size="sm" icon={ArrowRightLeft} onClick={openTransferModal}>
@@ -192,49 +224,39 @@ export const WalletsPage = () => {
 
       {!isLoading && !isError && (
         <>
-          <section className="border-b border-border pb-6">
-            <p className="text-sm font-medium text-secondary">Tổng số dư</p>
-            <Money amount={totalBalance} type="neutral" className="mt-1 text-4xl font-semibold tabular-nums" />
-            <p className="mt-2 text-sm text-secondary">{wallets.length} ví</p>
-          </section>
+          {wallets.length > 0 && <WalletOverview wallets={allocatedWallets} total={totalBalance} showShares={showShares} />}
 
           <section aria-labelledby="wallet-list-title">
-            <h2 id="wallet-list-title" className="mb-3 text-base font-semibold">Các ví</h2>
-          {wallets.length === 0 ? (
-            <EmptyState
-              title="Chưa có ví"
-              description="Tạo ví để theo dõi số dư tiền mặt, ngân hàng hoặc ví điện tử."
-              action={<Button variant="primary" size="sm" icon={Plus} onClick={openCreateModal}>Thêm ví</Button>}
-              className="border-y border-border py-10"
-            />
-          ) : (
-            <div className="divide-y divide-border border-y border-border">
-              {allocatedWallets.map((w) => {
-                const walletType = WALLET_ICONS.find((item) => item.name === w.icon);
-                const WalletIcon = walletType?.icon || Wallet;
-
-                return (
-                  <article key={w.id} className="group py-4">
-                    <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.8fr)_auto] md:items-center">
+            <h2 id="wallet-list-title" className="mb-3 text-lg">Danh sách ví</h2>
+            {wallets.length === 0 ? (
+              <EmptyState
+                title="Chưa có ví"
+                description="Tạo ví để theo dõi số dư tiền mặt, ngân hàng hoặc ví điện tử."
+                className="finance-panel py-10"
+              />
+            ) : (
+              <div className="finance-panel finance-list wallet-list divide-y divide-border">
+                {allocatedWallets.map((w) => (
+                  <article key={w.id} className="group px-4 py-5 sm:px-5">
+                    <div className="wallet-row">
                       <div className="flex min-w-0 items-center gap-3">
-                        <WalletIcon className="h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
+                        <WalletIcon icon={w.icon} />
                         <div className="min-w-0">
-                          <h3 className="truncate text-sm font-medium text-primary">{w.name}</h3>
+                          <h3 className="text-base [overflow-wrap:anywhere]">{w.name}</h3>
                           <p className="mt-1 text-xs text-secondary">
                             {w._count?.transactions || 0} giao dịch
                           </p>
                         </div>
                       </div>
-
-                      <div>
-                        <div className="mb-1.5 flex items-center justify-between gap-3">
-                          <Money amount={w.balance} type="neutral" className="text-base font-semibold" />
-                          <span className="tabular-nums text-xs text-secondary">{formatPercent(w.pct)}</span>
-                        </div>
-                        <ProgressBar progress={w.pct} color="primary" showThreshold={false} label={`Tỷ trọng số dư ví ${w.name}`} />
+                      <div className="wallet-balance">
+                        <Money amount={w.balance} type={w.balance < 0 ? 'expense' : 'neutral'} className="text-base" />
+                        {showShares && (
+                          <span className="mt-1 block text-xs text-secondary">
+                            <span className="tabular-nums">{formatPercent(w.pct)}</span> tổng số dư
+                          </span>
+                        )}
                       </div>
-
-                      <div className="flex items-center justify-end gap-1">
+                      <div className="row-actions">
                         <IconButton
                           variant="edit"
                           aria-label={`Sửa ví ${w.name}`}
@@ -250,10 +272,9 @@ export const WalletsPage = () => {
                       </div>
                     </div>
                   </article>
-                );
-              })}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
           </section>
         </>
       )}
@@ -290,7 +311,7 @@ export const WalletsPage = () => {
             <label className="text-xs font-semibold uppercase tracking-wider text-secondary">
               Biểu tượng loại ví
             </label>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {WALLET_ICONS.map((item) => {
                 const Icon = item.icon;
                 const isSelected = crudModal.formData.icon === item.name;
@@ -298,6 +319,7 @@ export const WalletsPage = () => {
                   <button
                     key={item.name}
                     type="button"
+                    aria-pressed={crudModal.formData.icon === item.name}
                     onClick={() => crudModal.setField('icon', item.name)}
                     className={`flex flex-col items-center gap-1 rounded-control border p-3 transition-colors duration-150 ${
                       isSelected
@@ -306,7 +328,7 @@ export const WalletsPage = () => {
                     }`}
                   >
                     <Icon className="w-5 h-5" />
-                    <span className="text-[10px] font-bold">{item.label}</span>
+                    <span className="text-xs font-medium">{item.label}</span>
                   </button>
                 );
               })}

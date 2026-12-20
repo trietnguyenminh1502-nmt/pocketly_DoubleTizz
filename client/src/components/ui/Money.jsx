@@ -21,7 +21,7 @@ export const Money = ({
     : formatCurrency(absoluteAmount, currency);
 
   let sign = '';
-  if (showSign) {
+  if (showSign && numericAmount !== 0) {
     if (type === 'expense') {
       sign = '-';
     } else if (type === 'income') {
@@ -40,7 +40,7 @@ export const Money = ({
   };
 
   return (
-    <span className={cn('tabular-nums font-bold inline-flex items-baseline', colorClasses[type] || colorClasses.neutral, className)}>
+    <span className={cn('tabular-nums font-semibold whitespace-nowrap', numericAmount === 0 ? colorClasses.neutral : colorClasses[type] || colorClasses.neutral, className)}>
       {sign}
       {formatted}
     </span>

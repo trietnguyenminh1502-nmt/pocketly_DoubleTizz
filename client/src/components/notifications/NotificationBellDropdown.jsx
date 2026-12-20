@@ -55,12 +55,18 @@ export const NotificationBellDropdown = () => {
   });
 
   return (
-    <div className="relative inline-block" ref={dropdownRef}>
+    <div className="relative inline-block" ref={dropdownRef} onKeyDown={(event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        dropdownRef.current.querySelector('button')?.focus();
+      }
+    }}>
       {/* Nút Bell */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="relative rounded-md border border-border bg-surface p-2 text-secondary transition-colors duration-150 hover:text-primary"
         aria-label="Thông báo"
+        aria-expanded={isOpen}
         title="Xem thông báo"
       >
         <Bell className="w-4 h-4" />
@@ -73,7 +79,7 @@ export const NotificationBellDropdown = () => {
 
       {/* Dropdown Box */}
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-2 w-80 rounded-control border border-border bg-surface p-3 sm:w-96">
+        <div className="fixed inset-x-3 top-14 z-50 mt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-card border border-border bg-surface p-3 shadow-modal sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:w-96">
           <div className="flex items-center justify-between border-b border-border px-2 pb-2">
             <span className="text-sm font-medium text-primary">
               Thông báo ({unreadCount} chưa đọc)

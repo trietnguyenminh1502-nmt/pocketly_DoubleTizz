@@ -19,6 +19,7 @@ export const Tabs = ({ tabs = [], activeTab, onChange, variant = 'default', clas
           <button
             key={tab.id}
             type="button"
+            aria-pressed={isActive}
             onClick={() => onChange(tab.id)}
             className={cn(
               isFilter

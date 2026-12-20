@@ -1,56 +1,61 @@
-import React, { useEffect } from 'react';
+import React, { useLayoutEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/utils/cn';
 
 export const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-md', className = '' }) => {
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose?.();
-    };
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
+  const dialogRef = useRef(null);
+  const titleId = useId();
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    if (dialog.showModal) dialog.showModal();
+    else dialog.setAttribute('open', '');
     return () => {
-      document.body.style.overflow = 'unset';
-      window.removeEventListener('keydown', handleKeyDown);
+      dialog.close?.();
+      document.body.style.overflow = previousOverflow;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-ink-light/40 transition-opacity duration-150 dark:bg-black/60"
-        onClick={onClose}
-      />
-
-      {/* Modal Box */}
-      <div
-        className={cn(
-          'relative z-10 w-full rounded-control border border-border bg-surface p-6',
-          maxWidth,
-          className
-        )}
-      >
-        <div className="flex items-center justify-between pb-4 border-b border-border mb-4">
-          <h3 className="text-lg font-bold text-primary">{title}</h3>
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      aria-modal="true"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose?.();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose?.();
+      }}
+      className={cn(
+        'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-card bg-surface p-0 text-primary shadow-modal backdrop:bg-black/45',
+        maxWidth,
+        className
+      )}
+    >
+      <div className="px-4 pb-5 sm:px-6 sm:pb-6">
+        <div className="sticky top-0 z-10 mb-4 flex items-center justify-between gap-2 border-b border-border bg-surface py-3">
+          <h2 id={titleId} className="text-lg font-semibold">{title}</h2>
           <button
+            type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-secondary transition-colors duration-150 hover:bg-sand/30 hover:text-primary dark:hover:bg-white/5"
+            className="grid size-10 shrink-0 place-items-center rounded-control text-secondary hover:bg-background hover:text-primary"
             aria-label="Đóng hộp thoại"
           >
-            <X className="w-5 h-5" />
+            <X className="size-5" />
           </button>
         </div>
-
-        <div>{children}</div>
+        {children}
       </div>
-    </div>,
+    </dialog>,
     document.body
   );
 };

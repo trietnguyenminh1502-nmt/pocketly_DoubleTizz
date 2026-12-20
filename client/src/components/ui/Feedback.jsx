@@ -15,8 +15,13 @@ const resolveAvatarUrl = (src) => {
   return `${serverOrigin}${cleanPath}`;
 };
 
-export const Pagination = ({ currentPage = 1, totalPages = 1, onPageChange, className = '' }) => {
-  if (totalPages <= 1) return null;
+export const Pagination = ({ currentPage = 1, totalPages = 1, onPageChange, numbered = false, className = '' }) => {
+  if (totalPages <= 1 && !numbered) return null;
+
+  const first = Math.max(1, Math.min(currentPage - 1, totalPages - 2));
+  const pages = numbered
+    ? [...new Set([1, first, first + 1, first + 2, totalPages])].filter((page) => page <= totalPages)
+    : [];
 
   return (
     <div className={cn('flex items-center justify-between gap-2 text-sm', className)}>
@@ -33,6 +38,20 @@ export const Pagination = ({ currentPage = 1, totalPages = 1, onPageChange, clas
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
+        {pages.map((page, index) => (
+          <React.Fragment key={page}>
+            {page > pages[index - 1] + 1 && <span aria-hidden="true" className="hidden text-secondary sm:inline">…</span>}
+            <button
+              type="button"
+              aria-label={'Trang ' + page}
+              aria-current={page === currentPage ? 'page' : undefined}
+              onClick={() => onPageChange(page)}
+              className="hidden rounded-md text-xs tabular-nums sm:inline-flex"
+            >
+              {page}
+            </button>
+          </React.Fragment>
+        ))}
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}

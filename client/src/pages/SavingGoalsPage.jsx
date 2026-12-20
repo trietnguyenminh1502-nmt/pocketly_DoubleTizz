@@ -20,7 +20,8 @@ import {
   Plus,
   Coins,
   Calendar,
-  Clock
+  Clock,
+  CircleCheck
 } from 'lucide-react';
 import { useCrudModal } from '@/hooks/useCrudModal';
 
@@ -33,7 +34,7 @@ const ProgressRing = ({ progress = 0, size = 80, strokeWidth = 8, color = 'rgb(v
 
   return (
     <div className="relative inline-flex items-center justify-center shrink-0">
-      <svg width={size} height={size} className="transform -rotate-90">
+      <svg aria-hidden="true" width={size} height={size} className="transform -rotate-90">
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -56,7 +57,7 @@ const ProgressRing = ({ progress = 0, size = 80, strokeWidth = 8, color = 'rgb(v
         />
       </svg>
       <div className="absolute text-center">
-        <span className="text-xs font-extrabold tabular-nums">{formatPercent(clampedProgress)}</span>
+        <span className="text-xs font-semibold tabular-nums">{formatPercent(clampedProgress)}</span>
       </div>
     </div>
   );
@@ -91,7 +92,7 @@ export const SavingGoalsPage = () => {
     walletId: ''
   });
 
-  const { data: res, isLoading } = useQuery({
+  const { data: res, isLoading, isError, refetch } = useQuery({
     queryKey: ['savingGoals'],
     queryFn: () => savingGoalApi.list()
   });
@@ -185,7 +186,7 @@ export const SavingGoalsPage = () => {
     <div className="space-y-6">
       <PageHeader
         title="Tiết kiệm"
-        description="Theo dõi số tiền đã dành cho từng mục tiêu."
+        description={goals.length > 0 && `Đã hoàn thành ${goals.filter((goal) => goal.isCompleted).length} trong ${goals.length} mục tiêu`}
         actions={
           <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()}>
             Tạo mục tiêu
@@ -193,82 +194,77 @@ export const SavingGoalsPage = () => {
         }
       />
 
-      {/* 2. Goals Grid */}
       {isLoading ? (
-        <div className="divide-y divide-border border-y border-border">
-          <Skeleton className="h-20" />
-          <Skeleton className="h-20" />
-          <Skeleton className="h-20" />
+        <div className="savings-list" role="status" aria-label="Đang tải mục tiêu">
+          <Skeleton className="h-72" />
+          <Skeleton className="h-72" />
         </div>
+      ) : isError ? (
+        <EmptyState title="Không tải được mục tiêu" actionLabel="Thử lại" onAction={() => refetch()} className="finance-panel py-16" />
       ) : goals.length === 0 ? (
         <EmptyState
           title="Chưa có mục tiêu tiết kiệm"
-          description="Tạo mục tiêu để theo dõi khoản tiền bạn đang dành dụm."
-          action={
-            <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()} className="font-semibold text-sm">
-              Tạo mục tiêu
-            </Button>
-          }
-          className="py-16"
+          description="Đặt số tiền cần dành dụm và thời hạn cho mục tiêu đầu tiên."
+          className="finance-panel px-4 py-16"
         />
       ) : (
-        <div className="divide-y divide-border border-y border-border">
+        <div className="savings-list">
           {goals.map((g) => {
             const isFinished = g.isCompleted;
+            const projected = g.projectedCompletionDate;
 
             return (
-              <article key={g.id} className="group py-5">
-                <div className="grid gap-4 md:grid-cols-[minmax(0,1.3fr)_auto_minmax(220px,1fr)_auto] md:items-center">
+              <article key={g.id} className="finance-panel goal-card">
+                <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="truncate text-base font-semibold text-primary">{g.title}</h3>
+                    <h2 className="mb-2 text-lg [overflow-wrap:anywhere]">{g.title}</h2>
+                    {isFinished && (
+                      <p className="flex items-center gap-1.5 text-sm font-semibold text-success">
+                        <CircleCheck size={16} aria-hidden="true" />Đã hoàn thành
+                      </p>
+                    )}
                     {g.deadline && (
-                      <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary">
-                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                        Hạn chót {formatDate(g.deadline)}
-                      </p>
-                    )}
-                    {g.projectedCompletionDate && (
                       <p className="mt-1 flex items-center gap-1.5 text-xs text-secondary">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        Dự kiến hoàn thành {g.projectedCompletionDate}
+                        <Calendar size={14} aria-hidden="true" />
+                        Hạn chót <time dateTime={g.deadline}>{formatDate(g.deadline)}</time>
+                      </p>
+                    )}
+                    {!isFinished && projected && projected !== 'COMPLETED' && (
+                      <p className="mt-1 flex items-center gap-1.5 text-xs text-secondary">
+                        <Clock size={14} aria-hidden="true" />
+                        Dự kiến <time dateTime={projected}>{formatDate(projected)}</time>
                       </p>
                     )}
                   </div>
+                  <ProgressRing progress={g.progress} size={72} strokeWidth={6} />
+                </div>
 
-                  <ProgressRing
-                    progress={g.progress}
-                    color={isFinished ? 'rgb(var(--color-success))' : 'rgb(var(--color-chart-primary))'}
-                    size={64}
-                    strokeWidth={6}
+                <div className="goal-amounts grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-2 text-sm">
+                  <span className="text-secondary">Đã tích lũy</span>
+                  <Money amount={g.currentAmount} type="income" className="text-lg" />
+                  <span className="text-secondary">Mục tiêu</span>
+                  <Money amount={g.targetAmount} type="neutral" />
+                  <span className="text-secondary">Còn thiếu</span>
+                  <Money amount={g.remainingAmount} type="neutral" />
+                </div>
+
+                <div className="row-actions border-t border-border pt-3">
+                  <Button variant="secondary" size="sm" className="mr-auto" icon={Coins} onClick={() => openContributeModal(g)}>
+                    Tích lũy
+                  </Button>
+                  <IconButton
+                    variant="edit"
+                    aria-label={`Sửa mục tiêu ${g.title}`}
+                    onClick={() => crudModal.openEdit(g)}
                   />
-
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-                    <span className="text-secondary">Đã tích lũy</span>
-                    <Money amount={g.currentAmount} type="income" className="justify-self-end font-medium" />
-                    <span className="text-secondary">Mục tiêu</span>
-                    <Money amount={g.targetAmount} type="neutral" className="justify-self-end" />
-                    <span className="text-secondary">Còn thiếu</span>
-                    <Money amount={g.remainingAmount} type="neutral" className="justify-self-end" />
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-end gap-1">
-                    <Button variant="secondary" size="sm" icon={Coins} onClick={() => openContributeModal(g)}>
-                      Tích lũy
-                    </Button>
-                    <IconButton
-                      variant="edit"
-                      aria-label={`Sửa mục tiêu ${g.title}`}
-                      onClick={() => crudModal.openEdit(g)}
-                    />
-                    <IconButton
-                      variant="delete"
-                      aria-label={`Xóa mục tiêu ${g.title}`}
-                      onClick={() => {
-                        crudModal.requestDelete(g);
-                        setRefundWalletId(wallets[0]?.id || '');
-                      }}
-                    />
-                  </div>
+                  <IconButton
+                    variant="delete"
+                    aria-label={`Xóa mục tiêu ${g.title}`}
+                    onClick={() => {
+                      crudModal.requestDelete(g);
+                      setRefundWalletId(wallets[0]?.id || '');
+                    }}
+                  />
                 </div>
               </article>
             );
@@ -281,7 +277,7 @@ export const SavingGoalsPage = () => {
         isOpen={crudModal.isOpen}
         onClose={crudModal.close}
         onSubmit={handleSave}
-        title={crudModal.mode === 'edit' ? 'Chỉnh Sửa Mục Tiêu' : 'Tạo Mục Tiêu Tiết Kiệm Mới'}
+        title={crudModal.mode === 'edit' ? 'Chỉnh sửa mục tiêu' : 'Tạo mục tiêu tiết kiệm'}
         maxWidth="max-w-md"
         isSubmitting={crudModal.isSubmitting}
         submitText={crudModal.mode === 'edit' ? 'Lưu thay đổi' : 'Tạo mục tiêu'}
@@ -331,7 +327,7 @@ export const SavingGoalsPage = () => {
       <Modal
         isOpen={isContributeOpen}
         onClose={() => setIsContributeOpen(false)}
-        title={`Nạp Tiền Vào Quỹ: "${contributeGoal?.title}"`}
+        title={`Tích lũy cho “${contributeGoal?.title}”`}
         maxWidth="max-w-md"
       >
         <form
@@ -375,7 +371,7 @@ export const SavingGoalsPage = () => {
             <Button type="button" variant="secondary" size="sm" onClick={() => setIsContributeOpen(false)}>
               Hủy
             </Button>
-            <Button type="submit" variant="lime" size="sm" isLoading={contributeMutation.isPending} icon={Coins}>
+            <Button type="submit" variant="primary" size="sm" isLoading={contributeMutation.isPending} icon={Coins}>
               Xác nhận nạp tiền
             </Button>
           </div>

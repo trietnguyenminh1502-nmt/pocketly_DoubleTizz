@@ -36,11 +36,11 @@ export const StatCard = ({
   const trendClassName = trendStyles[trend] || trendStyles.neutral;
 
   return (
-    <Card className={cn('space-y-2.5', className)}>
+    <Card className={cn('stat-card space-y-2.5', className)}>
       <div className="flex items-center justify-between gap-2">
         <p className={cn('text-sm font-medium text-secondary', labelClassName)}>{label}</p>
         {Icon && (
-          <div className={cn('shrink-0 text-secondary', iconClassName)}>
+          <div className={cn('stat-icon shrink-0 text-secondary', iconClassName)}>
             <Icon className="h-4 w-4" aria-hidden="true" />
           </div>
         )}

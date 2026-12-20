@@ -1,334 +1,238 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { ArrowUp, History, Trash2, Plus, Loader2, X, MessageCircle } from 'lucide-react';
 import { chatApi } from '@/api/chatNotificationUser';
+import { Button, Modal, ConfirmDialog, Skeleton, useToast } from '@/components/ui';
+import { cn } from '@/utils/cn';
 import BotMessage from './BotMessage';
-import { Button, Input, Skeleton, useToast } from '@/components/ui';
-import {
-  Bot,
-  Send,
-  Trash2,
-  Plus,
-  MessageSquare,
-  Loader2,
-  X
-} from 'lucide-react';
 
-const SUGGESTED_CHIPS = [
-  'Tháng này mình còn bao nhiêu tiền khả dụng?',
-  'Mình đã tiêu lố vào những khoản gì nhất?',
-  'Có mẹo nào tiết kiệm tiền ăn uống cho sinh viên không?',
-  'Tình hình ngân sách tháng này của mình thế nào?'
+const suggestions = [
+  'Tháng này mình còn bao nhiêu tiền?',
+  'Mình chi nhiều nhất cho khoản nào?',
+  'Ngân sách nào sắp hết?'
 ];
-const EMPTY_LIST = [];
+const dateFormat = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const timeFormat = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit' });
+const iconStyle = 'grid size-10 shrink-0 place-items-center rounded-control text-secondary hover:bg-background hover:text-primary disabled:opacity-40';
 
-export const ChatInterface = ({
-  isWidget = false,
-  onClose = null,
-  className = ''
-}) => {
+export const ChatInterface = ({ isWidget = false, onClose }) => {
   const queryClient = useQueryClient();
   const { addToast } = useToast();
-  const messagesEndRef = useRef(null);
+  const stream = useRef(null);
+  const composer = useRef(null);
+  const [selectedId, setSelectedId] = useState();
+  const [drafts, setDrafts] = useState({});
+  const [showHistory, setShowHistory] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
 
-  const [selectedSessionId, setSelectedSessionId] = useState(null);
-  const [inputText, setInputText] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
-  const [pendingUserMessage, setPendingUserMessage] = useState(null);
-
-  // 1. Fetch danh sách các phiên chat
-  const { data: sessionsRes, isLoading: loadingSessions } = useQuery({
+  const sessionQuery = useQuery({
     queryKey: ['chatSessions'],
     queryFn: () => chatApi.listSessions()
   });
-
-  const sessions = sessionsRes?.data?.sessions ?? EMPTY_LIST;
-  const activeSessionId = selectedSessionId || sessions[0]?.id || null;
-
-  // 2. Fetch tin nhắn trong session hiện tại
-  const { data: messagesRes, isLoading: loadingMessages } = useQuery({
-    queryKey: ['chatMessages', activeSessionId],
-    queryFn: () => chatApi.getMessages(activeSessionId),
-    enabled: !!activeSessionId
+  const sessions = sessionQuery.data?.data?.sessions ?? [];
+  const activeId = selectedId === undefined ? sessions[0]?.id : selectedId;
+  const draftKey = activeId ?? 'new';
+  const input = drafts[draftKey] || '';
+  const setInput = (text) => {
+    setDrafts((previous) => ({ ...previous, [draftKey]: text }));
+  };
+  const messageQuery = useQuery({
+    queryKey: ['chatMessages', activeId],
+    queryFn: () => chatApi.getMessages(activeId),
+    enabled: !!activeId
   });
-
-  const messages = messagesRes?.data?.messages ?? EMPTY_LIST;
-  const displayedMessages = useMemo(
-    () => [...messages, ...(pendingUserMessage ? [pendingUserMessage] : [])],
-    [messages, pendingUserMessage]
-  );
-
-  // Tự động scroll xuống cuối khi có tin nhắn mới hoặc đang suy nghĩ
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [displayedMessages, isTyping]);
-
-  // 3. Mutation Tạo session mới
-  const createSessionMutation = useMutation({
-    mutationFn: () => chatApi.createSession({ title: 'Cuộc trò chuyện mới' }),
-    onSuccess: (res) => {
-      queryClient.invalidateQueries({ queryKey: ['chatSessions'] });
-      setSelectedSessionId(res.data.session.id);
-      addToast({ message: 'Đã tạo cuộc trò chuyện.', type: 'success' });
-    }
-  });
-
-  // 4. Mutation Gửi tin nhắn
-  const sendMessageMutation = useMutation({
-    mutationFn: ({ sessionId, content }) => chatApi.sendMessage(sessionId, content),
-    onSuccess: (res, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['chatMessages', variables?.sessionId || activeSessionId] });
-      queryClient.invalidateQueries({ queryKey: ['chatSessions'] });
-    },
-    onError: (err) => {
-      addToast({
-        message: err.message || 'Không thể gửi tin nhắn. Vui lòng thử lại.',
-        type: 'error'
-      });
-    },
-    onSettled: () => {
-      setPendingUserMessage(null);
-      setIsTyping(false);
-    }
-  });
-
-  // 5. Mutation Xóa toàn bộ tin nhắn trong phiên
-  const clearSessionMutation = useMutation({
-    mutationFn: (sessionId) => chatApi.clearSession(sessionId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['chatMessages', activeSessionId] });
-      addToast({ message: 'Đã xóa nội dung hội thoại.', type: 'info' });
-    }
-  });
-
-  const handleSend = async (textToSend = null) => {
-    const text = (textToSend || inputText).trim();
-    if (!text || isTyping) return;
-
-    // Ngay lập tức xóa ô nhập và đẩy tin nhắn vào khung chat để người dùng thấy đã gửi
-    setInputText('');
-    setPendingUserMessage({
-      id: `temp-${Date.now()}`,
-      role: 'user',
-      content: text,
-      createdAt: new Date().toISOString()
-    });
-    setIsTyping(true);
-
-    try {
-      let targetSessionId = activeSessionId;
-      if (!targetSessionId) {
-        // Tạo session mới rồi gửi
-        const res = await chatApi.createSession({ title: text.substring(0, 30) });
-        targetSessionId = res.data.session.id;
-        setSelectedSessionId(targetSessionId);
-        queryClient.invalidateQueries({ queryKey: ['chatSessions'] });
-      }
-
-      await sendMessageMutation.mutateAsync({ sessionId: targetSessionId, content: text });
-    } catch {
-      setPendingUserMessage(null);
-      setIsTyping(false);
-      setInputText(text); // Phục hồi lại câu người dùng vừa nhập nếu gửi thất bại
-    }
+  const messages = messageQuery.data?.data?.messages ?? [];
+  const refresh = (sessionId) => {
+    queryClient.invalidateQueries({ queryKey: ['chatMessages', sessionId] });
+    queryClient.invalidateQueries({ queryKey: ['chatSessions'] });
   };
 
+  const send = useMutation({
+    mutationFn: async (content) => {
+      let sessionId = activeId;
+      if (!sessionId) {
+        const response = await chatApi.createSession({ title: Array.from(content).slice(0, 48).join('') });
+        sessionId = response.data.session.id;
+        queryClient.invalidateQueries({ queryKey: ['chatSessions'] });
+      }
+      setSelectedId(sessionId);
+      await chatApi.sendMessage(sessionId, content);
+      return sessionId;
+    },
+    onSuccess: refresh,
+    onError: (error, content) => {
+      setInput(content);
+      addToast({ message: error.message || 'Chưa gửi được tin nhắn. Hãy thử lại.', type: 'error' });
+    }
+  });
+
+  const clear = useMutation({
+    mutationFn: (sessionId) => chatApi.clearSession(sessionId),
+    onSuccess: (_, sessionId) => {
+      refresh(sessionId);
+      setConfirmClear(false);
+      addToast({ message: 'Đã xóa nội dung hội thoại.', type: 'info' });
+    },
+    onError: () => addToast({ message: 'Chưa xóa được tin nhắn. Hãy thử lại.', type: 'error' })
+  });
+  const busy = send.isPending || clear.isPending;
+  const loading = sessionQuery.isLoading || messageQuery.isLoading;
+  const failed = sessionQuery.isError ? sessionQuery : messageQuery.isError ? messageQuery : null;
+
+  useEffect(() => {
+    if (stream.current) stream.current.scrollTop = stream.current.scrollHeight;
+  }, [activeId, messages.length, send.isPending, loading]);
+
+  const selectSession = (sessionId) => {
+    setSelectedId(sessionId);
+    setShowHistory(false);
+    composer.current?.focus();
+  };
+
+  const submit = (event) => {
+    event.preventDefault();
+    if (!input.trim() || busy || loading || failed) return;
+    send.mutate(input.trim());
+    setInput('');
+    composer.current?.focus();
+  };
+
+  const historyList = (
+    <div className="space-y-1">
+      {sessionQuery.isLoading && <Skeleton className="h-16" />}
+      {!sessionQuery.isLoading && !sessions.length && (
+        <p className="p-3 text-sm text-secondary">Chưa có cuộc trò chuyện nào.</p>
+      )}
+      {sessions.map((session) => (
+        <button
+          key={session.id}
+          disabled={busy}
+          aria-current={session.id === activeId ? 'true' : undefined}
+          onClick={() => selectSession(session.id)}
+          className={cn(
+            'block w-full rounded-control px-3 py-3 text-left transition-colors',
+            session.id === activeId ? 'bg-primary-light dark:bg-mint/10' : 'hover:bg-background'
+          )}
+        >
+          <span className="line-clamp-2 break-words text-sm font-medium">
+            {session.title?.replace(/�/g, '').trim() || 'Cuộc trò chuyện'}
+          </span>
+          <span className="mt-1 block text-xs text-secondary">
+            {dateFormat.format(new Date(session.updatedAt))} · {session._count?.messages || 0} tin nhắn
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+  const Heading = isWidget ? 'h2' : 'h1';
+  const historyToggle = isWidget ? '' : 'lg:hidden';
+
   return (
-    <div
-      className={`flex overflow-hidden rounded-control border border-border bg-surface ${
-        isWidget ? 'h-[520px] w-full max-w-[420px]' : 'h-[calc(100vh-140px)] w-full'
-      } ${className}`}
-    >
-      {/* Session Sidebar (chỉ hiển thị trên full view hoặc khi cần) */}
+    <div className="flex h-full min-h-0 bg-surface">
       {!isWidget && (
-        <aside className="flex w-64 shrink-0 flex-col border-r border-border bg-surface">
-          <div className="border-b border-border p-3">
-            <Button
-              variant="primary"
-              size="md"
-              icon={Plus}
-              className="w-full font-semibold text-sm"
-              onClick={() => createSessionMutation.mutate()}
-              isLoading={createSessionMutation.isPending}
-            >
-              Cuộc trò chuyện mới
+        <aside className="hidden w-60 shrink-0 flex-col border-r border-border lg:flex xl:w-72">
+          <div className="p-4">
+            <Button icon={Plus} className="w-full" disabled={busy} onClick={() => selectSession(null)}>
+              Trò chuyện mới
             </Button>
           </div>
-
-          <div className="flex-1 overflow-y-auto p-2 space-y-1">
-            {loadingSessions ? (
-              <div className="space-y-2 p-2">
-                <Skeleton className="h-8" />
-                <Skeleton className="h-8" />
-                <Skeleton className="h-8" />
-              </div>
-            ) : sessions.length === 0 ? (
-              <p className="text-xs text-secondary text-center py-6">Chưa có phiên chat nào</p>
-            ) : (
-              sessions.map((s) => (
-                <button
-                  key={s.id}
-                  onClick={() => setSelectedSessionId(s.id)}
-                  className={`w-full text-left px-3 py-2.5 rounded-16 text-xs flex items-center gap-2 transition-colors ${
-                    activeSessionId === s.id
-                      ? 'bg-primary text-white font-medium'
-                      : 'text-secondary hover:bg-black/5 dark:hover:bg-white/5'
-                  }`}
-                >
-                  <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{s.title || 'Phiên tư vấn'}</span>
-                </button>
-              ))
-            )}
-          </div>
+          <h2 className="px-6 pb-2 pt-3 text-sm font-semibold text-secondary">Lịch sử trò chuyện</h2>
+          <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">{historyList}</div>
         </aside>
       )}
 
-      {/* Main Chat Conversation Container */}
-      <div className="flex-1 flex flex-col min-w-0 bg-surface">
-        {/* Chat Top Header */}
-        <div className="h-14 px-4 border-b border-border flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2.5">
-            <Bot className="h-4 w-4 text-secondary" aria-hidden="true" />
-            <div>
-            <h3 className="text-sm font-medium text-primary">Pocketly</h3>
-            <p className="text-xs text-secondary">Hỗ trợ về thu chi và ngân sách</p>
-            </div>
-          </div>
+      <section className="flex min-w-0 flex-1 flex-col">
+        <header className="flex min-h-14 shrink-0 items-center border-b border-border px-2 sm:px-4">
+          <button className={cn(iconStyle, historyToggle)} disabled={busy} onClick={() => setShowHistory(true)} aria-label="Lịch sử trò chuyện">
+            <History size={19} />
+          </button>
+          <Heading className="mx-1 flex-1 truncate text-base font-semibold sm:text-lg">Trợ lý tài chính</Heading>
+          <button className={cn(iconStyle, historyToggle)} disabled={busy} onClick={() => selectSession(null)} aria-label="Trò chuyện mới">
+            <Plus size={20} />
+          </button>
+          {!!messages.length && (
+            <button className={cn(iconStyle, 'hover:text-danger')} disabled={busy} onClick={() => setConfirmClear(true)}
+              aria-label="Xóa nội dung trò chuyện" title="Xóa nội dung trò chuyện">
+              <Trash2 size={17} />
+            </button>
+          )}
+          {isWidget && <button className={iconStyle} onClick={onClose} aria-label="Đóng chat"><X size={20} /></button>}
+        </header>
 
-          <div className="flex items-center gap-1.5">
-            {activeSessionId && messages.length > 0 && (
-              <button
-                onClick={() => clearSessionMutation.mutate(activeSessionId)}
-                className="rounded-md p-1.5 text-secondary transition-colors duration-150 hover:bg-danger/5 hover:text-danger"
-                title="Xóa nội dung hội thoại"
-                aria-label="Xóa nội dung hội thoại"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
-            )}
-
-            {isWidget && onClose && (
-              <button
-                onClick={onClose}
-                className="rounded-md p-1.5 text-secondary transition-colors duration-150 hover:bg-sand/30 hover:text-primary"
-                aria-label="Đóng cửa sổ chat"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Message Stream Area */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          {loadingMessages ? (
-            <div className="space-y-3">
-              <Skeleton className="h-12 w-2/3" />
-              <Skeleton className="h-16 w-3/4 ml-auto" />
-              <Skeleton className="h-12 w-1/2" />
-            </div>
-          ) : displayedMessages.length === 0 ? (
-            <div className="space-y-4 py-8 text-center">
-              <Bot className="mx-auto h-6 w-6 text-secondary" aria-hidden="true" />
-              <div className="space-y-1">
-                <h4 className="text-sm font-medium text-primary">Bạn muốn xem nội dung nào?</h4>
-                <p className="mx-auto max-w-xs text-xs text-secondary">
-                  Hỏi về số dư, khoản chi hoặc ngân sách.
-                </p>
+        <div ref={stream} role="log" aria-label="Tin nhắn" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6">
+          <div className="mx-auto flex min-h-full max-w-[45rem] flex-col gap-6 py-5">
+            {failed ? (
+              <div className="m-auto text-center">
+                <p className="mb-3 text-sm text-secondary">Không tải được cuộc trò chuyện.</p>
+                <Button variant="outline" onClick={() => failed.refetch()}>Thử lại</Button>
               </div>
-
-              {/* Suggested Questions Chips */}
-              <div className="flex flex-wrap justify-center gap-2 pt-2 max-w-md mx-auto">
-                {SUGGESTED_CHIPS.map((chip, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleSend(chip)}
-                    className="rounded-control border border-border px-3 py-1.5 text-left text-xs text-secondary transition-colors duration-150 hover:border-primary hover:text-primary"
-                  >
-                    {chip}
+            ) : loading && !send.isPending ? (
+              <Skeleton className="h-24 w-3/4" />
+            ) : !messages.length && !send.isPending ? (
+              <div className="m-auto w-full max-w-sm">
+                <MessageCircle className="mb-4 size-8 text-brand dark:text-mint" />
+                <h2 className="mb-5 text-xl font-semibold">Bạn muốn xem lại khoản nào?</h2>
+                {suggestions.map((question) => (
+                  <button key={question} className="block w-full border-t border-border py-3 text-left text-sm hover:underline"
+                    onClick={() => { setInput(question); composer.current?.focus(); }}>
+                    {question}
                   </button>
                 ))}
               </div>
-            </div>
-          ) : (
-            displayedMessages.map((m) => {
-              const isUser = m.role === 'user';
+            ) : messages.map((message) => {
+              const mine = message.role === 'user';
               return (
-                <div
-                  key={m.id}
-                  className={`flex items-start gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
-                >
-                  {!isUser && (
-                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center text-secondary">
-                      <Bot className="w-3.5 h-3.5" />
-                    </div>
-                  )}
-
-                  <div
-                    className={`max-w-[85%] rounded-control px-4 py-2.5 text-xs sm:text-sm leading-relaxed ${
-                      isUser
-                        ? 'bg-primary text-white whitespace-pre-wrap'
-                        : 'border border-border text-primary'
-                    } [overflow-wrap:anywhere]`}
-                  >
-                    {isUser ? (
-                      m.content
-                    ) : (
-                      <BotMessage content={m.content} />
-                    )}
+                <article key={message.id} className={mine ? 'max-w-[90%] self-end' : 'w-full max-w-[68ch]'}>
+                  <div className={cn('mb-1.5 flex items-baseline gap-2 text-xs text-secondary', mine && 'justify-end')}>
+                    <span className="font-semibold">{mine ? 'Bạn' : 'Pocketly'}</span>
+                    <time dateTime={message.createdAt} title={dateFormat.format(new Date(message.createdAt))}>
+                      {timeFormat.format(new Date(message.createdAt))}
+                    </time>
                   </div>
-                </div>
+                  {mine ? (
+                    <p className="whitespace-pre-wrap rounded-card rounded-tr-sm bg-primary-light px-4 py-2.5 text-[15px] leading-relaxed [overflow-wrap:anywhere] dark:bg-mint/10">
+                      {message.content}
+                    </p>
+                  ) : <BotMessage content={message.content} />}
+                </article>
               );
-            })
-          )}
-
-          {/* Typing Indicator: Hiển thị ngay bên dưới tin nhắn vừa gửi */}
-          {isTyping && (
-            <div className="flex items-start justify-start gap-2.5">
-              <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center text-secondary">
-                <Bot className="w-3.5 h-3.5" />
-              </div>
-              <div className="flex items-center gap-2 rounded-control border border-border px-4 py-2.5 text-xs text-secondary">
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                <span>Đang trả lời</span>
-              </div>
-            </div>
-          )}
-
-          <div ref={messagesEndRef} />
+            })}
+            {send.isPending && (
+              <>
+                {messages.at(-1)?.content !== send.variables && (
+                  <p className="max-w-[90%] self-end rounded-card bg-background px-4 py-2 text-sm [overflow-wrap:anywhere]">{send.variables}</p>
+                )}
+                <p className="flex items-center gap-2 text-sm text-secondary"><Loader2 className="size-4 animate-spin" />Đang trả lời…</p>
+              </>
+            )}
+          </div>
         </div>
 
-        {/* Input Bar */}
-        <div className="border-t border-border bg-surface p-3">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSend();
-            }}
-            className="flex items-center gap-2"
-          >
-            <Input
-              type="text"
-              placeholder="Nhập câu hỏi tài chính cho AI..."
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              disabled={isTyping}
-              containerClassName="min-w-0 flex-1"
-              className="py-2.5"
-              aria-label="Nhập câu hỏi"
+        <div className="shrink-0 px-3 pb-3 pt-2 sm:px-5 sm:pb-5">
+          <form onSubmit={submit} className="mx-auto flex max-w-[45rem] items-end gap-2 rounded-2xl border border-border bg-background p-2 focus-within:border-success">
+            <textarea
+              ref={composer} rows={1} maxLength={2000} aria-label="Tin nhắn của bạn"
+              placeholder="Hỏi về thu chi, số dư…" value={input} readOnly={busy}
+              onChange={(event) => setInput(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) submit(event);
+              }}
+              className="max-h-[min(8rem,24dvh)] min-h-10 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 leading-6 placeholder:text-secondary focus-visible:outline-none [field-sizing:content]"
             />
-            <Button
-              type="submit"
-              variant="primary"
-              size="sm"
-              icon={Send}
-              disabled={!inputText.trim() || isTyping}
-              className="rounded-control p-2.5"
-              aria-label="Gửi tin nhắn"
-            />
+            <button type="submit" aria-label="Gửi tin nhắn" disabled={!input.trim() || busy || loading || !!failed}
+              className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-white hover:bg-primary-hover disabled:bg-border disabled:text-secondary">
+              <ArrowUp size={21} />
+            </button>
           </form>
         </div>
-      </div>
+      </section>
+
+      <Modal isOpen={showHistory} onClose={() => setShowHistory(false)} title="Lịch sử trò chuyện">
+        {historyList}
+      </Modal>
+      <ConfirmDialog isOpen={confirmClear} onClose={() => setConfirmClear(false)}
+        title="Xóa nội dung trò chuyện?" message="Tất cả tin nhắn trong cuộc trò chuyện này sẽ bị xóa và không thể khôi phục."
+        confirmText="Xóa tin nhắn" isDanger isLoading={clear.isPending} onConfirm={() => clear.mutate(activeId)} />
     </div>
   );
 };
