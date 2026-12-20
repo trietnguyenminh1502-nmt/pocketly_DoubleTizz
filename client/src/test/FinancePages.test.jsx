@@ -2,19 +2,26 @@ import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from '@/context/ThemeContext';
+import { AppLayout } from '@/layouts/AppLayout';
+import { DashboardPage } from '@/pages/DashboardPage';
 import { ToastProvider } from '@/components/ui/Toast';
 import { budgetApi, categoryApi, reportApi, savingGoalApi, transactionApi, walletApi } from '@/api/finance';
+import { CategoriesPage } from '@/pages/CategoriesPage';
 import { TransactionsPage } from '@/pages/TransactionsPage';
 import { WalletsPage } from '@/pages/WalletsPage';
 import { SavingGoalsPage } from '@/pages/SavingGoalsPage';
 import { BudgetsPage } from '@/pages/BudgetsPage';
 import { ReportsPage } from '@/pages/ReportsPage';
 
+vi.mock('@/context/AuthContext', () => ({ useAuth: () => ({ user: { fullName: 'Test' } }) }));
+vi.mock('@/components/notifications/NotificationBellDropdown', () => ({ NotificationBellDropdown: () => null }));
+
 vi.mock('@/api/finance', () => ({
   transactionApi: { list: vi.fn() },
   walletApi: { list: vi.fn() },
-  categoryApi: { list: vi.fn() },
+  categoryApi: { list: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn() },
   budgetApi: { list: vi.fn() },
   savingGoalApi: { list: vi.fn() },
   reportApi: {
@@ -48,7 +55,100 @@ beforeEach(() => {
   transactionApi.list.mockResolvedValue({ data: { transactions: [], meta: { totalPages: 1 } } });
 });
 
+describe('Categories', () => {
+  beforeEach(() => {
+    categoryApi.list.mockResolvedValue({ data: { categories: [
+      { id: 'food', name: 'Ăn uống', type: 'EXPENSE', icon: 'Utensils', isDefault: true },
+      { id: 'gift', name: 'Quà tặng', type: 'INCOME', icon: 'Award', userId: null },
+      { id: 'bike', name: 'Đi xe đạp', type: 'EXPENSE', icon: 'Bus', color: '#3B82F6', userId: 'owner' }
+    ] } });
+  });
+
+  it('keeps system categories read-only and filters Vietnamese labels without accents', async () => {
+    renderPage(<CategoriesPage />);
+    const defaults = within(await screen.findByRole('region', { name: 'Mặc định' }));
+    expect(defaults.getAllByRole('link')).toHaveLength(2);
+    expect(defaults.queryByRole('button')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Sửa danh mục Đi xe đạp' })).toBeVisible();
+    const search = screen.getByRole('searchbox', { name: 'Tìm danh mục' });
+    fireEvent.change(search, { target: { value: ' AN UONG ' } });
+    expect(screen.getByRole('link', { name: 'Xem giao dịch của Ăn uống' })).toHaveAttribute('href', '/transactions?categoryId=food');
+    expect(screen.queryByText('Đi xe đạp')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Thu nhập' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Xóa tìm kiếm' }));
+    expect(screen.getByText('Quà tặng')).toBeVisible();
+    expect(screen.queryByText('Ăn uống')).toBeNull();
+  });
+
+  it('previews and saves the selected category icon, color and type', async () => {
+    categoryApi.create.mockResolvedValue({ data: {} });
+    renderPage(<CategoriesPage />);
+    await screen.findByText('Quà tặng');
+    fireEvent.click(screen.getByRole('button', { name: 'Thu nhập' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm danh mục' }));
+    const dialog = within(screen.getByRole('dialog'));
+    expect(dialog.getByRole('combobox')).toHaveValue('INCOME');
+    fireEvent.change(dialog.getByRole('textbox'), { target: { value: 'Thưởng' } });
+    fireEvent.click(dialog.getByRole('button', { name: 'Học bổng' }));
+    fireEvent.click(dialog.getByRole('button', { name: 'Chọn màu tím' }));
+    expect(dialog.getByLabelText('Xem trước danh mục')).toHaveTextContent('Thưởng');
+    expect(dialog.getByRole('button', { name: 'Chọn màu tím' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(dialog.getByRole('button', { name: 'Tạo danh mục' }));
+    await waitFor(() => expect(categoryApi.create).toHaveBeenCalledWith({
+      name: 'Thưởng', type: 'INCOME', icon: 'Award', color: '#8B5CF6'
+    }));
+  });
+
+  it('names the selected category in the confirmation and passes just its ID to the API', async () => {
+    categoryApi.delete.mockResolvedValue({ data: {} });
+    renderPage(<CategoriesPage />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Xóa danh mục Đi xe đạp' }));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('Đi xe đạp');
+    expect(categoryApi.delete).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Xóa danh mục' }));
+    await waitFor(() => expect(categoryApi.delete).toHaveBeenCalledWith('bike'));
+  });
+});
+
 describe('Finance pages', () => {
+  it('keeps the finance theme when navigating from categories to the dashboard in dark mode', async () => {
+    reportApi.getSummary.mockResolvedValue({ data: {
+      totalBalance: 1250000,
+      currentMonth: { month: 6, year: 2026, income: 250000, expense: 100000, netSavings: 150000, savingsRate: 60 }
+    } });
+    reportApi.getSpendingByCategory.mockResolvedValue({ data: { categories: [] } });
+    reportApi.getTrends.mockResolvedValue({ data: { trends: [] } });
+    budgetApi.list.mockResolvedValue({ data: { budgets: [] } });
+    savingGoalApi.list.mockResolvedValue({ data: { goals: [] } });
+
+    renderPage(
+      <ThemeProvider>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+          </Route>
+        </Routes>
+      </ThemeProvider>,
+      '/categories'
+    );
+    const toggle = screen.getByRole('button', { name: 'Đổi giao diện' });
+    fireEvent.click(toggle);
+    const navigation = within(screen.getByRole('navigation', { name: 'Điều hướng chính' }));
+    fireEvent.click(navigation.getByRole('link', { name: 'Tổng quan' }));
+    const summary = await screen.findByRole('region', { name: 'Số dư và dòng tiền' });
+    expect(document.documentElement).toHaveClass('dark');
+    expect(summary.closest('.finance-ui')).not.toBeNull();
+    expect(summary).toHaveClass('finance-panel');
+    expect(summary).toHaveTextContent('1.250.000 ₫');
+    expect(summary).toHaveTextContent('+250.000 ₫');
+    expect(summary).toHaveTextContent('-100.000 ₫');
+    fireEvent.click(toggle);
+    expect(document.documentElement).not.toHaveClass('dark');
+    expect(summary.closest('.finance-ui')).not.toBeNull();
+  });
+
   it('removes a single filter, resets pagination, and keeps the search and sort', async () => {
     renderPage(<TransactionsPage />, '/transactions?search=bus&type=EXPENSE&page=3&order=asc&sortBy=amount');
     fireEvent.click(screen.getByRole('button', { name: 'Bỏ lọc Chi tiêu' }));

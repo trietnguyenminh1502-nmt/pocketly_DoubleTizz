@@ -223,6 +223,86 @@
 
 }
 
+.chat-launcher {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #007559;
+  color: white;
+  box-shadow: 0 4px 16px rgb(0 69 52 / 22%), 0 0 0 2px rgb(var(--color-surface));
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.dark .chat-launcher {
+  background: #3addaa;
+  color: #052921;
+  box-shadow: 0 4px 20px rgb(38 215 155 / 20%), 0 0 0 2px rgb(var(--color-surface));
+}
+
+.chat-launcher:hover {
+  background: #00604a;
+}
+
+.dark .chat-launcher:hover {
+  background: #5ceabc;
+}
+
+.chat-launcher:active {
+  transform: scale(0.96);
+}
+
+.quick-chat {
+  --chat-inset: max(24px, env(safe-area-inset-right));
+  --chat-bottom: calc(24px + env(safe-area-inset-bottom));
+  position: fixed;
+  right: var(--chat-inset);
+  bottom: var(--chat-bottom);
+  z-index: 35;
+}
+
+.quick-chat-panel {
+  position: fixed;
+  bottom: calc(var(--chat-bottom) + 64px);
+  right: var(--chat-inset);
+  width: min(26rem, calc(100% - 2 * var(--chat-inset)));
+  height: min(38rem, calc(100dvh - var(--chat-bottom) - 80px - env(safe-area-inset-top)));
+  box-shadow: var(--shadow-overlay);
+}
+
+:root:has(.chat-launcher) .toast-stack {
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  right: 16px;
+  max-width: min(24rem, calc(100% - 32px));
+}
+
+@media (max-width: 767px) {
+  :root:has(.chat-launcher) .toast-stack {
+    bottom: calc(8.5rem + env(safe-area-inset-bottom));
+  }
+
+  .quick-chat {
+    --chat-inset: max(12px, env(safe-area-inset-right));
+    --chat-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
+  .chat-launcher {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-height: 530px) {
+  .quick-chat-panel {
+    position: fixed;
+    inset: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)) auto;
+    height: auto;
+    width: min(26rem, calc(100% - 16px));
+  }
+}
+
 @layer utilities {
   .bg-auth-gradient {
     background-color: rgb(var(--color-primary));

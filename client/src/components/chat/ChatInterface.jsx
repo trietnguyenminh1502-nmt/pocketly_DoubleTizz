@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { ArrowUp, History, Trash2, Plus, Loader2, X, MessageCircle } from 'lucide-react';
+import { ArrowUp, History, Trash2, Plus, Loader2, X, MessageCircle, Bot } from 'lucide-react';
 import { chatApi } from '@/api/chatNotificationUser';
 import { Button, Modal, ConfirmDialog, Skeleton, useToast } from '@/components/ui';
 import { cn } from '@/utils/cn';
@@ -208,8 +208,8 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
           </div>
         </div>
 
-        <div className="shrink-0 px-3 pb-3 pt-2 sm:px-5 sm:pb-5">
-          <form onSubmit={submit} className="mx-auto flex max-w-[45rem] items-end gap-2 rounded-2xl border border-border bg-background p-2 focus-within:border-success">
+        <div className="flex shrink-0 items-end gap-2 px-3 pb-3 pt-2 sm:gap-4 sm:px-5 sm:pb-5">
+          <form onSubmit={submit} className="mx-auto flex min-w-0 max-w-[45rem] flex-1 items-end gap-2 rounded-2xl border border-border bg-background p-2 focus-within:border-success">
             <textarea
               ref={composer} rows={1} maxLength={2000} aria-label="Tin nhắn của bạn"
               placeholder="Hỏi về thu chi, số dư…" value={input} readOnly={busy}
@@ -224,6 +224,20 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
               <ArrowUp size={21} />
             </button>
           </form>
+          {!isWidget && (
+            <button
+              type="button"
+              className="chat-launcher mb-1"
+              title="Về tin nhắn mới nhất"
+              aria-label="Về tin nhắn mới nhất và nhập tin nhắn"
+              onClick={() => {
+                stream.current.scrollTop = stream.current.scrollHeight;
+                composer.current.focus();
+              }}
+            >
+              <Bot size={26} aria-hidden="true" />
+            </button>
+          )}
         </div>
       </section>
 

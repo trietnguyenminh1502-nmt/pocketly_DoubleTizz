@@ -1,31 +1,52 @@
-import React, { useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { Bot, ChevronDown } from 'lucide-react';
 
 const ChatInterface = React.lazy(() => import('./ChatInterface').then(({ ChatInterface }) => ({ default: ChatInterface })));
 
 export const FloatingChatWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
+
+  const toggle = useRef(null);
+  const panel = useRef(null);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (isOpen) panel.current?.focus({ preventScroll: true });
+  }, [isOpen]);
+
+  const close = () => {
+    setIsOpen(false);
+    toggle.current?.focus({ preventScroll: true });
+  };
 
   return (
-    <div className="hidden md:block" onKeyDown={(event) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false);
-        event.currentTarget.querySelector('button')?.focus();
+    <div className="quick-chat" onKeyDown={(event) => {
+      if (event.key === 'Escape' && isOpen && !event.target.closest('dialog')) {
+        event.preventDefault();
+        close();
       }
     }}>
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex h-10 items-center gap-2 rounded-control px-2 text-sm font-medium text-secondary hover:bg-background hover:text-primary"
+        type="button"
+        ref={toggle}
+        onClick={isOpen ? close : () => {
+          setHasOpened(true);
+          setIsOpen(true);
+        }}
+        className="chat-launcher"
         aria-expanded={isOpen}
-        aria-label="Chat nhanh"
+        aria-controls={hasOpened ? panelId : undefined}
+        aria-label={isOpen ? 'Thu gọn chat nhanh' : 'Mở chat nhanh'}
+        title={isOpen ? 'Thu gọn chat nhanh' : 'Trợ lý tài chính'}
       >
-        <MessageCircle className="size-[18px]" />
-        <span className="hidden lg:block">Chat nhanh</span>
+        {isOpen ? <ChevronDown size={24} aria-hidden="true" /> : <Bot size={27} aria-hidden="true" />}
       </button>
-      {isOpen && (
-        <div className="fixed right-5 top-[4.5rem] h-[min(38rem,calc(100dvh-6rem))] w-[26rem] overflow-hidden rounded-card border border-border bg-surface shadow-modal">
+      {hasOpened && (
+        <div hidden={!isOpen} ref={panel} id={panelId} role="dialog" aria-label="Chat nhanh" tabIndex={-1}
+          className="quick-chat-panel overflow-hidden rounded-card border border-border bg-surface shadow-modal">
           <React.Suspense fallback={<p role="status" className="p-4 text-sm text-secondary">Đang tải trò chuyện…</p>}>
-            <ChatInterface isWidget onClose={() => setIsOpen(false)} />
+            <ChatInterface isWidget onClose={close} />
           </React.Suspense>
         </div>
       )}

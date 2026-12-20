@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
-const financePaths = ['/transactions', '/wallets', '/budgets', '/goals', '/reports'];
+const financePaths = ['/dashboard', '/transactions', '/wallets', '/budgets', '/goals', '/reports', '/categories'];
 
 const navigation = [
   { name: 'Tổng quan', href: '/dashboard', icon: LayoutDashboard },
@@ -116,7 +116,6 @@ export const AppLayout = () => {
             </form>
           )}
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            {!isChat && <FloatingChatWidget key={pathname} />}
             <NotificationBellDropdown />
             <ThemeToggle />
             <Dropdown
@@ -132,11 +131,13 @@ export const AppLayout = () => {
 
         <main className={cn('mx-auto w-full min-w-0 flex-1', isChat
           ? 'min-h-0'
-          : 'max-w-7xl p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-6 md:pb-8 lg:px-8')}>
+          : 'max-w-7xl p-4 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-6 md:pb-24 lg:px-8')}>
           <React.Suspense fallback={<p role="status" className="p-4 text-sm text-secondary">Đang tải…</p>}>
             <Outlet />
           </React.Suspense>
         </main>
+
+        {!isChat && <FloatingChatWidget key={currentPath} />}
 
         <nav aria-label="Điều hướng di động" className={cn(
           'inset-x-0 bottom-0 z-20 grid shrink-0 grid-cols-5 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] text-[11px] font-medium text-secondary md:hidden',

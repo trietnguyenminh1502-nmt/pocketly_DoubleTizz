@@ -8,9 +8,12 @@ import {
   ProgressBar,
   Skeleton,
   EmptyState,
+  CategoryIcon,
   ChartCard,
   ChartTooltip
 } from '@/components/ui';
+import { FinanceMetrics } from '@/components/finance/FinanceMetrics';
+import { WalletIcon } from '@/components/finance/WalletIcon';
 import { TransactionFormModal } from '@/components/finance/TransactionFormModal';
 import { formatCompactVND, formatDate, formatPercent } from '../../../shared/formatters.js';
 import { chartTheme, getCategoryColorInfo } from '@/utils/chartTheme';
@@ -96,16 +99,16 @@ export const DashboardPage = () => {
   const month = summary?.currentMonth;
   const comparison = summary?.momComparison;
   const metrics = [
-    { label: 'Thu nhập', amount: month?.income, type: 'income',
-      detail: comparison?.lastMonthIncome ? formatPercent(comparison.incomeGrowthPercentage) + ' so với tháng trước' : null },
-    { label: 'Chi tiêu', amount: month?.expense, type: 'expense',
-      detail: comparison?.lastMonthExpense ? formatPercent(comparison.expenseGrowthPercentage) + ' so với tháng trước' : null },
-    { label: 'Tiết kiệm ròng', amount: month?.netSavings, type: 'neutral',
-      detail: month?.income ? formatPercent(month.savingsRate) + ' thu nhập' : null }
+    { name: 'Thu nhập', value: month?.income, type: 'income', showSign: true,
+      detail: comparison?.lastMonthIncome ? <><span className="tabular-nums">{formatPercent(comparison.incomeGrowthPercentage)}</span> so với tháng trước</> : null },
+    { name: 'Chi tiêu', value: month?.expense, type: 'expense', showSign: true,
+      detail: comparison?.lastMonthExpense ? <><span className="tabular-nums">{formatPercent(comparison.expenseGrowthPercentage)}</span> so với tháng trước</> : null },
+    { name: 'Tiết kiệm ròng', value: month?.netSavings, type: month?.netSavings < 0 ? 'expense' : 'income',
+      detail: month?.income ? <><span className="tabular-nums">{formatPercent(month.savingsRate)}</span> thu nhập</> : null }
   ];
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="dashboard space-y-5 sm:space-y-6">
       <PageHeader
         title="Tổng quan"
         className="flex-row flex-wrap items-center justify-between"
@@ -121,30 +124,20 @@ export const DashboardPage = () => {
       ) : !month ? (
         <Button variant="outline" onClick={() => retrySummary()}>Thử tải lại số dư</Button>
       ) : (
-        <section aria-label="Số dư và dòng tiền" className="grid overflow-hidden rounded-card border border-border bg-surface lg:grid-cols-[minmax(17rem,1fr)_2fr]">
-          <div className="flex flex-col justify-center bg-primary px-5 py-4 text-white sm:p-6">
-            <div className="flex items-center justify-between gap-2 text-sm text-mint">
+        <section aria-label="Số dư và dòng tiền" className="finance-panel grid overflow-hidden lg:grid-cols-[minmax(17rem,1fr)_2fr]">
+          <div className="flex min-w-0 flex-col justify-center bg-primary px-5 py-4 sm:p-6 dark:bg-[var(--finance-muted)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-white dark:text-secondary">
               <span>Số dư khả dụng</span>
-              <Link className="inline-flex items-center gap-1.5 rounded hover:underline" to="/wallets">
-                <Wallet size={15} />{wallets.length} ví<ChevronRight size={14} />
+              <Link className="inline-flex items-center gap-1.5 rounded hover:underline dark:text-brand" to="/wallets">
+                <Wallet size={15} aria-hidden="true" />{wallets.length} ví<ChevronRight size={14} aria-hidden="true" />
               </Link>
             </div>
-            <Money amount={summary.totalBalance} className="mt-2 whitespace-normal text-[clamp(1.5rem,2.5vw,2rem)] tracking-tight text-white [overflow-wrap:anywhere]" />
+            <Money amount={summary.totalBalance}
+              className="mt-2 whitespace-normal text-[clamp(1.5rem,2.5vw,2rem)] text-white [overflow-wrap:anywhere] dark:text-brand" />
           </div>
-          <div className="min-w-0 px-5 py-4 sm:p-6">
-            <h2 className="mb-3 text-sm font-semibold">Tháng {month.month}/{month.year}</h2>
-            <dl className="grid gap-2 sm:grid-cols-3 sm:gap-4">
-              {metrics.map((metric) => (
-                <div key={metric.label} className="grid min-w-0 grid-cols-[1fr_auto] items-center gap-x-2 sm:block">
-                  <dt className="text-sm text-secondary">{metric.label}</dt>
-                  <dd>
-                    <Money amount={metric.amount} type={metric.type} showSign={metric.type !== 'neutral'}
-                      className="whitespace-normal text-base sm:text-lg [overflow-wrap:anywhere]" />
-                  </dd>
-                  {metric.detail && <dd className="col-span-2 text-right text-xs text-secondary sm:text-left">{metric.detail}</dd>}
-                </div>
-              ))}
-            </dl>
+          <div className="dashboard-month min-w-0">
+            <h2 className="px-4 pt-4 text-base sm:px-5">Tháng {month.month}/{month.year}</h2>
+            <FinanceMetrics label="Dòng tiền trong tháng" items={metrics} />
           </div>
         </section>
       )}
@@ -153,7 +146,7 @@ export const DashboardPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Donut Chart: Cơ cấu chi tiêu theo danh mục */}
         <ChartCard
-          className="lg:col-span-5 flex flex-col p-4 sm:p-5"
+          className="finance-panel lg:col-span-5 flex flex-col p-4 sm:p-5"
           chartClassName="flex flex-col flex-1"
           title="Chi tiêu theo danh mục"
           actions={<Link to="/reports" className="text-sm text-secondary hover:underline">Báo cáo</Link>}
@@ -205,7 +198,7 @@ export const DashboardPage = () => {
                           style={color.hasCustomColor ? { backgroundColor: color.color } : undefined}
                         />
                         <span className="truncate text-secondary text-xs sm:text-sm">{cat.name}:</span>
-                        <strong className="text-primary text-xs sm:text-sm font-bold shrink-0">
+                        <strong className="shrink-0 text-xs font-semibold tabular-nums sm:text-sm">
                           {formatPercent(cat.percentage ?? 0)}
                         </strong>
                       </div>
@@ -219,7 +212,7 @@ export const DashboardPage = () => {
 
         {/* Bar Chart: Thu Nhập vs Chi Tiêu (6 tháng) */}
         <ChartCard
-          className="order-first flex flex-col p-4 sm:p-5 lg:col-span-7"
+          className="finance-panel order-first flex flex-col p-4 sm:p-5 lg:col-span-7"
           chartClassName="flex flex-col flex-1"
           title="Thu và chi 6 tháng gần đây"
         >
@@ -230,7 +223,7 @@ export const DashboardPage = () => {
           ) : (
             <div className="my-auto h-52 w-full sm:h-60">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={trendsData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <BarChart data={trendsData} margin={{ top: 10, right: 4, left: 0, bottom: 0 }}>
                   <CartesianGrid {...chartTheme.grid} />
                   <XAxis
                     dataKey="label"
@@ -242,18 +235,21 @@ export const DashboardPage = () => {
                   />
                   <YAxis
                     tick={chartTheme.axis.yTick}
-                    tickFormatter={formatCompactVND}
+                    width={48}
+                    tickFormatter={(amount) => amount === 0 ? '0' : formatCompactVND(amount)}
                     tickLine={chartTheme.axis.tickLine}
                     axisLine={chartTheme.axis.axisLine}
                   />
-                  <Tooltip content={<ChartTooltip />} />
+                  <Tooltip cursor={{ fill: 'var(--finance-hover)' }} content={<ChartTooltip />} />
                   <Legend
+                    itemSorter={(entry) => entry.dataKey === 'income' ? 0 : 1}
+                    iconSize={10}
                     verticalAlign="top"
                     align="right"
                     wrapperStyle={chartTheme.legend.wrapperStyle}
                   />
-                  <Bar dataKey="income" name="Thu nhập" fill={chartTheme.colors.primary} radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="expense" name="Chi tiêu" fill={chartTheme.colors.expense} radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="income" maxBarSize={36} name="Thu nhập" fill={chartTheme.colors.primary} radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="expense" maxBarSize={36} name="Chi tiêu" fill={chartTheme.colors.expense} radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -265,7 +261,7 @@ export const DashboardPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Budgets & Saving Goals Column */}
         <div className="min-w-0 space-y-6 lg:col-span-6">
-          <section>
+          <section className="finance-panel p-4 sm:p-5">
             <header className="mb-3 flex items-center justify-between gap-3">
               <h2 className="text-base font-semibold">Tiến độ ngân sách</h2>
               <Link to="/budgets" className="inline-flex items-center gap-1 text-sm text-secondary hover:text-primary">
@@ -279,9 +275,9 @@ export const DashboardPage = () => {
                 <Skeleton className="h-10" />
               </div>
             ) : budgets.length === 0 ? (
-              <EmptyState title="Chưa có ngân sách tháng này" description="Tạo hạn mức để theo dõi chi tiêu." className="py-6" />
+              <EmptyState title="Chưa có ngân sách tháng này" description="Tạo hạn mức để theo dõi chi tiêu." className="border-b-0 pb-0 pt-5" />
             ) : (
-              <div className="divide-y divide-border border-y border-border">
+              <div className="divide-y divide-border border-t border-border">
                 {budgets.slice(0, 3).map((b) => (
                   <div key={b.id} className="space-y-2 py-3">
                     <div className="flex items-center justify-between gap-3 text-sm">
@@ -292,6 +288,7 @@ export const DashboardPage = () => {
                     </div>
                     <ProgressBar
                       progress={b.percentage}
+                      label={'Đã dùng ngân sách ' + (b.category?.name || 'tổng')}
                       color="auto"
                       threshold={b.alertThreshold ?? 80}
                       showThreshold
@@ -305,7 +302,7 @@ export const DashboardPage = () => {
             )}
           </section>
 
-          <section>
+          <section className="finance-panel p-4 sm:p-5">
             <header className="mb-3 flex items-center justify-between gap-3">
               <h2 className="text-base font-semibold">Mục tiêu tiết kiệm</h2>
               <Link to="/goals" className="inline-flex items-center gap-1 text-sm text-secondary hover:text-primary">
@@ -319,25 +316,27 @@ export const DashboardPage = () => {
                 <Skeleton className="h-10" />
               </div>
             ) : savingGoals.length === 0 ? (
-              <EmptyState title="Chưa có mục tiêu tiết kiệm" description="Tạo mục tiêu để theo dõi khoản đang dành dụm." className="py-6" />
+              <EmptyState title="Chưa có mục tiêu tiết kiệm" description="Tạo mục tiêu để theo dõi khoản đang dành dụm." className="border-b-0 pb-0 pt-5" />
             ) : (
-              <div className="divide-y divide-border border-y border-border">
+              <div className="divide-y divide-border border-t border-border">
                 {savingGoals.slice(0, 2).map((g) => (
                   <div key={g.id} className="space-y-2 py-3">
                     <div className="flex items-center justify-between gap-3 text-sm">
-                      <span className="font-medium text-primary truncate max-w-[200px]">
+                      <span className="min-w-0 font-medium [overflow-wrap:anywhere]">
                         {g.title}
                       </span>
                       <span className="tabular-nums text-secondary">{formatPercent(g.progress ?? 0)}</span>
                     </div>
-                    <ProgressBar progress={g.progress} color="primary" showThreshold={false} />
+                    <ProgressBar progress={g.progress} label={g.title} color="primary" showThreshold={false} />
                     <p className="text-xs text-secondary">
                       <Money amount={g.currentAmount} type="neutral" /> / <Money amount={g.targetAmount} type="neutral" />
                     </p>
                     {g.projectedCompletionDate && (
-                      <p className="text-xs text-secondary flex items-center gap-1 pt-1">
+                      <p className="flex flex-wrap items-center gap-1 pt-1 text-xs text-secondary">
                         <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        Dự kiến hoàn thành {g.projectedCompletionDate}
+                        {g.isCompleted || g.projectedCompletionDate === 'COMPLETED' ? 'Đã hoàn thành' : (
+                          <>Dự kiến hoàn thành <time dateTime={g.projectedCompletionDate}>{formatDate(g.projectedCompletionDate)}</time></>
+                        )}
                       </p>
                     )}
                   </div>
@@ -348,7 +347,7 @@ export const DashboardPage = () => {
         </div>
 
         {/* Recent Transactions Column */}
-        <section className="min-w-0 lg:col-span-6">
+        <section className="finance-panel min-w-0 p-4 sm:p-5 lg:col-span-6">
             <header className="mb-3 flex items-center justify-between gap-3">
               <h2 className="text-base font-semibold">Giao dịch gần đây</h2>
               <Link to="/transactions" className="inline-flex items-center gap-1 text-sm text-secondary hover:text-primary">
@@ -364,41 +363,31 @@ export const DashboardPage = () => {
                 <Skeleton className="h-12" />
               </div>
             ) : recentTransactions.length === 0 ? (
-              <EmptyState title="Chưa có giao dịch" description="Thêm giao dịch đầu tiên để xem lịch sử tại đây." className="my-auto py-8" />
+              <EmptyState title="Chưa có giao dịch" description="Thêm giao dịch đầu tiên để xem lịch sử tại đây." className="border-b-0 py-8" />
             ) : (
-              <div className="divide-y divide-border border-y border-border">
-                {recentTransactions.map((tx) => {
-                  const color = getCategoryColorInfo(tx.category);
-                  return (
-                    <div key={tx.id} className="py-3 flex items-center justify-between gap-3">
-                      <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <div className="overflow-hidden">
-                          <p className="text-sm font-medium text-primary truncate">
-                            {tx.note || tx.category?.name || 'Giao dịch'}
-                          </p>
-                          <p className="flex items-center gap-1.5 text-xs text-secondary">
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${color.className}`}
-                              style={color.hasCustomColor ? { backgroundColor: color.color } : undefined}
-                              aria-hidden="true"
-                            />
-                            {formatDate(tx.date)} • {tx.wallet?.name || 'Ví đã xóa'}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="max-w-[53%] shrink-0 text-right">
-                        <Money
-                          amount={Number(tx.amount)}
-                          type={tx.type === 'INCOME' ? 'income' : 'expense'}
-                          showSign
-                          className="whitespace-normal text-sm [overflow-wrap:anywhere]"
-                        />
-                        <span className="block truncate text-xs text-secondary">{tx.category?.name}</span>
-                      </div>
+              <div className="divide-y divide-border border-t border-border">
+                {recentTransactions.map((tx) => (
+                  <div key={tx.id} className="dashboard-transaction">
+                    <CategoryIcon category={tx.category} />
+                    <div className="min-w-0">
+                      <p className="line-clamp-2 text-sm font-semibold [overflow-wrap:anywhere]" title={tx.note}>
+                        {tx.note || tx.category?.name || 'Giao dịch'}
+                      </p>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-secondary">
+                        <time dateTime={tx.date}>{formatDate(tx.date)}</time>
+                        <span className="inline-flex min-w-0 items-center gap-1">
+                          <WalletIcon icon={tx.wallet?.icon} compact />
+                          <span className="[overflow-wrap:anywhere]">{tx.wallet?.name || 'Ví đã xóa'}</span>
+                        </span>
+                      </p>
                     </div>
-                  );
-                })}
+                    <div className="min-w-0 text-right">
+                      <Money amount={tx.amount} type={tx.type === 'INCOME' ? 'income' : 'expense'} showSign
+                        className="whitespace-normal text-sm [overflow-wrap:anywhere]" />
+                      <span className="mt-1 block text-xs text-secondary [overflow-wrap:anywhere]">{tx.category?.name}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
         </section>

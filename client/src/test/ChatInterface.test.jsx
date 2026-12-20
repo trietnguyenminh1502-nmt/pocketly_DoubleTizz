@@ -2,6 +2,7 @@ import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { FloatingChatWidget } from '@/components/chat/FloatingChatWidget';
 import { ChatInterface } from '@/components/chat/ChatInterface';
 import { ToastProvider } from '@/components/ui';
 import { chatApi } from '@/api/chatNotificationUser';
@@ -36,6 +37,36 @@ describe('Trợ lý tài chính', () => {
     vi.resetAllMocks();
     chatApi.listSessions.mockResolvedValue({ data: { sessions: [session] } });
     chatApi.getMessages.mockImplementation(async (id) => ({ data: { messages: id === session.id ? [message] : [] } }));
+  });
+
+  it('opens quick chat on demand and preserves drafts when collapsed with Escape', async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <ToastProvider><FloatingChatWidget /></ToastProvider>
+      </QueryClientProvider>
+    );
+    expect(chatApi.listSessions).not.toHaveBeenCalled();
+    const toggle = screen.getByRole('button', { name: 'Mở chat nhanh' });
+    fireEvent.click(toggle);
+    await screen.findByText(message.content);
+    const input = screen.getByRole('textbox', { name: 'Tin nhắn của bạn' });
+    fireEvent.change(input, { target: { value: 'Bản nháp' } });
+    fireEvent.keyDown(input, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(toggle).toHaveFocus();
+    fireEvent.click(toggle);
+    expect(screen.getByRole('textbox')).toHaveValue('Bản nháp');
+    fireEvent.click(screen.getByRole('button', { name: 'Đóng chat' }));
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(chatApi.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('focuses the existing composer on the full chat page', async () => {
+    const input = await renderChat();
+    fireEvent.click(screen.getByRole('button', { name: 'Về tin nhắn mới nhất và nhập tin nhắn' }));
+    expect(input).toHaveFocus();
+    expect(screen.getAllByRole('textbox')).toHaveLength(1);
   });
 
   it('keeps drafts separate and waits for a first message before creating a session', async () => {

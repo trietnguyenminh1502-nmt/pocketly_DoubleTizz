@@ -1,5 +1,6 @@
 import { invalidateRelated } from '@/api/invalidate';
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { categoryApi } from '@/api/finance';
 import {
@@ -7,7 +8,7 @@ import {
   Button,
   Input,
   Select,
-  Badge,
+  CategoryIcon,
   FormModal,
   ConfirmDialog,
   SegmentedControl,
@@ -16,10 +17,14 @@ import {
   useToast,
   IconButton
 } from '@/components/ui';
-import { CATEGORY_COLOR_OPTIONS, getCategoryColorInfo } from '@/utils/chartTheme';
+import { CATEGORY_COLOR_OPTIONS } from '@/utils/chartTheme';
 import {
   Plus,
-  Tag,
+  Search,
+  ChevronRight,
+  LockKeyhole,
+  ArrowDownLeft,
+  ArrowUpRight,
   Utensils,
   Bus,
   Home,
@@ -54,11 +59,71 @@ const ICON_OPTIONS = [
   { name: 'MoreHorizontal', icon: MoreHorizontal, label: 'Khác' }
 ];
 
+const colorNames = {
+  tangerine: 'cam', blue: 'xanh dương', purple: 'tím', cyan: 'xanh da trời',
+  emerald: 'xanh ngọc', amber: 'hổ phách', pink: 'hồng', forest: 'xanh rừng',
+  lime: 'xanh chanh', teal: 'xanh mòng két', coral: 'san hô', slate: 'xám'
+};
+
+const normalizeName = (value) => value.trim().toLowerCase().normalize('NFD')
+  .replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+
+const CategoryLabel = ({ category }) => {
+  const income = category.type === 'INCOME';
+  const Direction = income ? ArrowDownLeft : ArrowUpRight;
+  return (
+    <>
+      <CategoryIcon category={category} size="lg" />
+      <div className="min-w-0">
+        <p className="text-sm font-semibold [overflow-wrap:anywhere]">{category.name.trim() || 'Tên danh mục'}</p>
+        <p className="mt-1 flex items-center gap-1 text-xs text-secondary">
+          <Direction size={14} className={income ? 'text-success' : 'text-danger'} aria-hidden="true" />
+          {income ? 'Thu nhập' : 'Chi tiêu'}
+        </p>
+      </div>
+    </>
+  );
+};
+
+const CategoryGroup = ({ title, categories, onEdit, onDelete }) => {
+  if (!categories.length) return null;
+
+  return (
+    <section className="finance-panel category-group" aria-label={title}>
+      <header className="flex items-center gap-2 border-b border-border px-4 py-3 sm:px-5">
+        <h2 className="text-base">{title}</h2>
+        <span className="text-sm tabular-nums text-secondary">({categories.length})</span>
+        {!onEdit && <LockKeyhole className="ml-auto text-secondary" size={16} aria-label="Chỉ xem" />}
+      </header>
+      <ul>
+        {categories.map((category) => (
+          <li key={category.id}>
+            <Link to={'/transactions?categoryId=' + encodeURIComponent(category.id)}
+              className="category-link" aria-label={'Xem giao dịch của ' + category.name}>
+              <CategoryLabel category={category} />
+              <ChevronRight className="ml-auto shrink-0 text-secondary" size={16} aria-hidden="true" />
+            </Link>
+            {onEdit && (
+              <div className="row-actions">
+                <IconButton variant="edit" aria-label={'Sửa danh mục ' + category.name}
+                  onClick={() => onEdit(category)} />
+                <IconButton variant="delete" aria-label={'Xóa danh mục ' + category.name}
+                  onClick={() => onDelete(category)} />
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
 export const CategoriesPage = () => {
   const queryClient = useQueryClient();
   const { addToast } = useToast();
 
-  const [activeTab, setActiveTab] = useState('ALL'); // ALL, EXPENSE, INCOME
+  const [activeTab, setActiveTab] = useState('ALL');
+  const [search, setSearch] = useState('');
   const crudModal = useCrudModal({
     initialFormData: {
       name: '',
@@ -74,17 +139,23 @@ export const CategoriesPage = () => {
     })
   });
 
-  const { data: res, isLoading } = useQuery({
+  const { data: res, isLoading, isError, refetch } = useQuery({
     queryKey: ['categories'],
     queryFn: () => categoryApi.list()
   });
 
   const categories = res?.data?.categories || [];
 
-  const filteredCategories = categories.filter((c) => {
-    if (activeTab === 'ALL') return true;
-    return c.type === activeTab;
-  });
+  const query = normalizeName(search);
+  const filteredCategories = categories.filter((category) =>
+    (activeTab === 'ALL' || category.type === activeTab) && normalizeName(category.name).includes(query)
+  );
+  const personal = [];
+  const defaults = [];
+  for (const category of filteredCategories) {
+    if (category.isDefault || category.userId === null) defaults.push(category);
+    else personal.push(category);
+  }
 
   const saveMutation = useMutation({
     mutationFn: ({ data, record, mode }) => {
@@ -95,6 +166,8 @@ export const CategoriesPage = () => {
     },
     onSuccess: (_, variables) => {
       invalidateRelated(queryClient, 'categories');
+      if (activeTab !== 'ALL') setActiveTab(variables.data.type);
+      if (!normalizeName(variables.data.name).includes(query)) setSearch('');
       addToast({
         message: `${variables.mode === 'edit' ? 'Đã cập nhật' : 'Đã tạo'} danh mục.`,
         type: 'success'
@@ -126,172 +199,118 @@ export const CategoriesPage = () => {
     }
   };
 
-  const getIconComponent = (iconName) => {
-    const item = ICON_OPTIONS.find((i) => i.name === iconName);
-    return item ? item.icon : Tag;
-  };
+  const openCreate = () => crudModal.openCreate({ type: activeTab === 'INCOME' ? 'INCOME' : 'EXPENSE' });
 
   return (
-    <div className="space-y-6">
+    <div className="category-page space-y-5">
       <PageHeader
         title="Danh mục"
-        description="Danh mục thu và chi của bạn."
-        actions={
-          <Button variant="primary" size="md" icon={Plus} onClick={() => crudModal.openCreate()}>
-            Thêm danh mục
-          </Button>
-        }
+        actions={<Button icon={Plus} onClick={openCreate}>Thêm danh mục</Button>}
       />
 
-      <SegmentedControl
-        variant="filter"
-        activeTab={activeTab}
-        onChange={setActiveTab}
-        tabs={[
-          { id: 'ALL', label: 'Tất cả' },
-          { id: 'EXPENSE', label: 'Chi tiêu' },
-          { id: 'INCOME', label: 'Thu nhập' }
-        ]}
-      />
+      <div className="category-toolbar">
+        <SegmentedControl
+          variant="filter"
+          activeTab={activeTab}
+          onChange={setActiveTab}
+          tabs={[
+            { id: 'ALL', label: 'Tất cả' },
+            { id: 'EXPENSE', label: 'Chi tiêu' },
+            { id: 'INCOME', label: 'Thu nhập' }
+          ]}
+        />
+        <Input
+          type="search" icon={Search} placeholder="Tìm danh mục" aria-label="Tìm danh mục"
+          value={search} onChange={(event) => setSearch(event.target.value)}
+          className="h-10 placeholder:text-secondary" containerClassName="min-w-0 sm:max-w-xs"
+        />
+      </div>
 
-      {/* 3. Category Grid */}
       {isLoading ? (
-        <div className="divide-y divide-border border-y border-border">
-          <Skeleton className="h-14" />
-          <Skeleton className="h-14" />
+        <div className="finance-panel space-y-4 p-5" role="status" aria-label="Đang tải danh mục">
+          <Skeleton className="h-10" />
           <Skeleton className="h-14" />
           <Skeleton className="h-14" />
         </div>
+      ) : isError ? (
+        <EmptyState className="finance-panel px-4 py-16" title="Không tải được danh mục"
+          actionLabel="Thử lại" onAction={() => refetch()} />
       ) : filteredCategories.length === 0 ? (
-        <EmptyState title="Không có danh mục nào" className="py-16" />
+        <EmptyState
+          className="finance-panel px-4 py-16"
+          title={query ? 'Không tìm thấy danh mục phù hợp' : 'Chưa có danh mục trong nhóm này'}
+          action={query && <Button variant="outline" onClick={() => setSearch('')}>Xóa tìm kiếm</Button>}
+        />
       ) : (
-        <div className="divide-y divide-border border-y border-border">
-          {filteredCategories.map((cat) => {
-            const IconComp = getIconComponent(cat.icon);
-            const color = getCategoryColorInfo(cat);
-            return (
-              <div key={cat.id} className="group flex items-center justify-between gap-4 py-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <IconComp
-                    className="h-4 w-4 shrink-0"
-                    style={color.hasCustomColor ? { color: color.color } : undefined}
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-primary">{cat.name}</p>
-                    <div className="mt-1 flex items-center gap-2">
-                      <Badge variant={cat.type === 'INCOME' ? 'primary' : 'coral'}>
-                        {cat.type === 'INCOME' ? 'Thu nhập' : 'Chi tiêu'}
-                      </Badge>
-                      {cat.isDefault && <span className="text-xs text-secondary">Mặc định</span>}
-                    </div>
-                  </div>
-                </div>
-
-                {!cat.isDefault && (
-                  <div className="flex items-center gap-1">
-                    <IconButton
-                      variant="edit"
-                      aria-label={`Sửa danh mục ${cat.name}`}
-                      onClick={() => crudModal.openEdit(cat)}
-                    />
-                    <IconButton
-                      variant="delete"
-                      aria-label={`Xóa danh mục ${cat.name}`}
-                      onClick={() => crudModal.requestDelete(cat.id)}
-                    />
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        <>
+          <CategoryGroup
+            title="Của bạn"
+            categories={personal}
+            onEdit={crudModal.openEdit}
+            onDelete={crudModal.requestDelete}
+          />
+          <CategoryGroup title="Mặc định" categories={defaults} />
+        </>
       )}
 
-      {/* Modal Tạo / Sửa Danh mục */}
       <FormModal
         isOpen={crudModal.isOpen}
         onClose={crudModal.close}
         onSubmit={handleSave}
-        title={crudModal.mode === 'edit' ? 'Chỉnh Sửa Danh Mục' : 'Tạo Danh Mục Mới'}
+        title={crudModal.mode === 'edit' ? 'Chỉnh sửa danh mục' : 'Thêm danh mục'}
         maxWidth="max-w-md"
         isSubmitting={crudModal.isSubmitting}
-        submitText={crudModal.mode === 'edit' ? 'Lưu thay đổi' : 'Tạo ngay'}
+        submitText={crudModal.mode === 'edit' ? 'Lưu thay đổi' : 'Tạo danh mục'}
       >
-          <Input
-            label="Tên danh mục (*)"
-            placeholder="VD: Cà phê sáng, Săn sale Shopee..."
-            value={crudModal.formData.name}
-            onChange={(e) => crudModal.setField('name', e.target.value)}
-            required
-          />
+        <div className="flex items-center gap-3 rounded-control bg-background p-3" aria-label="Xem trước danh mục">
+          <CategoryLabel category={crudModal.formData} />
+        </div>
+        <Input
+          label="Tên danh mục" placeholder="Ví dụ: Cà phê sáng"
+          value={crudModal.formData.name}
+          onChange={(event) => crudModal.setField('name', event.target.value)}
+          required
+        />
+        <Select label="Loại danh mục" value={crudModal.formData.type}
+          onChange={(event) => crudModal.setField('type', event.target.value)}>
+          <option value="EXPENSE">Chi tiêu</option>
+          <option value="INCOME">Thu nhập</option>
+        </Select>
 
-          <Select
-            label="Loại danh mục (*)"
-            value={crudModal.formData.type}
-            onChange={(e) => crudModal.setField('type', e.target.value)}
-          >
-            <option value="EXPENSE">Chi tiêu (Expense)</option>
-            <option value="INCOME">Thu nhập (Income)</option>
-          </Select>
-
-          {/* Chọn Icon */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold uppercase tracking-wider text-secondary">
-              Biểu tượng đại diện (Icon)
-            </label>
-            <div className="grid grid-cols-7 gap-2 p-3 rounded-20 bg-sand/20 dark:bg-surface-dark border border-border max-h-36 overflow-y-auto">
-              {ICON_OPTIONS.map((item) => {
-                const Icon = item.icon;
-                const isSelected = crudModal.formData.icon === item.name;
-                return (
-                  <button
-                    key={item.name}
-                    type="button"
-                    onClick={() => crudModal.setField('icon', item.name)}
-                    className={`rounded-control p-2.5 transition-colors duration-150 ${
-                      isSelected
-                        ? 'bg-primary text-white'
-                        : 'text-secondary hover:bg-sand/30 hover:text-primary dark:hover:bg-white/5'
-                    }`}
-                    title={item.label}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </button>
-                );
-              })}
-            </div>
+        <fieldset className="category-picker">
+          <legend>Biểu tượng</legend>
+          <div>
+            {ICON_OPTIONS.map(({ name, icon: Icon, label }) => (
+              <button key={name} type="button" aria-label={label} title={label}
+                aria-pressed={crudModal.formData.icon === name}
+                onClick={() => crudModal.setField('icon', name)}>
+                <Icon size={19} aria-hidden="true" />
+              </button>
+            ))}
           </div>
+        </fieldset>
 
-          {/* Chọn Mã màu Color Picker */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold uppercase tracking-wider text-secondary">
-              Bảng màu thương hiệu Pocketly
-            </label>
-            <div className="flex flex-wrap gap-2.5 p-3 rounded-20 bg-sand/20 dark:bg-surface-dark border border-border">
-              {CATEGORY_COLOR_OPTIONS.map((color) => (
-                <button
-                  key={color.value}
-                  type="button"
-                  onClick={() => crudModal.setField('color', color.value)}
-                  aria-label={`Chọn màu ${color.name || color.value}`}
-                  className={`h-6 w-6 rounded-full border border-border transition-colors duration-150 ${
-                    crudModal.formData.color === color.value ? 'ring-2 ring-primary ring-offset-2 ring-offset-surface' : ''
-                  } ${color.className}`}
-                />
-              ))}
-            </div>
+        <fieldset className="category-picker category-colors">
+          <legend>Màu sắc</legend>
+          <div>
+            {CATEGORY_COLOR_OPTIONS.map((color) => (
+              <button key={color.value} type="button"
+                title={colorNames[color.key]} aria-label={'Chọn màu ' + colorNames[color.key]}
+                aria-pressed={crudModal.formData.color?.toUpperCase() === color.value}
+                onClick={() => crudModal.setField('color', color.value)}>
+                <span style={{ backgroundColor: color.color }} />
+              </button>
+            ))}
           </div>
-
+        </fieldset>
       </FormModal>
 
-      {/* Confirm Xóa danh mục */}
       <ConfirmDialog
         isOpen={crudModal.isDeleteConfirmationOpen}
         onClose={crudModal.cancelDelete}
-        onConfirm={() => deleteMutation.mutate(crudModal.deleteTarget)}
+        onConfirm={() => deleteMutation.mutate(crudModal.deleteTarget.id)}
         title="Xóa danh mục"
-        message="Hệ thống chỉ cho phép xóa nếu danh mục này chưa có giao dịch nào liên kết. Bạn có muốn tiếp tục không?"
+        message={`Xóa danh mục “${crudModal.deleteTarget?.name}”? Bạn chỉ có thể xóa danh mục chưa có giao dịch.`}
         confirmText="Xóa danh mục"
         isDanger
         isLoading={deleteMutation.isPending}
