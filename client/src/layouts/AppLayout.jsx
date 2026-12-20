@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PocketlyLogo } from '@/components/PocketlyLogo';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { ThemeToggle, Avatar, Dropdown, Modal } from '@/components/ui';
@@ -27,13 +28,11 @@ const shortcuts = navigation.filter((item) => [
 ].includes(item.href));
 
 const Brand = ({ compact }) => (
-  <Link to="/dashboard" aria-label="Pocketly" className="flex items-center gap-2.5">
-    <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
-      <rect width="32" height="32" rx="9" className="fill-brand" />
-      <path d="M7 9h18v8c0 4-5 6-9 8-4-2-9-4-9-8Z" className="fill-mint" />
-      <path d="m7 9 9 7 9-7" fill="none" className="stroke-brand" strokeWidth="2" />
-    </svg>
-    {!compact && <span className="wordmark text-[22px]">Pocketly</span>}
+  <Link
+    to="/dashboard"
+    className={cn('block shrink-0', compact ? 'w-8' : 'w-32 md:w-40')}
+  >
+    <PocketlyLogo compact={compact} />
   </Link>
 );
 

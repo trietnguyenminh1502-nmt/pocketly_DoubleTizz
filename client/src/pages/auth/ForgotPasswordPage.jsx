@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { authApi } from '@/api/auth';
-import { AuthSplitLayout } from '@/layouts/AuthSplitLayout';
-import { Input, Button } from '@/components/ui';
-import { Mail, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { PhotoLayout } from '@/layouts/PhotoLayout';
+import { AuthField } from './AuthField';
 
 export const ForgotPasswordPage = () => {
   const location = useLocation();
@@ -27,54 +26,44 @@ export const ForgotPasswordPage = () => {
     }
   };
 
-  return (
-    <AuthSplitLayout
-      title="Khôi phục mật khẩu"
-      subtitle="Nhập email của bạn để nhận liên kết đặt lại mật khẩu"
-    >
-      {submitted ? (
-        <div className="space-y-4 border border-border p-6 text-center">
-          <CheckCircle2 className="mx-auto h-6 w-6 text-success" aria-hidden="true" />
-          <h3 className="text-base font-medium text-primary">Kiểm tra email của bạn</h3>
-          <p className="text-sm leading-relaxed text-secondary">
-            Nếu <strong>{email}</strong> có tài khoản, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.
-          </p>
-          <Link to="/login" className="inline-block mt-2">
-            <Button variant="outline" size="sm">Quay về trang đăng nhập</Button>
-          </Link>
+  if (submitted) {
+    return (
+      <PhotoLayout
+        step="forgot"
+        title="Kiểm tra email"
+        subtitle={<>Nếu <strong>{email}</strong> đã đăng ký Pocketly, bạn sẽ nhận được liên kết đặt lại mật khẩu.</>}
+      >
+        <div className="auth-actions">
+          <Link to="/login">Đăng nhập</Link>
+          <button type="button" onClick={() => setSubmitted(false)}>Đổi email</button>
         </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {error && (
-            <div role="alert" className="border border-danger/30 p-3.5 text-sm text-danger">
-              {error}
-            </div>
-          )}
+      </PhotoLayout>
+    );
+  }
 
-          <Input
-            label="Email"
-            type="email"
-            placeholder="student@school.edu.vn"
-            icon={Mail}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <Button type="submit" variant="primary" className="w-full" isLoading={isLoading}>
-            Gửi liên kết đặt lại mật khẩu
-          </Button>
-
-          <div className="text-center pt-2">
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-1.5 text-sm text-secondary transition-colors duration-150 hover:text-primary"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> Quay lại đăng nhập
-            </Link>
-          </div>
-        </form>
-      )}
-    </AuthSplitLayout>
+  return (
+    <PhotoLayout
+      step="forgot"
+      title="Quên mật khẩu?"
+      subtitle="Nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu."
+    >
+      <form onSubmit={handleSubmit} aria-busy={isLoading}>
+        <AuthField
+          id="recovery-email"
+          name="email"
+          label="Địa chỉ email"
+          type="email"
+          autoComplete="email"
+          placeholder="ban@example.com"
+          value={email}
+          onChange={e => { setEmail(e.target.value); setError(''); }}
+          error={error}
+        />
+        <div className="auth-actions">
+          <button type="submit" disabled={isLoading}>{isLoading ? 'Đang gửi…' : 'Gửi liên kết'}</button>
+          <Link to="/login">Đăng nhập</Link>
+        </div>
+      </form>
+    </PhotoLayout>
   );
 };

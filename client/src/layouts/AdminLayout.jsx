@@ -1,4 +1,5 @@
 import React from 'react';
+import { PocketlyLogo } from '@/components/PocketlyLogo';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { ThemeToggle, Avatar, Dropdown } from '@/components/ui';
@@ -11,8 +12,7 @@ import {
   MessageSquare,
   ArrowLeft,
   LogOut,
-  User,
-  ShieldAlert
+  User
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
@@ -41,8 +41,8 @@ export const AdminLayout = () => {
       {/* Sidebar Admin */}
       <aside className="hidden w-64 border-r border-border bg-surface lg:flex flex-col shrink-0 sticky top-0 h-screen">
         <div className="h-16 flex items-center gap-2.5 px-6 border-b border-border">
-          <ShieldAlert className="h-5 w-5 text-secondary" aria-hidden="true" />
-          <span className="font-semibold text-lg text-primary">Pocketly · Quản trị</span>
+          <Link to="/admin" className="w-32 shrink-0"><PocketlyLogo /></Link>
+          <span className="text-sm font-semibold text-primary">Quản trị</span>
         </div>
 
         <nav className="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
@@ -86,6 +86,9 @@ export const AdminLayout = () => {
       <div className="flex-1 flex flex-col min-w-0">
         <header className="h-16 border-b border-border bg-surface px-4 sm:px-6 flex items-center justify-between gap-3">
           <h2 className="hidden text-sm font-medium text-secondary lg:block">Quản trị hệ thống</h2>
+          <Link to="/admin" className="w-8 shrink-0 lg:hidden">
+            <PocketlyLogo compact />
+          </Link>
           <select
             aria-label="Điều hướng quản trị"
             value={location.pathname}

@@ -1,130 +1,104 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { Button, Money } from '@/components/ui';
+import { ArrowUpRight } from 'lucide-react';
+import { Money } from '@/components/ui';
+import { PhotoLayout } from '@/layouts/PhotoLayout';
 import { formatPercent } from '../../../shared/formatters.js';
-import { ArrowRight, BarChart3, PiggyBank, Wallet } from 'lucide-react';
+import friends from '@/assets/login/friends-960.webp';
+import study from '@/assets/login/study-960.webp';
+import studyWide from '@/assets/login/study-2048.webp';
+import bay from '@/assets/login/bay-960.webp';
 
-export const LandingPage = () => {
-  const faqs = [
-    {
-      q: 'Pocketly có mất phí không?',
-      a: 'Các tính năng ghi chép giao dịch, ngân sách, báo cáo và chatbot hiện miễn phí.'
-    },
-    {
-      q: 'Chatbot dùng dữ liệu nào?',
-      a: 'Chatbot trả lời dựa trên số liệu thu chi trong tài khoản Pocketly của bạn.'
-    },
-    {
-      q: 'Dữ liệu tài chính có được chia sẻ không?',
-      a: 'Thông tin tài khoản được lưu trên hệ thống Pocketly và không chia sẻ cho bên thứ ba.'
-    }
-  ];
+const features = [
+  { title: 'Ghi chép giao dịch', photo: friends, text: 'Từ bữa trưa cùng bạn bè đến tiền thuê nhà, ghi lại từng khoản theo ví và danh mục.' },
+  { title: 'Theo dõi ngân sách', photo: study, text: 'Đặt hạn mức cho từng tháng và kiểm tra số tiền bạn còn có thể chi.' },
+  { title: 'Xem báo cáo thu chi', photo: bay, text: 'So sánh chi tiêu giữa các tháng để biết bạn có thể dành bao nhiêu cho chuyến đi tới.' },
+];
+
+function ReportSample() {
+  const income = 4500000;
+  const expenses = 2150000;
+  const savings = income - expenses;
 
   return (
-    <div className="space-y-16 py-10 md:py-14">
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2 md:px-6">
-        <div className="space-y-5">
-          <h1 className="max-w-xl text-3xl font-semibold leading-tight text-primary sm:text-4xl">
-            Quản lý tiền cá nhân, bắt đầu từ từng khoản thu chi.
-          </h1>
-          <p className="max-w-xl text-base leading-7 text-secondary">
-            Ghi lại chi tiêu, đặt ngân sách theo tháng và theo dõi số dư các ví trong một nơi.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Link to="/register">
-              <Button variant="primary" size="md" icon={ArrowRight}>Tạo tài khoản</Button>
-            </Link>
-            <Link to="/login">
-              <Button variant="secondary" size="md">Đăng nhập</Button>
-            </Link>
-          </div>
+    <section aria-label="Ví dụ báo cáo tài chính" className="sample-report">
+      <p className="report-caption">Báo cáo mẫu</p>
+      <h3>Tổng số dư khả dụng</h3>
+      <Money amount={12450000} />
+      <p><strong>+{formatPercent(12)}</strong> so với tháng trước</p>
+      <dl>
+        <div>
+          <dt>Thu nhập tháng</dt>
+          <dd><Money amount={income} type="income" showSign /></dd>
         </div>
-
-        <section aria-label="Ví dụ báo cáo tài chính" className="rounded-control border border-border bg-surface p-5 sm:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
-            <div>
-              <p className="text-sm text-secondary">Tổng số dư khả dụng</p>
-              <Money amount={12450000} type="neutral" className="mt-1 text-2xl font-semibold" />
-            </div>
-            <p className="text-sm text-secondary">+{formatPercent(12)} so với tháng trước</p>
-          </div>
-
-          <dl className="mt-4 divide-y divide-border">
-            <div className="flex items-center justify-between gap-3 py-3">
-              <dt className="text-sm text-secondary">Thu nhập tháng</dt>
-              <dd><Money amount={4500000} type="income" showSign className="font-medium" /></dd>
-            </div>
-            <div className="flex items-center justify-between gap-3 py-3">
-              <dt className="text-sm text-secondary">Chi tiêu tháng</dt>
-              <dd><Money amount={2150000} type="expense" showSign className="font-medium" /></dd>
-            </div>
-            <div className="flex items-center justify-between gap-3 py-3">
-              <dt className="text-sm text-secondary">Tiết kiệm ròng</dt>
-              <dd><Money amount={2350000} type="neutral" className="font-medium" /></dd>
-            </div>
-          </dl>
-        </section>
-      </section>
-
-      <section id="features" className="mx-auto max-w-6xl space-y-5 px-4 md:px-6">
-        <h2 className="text-2xl font-semibold">Các công cụ quản lý tiền</h2>
-        <div className="grid gap-5 border-y border-border py-5 md:grid-cols-3 md:divide-x md:divide-border">
-          <article className="space-y-2 md:pr-5">
-            <Wallet className="h-5 w-5 text-secondary" aria-hidden="true" />
-            <h3 className="text-base font-semibold">Ghi chép giao dịch</h3>
-            <p className="text-sm leading-6 text-secondary">
-              Thêm khoản thu hoặc chi và chọn ví liên quan.
-            </p>
-          </article>
-          <article className="space-y-2 md:px-5">
-            <PiggyBank className="h-5 w-5 text-secondary" aria-hidden="true" />
-            <h3 className="text-base font-semibold">Theo dõi ngân sách</h3>
-            <p className="text-sm leading-6 text-secondary">
-              Đặt hạn mức theo tháng và xem phần đã sử dụng.
-            </p>
-          </article>
-          <article className="space-y-2 md:pl-5">
-            <BarChart3 className="h-5 w-5 text-secondary" aria-hidden="true" />
-            <h3 className="text-base font-semibold">Xem báo cáo</h3>
-            <p className="text-sm leading-6 text-secondary">
-              So sánh thu chi theo tháng và theo danh mục.
-            </p>
-          </article>
+        <div className="report-expenses">
+          <dt>Chi tiêu tháng</dt>
+          <dd><Money amount={expenses} type="expense" showSign /></dd>
         </div>
-      </section>
-
-      <section id="how-it-works" className="mx-auto max-w-6xl space-y-5 px-4 md:px-6">
-        <h2 className="text-2xl font-semibold">Bắt đầu sử dụng</h2>
-        <ol className="grid gap-5 border-y border-border py-5 sm:grid-cols-3 sm:divide-x sm:divide-border">
-          <li className="space-y-2 sm:pr-5">
-            <span className="text-sm font-medium text-secondary">01</span>
-            <h3 className="text-base font-semibold">Tạo tài khoản</h3>
-            <p className="text-sm leading-6 text-secondary">Đăng ký bằng địa chỉ email của bạn.</p>
-          </li>
-          <li className="space-y-2 sm:px-5">
-            <span className="text-sm font-medium text-secondary">02</span>
-            <h3 className="text-base font-semibold">Thêm ví và giao dịch</h3>
-            <p className="text-sm leading-6 text-secondary">Nhập số dư ban đầu và ghi lại các khoản phát sinh.</p>
-          </li>
-          <li className="space-y-2 sm:pl-5">
-            <span className="text-sm font-medium text-secondary">03</span>
-            <h3 className="text-base font-semibold">Theo dõi ngân sách</h3>
-            <p className="text-sm leading-6 text-secondary">Đặt hạn mức và xem báo cáo thu chi.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section id="faq" className="mx-auto max-w-4xl space-y-5 px-4 md:px-6">
-        <h2 className="text-2xl font-semibold">Câu hỏi thường gặp</h2>
-        <div className="divide-y divide-border border-y border-border">
-          {faqs.map((faq) => (
-            <article key={faq.q} className="py-4">
-              <h3 className="text-base font-medium">{faq.q}</h3>
-              <p className="mt-1 text-sm leading-6 text-secondary">{faq.a}</p>
-            </article>
-          ))}
+        <div className="report-savings">
+          <dt>Tiết kiệm ròng</dt>
+          <dd><Money amount={savings} /></dd>
         </div>
-      </section>
-    </div>
+      </dl>
+      <div className="report-allocation" aria-hidden="true">
+        <span className="report-expenses" style={{ flexGrow: expenses }} />
+        <span className="report-savings" style={{ flexGrow: savings }} />
+      </div>
+    </section>
   );
-};
+}
+
+export const LandingPage = () => (
+  <>
+    <PhotoLayout
+      step="home"
+      title="Tháng này, bạn còn dư bao nhiêu?"
+      subtitle="Ghi lại thu chi, đặt ngân sách và theo dõi số dư từng ví cùng Pocketly."
+      actions={[{ to: '/register', label: 'Tạo tài khoản' }, { to: '/login', label: 'Đăng nhập' }]}
+      sectionLinks={
+        <>
+          <Link to="/#features">Tính năng</Link>
+          <a href="#how-it-works">Cách hoạt động</a>
+          <a href="#faq">Hỏi đáp</a>
+        </>
+      }
+    />
+    <section id="features" className="site-width site-section" aria-labelledby="features-title" tabIndex={-1}>
+      <h2 id="features-title">Công cụ quản lý tiền</h2>
+      <div className="feature-photos">
+        {features.map(({ title, photo, text }) => (
+          <article key={title}>
+            <img src={photo} alt="" loading="lazy" width="960" height="540" />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+      <p className="all-features">
+        <Link to="/features">Xem tất cả tính năng <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      </p>
+    </section>
+
+    <section id="how-it-works" className="setup-photo" aria-labelledby="setup-title">
+      <img
+        className="setup-backdrop"
+        alt=""
+        src={studyWide}
+        srcSet={`${study} 960w, ${studyWide} 2048w`}
+        sizes="100vw"
+        loading="lazy"
+      />
+      <div className="site-width site-section setup-content">
+        <div>
+          <h2 id="setup-title">Bắt đầu với Pocketly</h2>
+          <ol className="setup-steps">
+            <li><h3>Tạo tài khoản</h3><p>Đăng ký bằng email và nhập mã xác nhận.</p></li>
+            <li><h3>Thêm ví và giao dịch</h3><p>Nhập số dư ban đầu rồi ghi lại các khoản thu, chi.</p></li>
+            <li><h3>Đặt ngân sách</h3><p>Chọn hạn mức và xem báo cáo cuối tháng.</p></li>
+          </ol>
+          <Link className="site-cta" to="/register" state={{ scene: 'study' }}>Đăng ký miễn phí</Link>
+        </div>
+        <ReportSample />
+      </div>
+    </section>
+  </>
+);

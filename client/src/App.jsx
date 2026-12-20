@@ -15,6 +15,7 @@ import { ProtectedRoute, AdminRoute } from '@/routes/GuardRoutes';
 
 // Pages
 import { LandingPage } from '@/pages/LandingPage';
+import { FeaturesPage } from '@/pages/FeaturesPage';
 import { LoginPage } from '@/pages/auth/LoginPage';
 import { RegisterPage } from '@/pages/auth/RegisterPage';
 import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage';
@@ -62,6 +63,7 @@ export default function App() {
                 {/* 1. Public Routes */}
                 <Route element={<PublicLayout />}>
                   <Route path="/" element={<LandingPage />} />
+                  <Route path="/features" element={<FeaturesPage />} />
                   <Route path="/terms" element={<LegalPage type="terms" />} />
                   <Route path="/privacy" element={<LegalPage type="privacy" />} />
                   <Route path="/contact" element={<ContactSupportPage />} />
@@ -69,7 +71,7 @@ export default function App() {
                   <Route path="/design-preview" element={<DesignPreviewPage />} />
                 </Route>
 
-                {/* 2. Auth Split-screen Pages */}
+                {/* 2. Authentication */}
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />

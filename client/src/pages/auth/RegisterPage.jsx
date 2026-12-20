@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { authApi } from '@/api/auth';
-import { AuthSplitLayout } from '@/layouts/AuthSplitLayout';
-import { useToast, Button } from '@/components/ui';
-import { Mail, Lock, User, UserPlus, Eye, EyeOff, AlertCircle, RefreshCw, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { PhotoLayout } from '@/layouts/PhotoLayout';
+import { useToast } from '@/components/ui';
+import { AuthField } from './AuthField';
 
 /* ─── Hàm che bớt email (vd: t***t@domain.com) ─── */
 const maskEmail = (email) => {
@@ -155,6 +155,8 @@ export const RegisterPage = () => {
       });
 
       // 2. Chuyển sang màn hình xác nhận OTP
+      setShowPassword(false);
+      setShowConfirmPassword(false);
       setScreen('otp');
       setResendCooldown(60);
       setOtpValue('');
@@ -183,9 +185,7 @@ export const RegisterPage = () => {
 
   // Tự động focus ô nhập khi mở màn hình OTP
   useEffect(() => {
-    if (screen === 'otp') {
-      setTimeout(() => otpInputRef.current?.focus(), 150);
-    }
+    if (screen === 'otp') otpInputRef.current?.focus();
   }, [screen]);
 
   // Xử lý thay đổi mã OTP (chỉ lấy số, tối đa 6 ký tự)
@@ -246,7 +246,7 @@ export const RegisterPage = () => {
         message: `Đã gửi mã xác nhận đến ${formData.email}.`,
         type: 'success'
       });
-      setTimeout(() => otpInputRef.current?.focus(), 100);
+      otpInputRef.current?.focus();
     } catch (err) {
       setOtpError(err?.response?.data?.message || err.message || 'Không thể gửi lại mã lúc này. Vui lòng thử lại sau.');
     } finally {
@@ -254,248 +254,84 @@ export const RegisterPage = () => {
     }
   };
 
-  /* ═══════════════════════════════════════════════════════════════
-     GIAO DIỆN CHÍNH
-  ═══════════════════════════════════════════════════════════════ */
+  const fieldProps = (field) => ({
+    id: `reg-${field}`,
+    name: field,
+    value: formData[field],
+    onChange: e => handleChange(field, e.target.value),
+    onBlur: () => handleBlur(field),
+    error: touched[field] && errors[field],
+  });
+
+  const isForm = screen === 'form';
+
   return (
-    <AuthSplitLayout
-      title={screen === 'form' ? 'Tạo tài khoản mới' : 'Xác nhận email'}
-      subtitle={
-        screen === 'form'
-          ? 'Theo dõi thu chi và quản lý các mục tiêu của bạn.'
-          : `Chúng tôi đã gửi mã 6 số tới ${maskEmail(formData.email)}`
-      }
-      isRegister
+    <PhotoLayout
+      step={isForm ? 'register' : 'otp'}
+      title={isForm ? 'Tạo tài khoản' : 'Xác nhận email'}
+      subtitle={isForm
+        ? 'Bắt đầu quản lý chi tiêu cùng Pocketly.'
+        : <>Nhập mã 6 chữ số đã gửi đến <strong>{maskEmail(formData.email.trim())}</strong>.</>}
     >
-      {/* ── MÀN HÌNH 1: FORM ĐĂNG KÝ ── */}
-      {screen === 'form' && (
-        <form onSubmit={handleSubmitRegister} noValidate className="flex flex-col gap-3.5">
-          {/* 1. Họ và tên */}
-          <div className="flex flex-col">
-            <label
-              htmlFor="reg-fullName"
-              className="mb-1.5 text-sm font-medium text-secondary"
-            >
-              Họ và tên
-            </label>
-            <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-secondary pointer-events-none flex" aria-hidden="true">
-                <User size={18} />
-              </span>
-              <input
-                id="reg-fullName"
-                type="text"
-                autoComplete="name"
-                placeholder="Nguyễn Văn A"
-                value={formData.fullName}
-                onChange={(e) => handleChange('fullName', e.target.value)}
-                onBlur={() => handleBlur('fullName')}
-                aria-describedby={errors.fullName ? 'err-fullName' : undefined}
-                aria-invalid={!!errors.fullName}
-                className={`w-full h-10 bg-surface text-primary rounded-control border px-11 pr-4 text-sm outline-none transition-colors duration-150 placeholder:text-secondary/60 focus:border-primary focus:ring-2 focus:ring-primary/10 ${errors.fullName ? 'border-danger' : 'border-border'}`}
-              />
-            </div>
-            {touched.fullName && errors.fullName && (
-              <div id="err-fullName" role="alert" aria-live="polite" className="flex items-center gap-1.5 text-xs text-coral font-medium pt-1">
-                <AlertCircle size={14} className="shrink-0" />
-                <span>{errors.fullName}</span>
-              </div>
+      {isForm ? (
+        <form onSubmit={handleSubmitRegister} noValidate aria-busy={isSubmitting}>
+          <AuthField
+            {...fieldProps('fullName')}
+            label="Họ và tên"
+            autoComplete="name"
+            placeholder="Nguyễn Văn A"
+          />
+          <AuthField
+            {...fieldProps('email')}
+            label="Địa chỉ email"
+            type="email"
+            autoComplete="email"
+            placeholder="ban@example.com"
+            error={touched.email && errors.email && (
+              <>
+                {errors.email}
+                {errors.email.includes('đăng ký') && <> <Link to="/login">Đăng nhập?</Link></>}
+              </>
             )}
+          />
+          <AuthField
+            {...fieldProps('password')}
+            label="Mật khẩu"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="new-password"
+            placeholder="Từ 8 ký tự, có chữ và số"
+            onToggleVisibility={() => setShowPassword(prev => !prev)}
+          />
+          <AuthField
+            {...fieldProps('confirmPassword')}
+            label="Mật khẩu xác nhận"
+            type={showConfirmPassword ? 'text' : 'password'}
+            autoComplete="new-password"
+            placeholder="Nhập lại mật khẩu"
+            onToggleVisibility={() => setShowConfirmPassword(prev => !prev)}
+          />
+          <label className="auth-agreement">
+            <input
+              type="checkbox"
+              checked={agreed}
+              onChange={e => setAgreed(e.target.checked)}
+              required
+            />
+            <span>
+              Tôi đồng ý với{' '}
+              <a href="/terms" target="_blank" rel="noopener noreferrer">Điều khoản dịch vụ</a> và{' '}
+              <a href="/privacy" target="_blank" rel="noopener noreferrer">Chính sách bảo mật</a>.
+            </span>
+          </label>
+          <div className="auth-actions">
+            <button type="submit" disabled={!isFormValid || isSubmitting}>
+              {isSubmitting ? 'Đang tạo tài khoản…' : 'Tạo tài khoản'}
+            </button>
           </div>
-
-          {/* 2. Địa chỉ email */}
-          <div className="flex flex-col">
-            <label
-              htmlFor="reg-email"
-              className="mb-1.5 text-sm font-medium text-secondary"
-            >
-              Địa chỉ Email
-            </label>
-            <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-secondary pointer-events-none flex" aria-hidden="true">
-                <Mail size={18} />
-              </span>
-              <input
-                id="reg-email"
-                type="email"
-                autoComplete="email"
-                placeholder="student@school.edu.vn"
-                value={formData.email}
-                onChange={(e) => handleChange('email', e.target.value)}
-                onBlur={() => handleBlur('email')}
-                aria-describedby={errors.email ? 'err-email' : undefined}
-                aria-invalid={!!errors.email}
-                className={`w-full h-10 bg-surface text-primary rounded-control border px-11 pr-4 text-sm outline-none transition-colors duration-150 placeholder:text-secondary/60 focus:border-primary focus:ring-2 focus:ring-primary/10 ${errors.email ? 'border-danger' : 'border-border'}`}
-              />
-            </div>
-            {touched.email && errors.email && (
-              <div id="err-email" role="alert" aria-live="polite" className="flex items-center gap-1.5 text-xs text-coral font-medium pt-1">
-                <AlertCircle size={14} className="shrink-0" />
-                <span>{errors.email}</span>
-                {errors.email.includes('đăng ký') && (
-                  <Link to="/login" className="ml-1 font-medium text-primary underline hover:text-primary-hover">
-                    Đăng nhập?
-                  </Link>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* 3. Mật khẩu */}
-          <div className="flex flex-col">
-            <label
-              htmlFor="reg-password"
-              className="mb-1.5 text-sm font-medium text-secondary"
-            >
-              Mật khẩu
-            </label>
-            <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-secondary pointer-events-none flex" aria-hidden="true">
-                <Lock size={18} />
-              </span>
-              <input
-                id="reg-password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="new-password"
-                placeholder="Tối thiểu 8 ký tự, có chữ và số"
-                value={formData.password}
-                onChange={(e) => handleChange('password', e.target.value)}
-                onBlur={() => handleBlur('password')}
-                aria-describedby={errors.password ? 'err-password' : undefined}
-                aria-invalid={!!errors.password}
-                className={`w-full h-10 bg-surface text-primary rounded-control border px-11 pr-11 text-sm outline-none transition-colors duration-150 placeholder:text-secondary/60 focus:border-primary focus:ring-2 focus:ring-primary/10 ${errors.password ? 'border-danger' : 'border-border'}`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                className="absolute right-3 rounded-md p-1.5 text-secondary hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary/20"
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-            {touched.password && errors.password && (
-              <div id="err-password" role="alert" aria-live="polite" className="flex items-center gap-1.5 text-xs text-coral font-medium pt-1">
-                <AlertCircle size={14} className="shrink-0" />
-                <span>{errors.password}</span>
-              </div>
-            )}
-          </div>
-
-          {/* 4. Nhập lại mật khẩu */}
-          <div className="flex flex-col">
-            <label
-              htmlFor="reg-confirmPassword"
-              className="mb-1.5 text-sm font-medium text-secondary"
-            >
-              Nhập lại mật khẩu
-            </label>
-            <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-secondary pointer-events-none flex" aria-hidden="true">
-                <Lock size={18} />
-              </span>
-              <input
-                id="reg-confirmPassword"
-                type={showConfirmPassword ? 'text' : 'password'}
-                autoComplete="new-password"
-                placeholder="Nhập lại chính xác mật khẩu"
-                value={formData.confirmPassword}
-                onChange={(e) => handleChange('confirmPassword', e.target.value)}
-                onBlur={() => handleBlur('confirmPassword')}
-                aria-describedby={errors.confirmPassword ? 'err-confirmPassword' : undefined}
-                aria-invalid={!!errors.confirmPassword}
-                className={`w-full h-10 bg-surface text-primary rounded-control border px-11 pr-11 text-sm outline-none transition-colors duration-150 placeholder:text-secondary/60 focus:border-primary focus:ring-2 focus:ring-primary/10 ${errors.confirmPassword ? 'border-danger' : 'border-border'}`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword((prev) => !prev)}
-                aria-label={showConfirmPassword ? 'Ẩn mật khẩu xác nhận' : 'Hiện mật khẩu xác nhận'}
-                className="absolute right-3 rounded-md p-1.5 text-secondary hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary/20"
-              >
-                {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-            {touched.confirmPassword && errors.confirmPassword && (
-              <div id="err-confirmPassword" role="alert" aria-live="polite" className="flex items-center gap-1.5 text-xs text-coral font-medium pt-1">
-                <AlertCircle size={14} className="shrink-0" />
-                <span>{errors.confirmPassword}</span>
-              </div>
-            )}
-          </div>
-
-          {/* 5. Checkbox Điều khoản & Chính sách */}
-          <div className="pt-1">
-            <label className="flex items-start gap-2.5 cursor-pointer text-sm text-secondary leading-normal select-none">
-              <input
-                type="checkbox"
-                checked={agreed}
-                onChange={(e) => setAgreed(e.target.checked)}
-                className="mt-0.5 w-4 h-4 rounded accent-primary cursor-pointer shrink-0"
-                aria-label="Đồng ý Điều khoản dịch vụ và Chính sách bảo mật"
-              />
-              <span>
-                Tôi đồng ý với{' '}
-                <a
-                  href="/terms"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-primary underline underline-offset-2 hover:text-primary-hover"
-                >
-                  Điều khoản dịch vụ
-                </a>{' '}
-                và{' '}
-                <a
-                  href="/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-primary underline underline-offset-2 hover:text-primary-hover"
-                >
-                  Chính sách bảo mật
-                </a>.
-              </span>
-            </label>
-          </div>
-
-          {/* 6. Nút Đăng ký miễn phí */}
-          <Button
-            type="submit"
-            disabled={!isFormValid || isSubmitting}
-            isLoading={isSubmitting}
-            icon={UserPlus}
-            className="mt-2 w-full"
-          >
-            {isSubmitting ? 'Đang tạo tài khoản' : 'Tạo tài khoản'}
-          </Button>
-
-          {/* Link sang Đăng nhập */}
-          <p className="text-center text-sm text-secondary pt-2">
-            Đã có tài khoản Pocketly?{' '}
-            <Link to="/login" className="font-medium text-primary hover:underline">
-              Đăng nhập
-            </Link>
-          </p>
         </form>
-      )}
-
-      {/* ── MÀN HÌNH 2: NHẬP MÃ XÁC NHẬN (OTP) ── */}
-      {screen === 'otp' && (
-        <div className="flex flex-col gap-5 py-1">
-          {/* Thông báo hướng dẫn */}
-          <div className="rounded-control border border-border bg-background p-4 text-sm leading-relaxed text-secondary">
-            <p className="mb-1 flex items-center gap-2 font-medium text-primary">
-              <CheckCircle2 size={16} /> Kiểm tra hòm thư của bạn
-            </p>
-            <p className="text-xs sm:text-[13px]">
-              Mã xác thực 6 số đã được gửi tới email <strong>{formData.email}</strong>. Vui lòng kiểm tra hộp thư đến (hoặc hòm thư Spam/Rác) để lấy mã.
-            </p>
-          </div>
-
-          {/* 6 ô nhập mã OTP - Dùng Single Input Pattern điều khiển */}
-          <div
-            className="relative flex justify-between items-center gap-2 sm:gap-3 cursor-pointer"
-            onClick={() => otpInputRef.current?.focus()}
-          >
-            {/* Input thực tế vô hình phủ lên toàn bộ để nhận bàn phím và IME */}
+      ) : (
+        <div className="auth-otp" aria-busy={isVerifyingOtp}>
+          <div className="auth-otp-code">
             <input
               ref={otpInputRef}
               type="text"
@@ -507,75 +343,47 @@ export const RegisterPage = () => {
               onChange={handleOtpChange}
               onFocus={() => setIsOtpFocused(true)}
               onBlur={() => setIsOtpFocused(false)}
-              className="absolute inset-0 w-full h-full opacity-0 z-20 cursor-pointer caret-transparent"
+              readOnly={isVerifyingOtp || isResending}
               aria-label="Nhập mã xác thực 6 số"
+              aria-invalid={Boolean(otpError)}
+              aria-describedby={otpError ? 'otp-error' : 'otp-hint'}
             />
-
-            {/* 6 ô hiển thị giao diện */}
-            {[0, 1, 2, 3, 4, 5].map((idx) => {
-              const digit = otpValue[idx] || '';
-              const isActive = isOtpFocused && (idx === otpValue.length || (idx === 5 && otpValue.length === 6));
-
-              return (
-                <div
-                  key={idx}
-                  className={`relative flex h-12 w-11 select-none items-center justify-center rounded-control border bg-surface text-xl font-semibold text-primary sm:h-14 sm:w-14 ${otpError ? 'border-danger' : isActive || digit ? 'border-primary' : 'border-border'}`}
-                >
-                  {digit ? (
-                    digit
-                  ) : isActive ? (
-                    <span className="h-6 w-px bg-primary" />
-                  ) : (
-                    ''
-                  )}
-                </div>
-              );
-            })}
+            {Array.from({ length: 6 }, (_, index) => (
+              <span
+                key={index}
+                aria-hidden="true"
+                data-active={isOtpFocused && index === Math.min(otpValue.length, 5)}
+              >
+                {otpValue[index]}
+              </span>
+            ))}
           </div>
-
-          {/* Thông báo lỗi OTP */}
-          {otpError && (
-            <div role="alert" aria-live="assertive" className="flex items-center justify-center gap-1.5 text-xs text-coral font-medium text-center">
-              <AlertCircle size={15} className="shrink-0" />
-              <span>{otpError}</span>
-            </div>
-          )}
-
-          {/* Đang xác minh */}
-          {isVerifyingOtp && (
-            <div className="flex items-center justify-center gap-2 text-sm text-secondary">
-              <span className="h-3.5 w-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-              Đang kiểm tra mã...
-            </div>
-          )}
-
-          {/* Nút gửi lại mã & Đổi email */}
-          <div className="flex items-center justify-between text-xs pt-1">
+          {otpError && <p className="auth-error" role="alert" id="otp-error">{otpError}</p>}
+          <p role="status" id="otp-hint">
+            {isVerifyingOtp ? 'Đang kiểm tra mã…' : 'Nếu chưa nhận được mã, hãy kiểm tra thư rác.'}
+          </p>
+          <div className="auth-actions">
             <button
               type="button"
               onClick={handleResendOtp}
-              disabled={resendCooldown > 0 || isResending}
-              className="inline-flex items-center gap-1.5 text-primary font-medium hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
+              disabled={resendCooldown > 0 || isResending || isVerifyingOtp}
             >
-              <RefreshCw size={13} className={isResending ? 'animate-spin' : ''} />
-              {resendCooldown > 0 ? `Gửi lại mã sau ${resendCooldown}s` : 'Gửi lại mã'}
+              {isResending ? 'Đang gửi…' : resendCooldown > 0 ? `Gửi lại mã (${resendCooldown}s)` : 'Gửi lại mã'}
             </button>
-
             <button
               type="button"
+              disabled={isVerifyingOtp || isResending}
               onClick={() => {
                 setScreen('form');
                 setOtpValue('');
                 setOtpError('');
               }}
-              className="inline-flex items-center gap-1 text-secondary hover:text-primary transition-colors duration-150"
             >
-              <ArrowLeft size={13} />
-              Đổi email khác
+              Đổi email
             </button>
           </div>
         </div>
       )}
-    </AuthSplitLayout>
+    </PhotoLayout>
   );
 };

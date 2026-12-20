@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { authApi } from '@/api/auth';
 import { setSession } from '@/api/axios';
-import { AuthSplitLayout } from '@/layouts/AuthSplitLayout';
-import { Input, Button, useToast } from '@/components/ui';
-import { Lock, Check, XCircle } from 'lucide-react';
+import { PhotoLayout } from '@/layouts/PhotoLayout';
+import { AuthField } from './AuthField';
+import { useToast } from '@/components/ui';
 
 export const ResetPasswordPage = () => {
   const { hash, search, pathname } = useLocation();
@@ -22,23 +22,17 @@ export const ResetPasswordPage = () => {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // Token không tồn tại trong URL → báo lỗi ngay
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   if (!token) {
     return (
-      <AuthSplitLayout
+      <PhotoLayout
+        step="reset"
         title="Liên kết không hợp lệ"
-        subtitle="Yêu cầu đặt lại mật khẩu không hợp lệ hoặc đã hết hạn"
-      >
-        <div className="space-y-4 border border-danger/30 p-6 text-center">
-          <XCircle className="mx-auto h-8 w-8 text-danger" />
-          <p className="text-sm text-secondary">
-            Liên kết không hợp lệ hoặc đã hết hạn. Gửi lại yêu cầu để tiếp tục.
-          </p>
-          <Link to="/forgot-password">
-            <Button variant="primary" size="sm">Gửi lại yêu cầu</Button>
-          </Link>
-        </div>
-      </AuthSplitLayout>
+        subtitle="Hãy yêu cầu một liên kết mới để đặt lại mật khẩu."
+        actions={[{ to: '/forgot-password', label: 'Gửi lại yêu cầu' }]}
+      />
     );
   }
 
@@ -69,47 +63,41 @@ export const ResetPasswordPage = () => {
   };
 
   return (
-    <AuthSplitLayout
+    <PhotoLayout
+      step="reset"
       title="Tạo mật khẩu mới"
-      subtitle="Thiết lập mật khẩu bảo mật mới cho tài khoản Pocketly của bạn"
+      subtitle="Nhập mật khẩu mới cho tài khoản Pocketly của bạn."
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {error && (
-          <div role="alert" className="border border-danger/30 p-3.5 text-sm text-danger">
-            {error}
-          </div>
-        )}
-
-        <Input
+      <form onSubmit={handleSubmit} aria-busy={isLoading}>
+        {error && <p role="alert" className="auth-error">{error}</p>}
+        <AuthField
+          id="reset-password"
+          name="password"
           label="Mật khẩu mới"
-          type="password"
+          type={showPassword ? 'text' : 'password'}
+          autoComplete="new-password"
           placeholder="Tối thiểu 6 ký tự"
-          icon={Lock}
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
+          onChange={e => setPassword(e.target.value)}
+          onToggleVisibility={() => setShowPassword(v => !v)}
         />
-
-        <Input
-          label="Xác nhận mật khẩu mới"
-          type="password"
+        <AuthField
+          id="reset-confirm"
+          name="confirmPassword"
+          label="Mật khẩu xác nhận"
+          type={showConfirmPassword ? 'text' : 'password'}
+          autoComplete="new-password"
           placeholder="Nhập lại mật khẩu mới"
-          icon={Lock}
           value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          required
+          onChange={e => setConfirmPassword(e.target.value)}
+          onToggleVisibility={() => setShowConfirmPassword(v => !v)}
         />
-
-        <Button type="submit" variant="primary" className="w-full mt-2" isLoading={isLoading} icon={Check}>
-          Cập nhật mật khẩu mới
-        </Button>
-
-        <div className="text-center pt-2">
-          <Link to="/login" className="text-xs text-secondary hover:underline">
-            Quay lại trang Đăng nhập
-          </Link>
+        <div className="auth-actions">
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? 'Đang lưu…' : 'Cập nhật mật khẩu'}
+          </button>
         </div>
       </form>
-    </AuthSplitLayout>
+    </PhotoLayout>
   );
 };
