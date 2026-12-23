@@ -1,0 +1,297 @@
+import { randomUUID } from 'node:crypto';
+import { jest } from '@jest/globals';
+import { prisma } from '../src/config/prisma.js';
+import { ChatbotService } from '../src/services/chatbot.service.js';
+import { lookupFinancialData } from '../src/services/chatData.service.js';
+import { TransactionService } from '../src/services/transaction.service.js';
+import { GeminiProvider, GroqProvider } from '../src/services/providers/index.js';
+import { formatVND } from '../../shared/formatters.js';
+
+const owners = [];
+const question = 'giao dịch bằng tiền mặt tháng 10/2026';
+const insight = 'Chi tiêu tiền mặt tập trung vào việc ăn uống.';
+let userId, cashId, session;
+let gemini, groq;
+
+async function createOwner() {
+  const user = await prisma.user.create({
+    data: {
+      email: randomUUID() + '@example.com', fullName: 'Test', passwordHash: 'disabled',
+      wallets: { create: [{ name: 'Tiền mặt' }, { name: 'Ví điện tử MoMo' }] },
+      categories: { create: { name: 'Bữa trưa thử nghiệm', type: 'EXPENSE', icon: 'Tag', color: '#abcdef' } }
+    },
+    include: { wallets: true, categories: true }
+  });
+  owners.push(user.id);
+  return {
+    userId: user.id, categoryId: user.categories[0].id,
+    walletId: user.wallets.find(w => w.name === 'Tiền mặt').id,
+    momoId: user.wallets.find(w => w.name !== 'Tiền mặt').id
+  };
+}
+
+beforeAll(async () => {
+  const { momoId, ...owner } = await createOwner();
+  const other = await createOwner();
+  userId = owner.userId;
+  cashId = owner.walletId;
+  const expense = { ...owner, amount: 20000, type: 'EXPENSE' };
+  await prisma.transaction.createMany({ data: [
+    { ...expense, date: new Date(2026, 9, 1, 0, 0), note: 'Đầu tháng' },
+    { ...expense, date: new Date(2026, 9, 31, 23, 59, 59, 999), note: 'Cuối tháng' },
+    { ...expense, date: new Date(2026, 8, 30, 23, 59, 59, 999), note: 'Ngoài kỳ' },
+    { ...expense, walletId: momoId, date: new Date(2026, 9, 10), note: 'Ví khác' },
+    { ...expense, userId: other.userId, categoryId: other.categoryId, walletId: other.walletId, date: new Date(2026, 9, 4), note: 'Người khác' },
+    ...Array.from({ length: 18 }, (_, i) => ({
+      ...expense, date: new Date(2026, 10, i + 1), note: 'Mới hơn'
+    }))
+  ] });
+  await prisma.budget.create({
+    data: { userId, month: 10, year: 2026, amount: 70000, categoryId: owner.categoryId }
+  });
+  await prisma.savingGoal.create({
+    data: { userId, title: 'Đi Đà Lạt', targetAmount: 1500000, currentAmount: 700000 }
+  });
+});
+
+beforeEach(async () => {
+  session = await ChatbotService.createSession(userId);
+  gemini = jest.spyOn(GeminiProvider, 'generateReply').mockResolvedValue(insight);
+  groq = jest.spyOn(GroqProvider, 'generateReply').mockResolvedValue(insight);
+});
+
+afterEach(() => jest.restoreAllMocks());
+afterAll(async () => {
+  await prisma.user.deleteMany({ where: { id: { in: owners } } });
+  await prisma.$disconnect();
+});
+
+it('reads the same wallet and inclusive dates as the ledger before calling AI, then saves the grounded reply', async () => {
+  const page = await TransactionService.listTransactions(userId, {
+    walletId: cashId, startDate: '2026-10-01', endDate: '2026-10-31'
+  });
+  expect(page.meta).toMatchObject({ total: 2, totalExpense: 40000 });
+  await prisma.chatMessage.create({
+    data: { sessionId: session.id, role: 'assistant', content: 'Không có giao dịch nào.' }
+  });
+  const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, question);
+  const calls = [...gemini.mock.calls, ...groq.mock.calls];
+  expect(calls).toHaveLength(1);
+  const [messages, prompt] = calls[0];
+  expect(messages).toEqual([{ role: 'user', content: question }]);
+  expect(prompt).toContain('Tháng 10/2026');
+  expect(prompt).toContain(formatVND(page.meta.totalExpense));
+  expect(prompt).not.toMatch(/Ví khác|Người khác|Ngoài kỳ|Mới hơn/);
+  for (const { note } of page.transactions) {
+    expect(prompt).toContain(note);
+    expect(assistantMessage.content).toContain(note);
+  }
+  expect(assistantMessage.content).toContain('2 giao dịch');
+  expect(assistantMessage.content).toContain(insight);
+  const history = await ChatbotService.getSessionMessages(userId, session.id);
+  expect(history.messages.at(-1).id).toBe(assistantMessage.id);
+});
+
+it('supports unaccented queries, omitted years, relative months and follow-up wallets', async () => {
+  const now = new Date(2026, 11, 10);
+  const oct = await lookupFinancialData(userId, 'GIAO DICH bang tien mat thang 10', [], undefined, now);
+  expect(oct.facts).toContain('Tháng 10/2026');
+  expect(oct.facts).toContain('2 giao dịch');
+  expect((await lookupFinancialData(userId, 'Còn ví MoMo?', [question])).details).toContain('Ví khác');
+  expect((await lookupFinancialData(userId, 'Còn tháng trước?', [question], undefined, now)).facts).toContain('18 giao dịch');
+  expect((await lookupFinancialData(userId, 'giao dịch tháng trước', [], undefined, new Date(2027, 0, 4))).facts).toContain('Tháng 12/2026');
+  const day = await lookupFinancialData(userId, 'Giao dịch từ 31/10/2026 đến 31/10/2026');
+  expect(day.facts).toContain('1 giao dịch');
+  expect(day.details).toContain('Cuối tháng');
+  expect((await lookupFinancialData(userId, 'Số dư của mình?')).facts).toContain('Số dư hiện tại');
+});
+
+it('does not turn unknown wallets, invalid dates or a real empty period into an all-wallet result', async () => {
+  for (const [content, expected] of [
+    ['giao dịch ví ABC tháng 10/2026', 'tên ví'],
+    ['giao dịch tiền mặt tháng 13', 'tháng hợp lệ'],
+    ['giao dịch tiền mặt tháng 10/2025', 'Không có giao dịch khớp']
+  ]) {
+    const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, content);
+    expect(assistantMessage.content).toContain(expected);
+  }
+  expect(gemini).not.toHaveBeenCalled();
+  expect(groq).not.toHaveBeenCalled();
+});
+
+it('keeps totals and rows when the model contradicts the database', async () => {
+  const wrong = 'Không có giao dịch tiền mặt nào được ghi nhận.';
+  gemini.mockResolvedValue(wrong);
+  groq.mockResolvedValue(wrong);
+  const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, question);
+  expect(assistantMessage.content).not.toContain(wrong);
+  expect(assistantMessage.content).toContain(formatVND(40000));
+  expect(assistantMessage.content).toContain('Đầu tháng');
+});
+
+it('uses all filtered totals and a bounded list even with both providers offline', async () => {
+  gemini.mockRejectedValue(new Error('offline'));
+  groq.mockRejectedValue(new Error('offline'));
+  jest.spyOn(console, 'warn').mockImplementation(() => {});
+  const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, 'Giao dịch tiền mặt tháng 11 năm 2026');
+  expect(assistantMessage.content).toContain('18 giao dịch');
+  expect(assistantMessage.content).toContain(formatVND(360000));
+  expect(assistantMessage.content.match(/Mới hơn/g)).toHaveLength(15);
+  expect(gemini).toHaveBeenCalledTimes(1);
+  expect(groq).toHaveBeenCalledTimes(1);
+});
+
+it('calculates period differences and ranks categories using every row, not the displayed page', async () => {
+  const result = await lookupFinancialData(userId, 'So sánh chi tiêu tiền mặt tháng 11/2026 và tháng 10/2026');
+  expect(result.facts).toContain('Chi tăng ' + formatVND(320000));
+  expect(result.facts).toContain('800%');
+  const breakdown = await lookupFinancialData(userId, 'Tháng 11/2026 chi nhiều nhất vào đâu?');
+  expect(breakdown.facts).toContain('Bữa trưa thử nghiệm');
+  expect(breakdown.facts).toContain(formatVND(360000) + ' (18 giao dịch)');
+  const byWallet = await lookupFinancialData(userId, 'Chi tiêu theo ví quý 4 năm 2026');
+  expect(byWallet.facts).toContain('Tiền mặt · Chi ' + formatVND(400000));
+  expect(byWallet.facts).toContain('Ví điện tử MoMo · Chi ' + formatVND(20000));
+});
+
+it('loads exact budget usage, goal progress and current balances from their respective services', async () => {
+  const budget = await lookupFinancialData(userId, 'Ngân sách tháng 10/2026 còn bao nhiêu?');
+  expect(budget.facts).toContain('Còn lại: ' + formatVND(10000));
+  expect(budget.facts).toContain('sắp hết');
+  const savings = await lookupFinancialData(userId, 'Mục tiêu Đi Đà Lạt còn thiếu bao nhiêu?');
+  expect(savings.facts).toContain(formatVND(800000));
+  const cash = await lookupFinancialData(userId, 'Số dư ví tiền mặt');
+  expect(cash.facts).toContain('Tiền mặt');
+  expect(cash.facts).not.toContain('MoMo');
+});
+
+it('uses the model to interpret a free-form ranking, then answers with the matching transaction', async () => {
+  const interpret = async (messages, prompt) => {
+    expect(prompt).toContain('Chỉ trả một JSON');
+    expect(prompt).not.toContain(cashId);
+    return JSON.stringify({
+      topic: 'transactions', view: 'largest', type: 'EXPENSE', wallet: 'Tiền mặt',
+      periods: [{ startDate: '2026-10-01', endDate: '2026-10-31' }]
+    });
+  };
+  gemini.mockImplementation(interpret);
+  groq.mockImplementation(interpret);
+  const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, 'Hồi tháng mười năm 2026 mình vung tiền mặt mạnh nhất vào đâu?');
+  expect([...gemini.mock.calls, ...groq.mock.calls]).toHaveLength(1);
+  expect(assistantMessage.content).toContain('Khoản chi lớn nhất');
+  expect(assistantMessage.content).toContain('Cuối tháng');
+  expect(assistantMessage.content).not.toContain('Đầu tháng');
+  expect(assistantMessage.content).not.toContain('Người khác');
+});
+
+it('answers which transaction had the most money with one ranked result across income and expenses', async () => {
+  const owner = await createOwner();
+  const { userId: rankedUser, walletId, categoryId } = owner;
+  const income = await prisma.category.create({
+    data: { userId: rankedUser, name: 'Tiền lương', type: 'INCOME', icon: 'Tag', color: '#123456' }
+  });
+  await prisma.transaction.createMany({ data: [
+    { userId: rankedUser, walletId, categoryId: income.id, type: 'INCOME', date: new Date(2026, 7, 5), amount: 4300000, note: 'Giao dịch đứng đầu' },
+    { userId: rankedUser, walletId, categoryId, type: 'EXPENSE', date: new Date(2026, 7, 8), amount: 120000, note: 'Giao dịch đứng sau' }
+  ] });
+  const rankedSession = await ChatbotService.createSession(rankedUser);
+  const { assistantMessage, answeredBy } = await ChatbotService.sendMessage(rankedUser, rankedSession.id, 'giao dịch nào nhiều tiền nhất');
+  expect(answeredBy).toBe('Database');
+  expect(assistantMessage.content).toBe('**Giao dịch lớn nhất** là **4.300.000 ₫**.\n\nGiao dịch đứng đầu · Khoản thu · 05/08/2026 · Tiền mặt');
+  expect(gemini).not.toHaveBeenCalled();
+  expect(groq).not.toHaveBeenCalled();
+
+  const expense = await lookupFinancialData(rankedUser, 'Khoản chi lớn nhất?');
+  expect(expense.facts).toContain('**Khoản chi lớn nhất** là **120.000 ₫**');
+  const smallest = await lookupFinancialData(rankedUser, 'Giao dịch nào ít tiền nhất?');
+  expect(smallest.facts).toContain('**Giao dịch nhỏ nhất** là **120.000 ₫**');
+  const english = await ChatbotService.sendMessage(rankedUser, rankedSession.id, 'What is my largest transaction?');
+  expect(english.assistantMessage.content).toBe('Your **largest transaction** was **4.300.000 ₫**.\n\nGiao dịch đứng đầu · Income · 05/08/2026 · Tiền mặt');
+  expect(gemini).not.toHaveBeenCalled();
+  expect(groq).not.toHaveBeenCalled();
+  const top = await lookupFinancialData(rankedUser, 'Top 2 giao dịch nhiều tiền nhất tháng 8/2026');
+  expect(top.facts).toContain('**2 giao dịch lớn nhất**');
+  expect(top.facts.indexOf('Giao dịch đứng đầu')).toBeLessThan(top.facts.indexOf('Giao dịch đứng sau'));
+});
+
+it('answers in the question language and acknowledges unavailable information without guessing', async () => {
+  gemini.mockResolvedValue(JSON.stringify({ topic: 'other', language: 'en' }));
+  groq.mockResolvedValue(JSON.stringify({ topic: 'other', language: 'en' }));
+  const result = await ChatbotService.sendMessage(userId, session.id, "What are the shop's opening hours?");
+  expect(result.assistantMessage.content).toBe("I don't have enough information to answer that.");
+  expect([...gemini.mock.calls, ...groq.mock.calls]).toHaveLength(1);
+  const greeting = await ChatbotService.sendMessage(userId, session.id, 'Xin chào');
+  expect(greeting.assistantMessage.content).toBe('Chào bạn! Mình có thể giúp gì cho bạn trên Pocketly?');
+  expect([...gemini.mock.calls, ...groq.mock.calls]).toHaveLength(1);
+});
+
+it('omits commentary when the lookup already answers the question', async () => {
+  gemini.mockResolvedValue('NO_COMMENT');
+  groq.mockResolvedValue('NO_COMMENT');
+  const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, question);
+  expect(assistantMessage.content).toContain('2 giao dịch');
+  expect(assistantMessage.content).not.toContain('NO_COMMENT');
+});
+
+it('rejects an unsafe plan and does not widen an unknown wallet to all wallets', async () => {
+  const invalid = async () => JSON.stringify({topic:'transactions', userId:'other', where:{}, wallet:'Ví khác'});
+  const result = await lookupFinancialData(userId, 'Chi tiêu tháng 10/2026', [], invalid);
+  expect(result.facts).toContain(formatVND(60000));
+  const missing = await lookupFinancialData(userId, 'Tổng chi tháng 10/2026', [],
+    async () => JSON.stringify({ topic: 'transactions', wallet: 'Unknown' }));
+  expect(missing.instruction).toBeUndefined();
+  expect(missing.facts).not.toContain(formatVND(60000));
+});
+
+it('answers the three chat suggestions and drops unrelated wallet filters on a new question', async () => {
+  const now = new Date(2026, 9, 31);
+  const predict = async input => {
+    expect(JSON.parse(input).previous).toEqual([]);
+    return JSON.stringify({ topic: 'balances' });
+  };
+  const remaining = await lookupFinancialData(userId, 'Tháng này mình còn bao nhiêu tiền?', [question], predict, now);
+  expect(remaining.facts).toContain('Số dư hiện tại');
+  expect(remaining.facts).toContain('Tổng chi: ' + formatVND(60000));
+  expect(remaining.facts).toContain('Còn lại: ' + formatVND(10000));
+  const top = await lookupFinancialData(userId, 'Mình chi nhiều nhất cho khoản nào?', [question], undefined, now);
+  expect(top.facts).toContain('Bữa trưa thử nghiệm · Chi ' + formatVND(60000));
+  const limits = await lookupFinancialData(userId, 'Ngân sách nào sắp hết?', [question], undefined, now);
+  expect(limits.facts).toContain('sắp hết');
+  const fresh = await lookupFinancialData(userId, 'Tháng 10/2026 chi tiêu bao nhiêu?', [question], undefined, now);
+  expect(fresh.facts).toContain('Tất cả ví');
+  expect(fresh.facts).toContain('3 giao dịch');
+});
+
+it('resolves a relative comparison using the month and wallet of the previous question', async () => {
+  const now = new Date(2026, 11, 10);
+  const result = await lookupFinancialData(userId, 'So với tháng trước thì sao?', [question], undefined, now);
+  expect(result.facts).toContain('Tháng 10/2026 so với tháng 9/2026');
+  expect(result.facts).toContain('Chi tăng ' + formatVND(20000));
+  expect(result.facts).not.toContain('Tất cả ví');
+  const weeks = await lookupFinancialData(userId, 'Chi tiêu tuần này so với tuần trước?', [], undefined, new Date(2026, 10, 12));
+  expect(weeks.facts).toContain('09/11/2026 – 15/11/2026');
+  expect(weeks.facts).toContain('02/11/2026 – 08/11/2026');
+  expect(weeks.facts).toContain('Chi không đổi');
+});
+
+it('keeps both income and expenses when only the period changes across several turns', async () => {
+  const wrong = jest.fn().mockResolvedValue(JSON.stringify({ topic: 'transactions', type: 'EXPENSE' }));
+  const followUp = 'Còn tháng 11/2026?';
+  const month = await lookupFinancialData(userId, followUp, [question], wrong);
+  expect(month.facts).toContain('Tổng thu:');
+  expect(month.facts).toContain('Tổng chi:');
+  const compare = await lookupFinancialData(userId, 'So với tháng trước thì sao?', ['Ngân sách nào sắp hết?', question, followUp], wrong);
+  expect(compare.facts).toContain('Tháng 11/2026 so với tháng 10/2026');
+  expect(compare.facts).toContain('Thu không đổi');
+  expect(compare.facts).toContain('Chi tăng ' + formatVND(320000));
+  expect(wrong).not.toHaveBeenCalled();
+});
+
+it('uses note and amount filters for free-form transaction searches', async () => {
+  const prompt = 'Giao dịch ghi chú Cuối tháng từ 15k tới 25k tháng 10/2026';
+  const result = await lookupFinancialData(userId, prompt, [], async () => JSON.stringify({
+    topic: 'transactions', view: 'list', search: 'Cuối tháng', minAmount: 15000, maxAmount: 25000
+  }));
+  expect(result.facts).toContain('1 giao dịch');
+  expect(result.details).toContain('Cuối tháng');
+  expect(result.details).not.toContain('Đầu tháng');
+});

@@ -13,7 +13,7 @@ const suggestions = [
 ];
 const dateFormat = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const timeFormat = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit' });
-const iconStyle = 'grid size-10 shrink-0 place-items-center rounded-control text-secondary hover:bg-background hover:text-primary disabled:opacity-40';
+const iconStyle = 'chat-icon-button grid size-10 shrink-0 place-items-center rounded-control disabled:opacity-40';
 
 export const ChatInterface = ({ isWidget = false, onClose }) => {
   const queryClient = useQueryClient();
@@ -101,7 +101,7 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
     <div className="space-y-1">
       {sessionQuery.isLoading && <Skeleton className="h-16" />}
       {!sessionQuery.isLoading && !sessions.length && (
-        <p className="p-3 text-sm text-secondary">Chưa có cuộc trò chuyện nào.</p>
+        <p className="chat-meta p-3 text-sm">Chưa có cuộc trò chuyện nào.</p>
       )}
       {sessions.map((session) => (
         <button
@@ -109,15 +109,12 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
           disabled={busy}
           aria-current={session.id === activeId ? 'true' : undefined}
           onClick={() => selectSession(session.id)}
-          className={cn(
-            'block w-full rounded-control px-3 py-3 text-left transition-colors',
-            session.id === activeId ? 'bg-primary-light dark:bg-mint/10' : 'hover:bg-background'
-          )}
+          className="chat-session block w-full rounded-control px-3 py-3 text-left transition-colors"
         >
           <span className="line-clamp-2 break-words text-sm font-medium">
             {session.title?.replace(/�/g, '').trim() || 'Cuộc trò chuyện'}
           </span>
-          <span className="mt-1 block text-xs text-secondary">
+          <span className="chat-meta mt-1 block text-xs">
             {dateFormat.format(new Date(session.updatedAt))} · {session._count?.messages || 0} tin nhắn
           </span>
         </button>
@@ -128,25 +125,28 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
   const historyToggle = isWidget ? '' : 'lg:hidden';
 
   return (
-    <div className="flex h-full min-h-0 bg-surface">
+    <div className="chat-layout flex h-full min-h-0">
       {!isWidget && (
-        <aside className="hidden w-60 shrink-0 flex-col border-r border-border lg:flex xl:w-72">
+        <aside className="chat-history hidden w-60 shrink-0 flex-col border-r lg:flex xl:w-72">
           <div className="p-4">
             <Button icon={Plus} className="w-full" disabled={busy} onClick={() => selectSession(null)}>
               Trò chuyện mới
             </Button>
           </div>
-          <h2 className="px-6 pb-2 pt-3 text-sm font-semibold text-secondary">Lịch sử trò chuyện</h2>
+          <h2 className="chat-meta px-6 pb-2 pt-3 text-sm font-semibold">Lịch sử trò chuyện</h2>
           <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">{historyList}</div>
         </aside>
       )}
 
       <section className="flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-14 shrink-0 items-center border-b border-border px-2 sm:px-4">
+        <header className="chat-header flex min-h-14 shrink-0 items-center border-b px-2 sm:px-4">
           <button className={cn(iconStyle, historyToggle)} disabled={busy} onClick={() => setShowHistory(true)} aria-label="Lịch sử trò chuyện">
             <History size={19} />
           </button>
-          <Heading className="mx-1 flex-1 truncate text-base font-semibold sm:text-lg">Trợ lý tài chính</Heading>
+          <Heading className="mx-1 flex min-w-0 flex-1 items-center gap-2 text-base font-semibold sm:text-lg">
+            <span className="chat-bot-mark grid size-7 shrink-0 place-items-center rounded-full" aria-hidden="true"><Bot size={16} /></span>
+            <span className="truncate">Trợ lý tài chính</span>
+          </Heading>
           <button className={cn(iconStyle, historyToggle)} disabled={busy} onClick={() => selectSession(null)} aria-label="Trò chuyện mới">
             <Plus size={20} />
           </button>
@@ -159,21 +159,21 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
           {isWidget && <button className={iconStyle} onClick={onClose} aria-label="Đóng chat"><X size={20} /></button>}
         </header>
 
-        <div ref={stream} role="log" aria-label="Tin nhắn" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6">
+        <div ref={stream} role="log" aria-label="Tin nhắn" className="chat-stream min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6">
           <div className="mx-auto flex min-h-full max-w-[45rem] flex-col gap-6 py-5">
             {failed ? (
               <div className="m-auto text-center">
-                <p className="mb-3 text-sm text-secondary">Không tải được cuộc trò chuyện.</p>
+                <p className="chat-meta mb-3 text-sm">Không tải được cuộc trò chuyện.</p>
                 <Button variant="outline" onClick={() => failed.refetch()}>Thử lại</Button>
               </div>
             ) : loading && !send.isPending ? (
               <Skeleton className="h-24 w-3/4" />
             ) : !messages.length && !send.isPending ? (
               <div className="m-auto w-full max-w-sm">
-                <MessageCircle className="mb-4 size-8 text-brand dark:text-mint" />
+                <MessageCircle className="chat-bot-icon mb-4 size-8" aria-hidden="true" />
                 <h2 className="mb-5 text-xl font-semibold">Bạn muốn xem lại khoản nào?</h2>
                 {suggestions.map((question) => (
-                  <button key={question} className="block w-full border-t border-border py-3 text-left text-sm hover:underline"
+                  <button key={question} className="chat-suggestion block w-full border-t py-3 text-left text-sm hover:underline"
                     onClick={() => { setInput(question); composer.current?.focus(); }}>
                     {question}
                   </button>
@@ -183,33 +183,38 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
               const mine = message.role === 'user';
               return (
                 <article key={message.id} className={mine ? 'max-w-[90%] self-end' : 'w-full max-w-[68ch]'}>
-                  <div className={cn('mb-1.5 flex items-baseline gap-2 text-xs text-secondary', mine && 'justify-end')}>
-                    <span className="font-semibold">{mine ? 'Bạn' : 'Pocketly'}</span>
+                  <div className={cn('chat-meta mb-1.5 flex items-center gap-2 text-xs', mine && 'justify-end')}>
+                    {!mine && <span className="chat-bot-mark grid size-5 place-items-center rounded-full" aria-hidden="true"><Bot size={12} /></span>}
+                    <span className={cn('font-semibold', !mine && 'chat-bot-name')}>{mine ? 'Bạn' : 'Pocketly'}</span>
                     <time dateTime={message.createdAt} title={dateFormat.format(new Date(message.createdAt))}>
                       {timeFormat.format(new Date(message.createdAt))}
                     </time>
                   </div>
                   {mine ? (
-                    <p className="whitespace-pre-wrap rounded-card rounded-tr-sm bg-primary-light px-4 py-2.5 text-[15px] leading-relaxed [overflow-wrap:anywhere] dark:bg-mint/10">
+                    <p className="chat-user-message whitespace-pre-wrap rounded-card rounded-tr-sm px-4 py-2.5 text-[15px] leading-relaxed [overflow-wrap:anywhere]">
                       {message.content}
                     </p>
-                  ) : <BotMessage content={message.content} />}
+                  ) : (
+                    <div className="chat-bot-message rounded-card rounded-tl-sm px-4 py-3">
+                      <BotMessage content={message.content} />
+                    </div>
+                  )}
                 </article>
               );
             })}
             {send.isPending && (
               <>
                 {messages.at(-1)?.content !== send.variables && (
-                  <p className="max-w-[90%] self-end rounded-card bg-background px-4 py-2 text-sm [overflow-wrap:anywhere]">{send.variables}</p>
+                  <p className="chat-user-message max-w-[90%] self-end rounded-card rounded-tr-sm px-4 py-2.5 text-sm [overflow-wrap:anywhere]">{send.variables}</p>
                 )}
-                <p className="flex items-center gap-2 text-sm text-secondary"><Loader2 className="size-4 animate-spin" />Đang trả lời…</p>
+                <p className="chat-meta flex items-center gap-2 text-sm"><Loader2 className="size-4 animate-spin" />Đang trả lời…</p>
               </>
             )}
           </div>
         </div>
 
-        <div className="flex shrink-0 items-end gap-2 px-3 pb-3 pt-2 sm:gap-4 sm:px-5 sm:pb-5">
-          <form onSubmit={submit} className="mx-auto flex min-w-0 max-w-[45rem] flex-1 items-end gap-2 rounded-2xl border border-border bg-background p-2 focus-within:border-success">
+        <div className="chat-footer flex shrink-0 items-end gap-2 px-3 pb-3 pt-2 sm:gap-4 sm:px-5 sm:pb-5">
+          <form onSubmit={submit} className="chat-composer mx-auto flex min-w-0 max-w-[45rem] flex-1 items-end gap-2 rounded-2xl border p-2">
             <textarea
               ref={composer} rows={1} maxLength={2000} aria-label="Tin nhắn của bạn"
               placeholder="Hỏi về thu chi, số dư…" value={input} readOnly={busy}
@@ -217,10 +222,10 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
               onKeyDown={(event) => {
                 if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) submit(event);
               }}
-              className="max-h-[min(8rem,24dvh)] min-h-10 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 leading-6 placeholder:text-secondary focus-visible:outline-none [field-sizing:content]"
+              className="max-h-[min(8rem,24dvh)] min-h-10 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 leading-6 [field-sizing:content]"
             />
             <button type="submit" aria-label="Gửi tin nhắn" disabled={!input.trim() || busy || loading || !!failed}
-              className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-white hover:bg-primary-hover disabled:bg-border disabled:text-secondary">
+              className="chat-send grid size-10 shrink-0 place-items-center rounded-xl">
               <ArrowUp size={21} />
             </button>
           </form>
@@ -241,7 +246,7 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
         </div>
       </section>
 
-      <Modal isOpen={showHistory} onClose={() => setShowHistory(false)} title="Lịch sử trò chuyện">
+      <Modal isOpen={showHistory} onClose={() => setShowHistory(false)} title="Lịch sử trò chuyện" className="chat-history-dialog">
         {historyList}
       </Modal>
       <ConfirmDialog isOpen={confirmClear} onClose={() => setConfirmClear(false)}

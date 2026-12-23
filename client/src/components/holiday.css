@@ -1,0 +1,99 @@
+.holiday-decor,
+.holiday-decor * {
+  pointer-events: none;
+}
+
+:root:has(.holiday-decor) {
+  --holiday-banner-art: url('../assets/holiday/stars.svg');
+  --holiday-snow-top: calc(clamp(1.25rem, 3.25vh, 3rem) + 4.75rem);
+}
+
+:root:has(.holiday-decor[data-festive="true"]) {
+  --holiday-banner-art: url('../assets/holiday/gifts.svg');
+}
+
+:root:has(.holiday-decor):has(.finance-ui) {
+  --holiday-snow-top: 4rem;
+}
+
+/* Artwork belongs to the banner's background, below all header controls. */
+:root:has(.holiday-decor) .auth-backdrop::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--holiday-banner-art) right clamp(.75rem, 5vw, 4.5rem) top clamp(6.25rem, 14vh, 9.5rem) /
+    clamp(8.5rem, 28vw, 21rem) auto no-repeat;
+  pointer-events: none;
+}
+
+:root:has(.holiday-decor) .finance-ui .workspace::before {
+  background:
+    var(--holiday-banner-art) right clamp(8.5rem, 15vw, 15rem) top 4.15rem / clamp(7.5rem, 13vw, 10rem) auto no-repeat,
+    var(--finance-scene),
+    var(--scene) var(--scene-position) / cover no-repeat;
+}
+
+.holiday-snow {
+  display: none;
+  position: fixed;
+  z-index: 17;
+  inset: var(--holiday-snow-top) 0 0;
+  overflow: hidden;
+  --snow-color: #648797;
+}
+
+.dark .holiday-snow {
+  --snow-color: #f5fafc;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-snow { display: block; }
+
+  .holiday-snow i {
+    position: absolute;
+    top: 0;
+    width: var(--flake-size);
+    height: var(--flake-size);
+    opacity: var(--flake-opacity);
+    animation: pocketly-snowfall var(--flake-duration) var(--flake-delay) linear infinite;
+  }
+
+  .holiday-snow i::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--snow-color);
+    mask: url('../assets/holiday/snowflake.svg') center / contain no-repeat;
+    animation: pocketly-snowflake-turn var(--flake-duration) var(--flake-delay) ease-in-out infinite;
+  }
+
+  .holiday-snow[data-paused="true"] i { animation-play-state: paused; }
+  .holiday-snow[data-paused="true"] i::before { animation-play-state: paused; }
+
+  @keyframes pocketly-snowfall {
+    0% { transform: translate3d(0, -4vh, 0); }
+    36% { transform: translate3d(var(--flake-sway), 37vh, 0); }
+    66% { transform: translate3d(0, 69vh, 0); }
+    100% { transform: translate3d(var(--flake-sway), 104vh, 0); }
+  }
+
+  @keyframes pocketly-snowflake-turn {
+    0%, 100% { transform: rotate(0deg); }
+    55% { transform: rotate(var(--flake-turn)); }
+  }
+}
+
+@media (max-width: 767px) {
+  :root:has(.holiday-decor) .finance-ui .workspace::before {
+    background-position: right .85rem top 4.2rem, 0 0, var(--scene-position);
+    background-size: min(26vw, 8rem) auto, auto, cover;
+  }
+}
+
+@media (max-width: 640px) {
+  .holiday-snow i:nth-child(n + 20) { display: none; }
+  :root:has(.holiday-decor) .auth-backdrop::before {
+    background-position: right .75rem top 5.5rem;
+  }
+}

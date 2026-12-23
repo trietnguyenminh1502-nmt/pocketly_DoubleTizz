@@ -76,7 +76,7 @@ export const NotificationsPage = () => {
       />
 
       {/* 2. Notifications List Card */}
-      <section className="overflow-hidden border-y border-border">
+      <section className="finance-panel overflow-hidden px-4 sm:px-5">
         {isLoading ? (
           <div className="p-6 space-y-4">
             <Skeleton className="h-16" />

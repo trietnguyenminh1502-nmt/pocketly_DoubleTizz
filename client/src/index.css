@@ -1,9 +1,4 @@
-@import '@fontsource/dm-sans/400.css';
-@import '@fontsource/dm-sans/500.css';
-@import '@fontsource/dm-sans/600.css';
-@import '@fontsource/dm-sans/700.css';
-
-@import '@fontsource/bricolage-grotesque/600.css';
+@import './fonts.css';
 
 @tailwind base;
 @tailwind components;
@@ -11,6 +6,16 @@
 
 @layer base {
   :root {
+    --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Local', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'JetBrains Mono Local', ui-monospace, monospace;
+    color-scheme: light;
+    --photo-paper: 244 249 247;
+    --photo-ink: 17 38 36;
+    --photo-muted: 69 89 87;
+    --photo-accent: 0 108 82;
+    --photo-action: rgb(var(--photo-accent));
+    --photo-action-hover: #00553f;
+    --photo-action-ink: #fff;
     --color-background: 247 247 242;
     --color-surface: 255 255 255;
     --color-border: 224 227 218;
@@ -90,6 +95,13 @@
   }
 
   .dark {
+    --photo-paper: 12 24 26;
+    --photo-ink: 248 252 250;
+    --photo-muted: 193 210 209;
+    --photo-accent: 141 232 203;
+    --photo-action: #f8fbfa;
+    --photo-action-hover: #d5f8eb;
+    --photo-action-ink: #112021;
     --color-background: 14 21 18;
     --color-surface: 23 33 28;
     --color-border: 51 67 59;
@@ -150,28 +162,26 @@
     --auth-glass-fallback: 10 36 27;
   }
 
+  html, body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
   body {
     background-color: var(--bg-color);
     color: var(--ink-color);
-    font-family: 'DM Sans', sans-serif;
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'DM Sans', sans-serif;
-    letter-spacing: normal;
+  button, input, select, textarea {
+    font-family: inherit;
   }
 
-  h1, .wordmark {
-    font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
-
-  .tabular-nums {
+  :where(table, input, select, textarea) {
     font-variant-numeric: tabular-nums;
   }
 }
@@ -179,7 +189,7 @@
 @layer components {
   .chat-md {
     font-size: 0.9375rem;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--ink-color);
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -223,6 +233,27 @@
 
 }
 
+/* Keep heading rhythm consistent when a size utility also sets line-height. */
+:root :is(h1, h2, h3) {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:root h1 {
+  font-weight: 700;
+}
+
+/* Numeric utilities are shared by public, finance, admin, and portal content. */
+:where(.tabular-nums, .font-mono, time, code, kbd, samp, pre,
+       .recharts-cartesian-axis-tick-value, .recharts-tooltip-wrapper p:first-child),
+input:is([type="number"], [type="date"], [type="month"], [type="week"], [type="time"], [type="datetime-local"]) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-synthesis-weight: none;
+}
+
 .chat-launcher {
   display: grid;
   place-items: center;
@@ -230,24 +261,7 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #007559;
-  color: white;
-  box-shadow: 0 4px 16px rgb(0 69 52 / 22%), 0 0 0 2px rgb(var(--color-surface));
   transition: background-color 150ms ease, transform 150ms ease;
-}
-
-.dark .chat-launcher {
-  background: #3addaa;
-  color: #052921;
-  box-shadow: 0 4px 20px rgb(38 215 155 / 20%), 0 0 0 2px rgb(var(--color-surface));
-}
-
-.chat-launcher:hover {
-  background: #00604a;
-}
-
-.dark .chat-launcher:hover {
-  background: #5ceabc;
 }
 
 .chat-launcher:active {
@@ -269,7 +283,6 @@
   right: var(--chat-inset);
   width: min(26rem, calc(100% - 2 * var(--chat-inset)));
   height: min(38rem, calc(100dvh - var(--chat-bottom) - 80px - env(safe-area-inset-top)));
-  box-shadow: var(--shadow-overlay);
 }
 
 :root:has(.chat-launcher) .toast-stack {
@@ -279,13 +292,9 @@
 }
 
 @media (max-width: 767px) {
-  :root:has(.chat-launcher) .toast-stack {
-    bottom: calc(8.5rem + env(safe-area-inset-bottom));
-  }
-
   .quick-chat {
     --chat-inset: max(12px, env(safe-area-inset-right));
-    --chat-bottom: calc(74px + env(safe-area-inset-bottom));
+    --chat-bottom: calc(6px + env(safe-area-inset-bottom));
   }
 
   .chat-launcher {

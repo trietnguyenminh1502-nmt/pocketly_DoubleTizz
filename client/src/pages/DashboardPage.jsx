@@ -124,18 +124,18 @@ export const DashboardPage = () => {
       ) : !month ? (
         <Button variant="outline" onClick={() => retrySummary()}>Thử tải lại số dư</Button>
       ) : (
-        <section aria-label="Số dư và dòng tiền" className="finance-panel grid overflow-hidden lg:grid-cols-[minmax(17rem,1fr)_2fr]">
-          <div className="flex min-w-0 flex-col justify-center bg-primary px-5 py-4 sm:p-6 dark:bg-[var(--finance-muted)]">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-white dark:text-secondary">
+        <section aria-label="Số dư và dòng tiền" className="finance-panel dashboard-summary">
+          <div className="dashboard-balance">
+            <div className="flex flex-wrap items-center gap-4 text-sm">
               <span>Số dư khả dụng</span>
-              <Link className="inline-flex items-center gap-1.5 rounded hover:underline dark:text-brand" to="/wallets">
+              <Link className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-white/60 px-3 py-1 hover:bg-white dark:border-white/35 dark:bg-transparent dark:hover:bg-white/10" to="/wallets">
                 <Wallet size={15} aria-hidden="true" />{wallets.length} ví<ChevronRight size={14} aria-hidden="true" />
               </Link>
             </div>
             <Money amount={summary.totalBalance}
-              className="mt-2 whitespace-normal text-[clamp(1.5rem,2.5vw,2rem)] text-white [overflow-wrap:anywhere] dark:text-brand" />
+              className="mt-2 block whitespace-normal dark:text-white [overflow-wrap:anywhere]" />
           </div>
-          <div className="dashboard-month min-w-0">
+          <div className="dashboard-month finance-panel min-w-0">
             <h2 className="px-4 pt-4 text-base sm:px-5">Tháng {month.month}/{month.year}</h2>
             <FinanceMetrics label="Dòng tiền trong tháng" items={metrics} />
           </div>
@@ -163,10 +163,11 @@ export const DashboardPage = () => {
             </div>
           ) : (
             <div className="flex flex-col flex-1 justify-between space-y-6">
-              <div className="h-60 sm:h-64 w-full flex items-center justify-center">
+              <div className="h-52 w-full min-w-0 sm:h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
+                      isAnimationActive={false}
                       data={categoryData}
                       dataKey="amount"
                       nameKey="name"
@@ -221,7 +222,7 @@ export const DashboardPage = () => {
           ) : trendsData.length === 0 ? (
             <EmptyState title="Chưa đủ dữ liệu biểu đồ" className="my-auto py-8" />
           ) : (
-            <div className="my-auto h-52 w-full sm:h-60">
+            <div className="my-auto h-44 w-full sm:h-60 lg:h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={trendsData} margin={{ top: 10, right: 4, left: 0, bottom: 0 }}>
                   <CartesianGrid {...chartTheme.grid} />
@@ -248,8 +249,8 @@ export const DashboardPage = () => {
                     align="right"
                     wrapperStyle={chartTheme.legend.wrapperStyle}
                   />
-                  <Bar dataKey="income" maxBarSize={36} name="Thu nhập" fill={chartTheme.colors.primary} radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="expense" maxBarSize={36} name="Chi tiêu" fill={chartTheme.colors.expense} radius={[6, 6, 0, 0]} />
+                  <Bar isAnimationActive={false} dataKey="income" maxBarSize={36} name="Thu nhập" fill={chartTheme.colors.primary} radius={[6, 6, 0, 0]} />
+                  <Bar isAnimationActive={false} dataKey="expense" maxBarSize={36} name="Chi tiêu" fill={chartTheme.colors.expense} radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

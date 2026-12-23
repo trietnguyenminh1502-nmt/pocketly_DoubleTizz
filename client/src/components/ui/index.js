@@ -9,7 +9,7 @@ export * from './Skeleton';
 export * from './Feedback';
 export * from './Dropdown';
 export * from './Money';
-export * from './ThemeToggle';
+export * from './AppearanceButton';
 export * from './PageHeader';
 export * from './StatusPill';
 export * from './IconButton';

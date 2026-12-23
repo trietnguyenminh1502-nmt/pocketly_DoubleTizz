@@ -180,7 +180,7 @@ export const AdminUsersPage = () => {
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <Avatar
-                          src={u.avatarUrl ? `http://localhost:5000${u.avatarUrl}` : null}
+                          src={u.avatarUrl}
                           fallback={u.fullName?.charAt(0) || 'U'}
                           size="sm"
                         />
@@ -294,7 +294,7 @@ export const AdminUsersPage = () => {
                 {/* Profile header */}
                 <div className="flex items-center gap-3.5 border-b border-border pb-4">
                   <Avatar
-                    src={userDetail.avatarUrl ? `http://localhost:5000${userDetail.avatarUrl}` : null}
+                    src={userDetail.avatarUrl}
                     fallback={userDetail.fullName?.charAt(0) || 'U'}
                     size="md"
                   />

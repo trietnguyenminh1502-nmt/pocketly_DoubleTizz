@@ -272,8 +272,8 @@ export const ReportsPage = () => {
                       axisLine={chartTheme.axis.axisLine}
                     />
                     <Tooltip cursor={{ fill: 'var(--finance-hover)' }} content={<ChartTooltip />} />
-                    <Bar dataKey="income" name="Thu nhập" maxBarSize={36} fill={chartTheme.colors.primary} radius={[5, 5, 0, 0]} />
-                    <Bar dataKey="expense" name="Chi tiêu" maxBarSize={36} fill={chartTheme.colors.expense} radius={[5, 5, 0, 0]} />
+                    <Bar isAnimationActive={false} dataKey="income" name="Thu nhập" maxBarSize={36} fill={chartTheme.colors.primary} radius={[5, 5, 0, 0]} />
+                    <Bar isAnimationActive={false} dataKey="expense" name="Chi tiêu" maxBarSize={36} fill={chartTheme.colors.expense} radius={[5, 5, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

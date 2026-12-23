@@ -131,9 +131,11 @@ export default {
         36: '36px'
       },
       fontFamily: {
-        heading: ['"DM Sans"', 'sans-serif'],
-        body: ['"DM Sans"', 'sans-serif'],
-        jakarta: ['"DM Sans"', 'sans-serif']
+        sans: ['var(--font-sans)'],
+        heading: ['var(--font-sans)'],
+        body: ['var(--font-sans)'],
+        jakarta: ['var(--font-sans)'],
+        mono: ['var(--font-mono)']
       }
     }
   },

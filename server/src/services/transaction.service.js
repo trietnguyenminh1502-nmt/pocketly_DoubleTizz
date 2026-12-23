@@ -3,6 +3,13 @@ import { prisma } from '../config/prisma.js';
 import { BudgetService } from './budget.service.js';
 import { formatDate } from '../../../shared/formatters.js';
 
+// Date inputs on the ledger represent inclusive local calendar days.
+// Preserve exact times for callers that provide an ISO timestamp.
+function dateBoundary(value, endOfDay = false) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return new Date(value);
+  return new Date(value + (endOfDay ? 'T23:59:59.999' : 'T00:00:00'));
+}
+
 export class TransactionService {
   /**
    * Tạo giao dịch mới & cập nhật số dư ví tự động
@@ -77,10 +84,7 @@ export class TransactionService {
     }
   }
 
-  /**
-   * Lấy danh sách giao dịch có bộ lọc, tìm kiếm, sắp xếp và phân trang
-   */
-  static async listTransactions(userId, filters) {
+  static buildWhere(userId, filters) {
     const {
       startDate,
       endDate,
@@ -89,11 +93,7 @@ export class TransactionService {
       walletId,
       minAmount,
       maxAmount,
-      search,
-      sortBy = 'date',
-      order = 'desc',
-      page = 1,
-      limit = 20
+      search
     } = filters;
 
     const where = { userId };
@@ -101,8 +101,8 @@ export class TransactionService {
     // Lọc theo ngày
     if (startDate || endDate) {
       where.date = {};
-      if (startDate) where.date.gte = new Date(startDate);
-      if (endDate) where.date.lte = new Date(endDate);
+      if (startDate) where.date.gte = dateBoundary(startDate);
+      if (endDate) where.date.lte = dateBoundary(endDate, true);
     }
 
     // Lọc theo danh mục, loại, ví
@@ -125,6 +125,12 @@ export class TransactionService {
       };
     }
 
+    return where;
+  }
+
+  static async listTransactions(userId, filters) {
+    const { sortBy = 'date', order = 'desc', page = 1, limit = 20 } = filters;
+    const where = this.buildWhere(userId, filters);
     const skip = (page - 1) * limit;
 
     const [total, transactions, summary] = await Promise.all([

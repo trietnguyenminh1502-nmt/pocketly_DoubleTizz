@@ -78,9 +78,20 @@ describe('Trang công khai', () => {
     for (const link of featureLinks) expect(link).toHaveAttribute('href', '/#features');
     expect(screen.getByRole('region', { name: 'Ví dụ báo cáo tài chính' })).toBeVisible();
     const nav = within(screen.getByRole('navigation', { name: 'Điều hướng chính' }));
-    expect(nav.getByRole('link', { name: 'Đăng nhập' })).toHaveAttribute('href', '/login');
-    fireEvent.click(nav.getByRole('button', { name: 'Đổi giao diện' }));
+    expect(nav.queryByRole('button', { name: 'Đổi giao diện' })).not.toBeInTheDocument();
+    const shortcuts = screen.getByRole('group', { name: 'Giao diện và tài khoản' });
+    const appearance = within(shortcuts).getByRole('button', { name: 'Tùy chỉnh giao diện' });
+    const login = within(shortcuts).getByRole('link', { name: 'Đăng nhập' });
+    const signup = within(shortcuts).getByRole('link', { name: 'Đăng ký miễn phí' });
+    expect([...shortcuts.children]).toEqual([appearance, login, signup]);
+    expect(login).toHaveAttribute('href', '/login');
+    expect(signup).toHaveAttribute('href', '/register');
+    fireEvent.click(appearance);
+    const dialog = within(screen.getByRole('dialog', { name: 'Tùy chỉnh giao diện' }));
+    expect(dialog.getByRole('button', { name: 'Sáng' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(dialog.getByRole('button', { name: 'Tối' }));
     expect(toggleTheme).toHaveBeenCalledOnce();
+    fireEvent.click(dialog.getByRole('button', { name: 'Đóng hộp thoại' }));
     for (const id of ['features', 'how-it-works', 'faq']) {
       expect(document.getElementById(id)).toBeInTheDocument();
     }
@@ -155,8 +166,11 @@ describe('Trang công khai', () => {
     expect(within(details).getByRole('link')).toHaveAttribute('href', href);
     const footer = within(screen.getByRole('contentinfo'));
     expect(footer.getByRole('link', { name: 'Pocketly' })).toHaveAttribute('href', '/');
-    fireEvent.click(footer.getByRole('button', { name: 'Chế độ tối' }));
+    fireEvent.click(footer.getByRole('button', { name: 'Tùy chỉnh giao diện' }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Tùy chỉnh giao diện' }));
+    fireEvent.click(dialog.getByRole('button', { name: 'Tối' }));
     expect(toggleTheme).toHaveBeenCalledOnce();
+    fireEvent.click(dialog.getByRole('button', { name: 'Đóng hộp thoại' }));
     fireEvent.click(summary);
     expect(details).not.toHaveAttribute('open');
   });

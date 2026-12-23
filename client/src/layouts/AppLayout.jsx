@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { PocketlyLogo } from '@/components/PocketlyLogo';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { ThemeToggle, Avatar, Dropdown, Modal } from '@/components/ui';
+import { AppearanceButton, Avatar, Dropdown, Modal } from '@/components/ui';
 import { NotificationBellDropdown } from '@/components/notifications/NotificationBellDropdown';
 import { FloatingChatWidget } from '@/components/chat/FloatingChatWidget';
 import {
@@ -10,8 +10,6 @@ import {
   PanelLeftClose, PanelLeftOpen, LogOut, User, ShieldAlert, BarChart3, Tags, Menu
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
-
-const financePaths = ['/dashboard', '/transactions', '/wallets', '/budgets', '/goals', '/reports', '/categories'];
 
 const navigation = [
   { name: 'Tổng quan', href: '/dashboard', icon: LayoutDashboard },
@@ -78,10 +76,10 @@ export const AppLayout = () => {
   );
 
   return (
-    <div className={cn('flex bg-background text-primary', financePaths.includes(currentPath) && 'finance-ui', isChat ? 'h-dvh overflow-hidden' : 'min-h-dvh')}>
+    <div data-page={currentPath} className={cn('finance-ui flex bg-background text-primary', isChat ? 'h-dvh overflow-hidden' : 'min-h-dvh')}>
       <aside className={cn(
         'sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-surface md:flex',
-        collapsed ? 'w-[4.5rem]' : 'w-52 xl:w-56'
+        collapsed ? 'w-[4.5rem]' : 'w-52 xl:w-60'
       )}>
         <div className="flex h-16 shrink-0 items-center px-5"><Brand compact={collapsed} /></div>
         <nav aria-label="Điều hướng chính" className="flex-1 space-y-1 overflow-y-auto px-3 pt-4">
@@ -100,7 +98,7 @@ export const AppLayout = () => {
         </button>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="workspace flex min-w-0 flex-1 flex-col">
         <header className="finance-topbar sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-surface px-4 md:h-16 md:px-6 lg:px-8">
           <div className="md:hidden"><Brand /></div>
           {pathname !== '/transactions' && (
@@ -116,7 +114,7 @@ export const AppLayout = () => {
           )}
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <NotificationBellDropdown />
-            <ThemeToggle />
+            <AppearanceButton />
             <Dropdown
               trigger={
                 <button className="flex items-center rounded-full p-1 hover:bg-background" aria-label="Mở menu tài khoản">
@@ -130,16 +128,14 @@ export const AppLayout = () => {
 
         <main className={cn('mx-auto w-full min-w-0 flex-1', isChat
           ? 'min-h-0'
-          : 'max-w-7xl p-4 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-6 md:pb-24 lg:px-8')}>
+          : 'max-w-7xl p-4 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-6 md:pb-24 lg:px-8')}>
           <React.Suspense fallback={<p role="status" className="p-4 text-sm text-secondary">Đang tải…</p>}>
             <Outlet />
           </React.Suspense>
         </main>
 
-        {!isChat && <FloatingChatWidget key={currentPath} />}
-
         <nav aria-label="Điều hướng di động" className={cn(
-          'inset-x-0 bottom-0 z-20 grid shrink-0 grid-cols-5 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] text-[11px] font-medium text-secondary md:hidden',
+          'mobile-navigation inset-x-0 bottom-0 z-20 grid shrink-0 grid-cols-5 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] text-[11px] font-medium text-secondary md:hidden',
           !isChat && 'fixed'
         )}>
           {shortcuts.map((item) => (
@@ -147,7 +143,7 @@ export const AppLayout = () => {
               key={item.href}
               to={item.href}
               aria-current={currentPath === item.href ? 'page' : undefined}
-              className="flex min-h-[60px] flex-col items-center justify-center gap-1 whitespace-nowrap aria-[current=page]:bg-primary-light aria-[current=page]:font-semibold aria-[current=page]:text-brand dark:aria-[current=page]:bg-mint/10 dark:aria-[current=page]:text-mint"
+              className="flex min-h-[60px] flex-col items-center justify-center gap-1 whitespace-nowrap"
             >
               <item.icon className="size-5" />
               {item.short || item.name}
@@ -160,6 +156,7 @@ export const AppLayout = () => {
           </button>
         </nav>
       </div>
+      {!isChat && <FloatingChatWidget key={currentPath} />}
       <Modal isOpen={moreOpen} onClose={() => setMoreOpen(false)} title="Thêm tính năng">
         <nav>{navigation.filter((item) => !shortcuts.includes(item)).map((item) => navLink(item))}</nav>
       </Modal>

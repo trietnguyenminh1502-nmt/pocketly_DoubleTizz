@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 182" fill="none">
+  <defs>
+    <linearGradient id="burgundy" x1="46" y1="98" x2="153" y2="169" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b85b54"/><stop offset="1" stop-color="#803631"/>
+    </linearGradient>
+    <linearGradient id="pine" x1="143" y1="72" x2="225" y2="158" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#527960"/><stop offset="1" stop-color="#264b38"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="83" y1="63" x2="138" y2="163" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f9e2af"/><stop offset="1" stop-color="#cba368"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#efce90" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 31c0 9 3 12 12 12-9 0-12 3-12 12 0-9-3-12-12-12 9 0 12-3 12-12Z" fill="#f5dba6"/>
+    <path d="M226 15c0 6 2 8 8 8-6 0-8 2-8 8 0-6-2-8-8-8 6 0 8-2 8-8Z" fill="#eecf91"/>
+    <path d="M244 94c0 5 2 7 7 7-5 0-7 2-7 7 0-5-2-7-7-7 5 0 7-2 7-7Z" fill="#eecf91"/>
+    <path d="M17 119c0 5 2 7 7 7-5 0-7 2-7 7 0-5-2-7-7-7 5 0 7-2 7-7Z" fill="#eecf91"/>
+  </g>
+  <ellipse cx="131" cy="169" rx="112" ry="8" fill="#251d18" opacity=".16"/>
+  <path d="M145 73h81v89a4 4 0 0 1-4 4h-73a4 4 0 0 1-4-4Z" fill="url(#pine)" stroke="#90a888" stroke-opacity=".55"/>
+  <rect x="140" y="64" width="91" height="17" rx="3" fill="#638770" stroke="#a5b69b" stroke-opacity=".62"/>
+  <path d="M180 64h12v102h-12Z" fill="#c9b68a"/>
+  <path d="M186 64c-16 0-31-11-24-19 7-8 21 6 24 19Zm0 0c16 0 31-11 24-19-7-8-21 6-24 19Z" stroke="#ebd7a4" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M186 62c-2 12-7 18-15 23m15-23c3 12 7 18 15 23" stroke="#e7cea0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M42 107h112v55a4 4 0 0 1-4 4H46a4 4 0 0 1-4-4Z" fill="url(#burgundy)" stroke="#d69383" stroke-opacity=".6"/>
+  <rect x="37" y="95" width="122" height="21" rx="3" fill="#bb6256" stroke="#e1a18f" stroke-opacity=".67"/>
+  <path d="M92 95h12v71H92Z" fill="url(#ribbon)"/>
+  <path d="M98 95C81 95 64 85 70 75c6-9 22 4 28 20Zm0 0c17 0 34-10 28-20-6-9-22 4-28 20Z" stroke="url(#ribbon)" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M98 94c-4 11-10 18-20 22m20-22c4 11 10 18 20 22" stroke="#edcf98" stroke-width="2" stroke-linecap="round"/>
+  <path d="M53 130h27m-27 5h20m40 17h28" stroke="#f0c689" stroke-opacity=".55" stroke-width="1.25" stroke-linecap="round"/>
+</svg>

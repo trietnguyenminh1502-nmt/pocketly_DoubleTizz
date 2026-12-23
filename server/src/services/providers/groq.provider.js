@@ -1,6 +1,9 @@
 import dotenv from 'dotenv';
 import { config } from '../../config/index.js';
 
+const replacementModel = 'openai/gpt-oss-120b';
+let unavailableModel;
+
 export class GroqProvider {
   /**
    * Tạo câu trả lời từ Groq API (OpenAI-compatible)
@@ -8,7 +11,7 @@ export class GroqProvider {
    * @param {string} systemPrompt Lời nhắc hệ thống (System Prompt)
    * @returns {Promise<string>}
    */
-  static async generateReply(messages, systemPrompt) {
+  static async generateReply(messages, systemPrompt, { temperature = 0.7, maxWaitMs = Infinity } = {}) {
     dotenv.config();
     const apiKey = (process.env.GROQ_API_KEY || config.groq?.apiKey || '').trim();
     if (!apiKey) {
@@ -18,7 +21,7 @@ export class GroqProvider {
     }
 
     const model = (process.env.GROQ_MODEL || config.groq?.model || 'llama-3.3-70b-versatile').trim();
-    const timeoutMs = Number.parseInt(process.env.GROQ_TIMEOUT_MS, 10) || config.groq?.timeoutMs || 60000;
+    const timeoutMs = Math.min(maxWaitMs, Number.parseInt(process.env.GROQ_TIMEOUT_MS, 10) || config.groq?.timeoutMs || 60000);
 
     const groqMessages = [];
     if (systemPrompt && systemPrompt.trim()) {
@@ -45,21 +48,28 @@ export class GroqProvider {
     const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
     try {
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      const generate = selectedModel => fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${apiKey}`
         },
         body: JSON.stringify({
-          model,
+          model: selectedModel,
           messages: groqMessages,
-          temperature: 0.7,
+          temperature,
           max_tokens: 1000
         }),
         signal: controller.signal
       });
 
+      const selected = model === unavailableModel ? replacementModel : model;
+      let response = await generate(selected);
+      if (response.status === 404 && selected !== replacementModel) {
+        await response.body?.cancel();
+        response = await generate(replacementModel);
+        if (response.ok) unavailableModel = model;
+      }
       if (!response.ok) {
         const errorText = await response.text().catch(() => '');
         let parsedError;
@@ -70,30 +80,6 @@ export class GroqProvider {
         }
 
         const message = parsedError?.error?.message || errorText || response.statusText;
-
-        // Nếu model không tồn tại (404), tự động thử với model tương thích có sẵn trên Groq
-        if (response.status === 404 && model !== 'openai/gpt-oss-120b') {
-          console.warn(`[GroqProvider] Model ${model} không tìm thấy (404), đang tự động chuyển sang openai/gpt-oss-120b...`);
-          const fallbackRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${apiKey}`
-            },
-            body: JSON.stringify({
-              model: 'openai/gpt-oss-120b',
-              messages: groqMessages,
-              temperature: 0.7,
-              max_tokens: 1000
-            }),
-            signal: controller.signal
-          });
-          if (fallbackRes.ok) {
-            const fallbackData = await fallbackRes.json();
-            const fallbackReply = fallbackData.choices?.[0]?.message?.content?.trim();
-            if (fallbackReply) return fallbackReply;
-          }
-        }
 
         const error = new Error(`Groq API trả về mã lỗi ${response.status}: ${message}`);
         error.status = response.status;

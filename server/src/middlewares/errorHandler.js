@@ -2,8 +2,6 @@ import { ZodError } from 'zod';
 import { errorResponse } from '../utils/response.js';
 
 export const errorHandler = (err, req, res, next) => {
-  console.error(`[Error] ${req.method} ${req.originalUrl}:`, err);
-
   // Handle Zod Validation Errors
   if (err instanceof ZodError) {
     const formattedErrors = err.errors.map((e) => ({
@@ -17,6 +15,8 @@ export const errorHandler = (err, req, res, next) => {
       errors: formattedErrors
     });
   }
+
+  console.error(`[Error] ${req.method} ${req.originalUrl}:`, err);
 
   // Handle Custom API Errors with status code
   if (err.statusCode || err.status) {

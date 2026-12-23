@@ -2,6 +2,9 @@ import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
 import { config } from '../../config/index.js';
 
+const replacementModel = 'gemini-3.1-flash-lite';
+let unavailableModel;
+
 export class GeminiProvider {
   /**
    * Tạo câu trả lời từ Google Gemini
@@ -9,7 +12,7 @@ export class GeminiProvider {
    * @param {string} systemPrompt Lời nhắc hệ thống (System Prompt)
    * @returns {Promise<string>}
    */
-  static async generateReply(messages, systemPrompt) {
+  static async generateReply(messages, systemPrompt, { temperature = 0.7, maxWaitMs = Infinity } = {}) {
     dotenv.config();
     const apiKey = (process.env.GEMINI_API_KEY || config.gemini?.apiKey || '').trim();
     if (!apiKey) {
@@ -19,7 +22,7 @@ export class GeminiProvider {
     }
 
     const model = (process.env.GEMINI_MODEL || config.gemini?.model || 'gemini-2.5-flash').trim();
-    const timeoutMs = Number.parseInt(process.env.GEMINI_TIMEOUT_MS, 10) || config.gemini?.timeoutMs || 60000;
+    const timeoutMs = Math.min(maxWaitMs, Number.parseInt(process.env.GEMINI_TIMEOUT_MS, 10) || config.gemini?.timeoutMs || 60000);
 
     const ai = new GoogleGenAI({ apiKey });
 
@@ -54,23 +57,33 @@ export class GeminiProvider {
     }
 
     let timeoutId;
+    const controller = new AbortController();
+    const generate = (selectedModel) => ai.models.generateContent({
+      model: selectedModel,
+      contents: normalizedContents,
+      config: { systemInstruction: systemPrompt, temperature, maxOutputTokens: 1000, abortSignal: controller.signal }
+    });
+    const request = async () => {
+      if (model === unavailableModel) return generate(replacementModel);
+      try {
+        return await generate(model);
+      } catch (error) {
+        if (error.status !== 404 || model === replacementModel) throw error;
+        const response = await generate(replacementModel);
+        unavailableModel = model;
+        return response;
+      }
+    };
     try {
       const response = await Promise.race([
-        ai.models.generateContent({
-          model,
-          contents: normalizedContents,
-          config: {
-            systemInstruction: systemPrompt,
-            temperature: 0.7,
-            maxOutputTokens: 1000
-          }
-        }),
+        request(),
         new Promise((_, reject) => {
           timeoutId = setTimeout(() => {
             const timeoutErr = new Error(`Gemini request timeout sau ${timeoutMs}ms`);
             timeoutErr.status = 408;
             timeoutErr.code = 'ETIMEDOUT';
             reject(timeoutErr);
+            controller.abort();
           }, timeoutMs);
         })
       ]);

@@ -5,7 +5,7 @@ export const Card = ({ children, className = '', hover = false, ...props }) => {
   return (
     <div
       className={cn(
-        'bg-surface border border-border rounded-control p-5 shadow-none transition-colors duration-150',
+        'workspace-card bg-surface border border-border rounded-control p-5 shadow-none transition-colors duration-150',
         hover ? 'hover:border-primary/40' : '',
         className
       )}

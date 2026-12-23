@@ -24,7 +24,7 @@ import {
   DatePicker,
   Dropdown,
   Money,
-  ThemeToggle,
+  AppearanceButton,
   useToast
 } from '@/components/ui';
 import { formatPercent } from '../../../shared/formatters.js';
@@ -75,7 +75,7 @@ export const DesignPreviewPage = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <ThemeToggle />
+            <AppearanceButton />
             <Button
               variant="primary"
               size="sm"

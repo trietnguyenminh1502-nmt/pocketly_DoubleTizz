@@ -6,13 +6,14 @@ import { formatDate, formatPercent, formatVND } from '../../../shared/formatters
 const fmt = formatVND;
 
 // Hàm chuẩn hóa chuỗi tiếng Việt không dấu để matching từ khóa chính xác
-const normalizeText = (text) => {
+export const normalizeText = (text) => {
   return (text || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd')
     .replace(/Đ/g, 'D')
     .toLowerCase()
+    .replace(/\s+/g, ' ')
     .trim();
 };
 
@@ -28,16 +29,7 @@ export class ChatContextBuilder {
     const startOfMonth = new Date(currentYear, currentMonth - 1, 1);
     const endOfMonth = new Date(currentYear, currentMonth, 0, 23, 59, 59, 999);
 
-    // 1. Thông tin user & tiền tệ
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-      select: { fullName: true, currency: true }
-    });
-
-    const currency = '₫';
-    const fullName = user?.fullName || 'Người dùng';
-
-    // 2. Tổng số dư và chi tiết các ví
+    // 1. Tổng số dư và chi tiết các ví
     const wallets = await prisma.wallet.findMany({
       where: { userId },
       select: { id: true, name: true, balance: true }
@@ -47,7 +39,7 @@ export class ChatContextBuilder {
       .map((w) => `- ${w.name}: ${fmt(w.balance)}`)
       .join('\n');
 
-    // 3. Tổng thu & chi tháng này
+    // 2. Tổng thu & chi tháng này
     const monthlyTxs = await prisma.transaction.groupBy({
       by: ['type'],
       where: {
@@ -66,7 +58,7 @@ export class ChatContextBuilder {
 
     const netSavings = currentIncome - currentExpense;
 
-    // 4. Cơ cấu chi tiêu theo danh mục tháng này (Top Categories)
+    // 3. Cơ cấu chi tiêu theo danh mục tháng này (Top Categories)
     const categoryExpenses = await prisma.transaction.findMany({
       where: {
         userId,
@@ -96,7 +88,7 @@ export class ChatContextBuilder {
       .map((c) => `- ${c.name}: ${fmt(c.amount)} (${formatPercent(c.pct)})`)
       .join('\n');
 
-    // 5. Tình hình ngân sách tháng này (Budget Status)
+    // 4. Tình hình ngân sách tháng này (Budget Status)
     const budgets = await prisma.budget.findMany({
       where: { userId, month: currentMonth, year: currentYear },
       include: { category: { select: { name: true } } }
@@ -122,26 +114,7 @@ export class ChatContextBuilder {
 
     const budgetStatusLines = budgetList.map((b) => b.line);
 
-    // 6. 10 giao dịch gần đây nhất
-    const recentTransactions = await prisma.transaction.findMany({
-      where: { userId },
-      take: 10,
-      orderBy: { date: 'desc' },
-      include: {
-        category: { select: { name: true } },
-        wallet: { select: { name: true } }
-      }
-    });
-
-    const txLines = recentTransactions.map((tx) => {
-      const d = formatDate(tx.date);
-      const sign = tx.type === 'INCOME' ? '+' : '-';
-      const cat = tx.category?.name || 'Khác';
-      const note = tx.note ? ` ("${tx.note}")` : '';
-      return `- ${d}: [${tx.type === 'INCOME' ? 'Thu' : 'Chi'}] ${sign}${fmt(tx.amount)} | ${cat} qua ${tx.wallet?.name || 'Ví đã xóa'}${note}`;
-    });
-
-    // 7. Các mục tiêu tiết kiệm hiện có
+    // 5. Các mục tiêu tiết kiệm hiện có
     const savingGoals = await prisma.savingGoal.findMany({
       where: { userId },
       orderBy: { createdAt: 'desc' }
@@ -164,7 +137,7 @@ export class ChatContextBuilder {
 
     const goalLines = goalList.map((g) => g.line);
 
-    // 8. Toàn bộ danh mục tài chính trong hệ thống (Default + Custom của user)
+    // 6. Toàn bộ danh mục tài chính trong hệ thống (Default + Custom của user)
     const allCategories = await prisma.category.findMany({
       where: {
         OR: [{ userId: null }, { userId }]
@@ -176,7 +149,6 @@ export class ChatContextBuilder {
     const incomeCategories = allCategories.filter((c) => c.type === 'INCOME');
 
     return {
-      user: { fullName, currency },
       currentMonth,
       currentYear,
       wallets,
@@ -191,8 +163,6 @@ export class ChatContextBuilder {
       budgetStatusLines,
       savingGoals: goalList,
       goalLines,
-      recentTransactions,
-      txLines,
       allCategories,
       expenseCategories,
       incomeCategories
@@ -219,7 +189,7 @@ export class ChatContextBuilder {
       ? (budgetSpent <= totalBudgetLimit ? `TRONG HẠN MỨC (còn ${fmt(remaining)})` : `VƯỢT HẠN MỨC ${fmt(budgetSpent - totalBudgetLimit)}`)
       : 'Chưa đặt hạn mức';
 
-    // 3. Tính toán mục tiêu tiết kiệm từ dữ liệu thật
+    // 2. Tính toán mục tiêu tiết kiệm từ dữ liệu thật
     const activeGoals = data.savingGoals || [];
     const primaryGoal = activeGoals.find((g) => g.current < g.target) || activeGoals[0];
     const goalTarget = primaryGoal ? primaryGoal.target : 0;
@@ -237,7 +207,7 @@ export class ChatContextBuilder {
       }
     }
 
-    // 4. Khối SỐ ĐÃ TÍNH SẴN (Server tự tính số, AI không tự cộng trừ)
+    // 3. Khối SỐ ĐÃ TÍNH SẴN (Server tự tính số, AI không tự cộng trừ)
     const computedSection = `
 SỐ ĐÃ TÍNH SẴN:
 - Tổng thu nhập: ${fmt(income)}
@@ -251,7 +221,7 @@ ${primaryGoal ? `- Mục tiêu tiết kiệm ("${primaryGoal.title}"): ${fmt(goa
 `.trim();
 
     return `
-=== HỒ SƠ TÀI CHÍNH THỰC TẾ CỦA NGƯỜI DÙNG (${data.user.fullName}) ===
+=== HỒ SƠ TÀI CHÍNH THỰC TẾ CỦA NGƯỜI DÙNG ===
 * Đơn vị tiền tệ: ₫
 * Tổng số dư tài sản hiện có: ${fmt(data.totalBalance)}
 Chi tiết các ví:
@@ -274,9 +244,6 @@ ${data.goalLines.length > 0 ? data.goalLines.join('\n') : 'Chưa có mục tiêu
 * Danh sách toàn bộ danh mục thu/chi trong hệ thống:
 - Chi tiêu: ${data.expenseCategories.map((c) => c.name).join(', ')}
 - Thu nhập: ${data.incomeCategories.map((c) => c.name).join(', ')}
-
-* 10 giao dịch gần đây nhất của người dùng:
-${data.txLines.length > 0 ? data.txLines.join('\n') : 'Chưa có giao dịch'}
 
 ----------------------------------------
 ${computedSection}
@@ -334,7 +301,7 @@ ${computedSection}
       query.includes('canh bao chi tieu') ||
       (query.includes('con lai') && query.includes('sach'));
 
-    // 3. Nhận diện intent: Mục tiêu tiết kiệm (savings goals)
+    // 2. Nhận diện intent: Mục tiêu tiết kiệm (savings goals)
     const isSavingGoal =
       query.includes('tiet kiem') ||
       query.includes('muc tieu') ||
@@ -342,7 +309,7 @@ ${computedSection}
       query.includes('tich luy') ||
       query.includes('quy phong ho');
 
-    // 4. Nhận diện intent: Số dư / Tiền khả dụng (balance)
+    // 3. Nhận diện intent: Số dư / Tiền khả dụng (balance)
     const isBalance =
       query.includes('so du') ||
       query.includes('kha dung') ||
@@ -354,7 +321,7 @@ ${computedSection}
       query.includes('tong tai san') ||
       query.includes('tai san');
 
-    // 5. Nhận diện intent: Tổng chi tiêu tháng này (total spending this month)
+    // 4. Nhận diện intent: Tổng chi tiêu tháng này (total spending this month)
     const isTotalSpending =
       query.includes('tong chi') ||
       query.includes('chi tieu') ||

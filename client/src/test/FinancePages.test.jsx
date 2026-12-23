@@ -133,8 +133,15 @@ describe('Finance pages', () => {
       </ThemeProvider>,
       '/categories'
     );
-    const toggle = screen.getByRole('button', { name: 'Đổi giao diện' });
-    fireEvent.click(toggle);
+    const appearance = screen.getByRole('button', { name: 'Tùy chỉnh giao diện' });
+    const setMode = (mode) => {
+      fireEvent.click(appearance);
+      const dialog = within(screen.getByRole('dialog', { name: 'Tùy chỉnh giao diện' }));
+      fireEvent.click(dialog.getByRole('button', { name: mode }));
+      fireEvent.click(dialog.getByRole('button', { name: 'Đóng hộp thoại' }));
+    };
+    expect(screen.queryByRole('button', { name: 'Đổi giao diện' })).not.toBeInTheDocument();
+    setMode('Tối');
     const navigation = within(screen.getByRole('navigation', { name: 'Điều hướng chính' }));
     fireEvent.click(navigation.getByRole('link', { name: 'Tổng quan' }));
     const summary = await screen.findByRole('region', { name: 'Số dư và dòng tiền' });
@@ -144,7 +151,7 @@ describe('Finance pages', () => {
     expect(summary).toHaveTextContent('1.250.000 ₫');
     expect(summary).toHaveTextContent('+250.000 ₫');
     expect(summary).toHaveTextContent('-100.000 ₫');
-    fireEvent.click(toggle);
+    setMode('Sáng');
     expect(document.documentElement).not.toHaveClass('dark');
     expect(summary.closest('.finance-ui')).not.toBeNull();
   });

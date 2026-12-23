@@ -240,16 +240,16 @@ export const SavingGoalsPage = () => {
                 </div>
 
                 <div className="goal-amounts grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-2 text-sm">
-                  <span className="text-secondary">Đã tích lũy</span>
-                  <Money amount={g.currentAmount} type="income" className="text-lg" />
-                  <span className="text-secondary">Mục tiêu</span>
-                  <Money amount={g.targetAmount} type="neutral" />
-                  <span className="text-secondary">Còn thiếu</span>
-                  <Money amount={g.remainingAmount} type="neutral" />
+                  <span className="goal-label goal-saved text-secondary">Đã tích lũy</span>
+                  <Money amount={g.currentAmount} type="income" className="goal-saved text-lg" />
+                  <span className="goal-label text-secondary">Mục tiêu</span>
+                  <Money amount={g.targetAmount} type="neutral" className="goal-target" />
+                  <span className="goal-label text-secondary">Còn thiếu</span>
+                  <Money amount={g.remainingAmount} type="neutral" className="goal-remaining" />
                 </div>
 
                 <div className="row-actions border-t border-border pt-3">
-                  <Button variant="secondary" size="sm" className="mr-auto" icon={Coins} onClick={() => openContributeModal(g)}>
+                  <Button variant="secondary" size="sm" className="goal-contribute mr-auto" icon={Coins} onClick={() => openContributeModal(g)}>
                     Tích lũy
                   </Button>
                   <IconButton

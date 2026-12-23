@@ -44,7 +44,7 @@ export const FloatingChatWidget = () => {
       </button>
       {hasOpened && (
         <div hidden={!isOpen} ref={panel} id={panelId} role="dialog" aria-label="Chat nhanh" tabIndex={-1}
-          className="quick-chat-panel overflow-hidden rounded-card border border-border bg-surface shadow-modal">
+          className="quick-chat-panel overflow-hidden rounded-card border">
           <React.Suspense fallback={<p role="status" className="p-4 text-sm text-secondary">Đang tải trò chuyện…</p>}>
             <ChatInterface isWidget onClose={close} />
           </React.Suspense>

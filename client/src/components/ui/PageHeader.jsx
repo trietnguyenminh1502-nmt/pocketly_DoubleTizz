@@ -5,7 +5,7 @@ export const PageHeader = ({ title, description, actions, className = '', ...pro
   return (
     <header
       className={cn(
-        'flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between',
+        'workspace-title flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between',
         className
       )}
       {...props}

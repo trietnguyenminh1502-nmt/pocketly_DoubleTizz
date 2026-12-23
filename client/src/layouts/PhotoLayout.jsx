@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { PocketlyLogo } from '@/components/PocketlyLogo';
+import { AppearanceButton } from '@/components/ui/AppearanceButton';
 import { Link, useLocation } from 'react-router-dom';
-import { useTheme } from '@/context/ThemeContext';
 import './photo-layout.css';
 
 const photos = import.meta.glob('../assets/login/*.webp', { eager: true, import: 'default' });
@@ -13,49 +13,31 @@ const scenes = [
   { key: 'bay', name: 'Vịnh Hạ Long' },
 ];
 
-const authLabels = {
-  login: 'Đăng nhập',
-  register: 'Đăng ký',
-  otp: 'Đăng ký',
-  forgot: 'Quên mật khẩu',
-  reset: 'Đặt lại mật khẩu',
-};
-
-function ThemeButton() {
-  const { theme, toggleTheme } = useTheme();
-  return (
-    <button type="button" onClick={toggleTheme} aria-label="Đổi giao diện" aria-pressed={theme === 'dark'}>
-      {theme === 'dark' ? 'Chế độ sáng' : 'Chế độ tối'}
-    </button>
-  );
-}
-
-function PhotoHeader({ step, scene, isPublic }) {
+function PhotoHeader({ step, scene }) {
   const { hash } = useLocation();
   const onFeatures = step === 'features' || (step === 'home' && hash === '#features');
-  const showSignup = step === 'login' || !authLabels[step];
+  const onLogin = step === 'login';
+  const onSignup = step === 'register' || step === 'otp';
   return (
     <header className="auth-header">
-      <Link to="/" className="auth-brand"><PocketlyLogo onPhoto /></Link>
+      <Link to="/" className="auth-brand"><PocketlyLogo /></Link>
       <nav aria-label="Điều hướng chính">
         <Link to="/" aria-current={step === 'home' && !onFeatures ? 'page' : undefined}>Trang chủ</Link>
         <Link to="/#features" aria-current={onFeatures ? 'page' : undefined}>Tính năng</Link>
         <Link to="/support" aria-current={step === 'support' ? 'page' : undefined}>Hỗ trợ</Link>
-        {authLabels[step]
-          ? <span aria-current="page">{authLabels[step]}</span>
-          : <Link to="/login" state={{ scene }}>Đăng nhập</Link>}
-        {isPublic && <ThemeButton />}
       </nav>
-      {isPublic && <Link className="mobile-login" to="/login" state={{ scene }}>Đăng nhập</Link>}
-      <Link
-        to={showSignup ? '/register' : '/login'}
-        state={{ scene }}
-        className="auth-switch"
-        aria-label={showSignup ? 'Đăng ký miễn phí' : 'Đăng nhập'}
-      >
-        {showSignup ? <span>Đăng ký<span className="signup-extra"> miễn phí</span></span> : 'Đăng nhập'}
-        <span aria-hidden="true">↗</span>
-      </Link>
+      <div className="auth-header-actions" role="group" aria-label="Giao diện và tài khoản">
+        <AppearanceButton />
+        {onLogin
+          ? <span className="auth-login" aria-current="page">Đăng nhập</span>
+          : <Link className="auth-login" to="/login" state={{ scene }}>Đăng nhập</Link>}
+        {onSignup ? <span className="auth-switch" aria-current="page">Đăng ký</span> : (
+          <Link to="/register" state={{ scene }} className="auth-switch" aria-label="Đăng ký miễn phí">
+            <span>Đăng ký<span className="signup-extra"> miễn phí</span></span>
+            <span aria-hidden="true">↗</span>
+          </Link>
+        )}
+      </div>
     </header>
   );
 }
@@ -103,7 +85,7 @@ export function PhotoLayout({ step, title, subtitle, children, actions, sectionL
           sizes="100vw"
         />
       </div>
-      <PhotoHeader step={step} scene={key} isPublic={isPublic} />
+      <PhotoHeader step={step} scene={key} />
       <Content className="auth-content">
         <h1>{title}</h1>
         <p>{subtitle}</p>

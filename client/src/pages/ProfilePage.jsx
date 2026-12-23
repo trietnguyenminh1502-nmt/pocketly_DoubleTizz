@@ -6,6 +6,7 @@ import { userApi } from '@/api/chatNotificationUser';
 import {
   Card,
   CardHeader,
+  AppearanceButton,
   Button,
   Input,
   Select,
@@ -14,11 +15,11 @@ import {
   useToast,
   PageHeader
 } from '@/components/ui';
-import { Lock, Camera, Moon, Sun, Trash2, Save } from 'lucide-react';
+import { Lock, Camera, Trash2, Save } from 'lucide-react';
 
 export const ProfilePage = () => {
   const { user, updateUserState, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const { addToast } = useToast();
 
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -153,14 +154,9 @@ export const ProfilePage = () => {
 
           <div className="w-full pt-4 border-t border-border/60 text-left space-y-3">
             <span className="text-sm font-medium text-secondary">Giao diện</span>
-            <div className="flex items-center justify-between border-y border-border py-3">
-              <div className="flex items-center gap-2.5 text-sm">
-                {theme === 'dark' ? <Moon className="w-4 h-4 text-lime" /> : <Sun className="w-4 h-4 text-brand" />}
-                <span>Chế độ: {theme === 'dark' ? 'Tối (Dark)' : 'Sáng (Light)'}</span>
-              </div>
-              <Button variant="secondary" size="sm" onClick={toggleTheme}>
-                Đổi giao diện
-              </Button>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-y border-border py-3">
+              <span className="text-sm">Chế độ: {theme === 'dark' ? 'Tối (Dark)' : 'Sáng (Light)'}</span>
+              <AppearanceButton withLabel />
             </div>
           </div>
         </Card>

@@ -68,10 +68,10 @@ export const AdminDashboardPage = () => {
   });
 
   const chartData = [
-    { name: 'Người dùng hoạt động', count: stats?.users?.active || 0, fill: chartTheme.colors.success },
+    { name: 'Người dùng hoạt động', count: stats?.users?.active || 0, fill: chartTheme.colors.accent },
     { name: 'Người dùng bị khóa', count: stats?.users?.locked || 0, fill: chartTheme.colors.danger },
-    { name: 'Đăng ký tuần qua', count: stats?.users?.newThisWeek || 0, fill: chartTheme.colors.secondary },
-    { name: 'Có giao dịch tháng qua', count: stats?.users?.transactingPast30Days || 0, fill: chartTheme.colors.primary }
+    { name: 'Đăng ký tuần qua', count: stats?.users?.newThisWeek || 0, fill: chartTheme.colors.warning },
+    { name: 'Có giao dịch tháng qua', count: stats?.users?.transactingPast30Days || 0, fill: 'rgb(var(--color-info))' }
   ];
 
   return (
@@ -144,7 +144,7 @@ export const AdminDashboardPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Biểu đồ phân bổ người dùng */}
         <ChartCard
-          className="lg:col-span-7 flex flex-col p-6"
+          className="lg:col-span-7 flex flex-col p-4 sm:p-6"
           chartClassName="flex flex-col flex-1"
           title="Người dùng theo trạng thái"
           description="Số lượng theo từng nhóm."
@@ -154,21 +154,26 @@ export const AdminDashboardPage = () => {
           ) : (
             <div className="h-64 w-full my-auto pt-2">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid {...chartTheme.grid} />
+                <BarChart layout="vertical" data={chartData} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid {...chartTheme.grid} horizontal={false} vertical />
                   <XAxis
-                    dataKey="name"
-                    tick={chartTheme.axis.yTick}
+                    type="number"
+                    allowDecimals={false}
+                    tick={chartTheme.axis.xTick}
                     tickLine={chartTheme.axis.tickLine}
                     axisLine={chartTheme.axis.axisLine}
                   />
                   <YAxis
+                    type="category"
+                    dataKey="name"
+                    width={120}
+                    interval={0}
                     tick={chartTheme.axis.yTick}
                     tickLine={chartTheme.axis.tickLine}
                     axisLine={chartTheme.axis.axisLine}
                   />
-                  <Tooltip content={<ChartTooltip valueFormatter={formatChartCount} />} />
-                  <Bar dataKey="count" name="Số lượng" radius={[8, 8, 0, 0]}>
+                  <Tooltip cursor={{ fill: 'var(--finance-hover)' }} content={<ChartTooltip valueFormatter={formatChartCount} />} />
+                  <Bar isAnimationActive={false} dataKey="count" name="Số lượng" maxBarSize={26} radius={[0, 6, 6, 0]}>
                     {chartData.map((item) => (
                       <Cell key={item.name} fill={item.fill} />
                     ))}
@@ -180,7 +185,7 @@ export const AdminDashboardPage = () => {
         </ChartCard>
 
         {/* Form Phát Sóng Thông Báo Hệ Thống */}
-        <section className="lg:col-span-5 border-y border-border py-5">
+        <section className="finance-panel lg:col-span-5 p-4 sm:p-6">
           <div>
             <header className="mb-4 border-b border-border pb-3">
               <h2 className="text-base font-semibold">Gửi thông báo</h2>
