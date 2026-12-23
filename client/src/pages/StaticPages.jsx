@@ -218,6 +218,7 @@ export const ContactSupportPage = () => {
             <AuthField
               label="Họ và tên"
               id="support-name"
+              maxLength={100}
               name="fullName"
               autoComplete="name"
               placeholder="Nguyễn Văn A"
@@ -227,6 +228,7 @@ export const ContactSupportPage = () => {
             <AuthField
               label="Địa chỉ email"
               id="support-email"
+              maxLength={254}
               type="email"
               name="email"
               autoComplete="email"
@@ -253,6 +255,7 @@ export const ContactSupportPage = () => {
               Nội dung
               <textarea
                 name="message"
+                maxLength={5000}
                 rows={3}
                 placeholder="Bạn cần hỗ trợ điều gì?"
                 value={formData.message}

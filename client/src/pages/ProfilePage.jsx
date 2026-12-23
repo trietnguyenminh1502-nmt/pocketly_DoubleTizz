@@ -16,6 +16,7 @@ import {
   PageHeader
 } from '@/components/ui';
 import { Lock, Camera, Trash2, Save } from 'lucide-react';
+import { passwordError } from '../../../shared/passwordPolicy.js';
 
 export const ProfilePage = () => {
   const { user, updateUserState, logout } = useAuth();
@@ -107,8 +108,8 @@ export const ProfilePage = () => {
       addToast({ message: 'Mật khẩu xác nhận không trùng khớp.', type: 'error' });
       return;
     }
-    if (passwordData.newPassword.length < 6) {
-      addToast({ message: 'Mật khẩu mới phải có ít nhất 6 ký tự.', type: 'error' });
+    if (passwordError(passwordData.newPassword)) {
+      addToast({ message: passwordError(passwordData.newPassword), type: 'error' });
       return;
     }
 
@@ -234,7 +235,7 @@ export const ProfilePage = () => {
               <Input
                 label="Mật khẩu mới"
                 type="password"
-                placeholder="Tối thiểu 6 ký tự"
+                  placeholder="8–50 ký tự, có chữ và số"
                 icon={Lock}
                 value={passwordData.newPassword}
                 onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}

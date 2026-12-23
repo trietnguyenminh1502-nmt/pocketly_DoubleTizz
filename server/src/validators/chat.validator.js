@@ -5,5 +5,5 @@ export const createSessionSchema = z.object({
 });
 
 export const sendMessageSchema = z.object({
-  content: z.string().min(1, 'Nội dung tin nhắn không được để trống').max(2000, 'Tin nhắn tối đa 2000 ký tự')
+  content: z.string().trim().min(1, 'Nội dung tin nhắn không được để trống').max(2000, 'Tin nhắn tối đa 2000 ký tự')
 });

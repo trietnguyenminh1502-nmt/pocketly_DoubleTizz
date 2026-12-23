@@ -1,0 +1,602 @@
+{
+  "recordedAt": "2026-12-23",
+  "counts": {
+    "PASS": 58,
+    "N/A": 5,
+    "BLOCKED": 11
+  },
+  "cases": [
+    {
+      "module": "Xác thực & Tài khoản",
+      "id": "AUTH-002",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F/B",
+      "result": "Đăng ký trùng chữ thường/chữ hoa trả 409, email có khoảng trắng API trả 400 đúng field. UI chuẩn hóa email trước gửi và Chrome đăng nhập bằng chữ hoa đạt."
+    },
+    {
+      "module": "Xác thực & Tài khoản",
+      "id": "AUTH-003",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F/B",
+      "result": "Các mốc 1/2/100/101 và tên trắng đã chạy tại schema, đăng ký API, profile API và form/Chrome. Chấp nhận 2–100 ký tự sau trim."
+    },
+    {
+      "module": "Xác thực & Tài khoản",
+      "id": "AUTH-005",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F/B",
+      "result": "Schema/API chặn email sai/trường thiếu. UI có lỗi gần trường, kiểm tra xác nhận và consent, không gửi đăng ký khi thiếu điều khoản."
+    },
+    {
+      "module": "Xác thực & Tài khoản",
+      "id": "AUTH-009",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "evidence": "S/R",
+      "result": "Đã fault injection OTP gửi lỗi/chậm, mã gửi thất bại không dùng được và resend phục hồi. SMTP giả lập nội bộ chạy qua Nodemailer thật xác nhận lại."
+    },
+    {
+      "module": "Xác thực & Tài khoản",
+      "id": "AUTH-012",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "Request auth thứ 31 bị chặn 429. Sau khi dịch đồng hồ QA vượt cửa sổ 15 phút, request được xử lý lại. Không chờ 15 phút thực."
+    },
+    {
+      "module": "Xác thực & Tài khoản",
+      "id": "AUTH-013",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "B/L",
+      "result": "Deep link người dùng giữ cả query sau đăng nhập. Admin trở lại /admin/support, USER không vào được /admin. Đã sửa mất query và thiếu state ở AdminRoute."
+    },
+    {
+      "module": "Xác thực & Tài khoản",
+      "id": "AUTH-017",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/R",
+      "result": "Email tồn tại/không tồn tại có cùng phản hồi công khai. SMTP inbox QA nhận link reset đúng CLIENT_URL và token. Không gửi Gmail hoặc email người thật."
+    },
+    {
+      "module": "Xác thực & Tài khoản",
+      "id": "AUTH-020",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/B/L",
+      "result": "Tên biên qua API, lưu/reload tên có dấu và USD qua Chrome đạt. Chặn currency ngoài VND/USD, đổi nhãn không quy đổi lịch sử."
+    },
+    {
+      "module": "Xác thực & Tài khoản",
+      "id": "AUTH-021",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "evidence": "S/R",
+      "result": "JPEG/PNG/WebP/GIF, 3 MiB−1/đúng/+1, ảnh hỏng và MIME/đuôi sai đã chạy. Đúng 3 MiB được nhận, quá cỡ 413, ảnh sai 400, lỗi không mất avatar cũ. URL ảnh còn sau restart."
+    },
+    {
+      "module": "Xác thực & Tài khoản",
+      "id": "AUTH-026",
+      "previous": "N/A",
+      "status": "N/A",
+      "evidence": "Review",
+      "result": "Chưa triển khai 2FA đăng nhập. OTP email được kiểm thử riêng."
+    },
+    {
+      "module": "Dashboard, Tổng quan & Báo cáo",
+      "id": "DASH-002",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F/B",
+      "result": "Tài khoản/kỳ trống trả 0, formatter và UI empty state/CTA đạt, không NaN/Infinity trong các fixture đã chạy."
+    },
+    {
+      "module": "Dashboard, Tổng quan & Báo cáo",
+      "id": "DASH-004",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F/B/V",
+      "result": "Hai danh mục 100000/200000 có tỷ trọng 33.3/66.7. Kiểm tra thêm 7 danh mục và tổng tỷ trọng. Chart/tooltip dùng formatter chung, ảnh 12 theme được xem."
+    },
+    {
+      "module": "Dashboard, Tổng quan & Báo cáo",
+      "id": "DASH-006",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F",
+      "result": "Các trường hợp 0→0, 0→100000 và 100000→0 cho kết quả hữu hạn. UI ẩn so sánh % khi kỳ gốc bằng 0."
+    },
+    {
+      "module": "Dashboard, Tổng quan & Báo cáo",
+      "id": "DASH-008",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/B",
+      "result": "Chrome đối chiếu 5 giao dịch gần đây với truy vấn DB độc lập theo date/id. Link và ghi chú Unicode/HTML dạng text được kiểm tra; hồi quy lịch sử wallet null đạt."
+    },
+    {
+      "module": "Dashboard, Tổng quan & Báo cáo",
+      "id": "DASH-009",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/B",
+      "result": "Dashboard hiển thị ngân sách 80% và mục tiêu 50% đúng fixture, số tiền/ngày/nhãn hoàn thành được hồi quy cùng trang tài chính."
+    },
+    {
+      "module": "Dashboard, Tổng quan & Báo cáo",
+      "id": "DASH-010",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "evidence": "F/B",
+      "result": "24 tổ hợp 400/500/timeout/response rỗng trên 6 API, giữ phần dữ liệu còn dùng được và Retry. Chrome xác nhận XHR timeout thật với timeout override QA rồi phục hồi summary."
+    },
+    {
+      "module": "Dashboard, Tổng quan & Báo cáo",
+      "id": "DASH-012",
+      "previous": "PASS",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "Schema/controller/API thật chặn các kỳ sai trước khi truy vấn, hồi quy đạt."
+    },
+    {
+      "module": "Dashboard, Tổng quan & Báo cáo",
+      "id": "DASH-013",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "7 danh mục có đồng hạng, top 5 đúng thứ tự số tiền và kỳ. Excel được mở lại bằng ExcelJS, đủ cả 7 danh mục, cộng độc lập được 2900. Không tính là kiểm tra Excel desktop."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-003",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "F/B",
+      "result": "Đóng/Escape/backdrop không tạo giao dịch. Mở lại reset nháp theo thiết kế. Chrome kiểm tra focus còn trong modal và trở lại nút mở."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-009",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F/B",
+      "result": "Sai kiểu amount bị chặn, JSON hỏng trả 400 không ghi. Input number trên Chrome không nhận abc. Nội dung tiền hợp lệ được giữ nguyên khi submit trong regression form."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-011",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F/B",
+      "result": "UI/API hiện cùng giới hạn 500. Đã chạy 254/255/256/499/500/501, API không cắt âm thầm, sửa ghi chú cũ 500 vẫn giữ đủ nội dung."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-012",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/B",
+      "result": "NFC/NFD, emoji, dấu nháy, dấu phẩy, xuống dòng được giữ trong DB/CSV/Excel. Chrome hiển thị <b>... như văn bản, không tạo thẻ b."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-013",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "Đặc tả",
+      "result": "Cần chốt quy tắc ngày tương lai và tác động tới số dư. Giữ hành vi hiện có."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-014",
+      "previous": "PASS",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "Năm nhuận hợp lệ được nhận, ngày không tồn tại/chuỗi thừa bị chặn trước ghi."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-018",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F",
+      "result": "UUID sai ở đọc/sửa/xóa trả 400, ID không tồn tại/ngoài quyền được kiểm soát. Hồi quy form ví đã xóa không gán ngầm ví khác."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-027",
+      "previous": "PASS",
+      "status": "PASS",
+      "evidence": "F",
+      "result": "Hủy hộp thoại không gọi DELETE và không đổi giao dịch, hồi quy đạt."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-030",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F/B",
+      "result": "Chrome chọn tất cả rồi đổi trang xóa selection. Bộ lọc đi qua hàm reset selection chung. Backend bulk hỗn hợp và phạm vi ID được hồi quy với DB thật."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-035",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/B",
+      "result": "Tìm QUẦN ÁO và khoảng trắng khớp Quần áo. Có dấu và hoa/thường đã đối chiếu UI/API. Không mặc định tính tìm không dấu là tính năng được hỗ trợ."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-038",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F",
+      "result": "Ngày/range tiền sai bị schema và API trả 400. UI hiển thị message cụ thể của field thay vì chỉ báo lỗi tải chung."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-039",
+      "previous": "PASS",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "Lọc 100000–200000 bao gồm đúng hai biên, loại 99999/200001. Meta tính toàn bộ kết quả dù limit=1."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-040",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/B",
+      "result": "Cả asc/desc của date/amount/createdAt có khóa ID phụ, nối các trang không thiếu/trùng. Deep link query được giữ khi đăng nhập."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-041",
+      "previous": "PASS",
+      "status": "PASS",
+      "evidence": "S/F",
+      "result": "Các mốc 0/1/20/21 đạt. Sau xóa/fetch, trang vượt totalPages được đưa về trang hợp lệ."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-042",
+      "previous": "PASS",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "Biên page/limit và số lẻ được schema kiểm tra, chỉ nhận số nguyên dương, limit ≤100."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-044",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/B",
+      "result": "CSV escape cột chữ và neutralize tiền tố =,+,-,@. ExcelJS mở lại file, ô có chuỗi giống công thức vẫn là String, không đổi dữ liệu nguồn. Không tuyên bố đã mở trong Excel desktop."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-046",
+      "previous": "N/A",
+      "status": "N/A",
+      "evidence": "Review",
+      "result": "Chưa có giao dịch lặp lại/scheduler."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-047",
+      "previous": "N/A",
+      "status": "N/A",
+      "evidence": "Review",
+      "result": "Chưa có quy đổi tỷ giá theo từng giao dịch."
+    },
+    {
+      "module": "Quản lý Giao dịch — trọng tâm",
+      "id": "TX-048",
+      "previous": "N/A",
+      "status": "N/A",
+      "evidence": "Review",
+      "result": "Chưa có đính kèm hóa đơn giao dịch, không lấy kết quả avatar thay thế."
+    },
+    {
+      "module": "Ví tiền, Ngân sách, Danh mục & Tiết kiệm",
+      "id": "WB-002",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "Tên ví/danh mục tại 0/1/50/51, tên trắng và số dư 0/sát trần/vượt trần đã chạy. Vượt trần trả 400. Không tự thay chính sách số dư âm."
+    },
+    {
+      "module": "Ví tiền, Ngân sách, Danh mục & Tiết kiệm",
+      "id": "WB-003",
+      "previous": "PASS",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "Đổi tên/icon ví giữ đúng số dư và tham chiếu lịch sử."
+    },
+    {
+      "module": "Ví tiền, Ngân sách, Danh mục & Tiết kiệm",
+      "id": "WB-010",
+      "previous": "N/A",
+      "status": "N/A",
+      "evidence": "Review",
+      "result": "Chưa có tích hợp ngân hàng thật."
+    },
+    {
+      "module": "Ví tiền, Ngân sách, Danh mục & Tiết kiệm",
+      "id": "WB-012",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F",
+      "result": "API chạy amount 0/âm/dương, month 0/1/12/13 và year 2019/2020/2100/2101; UI tài chính và bộ validation được hồi quy."
+    },
+    {
+      "module": "Ví tiền, Ngân sách, Danh mục & Tiết kiệm",
+      "id": "WB-013",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "API chạy threshold 0/1/80/100/101/1.5, mặc định 80 khi bỏ trống; chỉ số nguyên 1–100 được lưu."
+    },
+    {
+      "module": "Ví tiền, Ngân sách, Danh mục & Tiết kiệm",
+      "id": "WB-015",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "Ngân sách tổng/danh mục trùng kỳ bị từ chối 409. Danh mục thu nhập và ngoài quyền bị chặn, hồi quy đạt."
+    },
+    {
+      "module": "Ví tiền, Ngân sách, Danh mục & Tiết kiệm",
+      "id": "WB-019",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F",
+      "result": "Tên danh mục biên qua API và UI CRUD tên/màu/icon/type, tìm tiếng Việt được hồi quy. Tên trắng không lưu."
+    },
+    {
+      "module": "Ví tiền, Ngân sách, Danh mục & Tiết kiệm",
+      "id": "WB-021",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F",
+      "result": "Title 0/1/100/101 qua API; deadline trống/ngày sai được kiểm tra. Create/update và metrics được hồi quy, không tự chuyển tiền khi chỉ tạo/sửa mục tiêu."
+    },
+    {
+      "module": "Ví tiền, Ngân sách, Danh mục & Tiết kiệm",
+      "id": "WB-024",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F",
+      "result": "Góp tới 999999/1000000/1100000 và hạ target còn 500000: progress tối đa 100, còn thiếu không âm, current vẫn 1100000, trạng thái hoàn thành đúng."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-001",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "B/L",
+      "result": "Chrome collapse/expand, chọn link và các deep link user/admin hoạt động. Quét toàn bộ các route công khai/chính/admin, có kiểm tra đúng URL."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-002",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "F/B/V",
+      "result": "6 palette × sáng/tối, effects và snow preference được hồi quy, reload giữ lựa chọn. Đã xem 12 ảnh dashboard theme và ảnh mobile; không phải chứng nhận WCAG toàn bộ."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-003",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "F/B/L/V",
+      "result": "Font local, dấu NFC/NFD, tiền ₫ và tabular-nums trên Chrome đạt. Đã sửa nhãn biểu đồ số nhỏ từ 0,0M sang đơn vị k phù hợp. Không thay số tiền thực."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-004",
+      "previous": "PARTIAL",
+      "status": "BLOCKED",
+      "evidence": "B + thiết bị/công cụ",
+      "result": "Keyboard Tab/focus trap/Escape/return-focus trên Chrome đã đạt và đã sửa lỗi. Chưa có phiên screen reader thực để xác nhận đầu ra đọc và thứ tự đọc, nên không chốt toàn bộ hàng."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-005",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/B",
+      "result": "Chrome đọc/xóa/mark-all làm badge cập nhật, reload giữ trạng thái; thông báo của tài khoản khác còn nguyên. API receipt/ownership cũng hồi quy đạt."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-007",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "Mỗi kỳ có một warning và một exceeded notice theo fixture. Sang kỳ mới không bị bỏ sót hoặc lặp. Ba yêu cầu đồng thời chỉ tạo một cảnh báo."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-009",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F/B",
+      "result": "Các mã 400/401/403/404/429/500 cùng 503 tạm gián đoạn được kiểm tra theo ngữ cảnh. Form/draft/popup lỗi giữ trạng thái, timeout có hướng dẫn, không tự retry thao tác ghi."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-010",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "B/F",
+      "result": "Chrome làm response filter cũ về sau 1/5/15 giây, không ghi đè filter mới. XHR timeout có trạng thái lỗi và Retry hồi phục. API/refresh có timeout 30 giây, chat 60 giây."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-012",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "SLO/môi trường",
+      "result": "Chưa có SLO được duyệt và cấu hình thiết bị/mạng cố định để chốt p50/p95."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-013",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "SLO/staging",
+      "result": "Chưa có môi trường staging và SLO cho tải 10/50 người dùng. Không dùng kết quả correctness 10001 dòng để tuyên bố đạt load test."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-015",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/R",
+      "result": "Provider AI mock lỗi vẫn giữ facts DB. Fault DB trả 503 thay vì INVALID_TOKEN rồi phục hồi, SMTP nội bộ lỗi/chậm/resend được kiểm tra. Hồi quy commit/rollback tài chính đạt."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "SYS-016",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "evidence": "R",
+      "result": "Restart backend giữ ledger, refresh cookie và ảnh. OTP cũ lưu memory bị chặn, resend mã mới xác minh được. Chỉ xác nhận filesystem local, chưa chứng minh volume online bền vững."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "CHAT-004",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S",
+      "result": "Đã tái hiện và sửa mất tháng ở chuỗi 12 follow-up. Đọc tối đa 20 câu user trong đúng session, bỏ qua lời assistant. Phiên mới reset phạm vi, hết cửa sổ mà thiếu ngữ cảnh thì hỏi lại."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "CHAT-006",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F/B",
+      "result": "API chặn 0/2001 và tin trắng, nhận 1/2000 với provider mock. UI giữ draft khi lỗi/thu gọn, pending chặn gửi lặp. Provider offline có fallback từ DB, không gọi AI thật trong test."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "ADM-001",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "evidence": "S/B",
+      "result": "Thống kê so với DB độc lập và cập nhật trạng thái ACTIVE/LOCKED đạt. Chrome admin login/dashboard/support route được kiểm tra."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "ADM-003",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "evidence": "S/F/B/L",
+      "result": "CRUD danh mục mặc định đồng bộ và có audit đúng actor/target. Chặn xóa/đổi loại danh mục đã dùng. Sửa mã action UI và lọc/search ở backend trước pagination, regression đạt."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "ADM-004",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "S/F",
+      "result": "Support chặn email/sai kiểu/rỗng/quá dài, lưu Unicode đúng và response 201. Email lỗi vẫn lưu ticket, trả emailDelivered=false và thông điệp đúng, không giả gửi thư thành công."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "ADM-006",
+      "previous": "PASS",
+      "status": "PASS",
+      "evidence": "F",
+      "result": "Lưu support thất bại giữ popup và nháp, không toast thành công giả."
+    },
+    {
+      "module": "Hệ thống, Chatbot, Admin & Hiệu suất",
+      "id": "ADM-007",
+      "previous": "PASS",
+      "status": "PASS",
+      "evidence": "F",
+      "result": "Kết quả lưu ticket A về muộn không đóng B hoặc mất nháp B."
+    },
+    {
+      "module": "Responsive, Trình duyệt & Thiết bị",
+      "id": "RESP-002",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "Phiên bản trình duyệt",
+      "result": "Có Firefox bundled của Playwright nhưng chưa chốt/đủ hai phiên bản Firefox hiện hành và trước đó theo ma trận. Không dùng Chrome để thay thế."
+    },
+    {
+      "module": "Responsive, Trình duyệt & Thiết bị",
+      "id": "RESP-003",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "macOS/Safari",
+      "result": "Windows không cung cấp Safari macOS thật. WebKit bundled không được tính là Safari đã đạt."
+    },
+    {
+      "module": "Responsive, Trình duyệt & Thiết bị",
+      "id": "RESP-006",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "evidence": "B/L",
+      "result": "27 route gồm public, user, admin ×21 width×2 mode =1134 phép đo, đúng URL, không tràn ngang sau ổn định. Đã sửa tràn 320px ở bộ lọc audit. API failures/pageErrors cuối bằng 0."
+    },
+    {
+      "module": "Responsive, Trình duyệt & Thiết bị",
+      "id": "RESP-007",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "Thiết bị thật",
+      "result": "Cần kiểm tra bàn phím và cuộn trên điện thoại thật."
+    },
+    {
+      "module": "Responsive, Trình duyệt & Thiết bị",
+      "id": "RESP-008",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "Thiết bị thật",
+      "result": "Chat/nav mobile 390px trên Chrome đã đạt, nhưng safe-area và bàn phím điện thoại thật chưa được xác nhận."
+    },
+    {
+      "module": "Responsive, Trình duyệt & Thiết bị",
+      "id": "RESP-009",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "Thiết bị thật",
+      "result": "Chưa xác nhận text scaling hệ điều hành, zoom và xoay màn hình trên các thiết bị mục tiêu."
+    },
+    {
+      "module": "Responsive, Trình duyệt & Thiết bị",
+      "id": "RESP-010",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "Thiết bị/công cụ trợ năng",
+      "result": "Chưa có VoiceOver/TalkBack và thao tác cảm ứng thật để nghiệm thu."
+    },
+    {
+      "module": "Responsive, Trình duyệt & Thiết bị",
+      "id": "RESP-011",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "evidence": "B/L/V",
+      "result": "Chrome với font local và các request font bên ngoài bị chặn vẫn hiển thị NFC/NFD, chữ có dấu và ký hiệu tiền. Không thay dữ liệu nguồn để chữa hiển thị."
+    },
+    {
+      "module": "Responsive, Trình duyệt & Thiết bị",
+      "id": "RESP-012",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "LAN/điện thoại",
+      "result": "Giữ phạm vi localhost, chưa mở LAN/firewall và chưa quét QR từ điện thoại cùng Wi-Fi trong lượt này."
+    }
+  ]
+}

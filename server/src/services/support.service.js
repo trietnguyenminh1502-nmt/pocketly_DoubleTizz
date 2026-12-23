@@ -1,19 +1,20 @@
 import { prisma } from '../config/prisma.js';
+import { z } from 'zod';
+
+const ticketSchema = z.object({
+  fullName: z.string().trim().min(1).max(100),
+  email: z.string().trim().email().max(254).toLowerCase(),
+  topic: z.string().trim().min(1).max(50).default('general'),
+  message: z.string().trim().min(1).max(5000)
+});
 
 export class SupportService {
   static async createTicket({ fullName, email, topic = 'general', message }) {
-    if (!fullName?.trim() || !email?.trim() || !message?.trim()) {
-      const err = new Error('Họ tên, email và nội dung không được để trống');
-      err.statusCode = 400;
-      throw err;
-    }
+    const validated = ticketSchema.parse({ fullName, email, topic, message });
 
     return prisma.supportTicket.create({
       data: {
-        fullName: fullName.trim(),
-        email: email.trim().toLowerCase(),
-        topic: topic.trim(),
-        message: message.trim()
+        ...validated
       }
     });
   }

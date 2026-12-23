@@ -13,6 +13,7 @@ export class SupportController {
     try {
       const { fullName, email, topic, message } = req.body;
       const ticket = await SupportService.createTicket({ fullName, email, topic, message });
+      let emailDelivered = false;
 
       // Gửi email thông báo cho ban quản trị nếu đã cấu hình SMTP
       try {
@@ -40,15 +41,16 @@ export class SupportController {
               ${message}
             `,
           });
+          emailDelivered = true;
         }
       } catch (mailErr) {
         console.warn('⚠️ Không thể gửi email thông báo qua SMTP:', mailErr.message);
       }
 
       return successResponse(res, {
-        statusCode: 201,
-        message: 'Gửi yêu cầu hỗ trợ thành công. Đội ngũ Pocketly sẽ liên hệ qua email sớm nhất!',
-        data: { ticket }
+        status: 201,
+        message: emailDelivered ? 'Gửi yêu cầu hỗ trợ thành công.' : 'Đã tiếp nhận yêu cầu hỗ trợ. Thông báo email hiện chưa gửi được.',
+        data: { ticket, emailDelivered }
       });
     } catch (error) {
       next(error);
@@ -64,6 +66,7 @@ export class SupportController {
 
       // 1. Lưu ticket vào database để Admin luôn xem được trên trang quản trị
       const ticket = await SupportService.createTicket({ fullName, email, topic, message });
+      let emailDelivered = false;
 
       // 2. Gửi email thông báo
       try {
@@ -93,15 +96,16 @@ export class SupportController {
           };
 
           await transporter.sendMail(mailOptions);
+          emailDelivered = true;
         }
       } catch (mailErr) {
         console.warn('⚠️ Không thể gửi email qua SMTP:', mailErr.message);
       }
 
       return successResponse(res, {
-        statusCode: 201,
-        message: 'Gửi yêu cầu hỗ trợ thành công. Đội ngũ Pocketly sẽ liên hệ qua email sớm nhất!',
-        data: { ticket }
+        status: 201,
+        message: emailDelivered ? 'Gửi yêu cầu hỗ trợ thành công.' : 'Đã tiếp nhận yêu cầu hỗ trợ. Thông báo email hiện chưa gửi được.',
+        data: { ticket, emailDelivered }
       });
     } catch (err) {
       next(err);

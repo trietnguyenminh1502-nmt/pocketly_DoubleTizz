@@ -1,9 +1,14 @@
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { CategoryIcon, InsightPanel, SummaryStrip, StatCard, Table } from '@/components/ui';
+import { CategoryIcon, InsightPanel, SummaryStrip, StatCard, Table, Select } from '@/components/ui';
 
 describe('shared data-page components', () => {
+  it('[SYS-004] shows select helper text without passing it to the DOM', () => {
+    render(<Select label="Ví" helperText="Chọn ví tích lũy"><option>Tiền mặt</option></Select>);
+    expect(screen.getByText('Chọn ví tích lũy')).toBeVisible();
+    expect(screen.getByRole('combobox')).not.toHaveAttribute('helpertext');
+  });
   it('renders summary cards in the requested grid and stretches their slots', () => {
     const { container } = render(
       <SummaryStrip columns={3}>

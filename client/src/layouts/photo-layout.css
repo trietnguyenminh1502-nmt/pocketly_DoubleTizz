@@ -61,6 +61,10 @@
   object-position: 49% top;
 }
 
+.auth-backdrop[data-scene="portrait"] img {
+  object-position: 50% 18%;
+}
+
 .auth-backdrop::after {
   content: '';
   background:
@@ -405,7 +409,7 @@
   border: 1px solid var(--auth-control-line);
   background: var(--auth-control);
   backdrop-filter: blur(14px);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 1.5rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -446,7 +450,7 @@
 .auth-counter {
   gap: .8rem;
   margin-right: .75rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: .875rem;
   font-weight: 500;
   line-height: 1;
@@ -562,7 +566,7 @@
   .auth-actions { gap: .625rem; font-size: .925rem; }
   .auth-footer { flex-direction: column-reverse; gap: 1.4rem; }
   .auth-links { font-size: .78rem; gap: 1.5rem; }
-  .auth-gallery button { width: min(18vw, 4.75rem); }
+  .auth-gallery button { width: min(14vw, 4.75rem); }
 }
 
 @media (max-width: 480px) {

@@ -1,0 +1,1 @@
+export const TRANSACTION_NOTE_LIMIT = 500;

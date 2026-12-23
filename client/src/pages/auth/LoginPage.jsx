@@ -30,7 +30,10 @@ export const LoginPage = () => {
     try {
       const user = await login(formData);
       addToast({ message: `Chào mừng trở lại, ${user.fullName}.`, type: 'success' });
-      const from = location.state?.from?.pathname || (user.role === 'ADMIN' ? '/admin' : '/dashboard');
+      const destination = location.state?.from;
+      const from = destination?.pathname
+        ? `${destination.pathname}${destination.search || ''}${destination.hash || ''}`
+        : (user.role === 'ADMIN' ? '/admin' : '/dashboard');
       navigate(from, { replace: true });
     } catch (err) {
       if (err.errors?.code === 'EMAIL_NOT_VERIFIED') {
@@ -53,6 +56,7 @@ export const LoginPage = () => {
   return (
     <PhotoLayout
       step="login"
+      defaultScene="portrait"
       title="Chào mừng trở lại"
       subtitle="Đăng nhập để tiếp tục quản lý chi tiêu của bạn."
     >

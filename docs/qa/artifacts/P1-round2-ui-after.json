@@ -1,0 +1,297 @@
+{
+  "numPassedTests": 53,
+  "numFailedTests": 0,
+  "numTotalTests": 53,
+  "success": true,
+  "testResults": [
+    {
+      "name": "client/src/test/FinancePages.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[DASH-010] getSpendingByCategory failure does not masquerade as an empty dataset",
+          "status": "passed",
+          "duration": 140.05250000000024
+        },
+        {
+          "title": "[DASH-010] getTrends failure does not masquerade as an empty dataset",
+          "status": "passed",
+          "duration": 46.23649999999998
+        },
+        {
+          "title": "[DASH-010] summary failure leaves other data visible and supports recovery",
+          "status": "passed",
+          "duration": 38.98099999999977
+        },
+        {
+          "title": "[TX-041] returns from an empty page to the remaining last page",
+          "status": "passed",
+          "duration": 81.46569999999974
+        },
+        {
+          "title": "[TX-027] cancelling delete never sends a delete request",
+          "status": "passed",
+          "duration": 83.14930000000004
+        },
+        {
+          "title": "keeps system categories read-only and filters Vietnamese labels without accents",
+          "status": "passed",
+          "duration": 50.17659999999978
+        },
+        {
+          "title": "previews and saves the selected category icon, color and type",
+          "status": "passed",
+          "duration": 94.61649999999963
+        },
+        {
+          "title": "names the selected category in the confirmation and passes just its ID to the API",
+          "status": "passed",
+          "duration": 45.08919999999989
+        },
+        {
+          "title": "keeps the finance theme when navigating from categories to the dashboard in dark mode",
+          "status": "passed",
+          "duration": 90.53380000000016
+        },
+        {
+          "title": "removes a single filter, resets pagination, and keeps the search and sort",
+          "status": "passed",
+          "duration": 59.902000000000044
+        },
+        {
+          "title": "groups wallets of the same type without counting a balance twice",
+          "status": "passed",
+          "duration": 18.12559999999985
+        },
+        {
+          "title": "avoids reporting misleading percentages when a wallet is negative",
+          "status": "passed",
+          "duration": 43.21120000000019
+        },
+        {
+          "title": "formats projected dates and translates completed goal status",
+          "status": "passed",
+          "duration": 28.231700000000274
+        },
+        {
+          "title": "provides a single create action for an empty month",
+          "status": "passed",
+          "duration": 33.91300000000001
+        },
+        {
+          "title": "shows overspending even if the remaining amount is zero",
+          "status": "passed",
+          "duration": 26.404399999999896
+        },
+        {
+          "title": "keeps the monthly snapshot separate when the selected report period changes",
+          "status": "passed",
+          "duration": 64.2215000000001
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/passwordPolicy.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "all entry points enforce length 7",
+          "status": "passed",
+          "duration": 2.9231999999999516
+        },
+        {
+          "title": "all entry points enforce length 8",
+          "status": "passed",
+          "duration": 0.496599999999944
+        },
+        {
+          "title": "all entry points enforce length 50",
+          "status": "passed",
+          "duration": 0.23050000000012005
+        },
+        {
+          "title": "all entry points enforce length 51",
+          "status": "passed",
+          "duration": 0.2135000000000673
+        },
+        {
+          "title": "rejects password without both letters and digits %p",
+          "status": "passed",
+          "duration": 0.20100000000002183
+        },
+        {
+          "title": "rejects password without both letters and digits %p",
+          "status": "passed",
+          "duration": 0.1292999999998301
+        },
+        {
+          "title": "rejects password without both letters and digits %p",
+          "status": "passed",
+          "duration": 0.20920000000000982
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/RegisterForm.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[AUTH-003] name length 1",
+          "status": "passed",
+          "duration": 59.66820000000007
+        },
+        {
+          "title": "[AUTH-003] name length 2",
+          "status": "passed",
+          "duration": 16.464600000000246
+        },
+        {
+          "title": "[AUTH-003] name length 100",
+          "status": "passed",
+          "duration": 13.479800000000068
+        },
+        {
+          "title": "[AUTH-003] name length 101",
+          "status": "passed",
+          "duration": 15.664699999999812
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 11.593400000000202
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 18.86220000000003
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 10.189499999999953
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 9.58620000000019
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 18.647999999999683
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 18.72290000000021
+        },
+        {
+          "title": "[AUTH-005] rejects email %p without calling register",
+          "status": "passed",
+          "duration": 9.673200000000179
+        },
+        {
+          "title": "[AUTH-005] rejects email %p without calling register",
+          "status": "passed",
+          "duration": 9.050900000000183
+        },
+        {
+          "title": "[AUTH-005] rejects email %p without calling register",
+          "status": "passed",
+          "duration": 8.710900000000038
+        },
+        {
+          "title": "keeps the selected photo when switching between login and registration",
+          "status": "passed",
+          "duration": 97.91679999999997
+        },
+        {
+          "title": "validates both passwords, requires consent and preserves the scene through OTP",
+          "status": "passed",
+          "duration": 62.38059999999996
+        },
+        {
+          "title": "opens verification directly and allows retry after a rejected OTP",
+          "status": "passed",
+          "duration": 34.63500000000022
+        },
+        {
+          "title": "enables resend after 60 seconds and restarts the countdown",
+          "status": "passed",
+          "duration": 15.589899999999943
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/TransactionForm.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[TX-011] note length 254 is accepted without truncation",
+          "status": "passed",
+          "duration": 136.82520000000022
+        },
+        {
+          "title": "[TX-011] note length 255 is accepted without truncation",
+          "status": "passed",
+          "duration": 21.11779999999999
+        },
+        {
+          "title": "[TX-011] note length 256 is accepted without truncation",
+          "status": "passed",
+          "duration": 24.63229999999976
+        },
+        {
+          "title": "[TX-011] note length 499 is accepted without truncation",
+          "status": "passed",
+          "duration": 30.158900000000358
+        },
+        {
+          "title": "[TX-011] note length 500 is accepted without truncation",
+          "status": "passed",
+          "duration": 25.073499999999967
+        },
+        {
+          "title": "[TX-011] keeps a historical 500-character note when changing another field",
+          "status": "passed",
+          "duration": 20.207499999999982
+        },
+        {
+          "title": "[TX-011] schema rejects 501 characters even when native maxlength is bypassed",
+          "status": "passed",
+          "duration": 33.41359999999986
+        },
+        {
+          "title": "renders form fields: type tabs, amount, category, wallet, date, note",
+          "status": "passed",
+          "duration": 21.77940000000035
+        },
+        {
+          "title": "switches between Expense and Income tabs",
+          "status": "passed",
+          "duration": 14.304800000000341
+        },
+        {
+          "title": "validates that amount must be positive",
+          "status": "passed",
+          "duration": 18.65179999999964
+        },
+        {
+          "title": "does not silently assign a new wallet for historical transactions",
+          "status": "passed",
+          "duration": 7.876300000000356
+        },
+        {
+          "title": "fills inputs when initialData is provided for edit mode",
+          "status": "passed",
+          "duration": 10.94990000000007
+        },
+        {
+          "title": "[TX-015] preserves the local calendar day when editing a transaction near midnight",
+          "status": "passed",
+          "duration": 8.3425000000002
+        }
+      ]
+    }
+  ]
+}

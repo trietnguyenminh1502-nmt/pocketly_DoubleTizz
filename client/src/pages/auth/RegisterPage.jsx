@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { authApi } from '@/api/auth';
@@ -59,6 +59,7 @@ export const RegisterPage = () => {
       case 'fullName':
         if (!val) return 'Vui lòng nhập họ và tên';
         if (val.length < 2) return 'Họ và tên tối thiểu 2 ký tự';
+        if (val.length > 100) return 'Họ và tên tối đa 100 ký tự';
         return '';
 
       case 'email':
@@ -72,6 +73,7 @@ export const RegisterPage = () => {
         const rawPwd = value ?? allValues.password ?? '';
         if (!rawPwd) return 'Vui lòng nhập mật khẩu';
         if (rawPwd.length < 8) return 'Mật khẩu phải có tối thiểu 8 ký tự';
+        if (rawPwd.length > 50) return 'Mật khẩu tối đa 50 ký tự';
         if (!/[a-zA-Z]/.test(rawPwd) || !/[0-9]/.test(rawPwd)) {
           return 'Mật khẩu phải chứa cả chữ và số';
         }
@@ -184,7 +186,7 @@ export const RegisterPage = () => {
   }, [screen, resendCooldown]);
 
   // Tự động focus ô nhập khi mở màn hình OTP
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (screen === 'otp') otpInputRef.current?.focus();
   }, [screen]);
 

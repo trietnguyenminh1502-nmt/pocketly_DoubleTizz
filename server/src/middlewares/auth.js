@@ -62,6 +62,9 @@ export const authenticate = async (req, res, next) => {
         errors: { code: 'TOKEN_EXPIRED' }
       });
     }
+    if (!['JsonWebTokenError', 'NotBeforeError'].includes(error.name)) {
+      return next(error);
+    }
     return errorResponse(res, {
       status: 401,
       message: 'Token xác thực không hợp lệ',

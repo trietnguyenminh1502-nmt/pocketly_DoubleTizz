@@ -11,6 +11,7 @@ export const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-md',
   useLayoutEffect(() => {
     if (!isOpen) return;
     const dialog = dialogRef.current;
+    const previouslyFocused = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     if (dialog.showModal) dialog.showModal();
@@ -18,6 +19,7 @@ export const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-md',
     return () => {
       dialog.close?.();
       document.body.style.overflow = previousOverflow;
+      if (previouslyFocused?.isConnected) previouslyFocused.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
@@ -28,6 +30,26 @@ export const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-md',
       ref={dialogRef}
       aria-labelledby={titleId}
       aria-modal="true"
+      tabIndex={-1}
+      onKeyDown={(event) => {
+        if (event.key !== 'Tab') return;
+        const dialog = event.currentTarget;
+        const controls = [...dialog.querySelectorAll(
+          'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])'
+        )].filter((element) => element.getClientRects().length > 0);
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (!first) {
+          event.preventDefault();
+          dialog.focus();
+        } else if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }}
       onCancel={(event) => {
         event.preventDefault();
         onClose?.();

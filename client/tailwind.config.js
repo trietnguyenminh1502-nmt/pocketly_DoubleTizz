@@ -135,7 +135,7 @@ export default {
         heading: ['var(--font-sans)'],
         body: ['var(--font-sans)'],
         jakarta: ['var(--font-sans)'],
-        mono: ['var(--font-mono)']
+        mono: ['var(--font-sans)']
       }
     }
   },

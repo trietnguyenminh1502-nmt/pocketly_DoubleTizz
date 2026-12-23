@@ -14,12 +14,16 @@ export const updateStatusSchema = z.object({
   status: z.enum(['ACTIVE', 'LOCKED'])
 });
 
+export const auditLogFilterSchema = userFilterSchema.pick({ search: true, page: true, limit: true }).extend({
+  action: z.preprocess(emptyToUndefined, z.string().trim().min(1).max(100).optional())
+});
+
 export const updateRoleSchema = z.object({
   role: z.enum(['USER', 'ADMIN'])
 });
 
 export const createSystemCategorySchema = z.object({
-  name: z.string().min(1, 'Tên danh mục là bắt buộc').max(50),
+  name: z.string().trim().min(1, 'Tên danh mục là bắt buộc').max(50),
   icon: z.string().min(1, 'Icon danh mục là bắt buộc'),
   color: z.string().min(1, 'Màu danh mục là bắt buộc'),
   type: z.enum(['INCOME', 'EXPENSE'])

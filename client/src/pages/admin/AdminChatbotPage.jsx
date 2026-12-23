@@ -206,7 +206,7 @@ export const AdminChatbotPage = () => {
                 setSearchQuery(e.target.value);
                 setPage(1);
               }}
-              leftIcon={<Search className="w-4 h-4 text-secondary" />}
+              icon={Search}
             />
           </div>
 

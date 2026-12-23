@@ -1,4 +1,5 @@
 import { prisma } from '../config/prisma.js';
+import { financialTransaction } from '../utils/financialTransaction.js';
 
 export class SavingGoalService {
   /**
@@ -115,7 +116,7 @@ export class SavingGoalService {
    * Có thể trừ tiền từ ví nếu user chọn ví
    */
   static async addContribution(userId, goalId, { amount, walletId }) {
-    return await prisma.$transaction(async (tx) => {
+    return await financialTransaction(async (tx) => {
       const goal = await tx.savingGoal.findFirst({
         where: { id: goalId, userId }
       });
@@ -169,7 +170,7 @@ export class SavingGoalService {
    * Nếu có tiền tích lũy và người dùng chọn ví hoàn tiền, hoàn trả tiền về ví
    */
   static async deleteGoal(userId, goalId, refundWalletId = null) {
-    return await prisma.$transaction(async (tx) => {
+    return await financialTransaction(async (tx) => {
       const goal = await tx.savingGoal.findFirst({
         where: { id: goalId, userId }
       });

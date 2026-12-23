@@ -158,12 +158,11 @@ export class ChatbotService {
 
     // Không dùng câu trả lời cũ của AI làm nguồn số liệu cho lượt tra cứu mới.
     const recentDbMessages = await prisma.chatMessage.findMany({
-      where: { sessionId },
-      take: 10,
-      orderBy: { createdAt: 'desc' }
+      where: { sessionId, role: 'user', id: { not: userMessage.id } },
+      take: 20,
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }]
     });
-    const previous = recentDbMessages.filter(msg => msg.role === 'user' && msg.id !== userMessage.id)
-      .slice(0, 3).reverse().map(msg => msg.content);
+    const previous = recentDbMessages.reverse().map(msg => msg.content);
     const lookup = await lookupFinancialData(userId, content, previous, predictFilters);
     const response = lookup && !lookup.instruction
       ? { assistantReply: lookup.facts, answeredBy: 'Database' }

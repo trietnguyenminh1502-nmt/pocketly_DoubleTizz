@@ -1,0 +1,235 @@
+{
+  "numPassedTests": 43,
+  "numFailedTests": 0,
+  "numTotalTests": 43,
+  "success": true,
+  "testResults": [
+    {
+      "name": "client/src/test/FinancePages.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[DASH-010 SYS-009] summary error variant",
+          "status": "passed",
+          "duration": 135.2373
+        },
+        {
+          "title": "[DASH-010 SYS-009] summary error variant",
+          "status": "passed",
+          "duration": 27.194300000000112
+        },
+        {
+          "title": "[DASH-010 SYS-009] summary error variant",
+          "status": "passed",
+          "duration": 34.715400000000045
+        },
+        {
+          "title": "[DASH-010 SYS-009] summary error variant",
+          "status": "passed",
+          "duration": 20.461500000000342
+        },
+        {
+          "title": "[DASH-010 SYS-009] categories error variant",
+          "status": "passed",
+          "duration": 38.8764000000001
+        },
+        {
+          "title": "[DASH-010 SYS-009] categories error variant",
+          "status": "passed",
+          "duration": 27.650800000000345
+        },
+        {
+          "title": "[DASH-010 SYS-009] categories error variant",
+          "status": "passed",
+          "duration": 17.291499999999814
+        },
+        {
+          "title": "[DASH-010 SYS-009] categories error variant",
+          "status": "passed",
+          "duration": 27.420399999999972
+        },
+        {
+          "title": "[DASH-010 SYS-009] trends error variant",
+          "status": "passed",
+          "duration": 25.88709999999992
+        },
+        {
+          "title": "[DASH-010 SYS-009] trends error variant",
+          "status": "passed",
+          "duration": 26.265800000000127
+        },
+        {
+          "title": "[DASH-010 SYS-009] trends error variant",
+          "status": "passed",
+          "duration": 34.329299999999876
+        },
+        {
+          "title": "[DASH-010 SYS-009] trends error variant",
+          "status": "passed",
+          "duration": 21.721300000000156
+        },
+        {
+          "title": "[DASH-010 SYS-009] budgets error variant",
+          "status": "passed",
+          "duration": 34.135899999999765
+        },
+        {
+          "title": "[DASH-010 SYS-009] budgets error variant",
+          "status": "passed",
+          "duration": 23.815900000000056
+        },
+        {
+          "title": "[DASH-010 SYS-009] budgets error variant",
+          "status": "passed",
+          "duration": 28.780499999999847
+        },
+        {
+          "title": "[DASH-010 SYS-009] budgets error variant",
+          "status": "passed",
+          "duration": 16.134300000000167
+        },
+        {
+          "title": "[DASH-010 SYS-009] goals error variant",
+          "status": "passed",
+          "duration": 24.44609999999966
+        },
+        {
+          "title": "[DASH-010 SYS-009] goals error variant",
+          "status": "passed",
+          "duration": 19.986399999999776
+        },
+        {
+          "title": "[DASH-010 SYS-009] goals error variant",
+          "status": "passed",
+          "duration": 28.05500000000029
+        },
+        {
+          "title": "[DASH-010 SYS-009] goals error variant",
+          "status": "passed",
+          "duration": 24.96929999999975
+        },
+        {
+          "title": "[DASH-010 SYS-009] transactions error variant",
+          "status": "passed",
+          "duration": 17.334899999999834
+        },
+        {
+          "title": "[DASH-010 SYS-009] transactions error variant",
+          "status": "passed",
+          "duration": 25.004399999999805
+        },
+        {
+          "title": "[DASH-010 SYS-009] transactions error variant",
+          "status": "passed",
+          "duration": 25.321100000000115
+        },
+        {
+          "title": "[DASH-010 SYS-009] transactions error variant",
+          "status": "passed",
+          "duration": 28.865299999999934
+        },
+        {
+          "title": "[DASH-010] getSpendingByCategory failure does not masquerade as an empty dataset",
+          "status": "passed",
+          "duration": 27.722800000000007
+        },
+        {
+          "title": "[DASH-010] getTrends failure does not masquerade as an empty dataset",
+          "status": "passed",
+          "duration": 37.85519999999997
+        },
+        {
+          "title": "[DASH-010] summary failure leaves other data visible and supports recovery",
+          "status": "passed",
+          "duration": 32.820000000000164
+        },
+        {
+          "title": "[TX-041] returns from an empty page to the remaining last page",
+          "status": "passed",
+          "duration": 60.40650000000005
+        },
+        {
+          "title": "[TX-027] cancelling delete never sends a delete request",
+          "status": "passed",
+          "duration": 70.69750000000022
+        },
+        {
+          "title": "keeps system categories read-only and filters Vietnamese labels without accents",
+          "status": "passed",
+          "duration": 39.89840000000004
+        },
+        {
+          "title": "previews and saves the selected category icon, color and type",
+          "status": "passed",
+          "duration": 102.0030999999999
+        },
+        {
+          "title": "names the selected category in the confirmation and passes just its ID to the API",
+          "status": "passed",
+          "duration": 45.87149999999974
+        },
+        {
+          "title": "keeps the finance theme when navigating from categories to the dashboard in dark mode",
+          "status": "passed",
+          "duration": 119.48109999999997
+        },
+        {
+          "title": "removes a single filter, resets pagination, and keeps the search and sort",
+          "status": "passed",
+          "duration": 44.779199999999946
+        },
+        {
+          "title": "groups wallets of the same type without counting a balance twice",
+          "status": "passed",
+          "duration": 39.48559999999998
+        },
+        {
+          "title": "avoids reporting misleading percentages when a wallet is negative",
+          "status": "passed",
+          "duration": 34.15149999999994
+        },
+        {
+          "title": "formats projected dates and translates completed goal status",
+          "status": "passed",
+          "duration": 36.1887999999999
+        },
+        {
+          "title": "provides a single create action for an empty month",
+          "status": "passed",
+          "duration": 36.854699999999866
+        },
+        {
+          "title": "shows overspending even if the remaining amount is zero",
+          "status": "passed",
+          "duration": 39.245600000000195
+        },
+        {
+          "title": "keeps the monthly snapshot separate when the selected report period changes",
+          "status": "passed",
+          "duration": 81.55919999999969
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/session.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "retries concurrent unauthorized requests using the same refreshed token",
+          "status": "passed",
+          "duration": 7.61889999999994
+        },
+        {
+          "title": "cleans up legacy credentials and uses one cookie refresh under StrictMode",
+          "status": "passed",
+          "duration": 38.787700000000086
+        },
+        {
+          "title": "[SYS-011 AUTH-016] clears stale account data when another tab signs in without logging out the new account",
+          "status": "passed",
+          "duration": 19.592099999999846
+        }
+      ]
+    }
+  ]
+}

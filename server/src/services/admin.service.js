@@ -244,6 +244,11 @@ export class AdminService {
   }
 
   static async updateDefaultCategory(adminId, categoryId, data) {
+    const existing = await prisma.category.findFirst({ where: { id: categoryId, isDefault: true } });
+    if (!existing) throw Object.assign(new Error('Danh mục hệ thống không tồn tại'), { statusCode: 404 });
+    if (data.type && data.type !== existing.type && await prisma.transaction.count({ where: { categoryId } })) {
+      throw Object.assign(new Error('Không thể đổi loại danh mục đã có giao dịch'), { statusCode: 409 });
+    }
     const updated = await prisma.category.update({
       where: { id: categoryId },
       data: {
@@ -259,9 +264,16 @@ export class AdminService {
   }
 
   static async deleteDefaultCategory(adminId, categoryId) {
-    await prisma.category.delete({
-      where: { id: categoryId }
-    });
+    const existing = await prisma.category.findFirst({ where: { id: categoryId, isDefault: true } });
+    if (!existing) throw Object.assign(new Error('Danh mục hệ thống không tồn tại'), { statusCode: 404 });
+    try {
+      await prisma.category.delete({ where: { id: categoryId } });
+    } catch (error) {
+      if (error.code === 'P2003') {
+        throw Object.assign(new Error('Danh mục đang có giao dịch, không thể xóa'), { statusCode: 409 });
+      }
+      throw error;
+    }
 
     await this.recordAuditLog(adminId, 'DELETE_DEFAULT_CATEGORY', categoryId);
     return true;
@@ -337,15 +349,25 @@ export class AdminService {
   /**
    * 5. Audit Log: Danh sách nhật ký kiểm tra
    */
-  static async listAuditLogs({ page = 1, limit = 20 } = {}) {
+  static async listAuditLogs({ page = 1, limit = 20, action, search } = {}) {
     const skip = (page - 1) * limit;
+    const where = {};
+    if (action) where.action = action;
+    if (search?.trim()) {
+      const filter = { contains: search.trim(), mode: 'insensitive' };
+      where.OR = [
+        { action: filter }, { targetId: filter },
+        { admin: { fullName: filter } }, { admin: { email: filter } }
+      ];
+    }
 
     const [total, logs] = await Promise.all([
-      prisma.auditLog.count(),
+      prisma.auditLog.count({ where }),
       prisma.auditLog.findMany({
+        where,
         skip,
         take: limit,
-        orderBy: { createdAt: 'desc' },
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
         include: {
           admin: {
             select: { id: true, fullName: true, email: true }

@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "ids": "AUTH-013",
+      "label": "protected deep link survives login including filters",
+      "status": "PASS"
+    },
+    {
+      "ids": "TX-012 SYS-003 RESP-011",
+      "label": "Vietnamese NFC/NFD and literal HTML render with local sans font and tabular numbers",
+      "status": "PASS"
+    },
+    {
+      "ids": "TX-003 SYS-004",
+      "label": "cancel/escape/backdrop do not create transactions, and modal traps and returns keyboard focus",
+      "status": "PASS"
+    },
+    {
+      "ids": "TX-011 TX-009",
+      "label": "transaction notes share the API 500-character limit and numeric input rejects non-numbers",
+      "status": "PASS"
+    },
+    {
+      "ids": "TX-030",
+      "label": "select-all scope resets when moving pages or changing filters",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-001",
+      "label": "desktop sidebar collapses and expands with working navigation",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-002",
+      "label": "every palette persists across light/dark and effects changes",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-010",
+      "label": "filter responses delayed 1/5/15 seconds never overwrite the current filter",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-009 SYS-010 DASH-010",
+      "label": "native XHR timeout shows a scoped dashboard error and Retry recovers",
+      "status": "PASS"
+    },
+    {
+      "ids": "RESP-008 SYS-004",
+      "label": "mobile chat draft, Escape and navigation controls remain reachable",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-013 ADM-001",
+      "label": "admin login opens administration; USER cannot enter /admin",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-003 AUTH-005 AUTH-002",
+      "label": "registration name/email boundaries and consent gate invalid submissions in browser",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [],
+  "pageErrors": []
+}

@@ -1,4 +1,91 @@
 import React from 'react';
+
+it('[TX-038 SYS-009] ledger explains invalid filter fields instead of a generic load failure',async()=>{
+ transactionApi.list.mockRejectedValue({message:'Dữ liệu không hợp lệ',errors:[{field:'endDate',message:'Ngày kết thúc phải từ ngày bắt đầu trở đi'}]});
+ renderPage(<TransactionsPage />);
+ expect(await screen.findByRole('alert')).toHaveTextContent('Ngày kết thúc phải từ ngày bắt đầu trở đi');
+});
+
+
+describe('P1 dashboard fault variants',()=>{
+ const targets=[
+  ['summary',reportApi,'getSummary','Không tải được số dư'],
+  ['categories',reportApi,'getSpendingByCategory','Không tải được chi tiêu theo danh mục'],
+  ['trends',reportApi,'getTrends','Không tải được xu hướng thu chi'],
+  ['budgets',budgetApi,'list','Không tải được tiến độ ngân sách'],
+  ['goals',savingGoalApi,'list','Không tải được mục tiêu tiết kiệm'],
+  ['transactions',transactionApi,'list','Không tải được giao dịch gần đây']
+ ];
+ const healthy=()=>{
+  reportApi.getSummary.mockResolvedValue({data:{totalBalance:1000,currentMonth:{month:12,year:2026,income:0,expense:0,netSavings:0,savingsRate:0}}});
+  reportApi.getSpendingByCategory.mockResolvedValue({data:{categories:[]}});
+  reportApi.getTrends.mockResolvedValue({data:{trends:[]}});
+  budgetApi.list.mockResolvedValue({data:{budgets:[]}});
+  savingGoalApi.list.mockResolvedValue({data:{goals:[]}});
+  transactionApi.list.mockResolvedValue({data:{transactions:[],meta:{totalPages:1}}});
+ };
+ it.each(targets.flatMap(target=>[400,500,'timeout','empty'].map(error=>[...target,error])))('[DASH-010 SYS-009] %s error variant',async(_id,service,method,message,error)=>{
+  healthy();
+  if(error==='empty')service[method].mockResolvedValue({data:{}});
+  else service[method].mockRejectedValue(Object.assign(new Error('QA '+error),{response:{status:error}}));
+  renderPage(<DashboardPage />);
+  expect(await screen.findByRole('alert')).toHaveTextContent(message);
+  expect(screen.getByRole('heading',{name:'Tổng quan'})).toBeVisible();
+ });
+});
+
+
+describe('P1 dashboard API recovery', () => {
+  const defaults = () => {
+    reportApi.getSummary.mockResolvedValue({ data: {totalBalance: 1000000,currentMonth:{month:12,year:2026,income:0,expense:0,netSavings:0,savingsRate:0},momComparison:{lastMonthIncome:0,lastMonthExpense:0}}});
+    reportApi.getSpendingByCategory.mockResolvedValue({ data: {categories:[]} });
+    reportApi.getTrends.mockResolvedValue({ data: {trends:[]} });
+    budgetApi.list.mockResolvedValue({ data: {budgets:[]} });
+    savingGoalApi.list.mockResolvedValue({ data: {goals:[]} });
+  };
+  it.each([
+    ['getSpendingByCategory','Không tải được chi tiêu theo danh mục'],
+    ['getTrends','Không tải được xu hướng thu chi']
+  ])('[DASH-010] %s failure does not masquerade as an empty dataset', async (method,message) => {
+    defaults();reportApi[method].mockRejectedValue(new Error('QA API 500'));
+    renderPage(<DashboardPage />);
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
+    expect(screen.getByRole('region',{name:'Số dư và dòng tiền'})).toHaveTextContent('1.000.000');
+    fireEvent.click(within(screen.getByRole('alert')).getByRole('button',{name:'Thử lại'}));
+    await waitFor(()=>expect(reportApi[method]).toHaveBeenCalledTimes(2));
+  });
+  it('[DASH-010] summary failure leaves other data visible and supports recovery', async () => {
+    defaults();
+    reportApi.getSummary.mockRejectedValueOnce(new Error('QA timeout')).mockResolvedValueOnce({data:{totalBalance:1500000,currentMonth:{month:12,year:2026,income:0,expense:0,netSavings:0,savingsRate:0}}});
+    renderPage(<DashboardPage />);
+    const alert=await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('Không tải được số dư');
+    fireEvent.click(within(alert).getByRole('button',{name:'Thử lại'}));
+    expect(await screen.findByRole('region',{name:'Số dư và dòng tiền'})).toHaveTextContent('1.500.000');
+  });
+});
+
+
+describe('P1 transaction recovery', () => {
+  it('[TX-041] returns from an empty page to the remaining last page', async () => {
+    transactionApi.list.mockImplementation(async filters => ({
+      data: {transactions: [], meta: {total: 1, page: filters.page, totalPages: 1}}
+    }));
+    renderPage(<TransactionsPage />, '/transactions?page=2');
+    await waitFor(() => expect(transactionApi.list).toHaveBeenCalledWith(expect.objectContaining({page:1})));
+  });
+  it('[TX-027] cancelling delete never sends a delete request', async () => {
+    transactionApi.list.mockResolvedValue({data:{transactions:[
+      {id:'qa-delete',type:'EXPENSE',amount:100,date:'2026-12-01',note:'P1 hủy xóa'}
+    ],meta:{total:1,totalPages:1}}});
+    renderPage(<TransactionsPage />);
+    fireEvent.click(await screen.findByRole('button',{name:'Xóa giao dịch P1 hủy xóa'}));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button',{name:/Hủy/}));
+    expect(transactionApi.delete).not.toHaveBeenCalled();
+    expect(screen.getByText('P1 hủy xóa')).toBeVisible();
+  });
+});
+
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
@@ -19,7 +106,7 @@ vi.mock('@/context/AuthContext', () => ({ useAuth: () => ({ user: { fullName: 'T
 vi.mock('@/components/notifications/NotificationBellDropdown', () => ({ NotificationBellDropdown: () => null }));
 
 vi.mock('@/api/finance', () => ({
-  transactionApi: { list: vi.fn() },
+  transactionApi: { list: vi.fn(), delete: vi.fn(), bulkDelete: vi.fn() },
   walletApi: { list: vi.fn() },
   categoryApi: { list: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn() },
   budgetApi: { list: vi.fn() },

@@ -193,9 +193,12 @@ export async function resolveQuery(content, history, catalog, now, predict) {
   }
   const context = [];
   if (isFollowUp(text)) {
-    for (const message of history.slice(-3).reverse()) {
+    for (const message of history.slice(-20).reverse()) {
       context.unshift(message);
       if (!isFollowUp(normalizeText(message))) break;
+    }
+    if (context.length === 20 && context.every(message => isFollowUp(normalizeText(message)))) {
+      return clarify();
     }
   }
   const local = localPlan(text, context.map(normalizeText), now);

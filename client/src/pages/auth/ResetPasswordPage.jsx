@@ -5,6 +5,7 @@ import { setSession } from '@/api/axios';
 import { PhotoLayout } from '@/layouts/PhotoLayout';
 import { AuthField } from './AuthField';
 import { useToast } from '@/components/ui';
+import { passwordError } from '../../../../shared/passwordPolicy.js';
 
 export const ResetPasswordPage = () => {
   const { hash, search, pathname } = useLocation();
@@ -42,8 +43,8 @@ export const ResetPasswordPage = () => {
       setError('Mật khẩu xác nhận không trùng khớp');
       return;
     }
-    if (password.length < 6) {
-      setError('Mật khẩu mới phải có ít nhất 6 ký tự');
+    if (passwordError(password)) {
+      setError(passwordError(password));
       return;
     }
 
@@ -76,7 +77,7 @@ export const ResetPasswordPage = () => {
           label="Mật khẩu mới"
           type={showPassword ? 'text' : 'password'}
           autoComplete="new-password"
-          placeholder="Tối thiểu 6 ký tự"
+          placeholder="8–50 ký tự, có chữ và số"
           value={password}
           onChange={e => setPassword(e.target.value)}
           onToggleVisibility={() => setShowPassword(v => !v)}

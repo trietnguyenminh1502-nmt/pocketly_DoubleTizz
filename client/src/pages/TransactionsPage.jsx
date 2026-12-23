@@ -1,5 +1,5 @@
 import { invalidateRelated } from '@/api/invalidate';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { transactionApi, categoryApi, walletApi } from '@/api/finance';
@@ -125,6 +125,17 @@ export const TransactionsPage = () => {
   const meta = txRes?.data?.meta || { total: 0, page: 1, totalPages: 1 };
   const categories = categoriesRes?.data?.categories || [];
   const wallets = walletsRes?.data?.wallets || [];
+
+  useEffect(() => {
+    const lastPage = Math.max(1, meta.totalPages || 0);
+    if (txRes && !isLoading && filters.page > lastPage) {
+      const next = new URLSearchParams(params);
+      if (lastPage === 1) next.delete('page');
+      else next.set('page', String(lastPage));
+      setParams(next, { replace: true });
+      setSelectedIds([]);
+    }
+  }, [txRes, isLoading, filters.page, meta.totalPages, params, setParams]);
 
   const sortKey = filters.sortBy + '-' + filters.order;
   const activeFilters = [
@@ -343,9 +354,11 @@ export const TransactionsPage = () => {
             <Skeleton className="h-10" />
           </div>
         ) : isError ? (
-          <div className="py-12 px-6 text-center">
+            <div role="alert" className="py-12 px-6 text-center">
             <p className="text-sm text-coral font-medium">
-              Không thể tải danh sách giao dịch: {error?.response?.data?.message || error?.message}
+                Không thể tải danh sách giao dịch: {Array.isArray(error?.errors)
+                  ? error.errors.map(issue => issue.message).join('. ')
+                  : error?.response?.data?.message || error?.message}
             </p>
             <Button
               variant="outline"

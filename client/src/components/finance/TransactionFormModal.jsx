@@ -6,8 +6,9 @@ import { z } from 'zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { transactionApi } from '@/api/finance';
 import { Modal, Button, Input, Select, Textarea, useToast, SegmentedControl } from '@/components/ui';
-import { formatVND } from '../../../../shared/formatters.js';
+import { formatVND, formatDateInput } from '../../../../shared/formatters.js';
 import { Plus, Edit2 } from 'lucide-react';
+import { TRANSACTION_NOTE_LIMIT } from '../../../../shared/validationLimits.js';
 
 const transactionSchema = z.object({
   type: z.enum(['EXPENSE', 'INCOME']),
@@ -15,7 +16,7 @@ const transactionSchema = z.object({
   categoryId: z.string().min(1, 'Vui lòng chọn danh mục'),
   walletId: z.string().min(1, 'Vui lòng chọn ví thanh toán'),
   date: z.string().min(1, 'Vui lòng chọn ngày giao dịch'),
-  note: z.string().max(255).optional().nullable()
+  note: z.string().max(TRANSACTION_NOTE_LIMIT).optional().nullable()
 });
 
 export const TransactionFormModal = ({
@@ -35,8 +36,8 @@ export const TransactionFormModal = ({
     categoryId: initialData?.categoryId || (categories[0]?.id || ''),
     walletId: isEdit ? initialData.walletId ?? 'deleted' : wallets[0]?.id || '',
     date: initialData?.date
-      ? new Date(initialData.date).toISOString().split('T')[0]
-      : new Date().toISOString().split('T')[0],
+      ? formatDateInput(initialData.date)
+      : formatDateInput(new Date()),
     note: initialData?.note || ''
   };
 
@@ -61,7 +62,7 @@ export const TransactionFormModal = ({
         amount: Number(initialData.amount),
         categoryId: initialData.categoryId,
         walletId: initialData.walletId ?? 'deleted',
-        date: new Date(initialData.date).toISOString().split('T')[0],
+        date: formatDateInput(initialData.date),
         note: initialData.note || ''
       });
     } else {
@@ -70,7 +71,7 @@ export const TransactionFormModal = ({
         amount: '',
         categoryId: categories.find((c) => c.type === 'EXPENSE')?.id || categories[0]?.id || '',
         walletId: wallets[0]?.id || '',
-        date: new Date().toISOString().split('T')[0],
+        date: formatDateInput(new Date()),
         note: ''
       });
     }
@@ -118,6 +119,11 @@ export const TransactionFormModal = ({
       maxWidth="max-w-md"
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        {mutation.isError && (
+          <p role="alert" className="text-sm text-danger">
+            {mutation.error?.message || 'Không thể lưu giao dịch. Vui lòng kiểm tra kết nối và thử lại.'}
+          </p>
+        )}
         {/* Toggle Loại giao dịch: Chi tiêu / Thu nhập */}
         <SegmentedControl
           variant="filter"
@@ -193,6 +199,8 @@ export const TransactionFormModal = ({
           label="Ghi chú chi tiết"
           placeholder="VD: Cơm trưa với bạn bè, tiền mua giáo trình..."
           rows={2}
+          maxLength={TRANSACTION_NOTE_LIMIT}
+          helperText={`Tối đa ${TRANSACTION_NOTE_LIMIT} ký tự`}
           error={errors.note?.message}
           {...register('note')}
         />

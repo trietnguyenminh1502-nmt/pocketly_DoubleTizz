@@ -2,6 +2,7 @@ import ExcelJS from 'exceljs';
 import { prisma } from '../config/prisma.js';
 import { BudgetService } from './budget.service.js';
 import { formatDate } from '../../../shared/formatters.js';
+import { financialTransaction } from '../utils/financialTransaction.js';
 
 // Date inputs on the ledger represent inclusive local calendar days.
 // Preserve exact times for callers that provide an ISO timestamp.
@@ -15,7 +16,7 @@ export class TransactionService {
    * Tạo giao dịch mới & cập nhật số dư ví tự động
    */
   static async createTransaction(userId, data) {
-    const transaction = await prisma.$transaction(async (tx) => {
+    const transaction = await financialTransaction(async (tx) => {
       // 1. Kiểm tra ví thuộc về user
       const wallet = await tx.wallet.findFirst({
         where: { id: data.walletId, userId }
@@ -37,6 +38,10 @@ export class TransactionService {
         const err = new Error('Danh mục không tồn tại');
         err.statusCode = 404;
         throw err;
+      }
+
+      if (category.type !== data.type) {
+        throw Object.assign(new Error('Danh mục không phù hợp với loại giao dịch'), { statusCode: 400 });
       }
 
       // 3. Tạo bản ghi giao dịch
@@ -128,7 +133,7 @@ export class TransactionService {
     return where;
   }
 
-  static async listTransactions(userId, filters) {
+  static async listTransactions(userId, filters, { paginate = true } = {}) {
     const { sortBy = 'date', order = 'desc', page = 1, limit = 20 } = filters;
     const where = this.buildWhere(userId, filters);
     const skip = (page - 1) * limit;
@@ -137,9 +142,9 @@ export class TransactionService {
       prisma.transaction.count({ where }),
       prisma.transaction.findMany({
         where,
-        skip,
-        take: limit,
-        orderBy: { [sortBy]: order },
+        skip: paginate ? skip : undefined,
+        take: paginate ? limit : undefined,
+        orderBy: [{ [sortBy]: order }, { id: order }],
         include: {
           category: {
             select: { id: true, name: true, icon: true, color: true, type: true }
@@ -203,7 +208,7 @@ export class TransactionService {
    * Cập nhật giao dịch & điều chỉnh lại số dư ví tự động
    */
   static async updateTransaction(userId, transactionId, data) {
-    const transaction = await prisma.$transaction(async (tx) => {
+    const transaction = await financialTransaction(async (tx) => {
       // 1. Kiểm tra giao dịch cũ
       const oldTx = await tx.transaction.findFirst({
         where: { id: transactionId, userId }
@@ -213,6 +218,19 @@ export class TransactionService {
         const err = new Error('Giao dịch không tồn tại');
         err.statusCode = 404;
         throw err;
+      }
+
+      const category = await tx.category.findFirst({
+        where: {
+          id: data.categoryId || oldTx.categoryId,
+          OR: [{ userId: null }, { isDefault: true }, { userId }]
+        }
+      });
+      if (!category) {
+        throw Object.assign(new Error('Danh mục không tồn tại'), { statusCode: 404 });
+      }
+      if (category.type !== (data.type || oldTx.type)) {
+        throw Object.assign(new Error('Danh mục không phù hợp với loại giao dịch'), { statusCode: 400 });
       }
 
       // 2. Hoàn lại số dư ví cũ trước khi cập nhật
@@ -281,7 +299,7 @@ export class TransactionService {
    * Xóa 1 giao dịch & hoàn lại số dư ví tự động
    */
   static async deleteTransaction(userId, transactionId) {
-    return await prisma.$transaction(async (tx) => {
+    return await financialTransaction(async (tx) => {
       const transaction = await tx.transaction.findFirst({
         where: { id: transactionId, userId }
       });
@@ -313,7 +331,7 @@ export class TransactionService {
    * Xóa hàng loạt giao dịch (Bulk Delete) & hoàn trả số dư chính xác
    */
   static async bulkDeleteTransactions(userId, ids) {
-    return await prisma.$transaction(async (tx) => {
+    return await financialTransaction(async (tx) => {
       const transactions = await tx.transaction.findMany({
         where: {
           id: { in: ids },
@@ -358,7 +376,7 @@ export class TransactionService {
    */
   static async exportToExcel(userId, filters) {
     // Lấy toàn bộ giao dịch thỏa mãn điều kiện lọc
-    const { transactions } = await this.listTransactions(userId, { ...filters, limit: 10000, page: 1 });
+    const { transactions } = await this.listTransactions(userId, filters, { paginate: false });
 
     const workbook = new ExcelJS.Workbook();
     workbook.creator = 'Pocketly 🌿';
@@ -416,17 +434,23 @@ export class TransactionService {
    * Xuất danh sách giao dịch ra CSV
    */
   static async exportToCSV(userId, filters) {
-    const { transactions } = await this.listTransactions(userId, { ...filters, limit: 10000, page: 1 });
+    const { transactions } = await this.listTransactions(userId, filters, { paginate: false });
 
     const headers = ['Mã GD', 'Ngày', 'Loại', 'Danh Mục', 'Ví', 'Số Tiền', 'Ghi Chú'];
+    const textCell = (value) => {
+      const text = String(value ?? '');
+      const leading = [...text].find((char) => char.charCodeAt(0) > 32 && !/\s/.test(char));
+      const safe = leading && '=+-@'.includes(leading) ? "'" + text : text;
+      return '"' + safe.replace(/"/g, '""') + '"';
+    };
     const rows = transactions.map((tx) => [
-      `"${tx.id}"`,
-      `"${formatDate(tx.date)}"`,
-      `"${tx.type === 'INCOME' ? 'Thu nhập' : 'Chi tiêu'}"`,
-      `"${tx.category?.name || ''}"`,
-      `"${tx.wallet?.name || 'Ví đã xóa'}"`,
+      textCell(tx.id),
+      textCell(formatDate(tx.date)),
+      textCell(tx.type === 'INCOME' ? 'Thu nhập' : 'Chi tiêu'),
+      textCell(tx.category?.name || ''),
+      textCell(tx.wallet?.name || 'Ví đã xóa'),
       tx.amount,
-      `"${(tx.note || '').replace(/"/g, '""')}"`
+      textCell(tx.note)
     ]);
 
     // BOM (\uFEFF) giúp Excel mở file CSV tiếng Việt không bị lỗi font

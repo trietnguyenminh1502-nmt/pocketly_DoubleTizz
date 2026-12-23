@@ -24,8 +24,12 @@ import { vi } from 'date-fns/locale';
 const ACTION_CONFIG = {
   USER_LOCKED: { label: 'Khóa tài khoản', variant: 'coral' },
   USER_UNLOCKED: { label: 'Mở khóa tài khoản', variant: 'lime' },
+  USER_ACTIVE: { label: 'Mở khóa tài khoản', variant: 'lime' },
   USER_ROLE_CHANGED: { label: 'Thay đổi vai trò', variant: 'warning' },
   USER_DELETED: { label: 'Xóa tài khoản', variant: 'coral' },
+  CHANGE_ROLE_TO_ADMIN: { label: 'Cấp quyền quản trị', variant: 'warning' },
+  CHANGE_ROLE_TO_USER: { label: 'Chuyển sang người dùng', variant: 'neutral' },
+  DELETE_USER: { label: 'Xóa tài khoản', variant: 'coral' },
   CREATE_DEFAULT_CATEGORY: { label: 'Tạo danh mục mẫu', variant: 'lime' },
   UPDATE_DEFAULT_CATEGORY: { label: 'Cập nhật danh mục', variant: 'neutral' },
   DELETE_DEFAULT_CATEGORY: { label: 'Xóa danh mục mẫu', variant: 'coral' },
@@ -40,27 +44,18 @@ export const AdminAuditLogsPage = () => {
 
   // Fetch Audit Logs
   const { data: auditRes, isLoading } = useQuery({
-    queryKey: ['adminAuditLogs', page],
-    queryFn: () => adminApi.listAuditLogs({ page, limit: 15 }),
+    queryKey: ['adminAuditLogs', page, actionFilter, searchQuery],
+    queryFn: () => adminApi.listAuditLogs({ page, limit: 15,
+      action: actionFilter === 'ALL' ? undefined : actionFilter,
+      search: searchQuery.trim() || undefined }),
     keepPreviousData: true
   });
 
   const logs = auditRes?.data?.logs || [];
   const meta = auditRes?.data?.meta || { total: 0, totalPages: 1, page: 1 };
 
-  // Filter logs locally if action filter or search query is applied
-  const filteredLogs = logs.filter((log) => {
-    if (actionFilter !== 'ALL' && log.action !== actionFilter) return false;
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      const adminMatch = log.admin?.fullName?.toLowerCase().includes(q) ||
-        log.admin?.email?.toLowerCase().includes(q);
-      const actionMatch = log.action?.toLowerCase().includes(q);
-      const targetMatch = log.targetId?.toLowerCase().includes(q);
-      return adminMatch || actionMatch || targetMatch;
-    }
-    return true;
-  });
+  // Filtering is performed before pagination by the backend.
+  const filteredLogs = logs;
 
   const handleCopyTarget = (id) => {
     navigator.clipboard.writeText(id);
@@ -149,29 +144,31 @@ export const AdminAuditLogsPage = () => {
             <Input
               placeholder="Tìm theo tên Admin, email, Target ID..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              leftIcon={<Search className="w-4 h-4 text-secondary" />}
+              onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
+              icon={Search}
             />
           </div>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex min-w-0 items-center gap-2 w-full sm:w-auto">
             <label htmlFor="audit-action-filter" className="text-sm text-secondary whitespace-nowrap">Hành động</label>
             <Select
               id="audit-action-filter"
               value={actionFilter}
-              onChange={(e) => setActionFilter(e.target.value)}
+              onChange={(e) => { setActionFilter(e.target.value); setPage(1); }}
+              containerClassName="min-w-0 flex-1 sm:w-56"
               options={[
                 { label: 'Tất cả hành động', value: 'ALL' },
                 { label: 'Khóa tài khoản', value: 'USER_LOCKED' },
-                { label: 'Mở khóa tài khoản', value: 'USER_UNLOCKED' },
-                { label: 'Đổi vai trò người dùng', value: 'USER_ROLE_CHANGED' },
-                { label: 'Xóa tài khoản', value: 'USER_DELETED' },
+                { label: 'Mở khóa tài khoản', value: 'USER_ACTIVE' },
+                { label: 'Cấp quyền quản trị', value: 'CHANGE_ROLE_TO_ADMIN' },
+                { label: 'Chuyển sang người dùng', value: 'CHANGE_ROLE_TO_USER' },
+                { label: 'Xóa tài khoản', value: 'DELETE_USER' },
                 { label: 'Tạo danh mục hệ thống', value: 'CREATE_DEFAULT_CATEGORY' },
                 { label: 'Cập nhật danh mục', value: 'UPDATE_DEFAULT_CATEGORY' },
                 { label: 'Xóa danh mục', value: 'DELETE_DEFAULT_CATEGORY' },
                 { label: 'Phát sóng thông báo', value: 'BROADCAST_NOTIFICATION' }
               ]}
-              className="w-56"
+              className="min-w-0 w-full"
             />
           </div>
         </div>

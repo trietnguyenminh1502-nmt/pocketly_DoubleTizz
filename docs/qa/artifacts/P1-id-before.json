@@ -1,0 +1,134 @@
+{
+  "numPassedTests": 21,
+  "numFailedTests": 3,
+  "numTotalTests": 24,
+  "success": false,
+  "testResults": [
+    {
+      "name": "server/tests/p1.integration.test.js",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "title": "[TX-018] invalid transaction ID via get is controlled",
+          "status": "failed",
+          "duration": 134
+        },
+        {
+          "title": "[TX-018] invalid transaction ID via patch is controlled",
+          "status": "failed",
+          "duration": 50
+        },
+        {
+          "title": "[TX-018] invalid transaction ID via delete is controlled",
+          "status": "failed",
+          "duration": 32
+        },
+        {
+          "title": "[TX-035] case-insensitive search trims whitespace and preserves Unicode",
+          "status": "passed",
+          "duration": 88
+        },
+        {
+          "title": "[TX-039] inclusive amount filters and summary cover the full result",
+          "status": "passed",
+          "duration": 156
+        },
+        {
+          "title": "[TX-041] list pagination at 0 rows",
+          "status": "passed",
+          "duration": 40
+        },
+        {
+          "title": "[TX-041] list pagination at 1 rows",
+          "status": "passed",
+          "duration": 58
+        },
+        {
+          "title": "[TX-041] list pagination at 20 rows",
+          "status": "passed",
+          "duration": 39
+        },
+        {
+          "title": "[TX-041] list pagination at 21 rows",
+          "status": "passed",
+          "duration": 33
+        },
+        {
+          "title": "[TX-040] stable date pagination has no duplicate or missing IDs",
+          "status": "passed",
+          "duration": 178
+        },
+        {
+          "title": "[TX-040] stable amount pagination has no duplicate or missing IDs",
+          "status": "passed",
+          "duration": 174
+        },
+        {
+          "title": "[TX-040] stable createdAt pagination has no duplicate or missing IDs",
+          "status": "passed",
+          "duration": 116
+        },
+        {
+          "title": "[TX-014] invalid date 2027-02-29 is rejected before writing",
+          "status": "passed",
+          "duration": 23
+        },
+        {
+          "title": "[TX-014] invalid date 2026-04-31 is rejected before writing",
+          "status": "passed",
+          "duration": 21
+        },
+        {
+          "title": "[TX-014] invalid date 2026-12-01oops is rejected before writing",
+          "status": "passed",
+          "duration": 22
+        },
+        {
+          "title": "[DASH-012] API rejects /reports/category-spending?month=13",
+          "status": "passed",
+          "duration": 19
+        },
+        {
+          "title": "[DASH-012] API rejects /reports/trends?fromMonth=12&toMonth=1",
+          "status": "passed",
+          "duration": 17
+        },
+        {
+          "title": "[DASH-012] API rejects /reports/top-categories?limit=0",
+          "status": "passed",
+          "duration": 20
+        },
+        {
+          "title": "[DASH-012] API rejects /reports/export/excel?year=2101",
+          "status": "passed",
+          "duration": 18
+        },
+        {
+          "title": "[WB-003] wallet rename and icon update retain balance and history reference",
+          "status": "passed",
+          "duration": 48
+        },
+        {
+          "title": "[TX-044 TX-012] CSV escaping and Excel text preserve real Unicode financial records",
+          "status": "passed",
+          "duration": 125
+        },
+        {
+          "title": "[TX-011] API note length 499 without silent truncation",
+          "status": "passed",
+          "duration": 42
+        },
+        {
+          "title": "[TX-011] API note length 500 without silent truncation",
+          "status": "passed",
+          "duration": 38
+        },
+        {
+          "title": "[TX-011] API note length 501 without silent truncation",
+          "status": "passed",
+          "duration": 21
+        }
+      ]
+    }
+  ]
+}

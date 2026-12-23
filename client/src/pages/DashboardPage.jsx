@@ -38,36 +38,43 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+const DashboardLoadError = ({ label, onRetry }) => (
+  <div role="alert" className="my-auto py-4 text-sm text-secondary">
+    <p>{label}. Vui lòng thử lại.</p>
+    <Button variant="outline" size="sm" className="mt-3" onClick={onRetry}>Thử lại</Button>
+  </div>
+);
+
 export const DashboardPage = () => {
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
 
   // 1. Fetch dữ liệu tài chính
-  const { data: summaryRes, isLoading: loadingSummary, refetch: retrySummary } = useQuery({
+  const { data: summaryRes, isLoading: loadingSummary, isError: errorSummary, refetch: retrySummary } = useQuery({
     queryKey: ['reportSummary'],
     queryFn: () => reportApi.getSummary()
   });
 
-  const { data: categorySpendingRes, isLoading: loadingCategory } = useQuery({
+  const { data: categorySpendingRes, isLoading: loadingCategory, isError: errorCategory, refetch: retryCategory } = useQuery({
     queryKey: ['categorySpending'],
     queryFn: () => reportApi.getSpendingByCategory()
   });
 
-  const { data: trendsRes, isLoading: loadingTrends } = useQuery({
+  const { data: trendsRes, isLoading: loadingTrends, isError: errorTrends, refetch: retryTrends } = useQuery({
     queryKey: ['trends'],
     queryFn: () => reportApi.getTrends({ months: 6 })
   });
 
-  const { data: budgetsRes, isLoading: loadingBudgets } = useQuery({
+  const { data: budgetsRes, isLoading: loadingBudgets, isError: errorBudgets, refetch: retryBudgets } = useQuery({
     queryKey: ['budgets'],
     queryFn: () => budgetApi.list()
   });
 
-  const { data: savingGoalsRes, isLoading: loadingGoals } = useQuery({
+  const { data: savingGoalsRes, isLoading: loadingGoals, isError: errorGoals, refetch: retryGoals } = useQuery({
     queryKey: ['savingGoals'],
     queryFn: () => savingGoalApi.list()
   });
 
-  const { data: recentTxsRes, isLoading: loadingRecentTxs } = useQuery({
+  const { data: recentTxsRes, isLoading: loadingRecentTxs, isError: errorRecentTxs, refetch: retryRecentTxs } = useQuery({
     queryKey: ['transactions', { limit: 5 }],
     queryFn: () => transactionApi.list({ limit: 5, page: 1 })
   });
@@ -83,15 +90,15 @@ export const DashboardPage = () => {
   });
 
   const summary = summaryRes?.data;
-  const rawCategories = categorySpendingRes?.data?.categories || [];
+  const rawCategories = Array.isArray(categorySpendingRes?.data?.categories) ? categorySpendingRes.data.categories : [];
   const categoryData = rawCategories.map((cat, index) => ({
     ...cat,
     colorInfo: getCategoryColorInfo(cat, index)
   }));
-  const trendsData = trendsRes?.data?.trends || [];
-  const budgets = budgetsRes?.data?.budgets || [];
-  const savingGoals = savingGoalsRes?.data?.goals || [];
-  const recentTransactions = recentTxsRes?.data?.transactions || [];
+  const trendsData = Array.isArray(trendsRes?.data?.trends) ? trendsRes.data.trends : [];
+  const budgets = Array.isArray(budgetsRes?.data?.budgets) ? budgetsRes.data.budgets : [];
+  const savingGoals = Array.isArray(savingGoalsRes?.data?.goals) ? savingGoalsRes.data.goals : [];
+  const recentTransactions = Array.isArray(recentTxsRes?.data?.transactions) ? recentTxsRes.data.transactions : [];
 
   const categories = categoriesRes?.data?.categories || [];
   const wallets = walletsRes?.data?.wallets || [];
@@ -121,8 +128,8 @@ export const DashboardPage = () => {
 
       {loadingSummary ? (
         <Skeleton className="h-40" />
-      ) : !month ? (
-        <Button variant="outline" onClick={() => retrySummary()}>Thử tải lại số dư</Button>
+      ) : errorSummary || !month ? (
+        <DashboardLoadError label="Không tải được số dư" onRetry={() => retrySummary()} />
       ) : (
         <section aria-label="Số dư và dòng tiền" className="finance-panel dashboard-summary">
           <div className="dashboard-balance">
@@ -153,6 +160,8 @@ export const DashboardPage = () => {
         >
           {loadingCategory ? (
             <Skeleton className="h-64 my-auto" />
+          ) : errorCategory || !Array.isArray(categorySpendingRes?.data?.categories) ? (
+            <DashboardLoadError label="Không tải được chi tiêu theo danh mục" onRetry={() => retryCategory()} />
           ) : categoryData.length === 0 ? (
             <div className="my-auto py-3 text-sm sm:py-6">
               <p className="font-medium">Chưa có khoản chi tháng này.</p>
@@ -219,6 +228,8 @@ export const DashboardPage = () => {
         >
           {loadingTrends ? (
             <Skeleton className="h-64 my-auto" />
+          ) : errorTrends || !Array.isArray(trendsRes?.data?.trends) ? (
+            <DashboardLoadError label="Không tải được xu hướng thu chi" onRetry={() => retryTrends()} />
           ) : trendsData.length === 0 ? (
             <EmptyState title="Chưa đủ dữ liệu biểu đồ" className="my-auto py-8" />
           ) : (
@@ -275,6 +286,8 @@ export const DashboardPage = () => {
                 <Skeleton className="h-10" />
                 <Skeleton className="h-10" />
               </div>
+            ) : errorBudgets || !Array.isArray(budgetsRes?.data?.budgets) ? (
+              <DashboardLoadError label="Không tải được tiến độ ngân sách" onRetry={() => retryBudgets()} />
             ) : budgets.length === 0 ? (
               <EmptyState title="Chưa có ngân sách tháng này" description="Tạo hạn mức để theo dõi chi tiêu." className="border-b-0 pb-0 pt-5" />
             ) : (
@@ -316,6 +329,8 @@ export const DashboardPage = () => {
                 <Skeleton className="h-10" />
                 <Skeleton className="h-10" />
               </div>
+            ) : errorGoals || !Array.isArray(savingGoalsRes?.data?.goals) ? (
+              <DashboardLoadError label="Không tải được mục tiêu tiết kiệm" onRetry={() => retryGoals()} />
             ) : savingGoals.length === 0 ? (
               <EmptyState title="Chưa có mục tiêu tiết kiệm" description="Tạo mục tiêu để theo dõi khoản đang dành dụm." className="border-b-0 pb-0 pt-5" />
             ) : (
@@ -363,6 +378,8 @@ export const DashboardPage = () => {
                 <Skeleton className="h-12" />
                 <Skeleton className="h-12" />
               </div>
+            ) : errorRecentTxs || !Array.isArray(recentTxsRes?.data?.transactions) ? (
+              <DashboardLoadError label="Không tải được giao dịch gần đây" onRetry={() => retryRecentTxs()} />
             ) : recentTransactions.length === 0 ? (
               <EmptyState title="Chưa có giao dịch" description="Thêm giao dịch đầu tiên để xem lịch sử tại đây." className="border-b-0 py-8" />
             ) : (

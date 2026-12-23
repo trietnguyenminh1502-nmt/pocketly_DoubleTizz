@@ -24,7 +24,10 @@ export const AuthProvider = ({ children }) => {
           await refreshAccess();
           if (!active) return;
           const res = await authApi.getMe();
-          if (active) setUser(res.data.user);
+          if (active) {
+            localStorage.setItem('pocketly_account_id', res.data.user.id);
+            setUser(res.data.user);
+          }
         }
       } catch (error) {
         if (active && [401, 403].includes(error.response?.status)) setSession(null);
@@ -36,9 +39,26 @@ export const AuthProvider = ({ children }) => {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    if (!user?.id) return;
+    const onSessionChange = (event) => {
+      const loggedOut = event.key === 'pocketly_session' && event.newValue === null;
+      const accountChanged = event.key === 'pocketly_account_id' && event.newValue !== user.id;
+      if (event.key === null || loggedOut || accountChanged) {
+        // Clear this tab without removing the new account's shared session.
+        setSession(null, { persist: false });
+        setUser(null);
+        queryClient.clear();
+      }
+    };
+    window.addEventListener('storage', onSessionChange);
+    return () => window.removeEventListener('storage', onSessionChange);
+  }, [user?.id, queryClient]);
+
   const handleAuthSuccess = ({ user: userData, accessToken }) => {
     queryClient.clear();
     setSession(accessToken);
+    localStorage.setItem('pocketly_account_id', userData.id);
     setUser(userData);
     return userData;
   };

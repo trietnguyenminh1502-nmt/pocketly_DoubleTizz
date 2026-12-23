@@ -1,0 +1,94 @@
+{
+  "numPassedTests": 12,
+  "numFailedTests": 4,
+  "numTotalTests": 16,
+  "success": false,
+  "testResults": [
+    {
+      "name": "client/src/test/FinancePages.test.jsx",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "title": "[DASH-010] getSpendingByCategory failure does not masquerade as an empty dataset",
+          "status": "failed",
+          "duration": 1081.04
+        },
+        {
+          "title": "[DASH-010] getTrends failure does not masquerade as an empty dataset",
+          "status": "failed",
+          "duration": 1025.1828999999998
+        },
+        {
+          "title": "[DASH-010] summary failure leaves other data visible and supports recovery",
+          "status": "failed",
+          "duration": 1024.3324000000002
+        },
+        {
+          "title": "[TX-041] returns from an empty page to the remaining last page",
+          "status": "passed",
+          "duration": 77.64249999999993
+        },
+        {
+          "title": "[TX-027] cancelling delete never sends a delete request",
+          "status": "passed",
+          "duration": 164.03089999999975
+        },
+        {
+          "title": "keeps system categories read-only and filters Vietnamese labels without accents",
+          "status": "passed",
+          "duration": 92.59479999999985
+        },
+        {
+          "title": "previews and saves the selected category icon, color and type",
+          "status": "passed",
+          "duration": 154.64760000000024
+        },
+        {
+          "title": "names the selected category in the confirmation and passes just its ID to the API",
+          "status": "passed",
+          "duration": 40.72530000000006
+        },
+        {
+          "title": "keeps the finance theme when navigating from categories to the dashboard in dark mode",
+          "status": "failed",
+          "duration": 76.04849999999988
+        },
+        {
+          "title": "removes a single filter, resets pagination, and keeps the search and sort",
+          "status": "passed",
+          "duration": 39.77230000000054
+        },
+        {
+          "title": "groups wallets of the same type without counting a balance twice",
+          "status": "passed",
+          "duration": 57.995599999999286
+        },
+        {
+          "title": "avoids reporting misleading percentages when a wallet is negative",
+          "status": "passed",
+          "duration": 25.046400000000176
+        },
+        {
+          "title": "formats projected dates and translates completed goal status",
+          "status": "passed",
+          "duration": 35.17420000000038
+        },
+        {
+          "title": "provides a single create action for an empty month",
+          "status": "passed",
+          "duration": 28.88209999999981
+        },
+        {
+          "title": "shows overspending even if the remaining amount is zero",
+          "status": "passed",
+          "duration": 26.29449999999997
+        },
+        {
+          "title": "keeps the monthly snapshot separate when the selected report period changes",
+          "status": "passed",
+          "duration": 56.01090000000022
+        }
+      ]
+    }
+  ]
+}

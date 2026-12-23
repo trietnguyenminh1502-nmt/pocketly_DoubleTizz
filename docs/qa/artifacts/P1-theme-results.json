@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "ids": "AUTH-013",
+      "label": "admin deep link returns to support after login",
+      "status": "PASS"
+    },
+    {
+      "ids": "DASH-008 DASH-009",
+      "label": "dashboard recent rows and 80% budget / 50% goal agree with independent fixture",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-020",
+      "label": "profile save/reload updates Vietnamese name and supported currency",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-005",
+      "label": "notification read/delete updates badge and persists without affecting another account",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-002",
+      "label": "all six palettes in both modes keep readable financial content and theme preferences",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [],
+  "httpFailures": [],
+  "pageErrors": []
+}

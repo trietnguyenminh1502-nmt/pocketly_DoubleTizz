@@ -1,0 +1,264 @@
+{
+  "numPassedTests": 43,
+  "numFailedTests": 7,
+  "numTotalTests": 50,
+  "success": false,
+  "testResults": [
+    {
+      "name": "server/tests/p1.completion.test.js",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"not-an-email\", \"fullName\": \"QA\", \"message\": \"Help\"}",
+          "status": "failed",
+          "duration": 123
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": 123, \"message\": \"Help\"}",
+          "status": "failed",
+          "duration": 50
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": \"QA\", \"message\": [Array]}",
+          "status": "failed",
+          "duration": 29
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": \"QA\", \"message\": \"   \"}",
+          "status": "passed",
+          "duration": 24
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"message\": \"Help\"}",
+          "status": "failed",
+          "duration": 26
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": \"QA\", \"message\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+          "status": "failed",
+          "duration": 27
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": \"QA\", \"message\": \"Help\", \"topic\": null}",
+          "status": "failed",
+          "duration": 21
+        },
+        {
+          "title": "[ADM-004] ticket persists with honest delivery state when notification email fails",
+          "status": "failed",
+          "duration": 26
+        },
+        {
+          "title": "[AUTH-020] supported profile currencies only, without converting historical amounts",
+          "status": "passed",
+          "duration": 74
+        },
+        {
+          "title": "[ADM-003] changing type of a used default category cannot corrupt history",
+          "status": "passed",
+          "duration": 69
+        },
+        {
+          "title": "[AUTH-009] OTP delivery failure cannot verify; retry recovers",
+          "status": "passed",
+          "duration": 62
+        },
+        {
+          "title": "[AUTH-009] slow OTP delivery does not report verification before delivery completes",
+          "status": "passed",
+          "duration": 64
+        },
+        {
+          "title": "[AUTH-021] uploads valid jpeg and serves persistent image URL",
+          "status": "passed",
+          "duration": 62
+        },
+        {
+          "title": "[AUTH-021] uploads valid png and serves persistent image URL",
+          "status": "passed",
+          "duration": 73
+        },
+        {
+          "title": "[AUTH-021] uploads valid webp and serves persistent image URL",
+          "status": "passed",
+          "duration": 49
+        },
+        {
+          "title": "[AUTH-021] uploads valid gif and serves persistent image URL",
+          "status": "passed",
+          "duration": 159
+        },
+        {
+          "title": "[AUTH-021] avatar size at 3 MiB %+i bytes",
+          "status": "passed",
+          "duration": 62
+        },
+        {
+          "title": "[AUTH-021] avatar size at 3 MiB %+i bytes",
+          "status": "passed",
+          "duration": 61
+        },
+        {
+          "title": "[AUTH-021] avatar size at 3 MiB %+i bytes",
+          "status": "passed",
+          "duration": 44
+        },
+        {
+          "title": "[AUTH-021] rejects corrupt or mismatched avatar without replacing previous image",
+          "status": "passed",
+          "duration": 56
+        },
+        {
+          "title": "[AUTH-021] rejects corrupt or mismatched avatar without replacing previous image",
+          "status": "passed",
+          "duration": 54
+        },
+        {
+          "title": "[AUTH-021] rejects corrupt or mismatched avatar without replacing previous image",
+          "status": "passed",
+          "duration": 53
+        },
+        {
+          "title": "[ADM-001] admin statistics match independent DB counts and status changes",
+          "status": "passed",
+          "duration": 134
+        },
+        {
+          "title": "[ADM-003] default category CRUD is visible to users and audit identifies actor/target",
+          "status": "passed",
+          "duration": 91
+        },
+        {
+          "title": "[ADM-003] deleting a used default category is controlled and preserves ledger history",
+          "status": "passed",
+          "duration": 81
+        },
+        {
+          "title": "[SYS-007] repeated expenses create one warning and one exceeded notice per budget period",
+          "status": "passed",
+          "duration": 362
+        },
+        {
+          "title": "[SYS-005] personal notifications badge/read/delete persist without affecting another user",
+          "status": "passed",
+          "duration": 66
+        },
+        {
+          "title": "[AUTH-020 AUTH-003] profile name boundary 2 through API",
+          "status": "passed",
+          "duration": 82
+        },
+        {
+          "title": "[AUTH-020 AUTH-003] profile name boundary 100 through API",
+          "status": "passed",
+          "duration": 48
+        },
+        {
+          "title": "[AUTH-020 AUTH-003] profile name boundary 1 through API",
+          "status": "passed",
+          "duration": 44
+        },
+        {
+          "title": "[AUTH-020 AUTH-003] profile name boundary 101 through API",
+          "status": "passed",
+          "duration": 39
+        },
+        {
+          "title": "[AUTH-017] forgot password has identical public response for existing and absent emails",
+          "status": "passed",
+          "duration": 58
+        },
+        {
+          "title": "[TX-040] all sort fields keep stable ordering across pages asc",
+          "status": "passed",
+          "duration": 269
+        },
+        {
+          "title": "[TX-040] all sort fields keep stable ordering across pages desc",
+          "status": "passed",
+          "duration": 271
+        },
+        {
+          "title": "[TX-009] malformed JSON returns controlled 400, never writes a transaction",
+          "status": "passed",
+          "duration": 30
+        },
+        {
+          "title": "[TX-038] invalid filter returns 400 through API {\"maxAmount\": 100, \"minAmount\": 200}",
+          "status": "passed",
+          "duration": 31
+        },
+        {
+          "title": "[TX-038] invalid filter returns 400 through API {\"endDate\": \"2026-12-01\", \"startDate\": \"2026-12-31\"}",
+          "status": "passed",
+          "duration": 31
+        },
+        {
+          "title": "[TX-038] invalid filter returns 400 through API {\"startDate\": \"not-a-date\"}",
+          "status": "passed",
+          "duration": 26
+        },
+        {
+          "title": "[WB-002 WB-019] wallet/category name API boundary 0",
+          "status": "passed",
+          "duration": 26
+        },
+        {
+          "title": "[WB-002 WB-019] wallet/category name API boundary 1",
+          "status": "passed",
+          "duration": 36
+        },
+        {
+          "title": "[WB-002 WB-019] wallet/category name API boundary 50",
+          "status": "passed",
+          "duration": 31
+        },
+        {
+          "title": "[WB-002 WB-019] wallet/category name API boundary 51",
+          "status": "passed",
+          "duration": 24
+        },
+        {
+          "title": "[WB-021] goal title API boundary 0",
+          "status": "passed",
+          "duration": 22
+        },
+        {
+          "title": "[WB-021] goal title API boundary 1",
+          "status": "passed",
+          "duration": 34
+        },
+        {
+          "title": "[WB-021] goal title API boundary 100",
+          "status": "passed",
+          "duration": 52
+        },
+        {
+          "title": "[WB-021] goal title API boundary 101",
+          "status": "passed",
+          "duration": 53
+        },
+        {
+          "title": "[WB-024] goal excess and target reduction preserve all contributions",
+          "status": "passed",
+          "duration": 62
+        },
+        {
+          "title": "[WB-015 WB-013] duplicate overall/category budgets rejected and threshold defaults to 80",
+          "status": "passed",
+          "duration": 44
+        },
+        {
+          "title": "[DASH-002 DASH-006] empty summary and zero comparisons stay finite",
+          "status": "passed",
+          "duration": 65
+        },
+        {
+          "title": "[DASH-004 DASH-013] category percentages and report Excel cover every category",
+          "status": "passed",
+          "duration": 240
+        }
+      ]
+    }
+  ]
+}

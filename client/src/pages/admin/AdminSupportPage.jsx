@@ -71,12 +71,10 @@ export const AdminSupportPage = () => {
   // Mutation: Cập nhật trạng thái / ghi chú
   const updateMutation = useMutation({
     mutationFn: ({ id, status, notes }) => supportApi.updateTicket(id, { status, notes }),
-    onSuccess: (res) => {
+    onSuccess: (_res, { id }) => {
       addToast({ message: 'Đã cập nhật yêu cầu hỗ trợ.', type: 'success' });
       queryClient.invalidateQueries({ queryKey: ['admin-support-tickets'] });
-      if (selectedTicket) {
-        setSelectedTicket(res?.data?.ticket || res?.ticket || null);
-      }
+      setSelectedTicket((current) => current?.id === id ? null : current);
     },
     onError: (err) => {
       addToast({ message: err.message || 'Lỗi khi cập nhật yêu cầu', type: 'error' });

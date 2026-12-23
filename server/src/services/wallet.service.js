@@ -1,4 +1,5 @@
 import { prisma } from '../config/prisma.js';
+import { financialTransaction } from '../utils/financialTransaction.js';
 
 export class WalletService {
   /**
@@ -85,7 +86,7 @@ export class WalletService {
    * Xóa ví
    */
   static async deleteWallet(userId, walletId) {
-    return prisma.$transaction(async (tx) => {
+    return financialTransaction(async (tx) => {
       const wallet = await tx.wallet.findFirst({ where: { id: walletId, userId } });
       if (!wallet) {
         const err = new Error('Ví không tồn tại');
@@ -99,7 +100,7 @@ export class WalletService {
       }
       await tx.wallet.delete({ where: { id: walletId, userId } });
       return true;
-    }, { isolationLevel: 'Serializable' });
+    });
   }
 
   /**
@@ -112,7 +113,7 @@ export class WalletService {
       throw err;
     }
 
-    return await prisma.$transaction(async (tx) => {
+    return await financialTransaction(async (tx) => {
       // 1. Kiểm tra ví nguồn
       const fromWallet = await tx.wallet.findFirst({
         where: { id: fromWalletId, userId }

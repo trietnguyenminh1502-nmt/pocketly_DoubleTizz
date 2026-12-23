@@ -1,0 +1,9110 @@
+{
+  "checks": [
+    {
+      "ids": "AUTH-013",
+      "label": "admin deep link returns to support after login",
+      "status": "PASS"
+    },
+    {
+      "ids": "DASH-008 DASH-009",
+      "label": "dashboard recent rows and 80% budget / 50% goal agree with independent fixture",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-020",
+      "label": "profile save/reload updates Vietnamese name and supported currency",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-005",
+      "label": "notification read/delete updates badge and persists without affecting another account",
+      "status": "PASS"
+    },
+    {
+      "ids": "RESP-006",
+      "label": "27 public/user/admin routes at 21 widths in both modes have no horizontal document overflow",
+      "status": "PASS"
+    },
+    {
+      "ids": "RESP-006",
+      "label": "layout scans contain no API failures or page exceptions",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/users",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/categories",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/chatbot",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/features",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "light",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/support",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/support",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "admin",
+      "route": "/admin/audit-logs",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/login",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/dashboard",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/register",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/forgot-password",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/transactions",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/reset-password",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/wallets",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/terms",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/privacy",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/budgets",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/403",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/goals",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "public",
+      "route": "/missing",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/reports",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/categories",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/profile",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/notifications",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 320,
+      "scroll": 320,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 360,
+      "scroll": 360,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 390,
+      "scroll": 390,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 699,
+      "scroll": 699,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 700,
+      "scroll": 700,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 701,
+      "scroll": 701,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 767,
+      "scroll": 767,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 768,
+      "scroll": 768,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 769,
+      "scroll": 769,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 849,
+      "scroll": 849,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 850,
+      "scroll": 850,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 851,
+      "scroll": 851,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 1023,
+      "scroll": 1023,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 1024,
+      "scroll": 1024,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 1025,
+      "scroll": 1025,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 1279,
+      "scroll": 1279,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 1280,
+      "scroll": 1280,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 1281,
+      "scroll": 1281,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 1439,
+      "scroll": 1439,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "status": "PASS"
+    },
+    {
+      "group": "user",
+      "route": "/chat",
+      "mode": "dark",
+      "width": 1441,
+      "scroll": 1441,
+      "status": "PASS"
+    }
+  ],
+  "httpFailures": [],
+  "pageErrors": []
+}

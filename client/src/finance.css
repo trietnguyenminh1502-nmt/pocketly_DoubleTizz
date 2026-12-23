@@ -130,7 +130,7 @@
 }
 
 :root:has(.finance-ui) :is(input, textarea).border-border::placeholder {
-  color: rgb(var(--color-text-secondary) / 80%);
+  color: rgb(var(--color-text-secondary));
 }
 
 :root:has(.finance-ui) :focus-visible {
@@ -952,6 +952,20 @@
 
 .finance-ui .ledger .transaction-amount {
   font-size: clamp(0.8rem, 1.15vw, 0.9375rem);
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ledger .transaction-info p {
+  color: rgb(var(--color-text-primary));
+}
+
+.ledger .transaction-info time {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: rgb(var(--color-text-secondary));
 }
 
 .ledger td:last-child button:not(:hover) {

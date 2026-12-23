@@ -40,7 +40,7 @@ export const Money = ({
   };
 
   return (
-    <span className={cn('tabular-nums font-semibold whitespace-nowrap', numericAmount === 0 ? colorClasses.neutral : colorClasses[type] || colorClasses.neutral, className)}>
+    <span className={cn('font-sans tabular-nums font-semibold tracking-[-0.01em] whitespace-nowrap', numericAmount === 0 ? colorClasses.neutral : colorClasses[type] || colorClasses.neutral, className)}>
       {sign}
       {formatted}
     </span>

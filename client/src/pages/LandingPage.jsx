@@ -51,6 +51,7 @@ export const LandingPage = () => (
   <>
     <PhotoLayout
       step="home"
+      defaultScene="portrait"
       title="Tháng này, bạn còn dư bao nhiêu?"
       subtitle="Ghi lại thu chi, đặt ngân sách và theo dõi số dư từng ví cùng Pocketly."
       actions={[{ to: '/register', label: 'Tạo tài khoản' }, { to: '/login', label: 'Đăng nhập' }]}

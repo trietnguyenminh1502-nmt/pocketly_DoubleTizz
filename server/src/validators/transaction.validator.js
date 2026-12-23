@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { dateStringSchema } from './date.validator.js';
+import { TRANSACTION_NOTE_LIMIT } from '../../../shared/validationLimits.js';
 
 export const createTransactionSchema = z.object({
   walletId: z.string().uuid('Mã ví không hợp lệ'),
@@ -6,9 +8,10 @@ export const createTransactionSchema = z.object({
   type: z.enum(['INCOME', 'EXPENSE'], {
     errorMap: () => ({ message: 'Loại giao dịch phải là INCOME hoặc EXPENSE' })
   }),
-  amount: z.number().positive('Số tiền giao dịch phải lớn hơn 0'),
-  note: z.string().max(500).optional().nullable(),
-  date: z.string().datetime().or(z.string().regex(/^\d{4}-\d{2}-\d{2}/)).optional()
+  amount: z.number().finite().positive('Số tiền giao dịch phải lớn hơn 0')
+    .max(9999999999999.99, 'Số tiền giao dịch vượt giới hạn cho phép'),
+  note: z.string().max(TRANSACTION_NOTE_LIMIT).optional().nullable(),
+  date: dateStringSchema.optional()
 });
 
 export const updateTransactionSchema = createTransactionSchema.partial();
@@ -20,16 +23,23 @@ export const bulkDeleteTransactionSchema = z.object({
 const emptyToUndefined = (val) => (typeof val === 'string' && val.trim() === '' ? undefined : val);
 
 export const transactionFilterSchema = z.object({
-  startDate: z.preprocess(emptyToUndefined, z.string().optional()),
-  endDate: z.preprocess(emptyToUndefined, z.string().optional()),
+  startDate: z.preprocess(emptyToUndefined, dateStringSchema.optional()),
+  endDate: z.preprocess(emptyToUndefined, dateStringSchema.optional()),
   categoryId: z.preprocess(emptyToUndefined, z.string().uuid().optional()),
   type: z.preprocess(emptyToUndefined, z.enum(['INCOME', 'EXPENSE']).optional()),
   walletId: z.preprocess(emptyToUndefined, z.string().uuid().optional()),
-  minAmount: z.preprocess(emptyToUndefined, z.coerce.number().optional()),
-  maxAmount: z.preprocess(emptyToUndefined, z.coerce.number().optional()),
+  minAmount: z.preprocess(emptyToUndefined, z.coerce.number().finite().nonnegative().optional()),
+  maxAmount: z.preprocess(emptyToUndefined, z.coerce.number().finite().nonnegative().optional()),
   search: z.preprocess(emptyToUndefined, z.string().optional()),
   sortBy: z.preprocess(emptyToUndefined, z.enum(['date', 'amount', 'createdAt']).default('date').optional()),
   order: z.preprocess(emptyToUndefined, z.enum(['asc', 'desc']).default('desc').optional()),
   page: z.preprocess(emptyToUndefined, z.coerce.number().int().positive().default(1).optional()),
   limit: z.preprocess(emptyToUndefined, z.coerce.number().int().positive().max(100).default(20).optional())
+}).superRefine((value, context) => {
+  if (value.minAmount !== undefined && value.maxAmount !== undefined && value.minAmount > value.maxAmount) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['maxAmount'], message: 'Số tiền tối đa phải lớn hơn hoặc bằng tối thiểu' });
+  }
+  if (value.startDate && value.endDate && new Date(value.startDate) > new Date(value.endDate)) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['endDate'], message: 'Ngày kết thúc phải từ ngày bắt đầu trở đi' });
+  }
 });

@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
 export const createWalletSchema = z.object({
-  name: z.string().min(1, 'Tên ví không được để trống').max(50),
-  balance: z.number().optional().default(0),
+  name: z.string().trim().min(1, 'Tên ví không được để trống').max(50),
+  balance: z.number().finite().min(-9999999999999.99).max(9999999999999.99).optional().default(0),
   icon: z.string().optional().default('Wallet')
 });
 
 export const updateWalletSchema = z.object({
-  name: z.string().min(1).max(50).optional(),
+  name: z.string().trim().min(1).max(50).optional(),
   icon: z.string().optional()
 });
 

@@ -1,0 +1,1480 @@
+{
+  "recordedAt": "2026-12-23T15:19:06.6191502+07:00",
+  "head": "b47bf68c",
+  "state": "uncommitted working tree",
+  "node": "24.22.3",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "database": "isolated pocketly_p0_qa",
+  "providers": "mailer and AI providers mocked in automated suites",
+  "server": {
+    "passed": 104,
+    "failed": 0,
+    "suites": 7,
+    "tests": [
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-001 TX-002 DASH-001] records income/expense and reconciles F0",
+        "status": "passed",
+        "durationMs": 228
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-005] rejects nonpositive amount 0",
+        "status": "passed",
+        "durationMs": 44
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-005] rejects nonpositive amount -1",
+        "status": "passed",
+        "durationMs": 54
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-005] rejects nonpositive amount -122000",
+        "status": "passed",
+        "durationMs": 54
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-004] rejects missing walletId",
+        "status": "passed",
+        "durationMs": 45
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-004] rejects missing categoryId",
+        "status": "passed",
+        "durationMs": 40
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-004] rejects missing amount",
+        "status": "passed",
+        "durationMs": 40
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-004] rejects missing type",
+        "status": "passed",
+        "durationMs": 38
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-007] accepts largest in-range amount and rejects overflow with controlled 4xx",
+        "status": "passed",
+        "durationMs": 62
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-008] rolls back a transaction whose resulting wallet balance overflows",
+        "status": "passed",
+        "durationMs": 77
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-016] rejects a category whose type differs on create and edit",
+        "status": "passed",
+        "durationMs": 85
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-017] rejects foreign wallet/category at create",
+        "status": "passed",
+        "durationMs": 66
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-017 TX-024] rejects foreign category on edit and rolls back old balance",
+        "status": "passed",
+        "durationMs": 60
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-020 TX-021 TX-022 TX-023] restores old effect before applying amount, type, wallet and metadata edits",
+        "status": "passed",
+        "durationMs": 229
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-024] rolls back edit with a nonexistent wallet",
+        "status": "passed",
+        "durationMs": 229
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-025 WB-004] keeps detached history and never adjusts another wallet",
+        "status": "passed",
+        "durationMs": 174
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-026] deleting expense/income reverses each balance exactly once",
+        "status": "passed",
+        "durationMs": 136
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-028 TX-029] bulk deletion ignores foreign/duplicate/missing IDs",
+        "status": "passed",
+        "durationMs": 120
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-032] concurrent edits preserve balance against the final stored amount",
+        "status": "passed",
+        "durationMs": 151
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-033] concurrent deletion restores money only once",
+        "status": "passed",
+        "durationMs": 106
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-028 TX-032] overlapping bulk deletes restore each record only once",
+        "status": "passed",
+        "durationMs": 149
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-036 TX-037 DASH-007] filters include local calendar end-of-day and isolate owners",
+        "status": "passed",
+        "durationMs": 111
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-043] filtered CSV and Excel include all pages and empty export opens",
+        "status": "passed",
+        "durationMs": 517
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-045 AUTH-023 ADM-008] isolates read/update/delete/export and administrator endpoints",
+        "status": "passed",
+        "durationMs": 120
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-043] exports matching records beyond the first ten thousand without silent truncation",
+        "status": "passed",
+        "durationMs": 2267
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-001 WB-003] wallet opening balance is not income and renaming keeps balance",
+        "status": "passed",
+        "durationMs": 46
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-005] concurrent deletions preserve the last wallet",
+        "status": "passed",
+        "durationMs": 51
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-006] internal transfer preserves total wealth and report income/expense",
+        "status": "passed",
+        "durationMs": 48
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-007 WB-009] rejects invalid transfer, insufficient funds and foreign target atomically",
+        "status": "passed",
+        "durationMs": 69
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-008] competing transfers cannot overdraw their source",
+        "status": "passed",
+        "durationMs": 64
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-011 WB-014] threshold and exceeded budgets reconcile with actual expenses",
+        "status": "passed",
+        "durationMs": 133
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-016 WB-017 DASH-003] editing/deleting transactions and budgets recalculates spending",
+        "status": "passed",
+        "durationMs": 167
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-020] blocks altering default or deleting in-use categories",
+        "status": "passed",
+        "durationMs": 75
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-022 WB-025] contributions and refunds preserve wealth without increasing expenses",
+        "status": "passed",
+        "durationMs": 74
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-023 WB-025] invalid contribution/refund leaves wallet and goal intact",
+        "status": "passed",
+        "durationMs": 80
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-026] competing contributions and transfers cannot spend money twice",
+        "status": "passed",
+        "durationMs": 66
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-025] concurrent goal deletion refunds only once",
+        "status": "passed",
+        "durationMs": 57
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-004] validates password length 5",
+        "status": "passed",
+        "durationMs": 44
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-004] validates password length 6",
+        "status": "passed",
+        "durationMs": 121
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-004] validates password length 50",
+        "status": "passed",
+        "durationMs": 107
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-004] validates password length 51",
+        "status": "passed",
+        "durationMs": 29
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-007 AUTH-008] discards OTP after five failures and replaces it on resend",
+        "status": "passed",
+        "durationMs": 111
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-018] expired reset request is rejected and a fresh request changes the password once",
+        "status": "passed",
+        "durationMs": 181
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-024 SYS-017] production cookies are HttpOnly/Secure and public user data omits secrets",
+        "status": "passed",
+        "durationMs": 43
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[SYS-018] rejects cross-origin writes before modifying a wallet",
+        "status": "passed",
+        "durationMs": 46
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[CHAT-005] rejects viewing, posting to and clearing another user chat session",
+        "status": "passed",
+        "durationMs": 61
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-009 WB-023] rejects foreign source wallet and contribution target",
+        "status": "passed",
+        "durationMs": 92
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[ADM-002] changed database roles take effect on an existing access token",
+        "status": "passed",
+        "durationMs": 108
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[DASH-005 DASH-007 DASH-011] monthly reports use inclusive local month boundaries and the requested year",
+        "status": "passed",
+        "durationMs": 162
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-011 WB-016 WB-017] category and overall budgets follow transaction category/month changes",
+        "status": "passed",
+        "durationMs": 279
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-007 WB-009] transfer accepts exact balance, rejects zero/negative amounts and foreign wallet mutations",
+        "status": "passed",
+        "durationMs": 88
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-023] foreign wallet cannot fund an owned goal and foreign goal cannot be refunded",
+        "status": "passed",
+        "durationMs": 74
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-011 AUTH-023] cannot create a budget referencing another users private category",
+        "status": "passed",
+        "durationMs": 46
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-011] rejects an income category when creating an expense budget",
+        "status": "passed",
+        "durationMs": 47
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[TX-004 TX-005] required fields and zero or negative amounts also reject edits without changing balances",
+        "status": "passed",
+        "durationMs": 78
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[WB-025] cancellation-free API deletion without refund reports its result explicitly",
+        "status": "passed",
+        "durationMs": 64
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-007] OTP validity at 599999 ms after issue",
+        "status": "passed",
+        "durationMs": 151
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-007] OTP validity at 600000 ms after issue",
+        "status": "passed",
+        "durationMs": 105
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-007] OTP validity at 600001 ms after issue",
+        "status": "passed",
+        "durationMs": 145
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-010 AUTH-011] login works and locked users are blocked with existing sessions",
+        "status": "passed",
+        "durationMs": 163
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-001 AUTH-006 AUTH-008] registration requires OTP and validates its shape and single use",
+        "status": "passed",
+        "durationMs": 168
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-007] OTP expires exactly at the ten-minute boundary",
+        "status": "passed",
+        "durationMs": 116
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-022 ADM-002] profile cannot set another owner or elevate role",
+        "status": "passed",
+        "durationMs": 44
+      },
+      {
+        "file": "server/tests/p0.test.js",
+        "name": "[AUTH-019 AUTH-025] password change revokes refresh and deleting account invalidates access",
+        "status": "passed",
+        "durationMs": 241
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "reads the same wallet and inclusive dates as the ledger before calling AI, then saves the grounded reply",
+        "status": "passed",
+        "durationMs": 89
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "supports unaccented queries, omitted years, relative months and follow-up wallets",
+        "status": "passed",
+        "durationMs": 75
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "does not turn unknown wallets, invalid dates or a real empty period into an all-wallet result",
+        "status": "passed",
+        "durationMs": 92
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "keeps totals and rows when the model contradicts the database",
+        "status": "passed",
+        "durationMs": 71
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "uses all filtered totals and a bounded list even with both providers offline",
+        "status": "passed",
+        "durationMs": 42
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "calculates period differences and ranks categories using every row, not the displayed page",
+        "status": "passed",
+        "durationMs": 84
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "loads exact budget usage, goal progress and current balances from their respective services",
+        "status": "passed",
+        "durationMs": 39
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "uses the model to interpret a free-form ranking, then answers with the matching transaction",
+        "status": "passed",
+        "durationMs": 67
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "answers which transaction had the most money with one ranked result across income and expenses",
+        "status": "passed",
+        "durationMs": 174
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "answers in the question language and acknowledges unavailable information without guessing",
+        "status": "passed",
+        "durationMs": 45
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "omits commentary when the lookup already answers the question",
+        "status": "passed",
+        "durationMs": 37
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "rejects an unsafe plan and does not widen an unknown wallet to all wallets",
+        "status": "passed",
+        "durationMs": 16
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "answers the three chat suggestions and drops unrelated wallet filters on a new question",
+        "status": "passed",
+        "durationMs": 54
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "resolves a relative comparison using the month and wallet of the previous question",
+        "status": "passed",
+        "durationMs": 25
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "keeps both income and expenses when only the period changes across several turns",
+        "status": "passed",
+        "durationMs": 23
+      },
+      {
+        "file": "server/tests/chatTransactions.test.js",
+        "name": "uses note and amount filters for free-form transaction searches",
+        "status": "passed",
+        "durationMs": 16
+      },
+      {
+        "file": "server/tests/session.test.js",
+        "name": "requires OTP before login and rotates only HttpOnly cookies",
+        "status": "passed",
+        "durationMs": 393
+      },
+      {
+        "file": "server/tests/session.test.js",
+        "name": "delivers reset tokens only by email, allows one use, and revokes existing sessions",
+        "status": "passed",
+        "durationMs": 297
+      },
+      {
+        "file": "server/tests/auth.test.js",
+        "name": "Auth API Routes (/api/v1/auth) POST /api/v1/auth/login should login successfully with valid credentials",
+        "status": "passed",
+        "durationMs": 74
+      },
+      {
+        "file": "server/tests/auth.test.js",
+        "name": "Auth API Routes (/api/v1/auth) POST /api/v1/auth/login should fail with 401 when password is wrong",
+        "status": "passed",
+        "durationMs": 73
+      },
+      {
+        "file": "server/tests/auth.test.js",
+        "name": "Auth API Routes (/api/v1/auth) POST /api/v1/auth/login should fail with 400 when email format is invalid",
+        "status": "passed",
+        "durationMs": 3
+      },
+      {
+        "file": "server/tests/auth.test.js",
+        "name": "Auth API Routes (/api/v1/auth) GET /api/v1/auth/me should fail with 401 when no token is provided",
+        "status": "passed",
+        "durationMs": 2
+      },
+      {
+        "file": "server/tests/auth.test.js",
+        "name": "Auth API Routes (/api/v1/auth) GET /api/v1/auth/me should return user profile when valid token is provided",
+        "status": "passed",
+        "durationMs": 6
+      },
+      {
+        "file": "server/tests/auth.test.js",
+        "name": "Auth API Routes (/api/v1/auth) POST /api/v1/auth/register should fail with 409 when email already exists",
+        "status": "passed",
+        "durationMs": 7
+      },
+      {
+        "file": "server/tests/auth.test.js",
+        "name": "Auth API Routes (/api/v1/auth) POST /api/v1/auth/register should fail with 400 when password is too short",
+        "status": "passed",
+        "durationMs": 3
+      },
+      {
+        "file": "server/tests/transactions.test.js",
+        "name": "Transaction API Routes (/api/v1/transactions) GET /api/v1/transactions should return 401 if unauthenticated",
+        "status": "passed",
+        "durationMs": 4
+      },
+      {
+        "file": "server/tests/transactions.test.js",
+        "name": "Transaction API Routes (/api/v1/transactions) GET /api/v1/transactions should list transactions for the authenticated user",
+        "status": "passed",
+        "durationMs": 30
+      },
+      {
+        "file": "server/tests/transactions.test.js",
+        "name": "Transaction API Routes (/api/v1/transactions) GET /api/v1/transactions should filter transactions by type",
+        "status": "passed",
+        "durationMs": 16
+      },
+      {
+        "file": "server/tests/transactions.test.js",
+        "name": "Transaction API Routes (/api/v1/transactions) POST /api/v1/transactions should create an expense transaction and update wallet balance",
+        "status": "passed",
+        "durationMs": 47
+      },
+      {
+        "file": "server/tests/transactions.test.js",
+        "name": "Transaction API Routes (/api/v1/transactions) POST /api/v1/transactions should reject invalid transaction amount",
+        "status": "passed",
+        "durationMs": 7
+      },
+      {
+        "file": "server/tests/transactions.test.js",
+        "name": "Transaction API Routes (/api/v1/transactions) GET /api/v1/transactions/export/csv should export transactions to CSV",
+        "status": "passed",
+        "durationMs": 15
+      },
+      {
+        "file": "server/tests/consistency.test.js",
+        "name": "keeps detached transactions and never adjusts another wallet implicitly",
+        "status": "passed",
+        "durationMs": 279
+      },
+      {
+        "file": "server/tests/consistency.test.js",
+        "name": "isolates read, mark-all and delete on broadcasts for each recipient",
+        "status": "passed",
+        "durationMs": 110
+      },
+      {
+        "file": "server/tests/consistency.test.js",
+        "name": "deletes only the owned chat session and its messages",
+        "status": "passed",
+        "durationMs": 50
+      },
+      {
+        "file": "server/tests/consistency.test.js",
+        "name": "uses the overall monthly budget for the assistant even with category limits",
+        "status": "passed",
+        "durationMs": 80
+      },
+      {
+        "file": "server/tests/consistency.test.js",
+        "name": "supports ticket creation, filtering, updates and removal without runtime DDL",
+        "status": "passed",
+        "durationMs": 32
+      },
+      {
+        "file": "server/tests/budgets.test.js",
+        "name": "Budget API Routes (/api/v1/budgets) GET /api/v1/budgets should return 401 if unauthenticated",
+        "status": "passed",
+        "durationMs": 4
+      },
+      {
+        "file": "server/tests/budgets.test.js",
+        "name": "Budget API Routes (/api/v1/budgets) GET /api/v1/budgets should return budget status list with spent amount and percentage",
+        "status": "passed",
+        "durationMs": 20
+      },
+      {
+        "file": "server/tests/budgets.test.js",
+        "name": "Budget API Routes (/api/v1/budgets) POST /api/v1/budgets should reject budget with invalid month",
+        "status": "passed",
+        "durationMs": 7
+      },
+      {
+        "file": "server/tests/budgets.test.js",
+        "name": "Budget API Routes (/api/v1/budgets) POST /api/v1/budgets should create an overall monthly budget",
+        "status": "passed",
+        "durationMs": 35
+      }
+    ]
+  },
+  "client": {
+    "passed": 96,
+    "failed": 0,
+    "files": 17,
+    "tests": [
+      {
+        "file": "client/src/test/AdminSupportPage.test.jsx",
+        "name": "Admin support ticket updates closes the detail dialog after saving and refreshes the ticket list",
+        "status": "passed",
+        "durationMs": 742.2684000000004
+      },
+      {
+        "file": "client/src/test/AdminSupportPage.test.jsx",
+        "name": "Admin support ticket updates keeps the dialog and edited values when saving fails",
+        "status": "passed",
+        "durationMs": 364.27499999999964
+      },
+      {
+        "file": "client/src/test/AdminSupportPage.test.jsx",
+        "name": "Admin support ticket updates keeps another ticket open when an earlier save finishes",
+        "status": "passed",
+        "durationMs": 365.2582999999995
+      },
+      {
+        "file": "client/src/test/AppearanceButton.test.jsx",
+        "name": "Appearance preferences applies palette choices independently from mode and persists effects across mounts",
+        "status": "passed",
+        "durationMs": 546.0063999999998
+      },
+      {
+        "file": "client/src/test/AppearanceButton.test.jsx",
+        "name": "Appearance preferences keeps the snow preference for Noel separate from the other palettes",
+        "status": "passed",
+        "durationMs": 240.6271999999999
+      },
+      {
+        "file": "client/src/test/Button.test.jsx",
+        "name": "Button Component renders button with label",
+        "status": "passed",
+        "durationMs": 132.35419999999976
+      },
+      {
+        "file": "client/src/test/Button.test.jsx",
+        "name": "Button Component handles click events",
+        "status": "passed",
+        "durationMs": 40.41959999999972
+      },
+      {
+        "file": "client/src/test/Button.test.jsx",
+        "name": "Button Component disables the button when disabled prop is true",
+        "status": "passed",
+        "durationMs": 16.411200000000008
+      },
+      {
+        "file": "client/src/test/Button.test.jsx",
+        "name": "Button Component renders spinner and disables button when isLoading is true",
+        "status": "passed",
+        "durationMs": 19.73140000000012
+      },
+      {
+        "file": "client/src/test/Button.test.jsx",
+        "name": "Button Component applies custom variant classes correctly",
+        "status": "passed",
+        "durationMs": 13.657799999999952
+      },
+      {
+        "file": "client/src/test/chartComponents.test.jsx",
+        "name": "shared chart components formats tooltip currency with the shared VND formatter",
+        "status": "passed",
+        "durationMs": 31.342200000000048
+      },
+      {
+        "file": "client/src/test/chartComponents.test.jsx",
+        "name": "shared chart components allows the statistic card to show localized counts without a currency suffix",
+        "status": "passed",
+        "durationMs": 10.454400000000078
+      },
+      {
+        "file": "client/src/test/chartTheme.test.js",
+        "name": "shared chart theme uses the saved category palette color consistently for chart and transaction data",
+        "status": "passed",
+        "durationMs": 2.316400000000158
+      },
+      {
+        "file": "client/src/test/chartTheme.test.js",
+        "name": "shared chart theme uses a stable fallback color for the same category regardless of list order",
+        "status": "passed",
+        "durationMs": 0.32920000000012806
+      },
+      {
+        "file": "client/src/test/chartTheme.test.js",
+        "name": "shared chart theme uses the shared named palette when category data has no saved color",
+        "status": "passed",
+        "durationMs": 0.20200000000022555
+      },
+      {
+        "file": "client/src/test/ChatInterface.test.jsx",
+        "name": "Trợ lý tài chính opens quick chat on demand and preserves drafts when collapsed with Escape",
+        "status": "passed",
+        "durationMs": 860.2942999999996
+      },
+      {
+        "file": "client/src/test/ChatInterface.test.jsx",
+        "name": "Trợ lý tài chính focuses the existing composer on the full chat page",
+        "status": "passed",
+        "durationMs": 215.15579999999954
+      },
+      {
+        "file": "client/src/test/ChatInterface.test.jsx",
+        "name": "Trợ lý tài chính keeps drafts separate and waits for a first message before creating a session",
+        "status": "passed",
+        "durationMs": 161.83109999999942
+      },
+      {
+        "file": "client/src/test/ChatInterface.test.jsx",
+        "name": "Trợ lý tài chính preserves the message after an error and ignores Shift+Enter",
+        "status": "passed",
+        "durationMs": 179.5655000000006
+      },
+      {
+        "file": "client/src/test/ChatInterface.test.jsx",
+        "name": "Trợ lý tài chính allows cancelling before clearing a conversation",
+        "status": "passed",
+        "durationMs": 196.3065000000006
+      },
+      {
+        "file": "client/src/test/financeConsistency.test.js",
+        "name": "monthly budget totals prioritizes the overall budget instead of double counting categories",
+        "status": "passed",
+        "durationMs": 3.13149999999996
+      },
+      {
+        "file": "client/src/test/financeConsistency.test.js",
+        "name": "monthly budget totals uses only budgeted categories without an overall budget",
+        "status": "passed",
+        "durationMs": 0.6066000000000713
+      },
+      {
+        "file": "client/src/test/financeConsistency.test.js",
+        "name": "invalidates filtered reports and monthly data without flushing unrelated queries",
+        "status": "passed",
+        "durationMs": 4.991800000000239
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Categories keeps system categories read-only and filters Vietnamese labels without accents",
+        "status": "passed",
+        "durationMs": 564.3338000000003
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Categories previews and saves the selected category icon, color and type",
+        "status": "passed",
+        "durationMs": 453.1805999999997
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Categories names the selected category in the confirmation and passes just its ID to the API",
+        "status": "passed",
+        "durationMs": 113.3135000000002
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Finance pages keeps the finance theme when navigating from categories to the dashboard in dark mode",
+        "status": "passed",
+        "durationMs": 317.03740000000016
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Finance pages removes a single filter, resets pagination, and keeps the search and sort",
+        "status": "passed",
+        "durationMs": 201.71669999999995
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Finance pages groups wallets of the same type without counting a balance twice",
+        "status": "passed",
+        "durationMs": 62.730900000000474
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Finance pages avoids reporting misleading percentages when a wallet is negative",
+        "status": "passed",
+        "durationMs": 43.9378999999999
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Finance pages formats projected dates and translates completed goal status",
+        "status": "passed",
+        "durationMs": 55.13119999999981
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Finance pages provides a single create action for an empty month",
+        "status": "passed",
+        "durationMs": 30.5625
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Finance pages shows overspending even if the remaining amount is zero",
+        "status": "passed",
+        "durationMs": 59.19409999999971
+      },
+      {
+        "file": "client/src/test/FinancePages.test.jsx",
+        "name": "Finance pages keeps the monthly snapshot separate when the selected report period changes",
+        "status": "passed",
+        "durationMs": 82.02460000000065
+      },
+      {
+        "file": "client/src/test/FinanceUi.test.jsx",
+        "name": "Finance UI renders the same wallet symbol for Banknote in the list and the ledger",
+        "status": "passed",
+        "durationMs": 38.77840000000015
+      },
+      {
+        "file": "client/src/test/FinanceUi.test.jsx",
+        "name": "Finance UI renders the same wallet symbol for CreditCard in the list and the ledger",
+        "status": "passed",
+        "durationMs": 10.206099999999878
+      },
+      {
+        "file": "client/src/test/FinanceUi.test.jsx",
+        "name": "Finance UI renders the same wallet symbol for Smartphone in the list and the ledger",
+        "status": "passed",
+        "durationMs": 7.689300000000003
+      },
+      {
+        "file": "client/src/test/FinanceUi.test.jsx",
+        "name": "Finance UI renders the same wallet symbol for undefined in the list and the ledger",
+        "status": "passed",
+        "durationMs": 21.022299999999632
+      },
+      {
+        "file": "client/src/test/FinanceUi.test.jsx",
+        "name": "Finance UI preserves a custom category color in the icon",
+        "status": "passed",
+        "durationMs": 36.66339999999991
+      },
+      {
+        "file": "client/src/test/FinanceUi.test.jsx",
+        "name": "Finance UI uses the existing pagination callback for shortcuts and arrows",
+        "status": "passed",
+        "durationMs": 212.20479999999998
+      },
+      {
+        "file": "client/src/test/FinanceUi.test.jsx",
+        "name": "Finance UI only displays a single-page footer for the numbered variant",
+        "status": "passed",
+        "durationMs": 17.261399999999412
+      },
+      {
+        "file": "client/src/test/formatters.test.jsx",
+        "name": "shared locale formatters formats VND with a space before the currency symbol",
+        "status": "passed",
+        "durationMs": 2.3695999999999913
+      },
+      {
+        "file": "client/src/test/formatters.test.jsx",
+        "name": "shared locale formatters formats dates as day/month/year",
+        "status": "passed",
+        "durationMs": 0.7476000000001477
+      },
+      {
+        "file": "client/src/test/formatters.test.jsx",
+        "name": "shared locale formatters formats percentages with a decimal comma",
+        "status": "passed",
+        "durationMs": 1.1925999999998567
+      },
+      {
+        "file": "client/src/test/formatters.test.jsx",
+        "name": "shared locale formatters renders a neutral zero for income",
+        "status": "passed",
+        "durationMs": 32.071100000000115
+      },
+      {
+        "file": "client/src/test/formatters.test.jsx",
+        "name": "shared locale formatters renders a neutral zero for expense",
+        "status": "passed",
+        "durationMs": 3.221599999999853
+      },
+      {
+        "file": "client/src/test/insights.test.js",
+        "name": "data insight calculations calculates budget usage without capping overspending",
+        "status": "passed",
+        "durationMs": 2.1687000000001717
+      },
+      {
+        "file": "client/src/test/insights.test.js",
+        "name": "data insight calculations counts calendar days after the given day in the current month",
+        "status": "passed",
+        "durationMs": 0.658100000000104
+      },
+      {
+        "file": "client/src/test/insights.test.js",
+        "name": "data insight calculations forecasts month-end spending using the current daily rate",
+        "status": "passed",
+        "durationMs": 0.34920000000010987
+      },
+      {
+        "file": "client/src/test/insights.test.js",
+        "name": "data insight calculations groups spending into calendar weeks and highlights the current week",
+        "status": "passed",
+        "durationMs": 1.2598999999995613
+      },
+      {
+        "file": "client/src/test/insights.test.js",
+        "name": "data insight calculations aggregates expense transactions by category and ignores income",
+        "status": "passed",
+        "durationMs": 0.5990999999999076
+      },
+      {
+        "file": "client/src/test/LoginForm.test.jsx",
+        "name": "LoginPage Component renders login form with inputs and submit button",
+        "status": "passed",
+        "durationMs": 254.4342999999999
+      },
+      {
+        "file": "client/src/test/LoginForm.test.jsx",
+        "name": "LoginPage Component updates form inputs when typed into",
+        "status": "passed",
+        "durationMs": 69.47039999999924
+      },
+      {
+        "file": "client/src/test/LoginForm.test.jsx",
+        "name": "LoginPage Component keeps both fields intact when changing the background photo",
+        "status": "passed",
+        "durationMs": 80.8081000000002
+      },
+      {
+        "file": "client/src/test/LoginForm.test.jsx",
+        "name": "LoginPage Component only fills a demo account on request and masks its password without submitting",
+        "status": "passed",
+        "durationMs": 82.79009999999926
+      },
+      {
+        "file": "client/src/test/LoginForm.test.jsx",
+        "name": "LoginPage Component forwards only the email to the password recovery page",
+        "status": "passed",
+        "durationMs": 81.38220000000001
+      },
+      {
+        "file": "client/src/test/LoginForm.test.jsx",
+        "name": "LoginPage Component calls login function upon form submission",
+        "status": "passed",
+        "durationMs": 73.16389999999956
+      },
+      {
+        "file": "client/src/test/LoginForm.test.jsx",
+        "name": "LoginPage Component displays error message when login fails",
+        "status": "passed",
+        "durationMs": 158.8198999999995
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai keeps feature links, sample report, theme control and auth entry points on the homepage",
+        "status": "passed",
+        "durationMs": 601.4300000000003
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai scrolls to the three tools from the main navigation on /",
+        "status": "passed",
+        "durationMs": 142.15290000000005
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai scrolls to the three tools from the main navigation on /features",
+        "status": "passed",
+        "durationMs": 88.5663999999997
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai scrolls to the three tools from the main navigation on /support",
+        "status": "passed",
+        "durationMs": 105.46419999999944
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai scrolls to the three tools from the main navigation on /login",
+        "status": "passed",
+        "durationMs": 53.21980000000076
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai scrolls on opening a bookmark and on a repeated click from the hero",
+        "status": "passed",
+        "durationMs": 124.35679999999957
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai returns to the selected tool after signing in from the features page",
+        "status": "passed",
+        "durationMs": 354.7030999999997
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai switches between both legal pages without losing the article",
+        "status": "passed",
+        "durationMs": 90.1273000000001
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai opens and closes the FAQ on / while keeping footer controls available",
+        "status": "passed",
+        "durationMs": 110.88270000000011
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai opens and closes the FAQ on /support while keeping footer controls available",
+        "status": "passed",
+        "durationMs": 105.7527
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai opens and closes the FAQ on /contact while keeping footer controls available",
+        "status": "passed",
+        "durationMs": 101.65979999999945
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai links both Pocketly logos to the homepage and keeps the setup guide in one section",
+        "status": "passed",
+        "durationMs": 49.210299999999734
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai retains the support form on photo changes and resets it after sending",
+        "status": "passed",
+        "durationMs": 167.5575000000008
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai links the support form to the contact section on /support",
+        "status": "passed",
+        "durationMs": 65.10829999999987
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai links the support form to the contact section on /contact",
+        "status": "passed",
+        "durationMs": 50.957799999999224
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai offers a working return link on /403",
+        "status": "passed",
+        "durationMs": 21.2512999999999
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Trang công khai offers a working return link on /missing",
+        "status": "passed",
+        "durationMs": 19.894500000000335
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Khôi phục mật khẩu keeps the email from login and lets the user correct it after submission",
+        "status": "passed",
+        "durationMs": 66.00420000000031
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Khôi phục mật khẩu offers a new recovery request if the reset link has no token",
+        "status": "passed",
+        "durationMs": 34.92709999999988
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Khôi phục mật khẩu clears the # token from the URL and validates password confirmation",
+        "status": "passed",
+        "durationMs": 99.58660000000054
+      },
+      {
+        "file": "client/src/test/PublicPages.test.jsx",
+        "name": "Khôi phục mật khẩu clears the ? token from the URL and validates password confirmation",
+        "status": "passed",
+        "durationMs": 113.26220000000012
+      },
+      {
+        "file": "client/src/test/RegisterForm.test.jsx",
+        "name": "Đăng ký và xác nhận email keeps the selected photo when switching between login and registration",
+        "status": "passed",
+        "durationMs": 475.2527
+      },
+      {
+        "file": "client/src/test/RegisterForm.test.jsx",
+        "name": "Đăng ký và xác nhận email validates both passwords, requires consent and preserves the scene through OTP",
+        "status": "passed",
+        "durationMs": 233.97230000000036
+      },
+      {
+        "file": "client/src/test/RegisterForm.test.jsx",
+        "name": "Đăng ký và xác nhận email opens verification directly and allows retry after a rejected OTP",
+        "status": "passed",
+        "durationMs": 287.0156999999999
+      },
+      {
+        "file": "client/src/test/RegisterForm.test.jsx",
+        "name": "Đăng ký và xác nhận email enables resend after 60 seconds and restarts the countdown",
+        "status": "passed",
+        "durationMs": 71.92889999999989
+      },
+      {
+        "file": "client/src/test/session.test.jsx",
+        "name": "session restoration retries concurrent unauthorized requests using the same refreshed token",
+        "status": "passed",
+        "durationMs": 9.229800000000068
+      },
+      {
+        "file": "client/src/test/session.test.jsx",
+        "name": "session restoration cleans up legacy credentials and uses one cookie refresh under StrictMode",
+        "status": "passed",
+        "durationMs": 39.13169999999991
+      },
+      {
+        "file": "client/src/test/session.test.jsx",
+        "name": "session restoration [SYS-011 AUTH-016] clears stale account data when another tab signs in without logging out the new account",
+        "status": "passed",
+        "durationMs": 19.32009999999991
+      },
+      {
+        "file": "client/src/test/sharedUiComponents.test.jsx",
+        "name": "shared data-page components renders summary cards in the requested grid and stretches their slots",
+        "status": "passed",
+        "durationMs": 73.26750000000038
+      },
+      {
+        "file": "client/src/test/sharedUiComponents.test.jsx",
+        "name": "shared data-page components omits an insight panel when no data is available",
+        "status": "passed",
+        "durationMs": 4.047299999999723
+      },
+      {
+        "file": "client/src/test/sharedUiComponents.test.jsx",
+        "name": "shared data-page components renders category icons using the chart palette tint",
+        "status": "passed",
+        "durationMs": 30.771400000000085
+      },
+      {
+        "file": "client/src/test/sharedUiComponents.test.jsx",
+        "name": "shared data-page components supports emphasized headers and hover-revealed action cells",
+        "status": "passed",
+        "durationMs": 32.81959999999981
+      },
+      {
+        "file": "client/src/test/TransactionForm.test.jsx",
+        "name": "TransactionForm Component renders form fields: type tabs, amount, category, wallet, date, note",
+        "status": "passed",
+        "durationMs": 401.08450000000084
+      },
+      {
+        "file": "client/src/test/TransactionForm.test.jsx",
+        "name": "TransactionForm Component switches between Expense and Income tabs",
+        "status": "passed",
+        "durationMs": 169.95889999999963
+      },
+      {
+        "file": "client/src/test/TransactionForm.test.jsx",
+        "name": "TransactionForm Component validates that amount must be positive",
+        "status": "passed",
+        "durationMs": 137.85890000000018
+      },
+      {
+        "file": "client/src/test/TransactionForm.test.jsx",
+        "name": "TransactionForm Component does not silently assign a new wallet for historical transactions",
+        "status": "passed",
+        "durationMs": 42.9998999999998
+      },
+      {
+        "file": "client/src/test/TransactionForm.test.jsx",
+        "name": "TransactionForm Component fills inputs when initialData is provided for edit mode",
+        "status": "passed",
+        "durationMs": 44.662099999999555
+      },
+      {
+        "file": "client/src/test/TransactionForm.test.jsx",
+        "name": "TransactionForm Component [TX-015] preserves the local calendar day when editing a transaction near midnight",
+        "status": "passed",
+        "durationMs": 28.653199999999742
+      }
+    ]
+  },
+  "browser": {
+    "version": "159.0.8154.113",
+    "headless": true,
+    "main": {
+      "checks": [
+        {
+          "ids": "AUTH-010 AUTH-014 RESP-001",
+          "label": "login and restore session on reload",
+          "status": "PASS"
+        },
+        {
+          "ids": "TX-002 TX-031 DASH-003",
+          "label": "create expense with double click and reconcile wallet",
+          "status": "PASS"
+        },
+        {
+          "ids": "TX-020 TX-015",
+          "label": "edit transaction and keep its displayed date",
+          "status": "PASS"
+        },
+        {
+          "ids": "TX-036 TX-043",
+          "label": "apply filters and download real CSV",
+          "status": "PASS"
+        },
+        {
+          "ids": "SYS-008 TX-034",
+          "label": "offline save keeps draft and does not create data until retried online",
+          "status": "PASS"
+        },
+        {
+          "ids": "WB-006 DASH-003",
+          "label": "transfer through UI preserves total wallet balance",
+          "status": "PASS"
+        },
+        {
+          "ids": "WB-022 WB-025",
+          "label": "create goal, contribute and refund through UI",
+          "status": "PASS"
+        },
+        {
+          "ids": "RESP-001 DASH-014",
+          "label": "second browser tab reload sees persisted data; mobile viewport renders without overflow",
+          "status": "PASS"
+        },
+        {
+          "ids": "TX-026",
+          "label": "delete expense through UI restores only its amount",
+          "status": "PASS"
+        },
+        {
+          "ids": "AUTH-016 SYS-011 ADM-005",
+          "label": "switch to administrator and save support popup",
+          "status": "PASS"
+        }
+      ],
+      "pageErrors": []
+    },
+    "additional": {
+      "checks": [
+        {
+          "ids": "TX-034 SYS-008",
+          "status": "PASS",
+          "label": "Committed POST with dropped response is not silently replayed after reconnect; reload shows one record"
+        },
+        {
+          "ids": "SYS-011 AUTH-016",
+          "status": "PASS",
+          "label": "Changing accounts in another tab clears prior account screen"
+        }
+      ]
+    }
+  },
+  "permissions": {
+    "browserVersion": "159.0.8154.113",
+    "checks": [
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "guest",
+        "method": "GET",
+        "endpoint": "/admin/users",
+        "expected": 401,
+        "actual": 401,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "guest",
+        "method": "PATCH",
+        "endpoint": "/admin/users/:userId/role",
+        "expected": 401,
+        "actual": 401,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "guest",
+        "method": "DELETE",
+        "endpoint": "/admin/users/:userId",
+        "expected": 401,
+        "actual": 401,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "guest",
+        "method": "POST",
+        "endpoint": "/admin/broadcast",
+        "expected": 401,
+        "actual": 401,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "guest",
+        "method": "GET",
+        "endpoint": "/admin/chatbot/stats",
+        "expected": 401,
+        "actual": 401,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "guest",
+        "method": "DELETE",
+        "endpoint": "/admin/chatbot/sessions/:userId",
+        "expected": 401,
+        "actual": 401,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "guest",
+        "method": "GET",
+        "endpoint": "/support/admin",
+        "expected": 401,
+        "actual": 401,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "guest",
+        "method": "PATCH",
+        "endpoint": "/support/admin/:ticketId",
+        "expected": 401,
+        "actual": 401,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "guest",
+        "method": "DELETE",
+        "endpoint": "/support/admin/:ticketId",
+        "expected": 401,
+        "actual": 401,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "USER",
+        "method": "GET",
+        "endpoint": "/admin/users",
+        "expected": 403,
+        "actual": 403,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "USER",
+        "method": "PATCH",
+        "endpoint": "/admin/users/:userId/role",
+        "expected": 403,
+        "actual": 403,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "USER",
+        "method": "DELETE",
+        "endpoint": "/admin/users/:userId",
+        "expected": 403,
+        "actual": 403,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "USER",
+        "method": "POST",
+        "endpoint": "/admin/broadcast",
+        "expected": 403,
+        "actual": 403,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "USER",
+        "method": "GET",
+        "endpoint": "/admin/chatbot/stats",
+        "expected": 403,
+        "actual": 403,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "USER",
+        "method": "DELETE",
+        "endpoint": "/admin/chatbot/sessions/:userId",
+        "expected": 403,
+        "actual": 403,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "USER",
+        "method": "GET",
+        "endpoint": "/support/admin",
+        "expected": 403,
+        "actual": 403,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "USER",
+        "method": "PATCH",
+        "endpoint": "/support/admin/:ticketId",
+        "expected": 403,
+        "actual": 403,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023 ADM-008",
+        "identity": "USER",
+        "method": "DELETE",
+        "endpoint": "/support/admin/:ticketId",
+        "expected": 403,
+        "actual": 403,
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-023",
+        "label": "USER opening /admin is redirected to /403",
+        "status": "PASS"
+      }
+    ]
+  },
+  "verification": {
+    "build": "PASS, separate output directory",
+    "frontendLint": "PASS, 0 errors, 4 warnings",
+    "changedBackendSharedLint": "PASS, 0 errors, 1 warning",
+    "typecheck": "No configured script",
+    "p0Matrix": {
+      "pass": 49,
+      "partial": 29,
+      "blocked": 6,
+      "total": 84
+    }
+  }
+}

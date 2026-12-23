@@ -89,6 +89,20 @@ export class BudgetService {
    * Tạo ngân sách mới
    */
   static async createBudget(userId, data) {
+    if (data.categoryId) {
+      const category = await prisma.category.findFirst({
+        where: {
+          id: data.categoryId,
+          OR: [{ userId: null }, { isDefault: true }, { userId }]
+        }
+      });
+      if (!category) {
+        throw Object.assign(new Error('Danh mục không tồn tại'), { statusCode: 404 });
+      }
+      if (category.type !== 'EXPENSE') {
+        throw Object.assign(new Error('Ngân sách chi tiêu phải sử dụng danh mục chi'), { statusCode: 400 });
+      }
+    }
     const existing = await prisma.budget.findFirst({
       where: {
         userId,

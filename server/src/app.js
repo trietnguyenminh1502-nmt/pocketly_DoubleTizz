@@ -51,7 +51,7 @@ app.use(
       if (!origin || allowed.includes(origin)) {
         callback(null, true);
       } else {
-        callback(new Error('Not allowed by CORS'));
+        callback(Object.assign(new Error('Nguồn truy cập không được phép'), { statusCode: 403 }));
       }
     },
     credentials: true,

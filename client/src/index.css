@@ -6,12 +6,11 @@
 
 @layer base {
   :root {
-    --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Local', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', 'JetBrains Mono Local', ui-monospace, monospace;
+    --font-sans: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, sans-serif;
     color-scheme: light;
     --photo-paper: 244 249 247;
     --photo-ink: 17 38 36;
-    --photo-muted: 69 89 87;
+    --photo-muted: 61 81 79;
     --photo-accent: 0 108 82;
     --photo-action: rgb(var(--photo-accent));
     --photo-action-hover: #00553f;
@@ -20,7 +19,7 @@
     --color-surface: 255 255 255;
     --color-border: 224 227 218;
     --color-text-primary: 22 33 28;
-    --color-text-secondary: 91 103 97;
+    --color-text-secondary: 78 91 85;
     --color-ink-light: 22 33 28;
     --color-ink-dark: 241 245 243;
     --color-primary: 18 61 47;
@@ -249,9 +248,8 @@
 :where(.tabular-nums, .font-mono, time, code, kbd, samp, pre,
        .recharts-cartesian-axis-tick-value, .recharts-tooltip-wrapper p:first-child),
 input:is([type="number"], [type="date"], [type="month"], [type="week"], [type="time"], [type="datetime-local"]) {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-synthesis-weight: none;
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .chat-launcher {

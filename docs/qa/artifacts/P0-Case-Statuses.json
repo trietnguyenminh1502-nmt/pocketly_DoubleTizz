@@ -1,0 +1,597 @@
+{
+  "caseCounts": {
+    "PASS": 49,
+    "PARTIAL": 29,
+    "BLOCKED": 6
+  },
+  "cases": [
+    {
+      "id": "AUTH-001",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "Đăng ký, chặn đăng nhập trước xác minh, OTP và refresh đạt với mailer mock.",
+      "remaining": "Chưa kiểm tra email đến hộp thư thật và toàn bộ dữ liệu khởi tạo qua trình duyệt."
+    },
+    {
+      "id": "AUTH-004",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "API đạt các mốc 5/6/50/51 ký tự. UI đã kiểm tra xác nhận mật khẩu.",
+      "remaining": "Chưa tách đủ biến thể mật khẩu toàn khoảng trắng ở UI và API."
+    },
+    {
+      "id": "AUTH-006",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "API chặn 5/7 chữ số và chữ, chấp nhận OTP hợp lệ. UI retry đạt.",
+      "remaining": "Chưa xác nhận riêng mã có số 0 đầu, dán mã và mọi biến thể khoảng trắng."
+    },
+    {
+      "id": "AUTH-007",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "OTP hợp lệ ở 599999 ms, hết hạn tại 600000/600001 ms. Năm lần sai vô hiệu mã.",
+      "remaining": "—"
+    },
+    {
+      "id": "AUTH-008",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "Resend sau khóa mã hoạt động. Chặn dùng lại và dùng mã sang email khác.",
+      "remaining": "Chưa thử resend khi mã cũ còn hợp lệ rồi dùng ngay mã cũ."
+    },
+    {
+      "id": "AUTH-010",
+      "status": "PASS",
+      "evidence": "S+F+E",
+      "observed": "Đăng nhập đúng/sai và tài khoản chưa xác minh được xử lý. Chrome đăng nhập và tải lại đạt.",
+      "remaining": "—"
+    },
+    {
+      "id": "AUTH-011",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Tài khoản LOCKED bị chặn cả đăng nhập và access token đã cấp.",
+      "remaining": "Chưa chạy toàn bộ chuỗi khóa rồi mở khóa qua UI admin."
+    },
+    {
+      "id": "AUTH-014",
+      "status": "PASS",
+      "evidence": "S+F+E",
+      "observed": "Cookie refresh xoay vòng, chặn refresh cũ, gom refresh khi nhiều request 401, tải lại Chrome khôi phục phiên.",
+      "remaining": "—"
+    },
+    {
+      "id": "AUTH-015",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "Refresh bị thu hồi sau logout/đổi mật khẩu bị từ chối. Adapter xử lý 401 có regression test.",
+      "remaining": "Chưa làm refresh hết hạn đúng lúc đang lưu từng loại form trong Chrome."
+    },
+    {
+      "id": "AUTH-016",
+      "status": "PASS",
+      "evidence": "S+F+E",
+      "observed": "Đổi tài khoản xóa cache và token trong bộ nhớ tab cũ. Chrome xác nhận tab cũ về đăng nhập.",
+      "remaining": "—"
+    },
+    {
+      "id": "AUTH-018",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "Reset token hợp lệ dùng một lần, token hết hạn bị chặn, thu hồi refresh. UI xác nhận password đạt.",
+      "remaining": "Chưa đủ các mốc sát trước/đúng/sau một giờ cùng 5/6/50/51 ký tự trên reset endpoint."
+    },
+    {
+      "id": "AUTH-019",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Mật khẩu hiện tại sai bị chặn, đổi đúng thành công, mật khẩu mới đăng nhập được và refresh cũ bị thu hồi.",
+      "remaining": "—"
+    },
+    {
+      "id": "AUTH-022",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Truyền userId của B hoặc role ADMIN vào cập nhật hồ sơ không đổi B và không nâng quyền A.",
+      "remaining": "Chưa chạy nhánh upload/avatar bằng ID của B."
+    },
+    {
+      "id": "AUTH-023",
+      "status": "PASS",
+      "evidence": "S+G",
+      "observed": "Khách trả 401, USER trả 403 trên GET/POST/PATCH/DELETE quản trị. URL /admin chuyển USER sang /403.",
+      "remaining": "—"
+    },
+    {
+      "id": "AUTH-024",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "Kiểm tra Set-Cookie khi NODE_ENV=production có HttpOnly/Secure. Token cũ trong localStorage được dọn.",
+      "remaining": "Chưa xác nhận cookie qua HTTPS thực và kiểm tra log toàn hệ thống."
+    },
+    {
+      "id": "AUTH-025",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Xóa tài khoản QA thu hồi quyền dùng token cũ, tài khoản B còn nguyên.",
+      "remaining": "Chưa chạy hủy xác nhận trong UI và fixture đủ toàn bộ quan hệ ví/giao dịch/chat."
+    },
+    {
+      "id": "DASH-001",
+      "status": "PASS",
+      "evidence": "S+F",
+      "observed": "F0 đối chiếu tổng ví 1700000, thu 500000, chi 300000. Số dư đầu ví không bị tính thành thu.",
+      "remaining": "—"
+    },
+    {
+      "id": "DASH-003",
+      "status": "PASS",
+      "evidence": "S+F+E",
+      "observed": "CRUD đồng bộ số dư, báo cáo/ngân sách. UI thay đổi rồi đọc lại API đối chiếu số tiền.",
+      "remaining": "—"
+    },
+    {
+      "id": "DASH-005",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "API báo cáo nhiều tháng/năm và định dạng tooltip đạt.",
+      "remaining": "Chưa đối chiếu trực quan từng cột/tooltip của mọi tháng trống, chỉ thu và chỉ chi."
+    },
+    {
+      "id": "DASH-007",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Các mốc đầu/cuối tháng được kiểm tra ở TZ=Asia/Ho_Chi_Minh.",
+      "remaining": "Chưa chạy đối chiếu server TZ=UTC. Mã hiện có dùng múi giờ process nên cần cấu hình TZ rõ trước deploy."
+    },
+    {
+      "id": "DASH-011",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "Báo cáo đọc đúng tháng/năm yêu cầu. UI phân biệt snapshot tháng hiện tại với kỳ đã chọn.",
+      "remaining": "Chưa đủ bộ chọn quý 1/4 và 1–12 qua trình duyệt."
+    },
+    {
+      "id": "DASH-014",
+      "status": "PARTIAL",
+      "evidence": "E",
+      "observed": "Tab thứ hai tải lại đọc được dữ liệu đã lưu. Đổi tài khoản làm sạch tab cũ.",
+      "remaining": "Chưa kiểm tra đồng thời bằng điện thoại thật và desktop qua mạng."
+    },
+    {
+      "id": "TX-001",
+      "status": "PASS",
+      "evidence": "S+F",
+      "observed": "API tạo khoản thu và đối chiếu ví/báo cáo. Form hỗ trợ chuyển Thu/Chi, cơ chế đóng sau lưu dùng chung.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-002",
+      "status": "PASS",
+      "evidence": "S+E",
+      "observed": "Tạo chi từ UI, lưu amount dương/type EXPENSE và chỉ giảm ví một lần.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-004",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "Ví/danh mục/số tiền/type thiếu hoặc không hợp lệ bị chặn khi tạo/sửa.",
+      "remaining": "Ngày là bắt buộc ở UI nhưng API hiện cho phép bỏ để dùng thời điểm hiện tại. Cần chốt hợp đồng bắt buộc ngày."
+    },
+    {
+      "id": "TX-005",
+      "status": "PASS",
+      "evidence": "S+F",
+      "observed": "Các mức 0, -1, -122000 bị chặn. Sửa amount 0 bị từ chối và không đổi số dư.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-006",
+      "status": "BLOCKED",
+      "evidence": "Review",
+      "observed": "DB có Decimal(15,2), formatter VND hiển thị 0 chữ số lẻ.",
+      "remaining": "Chưa chốt VND nguyên đồng hay cho số lẻ và quy tắc làm tròn. Không tự thay dữ liệu/precision."
+    },
+    {
+      "id": "TX-007",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Chấp nhận số sát trần khi số dư cho phép. Vượt Decimal(15,2) trả 400 và không ghi dở.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-008",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Khoản thu hợp lệ nhưng làm ví vượt miền bị trả lỗi có kiểm soát, transaction và balance rollback.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-010",
+      "status": "BLOCKED",
+      "evidence": "Review",
+      "observed": "Trường nhập tiền là input number, có ví dụ dùng dấu chấm phân nhóm.",
+      "remaining": "Chưa chốt parser dấu chấm/phẩy và số khoa học. Cần đặc tả để tránh diễn giải 122.000 thành 122."
+    },
+    {
+      "id": "TX-015",
+      "status": "PASS",
+      "evidence": "S+F+E",
+      "observed": "Đã sửa format ngày input theo lịch địa phương. Regression 00:15 UTC+7 và UI mở sửa/lưu đạt.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-016",
+      "status": "PASS",
+      "evidence": "S+F",
+      "observed": "Chặn danh mục sai loại ở tạo và sửa. Form chuyển loại dùng danh mục phù hợp.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-017",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Chặn ví/danh mục riêng của B khi tạo/sửa. Không thay số dư hoặc dữ liệu B.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-019",
+      "status": "BLOCKED",
+      "evidence": "Review",
+      "observed": "Luồng chi thường hiện cho phép số dư âm, khác với chuyển ví/tích lũy có kiểm tra đủ tiền.",
+      "remaining": "Chưa có quyết định nghiệp vụ cho phép hay chặn chi vượt số dư."
+    },
+    {
+      "id": "TX-020",
+      "status": "PASS",
+      "evidence": "S+E",
+      "observed": "Sửa chi 100000 thành 150000 cho ví từ 1000000 còn 850000. Chrome và API khớp.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-021",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Đổi Thu/Chi hoàn ảnh hưởng cũ rồi áp dụng loại mới, không cộng/trừ hai lần.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-022",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Đổi ví hoàn nguồn cũ và áp dụng ví mới, giữ đúng tổng chi.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-023",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Sửa metadata không đổi số dư. Đổi ngày/danh mục chuyển đúng ngân sách kỳ/phạm vi.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-024",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Sửa sang ví không tồn tại hoặc danh mục ngoài quyền bị rollback, dữ liệu cũ còn nguyên.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-025",
+      "status": "PASS",
+      "evidence": "S+F",
+      "observed": "Lịch sử ví đã xóa còn đọc/sửa ghi chú, không gán ngầm ví khác và không sửa số dư ví khác.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-026",
+      "status": "PASS",
+      "evidence": "S+E",
+      "observed": "Xóa thu/chi đảo số dư đúng một lần. Xóa khoản chi qua Chrome đối chiếu balance đạt.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-028",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Bulk nhiều ví và bulk chồng lấn chỉ đảo ảnh hưởng từng bản ghi được xóa một lần.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-029",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "ID riêng B, ID lặp và ID thiếu không gây xóa/hoàn sai. Mảng rỗng bị chặn, deletedCount đúng.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-031",
+      "status": "PASS",
+      "evidence": "E",
+      "observed": "Làm chậm POST và dblclick nút lưu. Chỉ phát một request tạo giao dịch và một lần trừ ví.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-032",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Sửa cùng giao dịch và bulk delete chồng lấn giữ số dư khớp dữ liệu đã commit sau retry Serializable.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-033",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Hai lần xóa đồng thời cùng ID chỉ hoàn tiền một lần.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-034",
+      "status": "PARTIAL",
+      "evidence": "E",
+      "observed": "Đã commit rồi cắt response không tự phát lại POST khi offline/online. Reload thấy đúng một bản ghi.",
+      "remaining": "Chưa kiểm tra đủ lời hướng dẫn người dùng ở mọi lỗi timeout và thao tác retry thủ công sau đó."
+    },
+    {
+      "id": "TX-036",
+      "status": "PASS",
+      "evidence": "S+F+E",
+      "observed": "API giao các bộ lọc, UI bỏ chip/reset trang và Chrome kết hợp bộ lọc rồi export đúng.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-037",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Bao gồm 01/12 00:00 và 31/12 23:59:59.999 UTC+7, loại 01/01 kế tiếp ở cấu hình TZ đã chạy.",
+      "remaining": "—"
+    },
+    {
+      "id": "TX-043",
+      "status": "PARTIAL",
+      "evidence": "S+E",
+      "observed": "CSV/Excel xuất đủ 21 bản ghi dù page/limit nhỏ, đủ 10001 bản ghi. CSV tải thực qua Chrome.",
+      "remaining": "Tên test có nhắc empty nhưng assertion hiện chưa kiểm tra file kỳ rỗng. Chưa đủ mọi tổ hợp sort/cột/tổng."
+    },
+    {
+      "id": "TX-045",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Chặn đọc/sửa/xóa giao dịch B. CSV lọc theo ví B không chứa bản ghi B.",
+      "remaining": "Chưa lặp riêng bài quyền này với Excel và tất cả tổ hợp filter."
+    },
+    {
+      "id": "WB-001",
+      "status": "PASS",
+      "evidence": "S+F",
+      "observed": "Tạo ví thuộc đúng người dùng, số dư đầu không thành khoản thu. Tổng ví và nhóm ví không đếm đôi.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-004",
+      "status": "PASS",
+      "evidence": "S+F",
+      "observed": "Xóa ví giữ lịch sử walletId null. Sửa lịch sử không chuyển tiền sang ví khác.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-005",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Hai yêu cầu xóa các ví cuối cùng không làm tài khoản mất toàn bộ ví.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-006",
+      "status": "PASS",
+      "evidence": "S+E",
+      "observed": "Chuyển tiền qua UI/API bảo toàn tổng ví, không làm tăng thu/chi báo cáo.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-007",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Đã chạy cùng ví, 0, âm, bằng số dư, vượt số dư và số tiền hợp lệ thông thường.",
+      "remaining": "Chưa chạy riêng điểm 999999 trong bảng boundary gốc."
+    },
+    {
+      "id": "WB-008",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Hai lệnh 700000 từ ví 1000000 chỉ một lệnh thành công. Nguồn còn 300000.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-009",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Chặn nguồn/đích B và sửa/xóa ví B, không ghi một nửa.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-011",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Ngân sách tổng/danh mục tính đúng chi theo kỳ. Đã chặn category B và category INCOME.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-014",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "Các mức 800000/1000000 là WARNING và 1000001 là EXCEEDED. UI overspending có regression.",
+      "remaining": "Đã tạo 799999 nhưng chưa assertion trạng thái riêng tại mức đó và chưa xác nhận delivery thông báo."
+    },
+    {
+      "id": "WB-016",
+      "status": "PASS",
+      "evidence": "S+F",
+      "observed": "Ngân sách và thay đổi giao dịch tính lại spent. Xóa ngân sách giữ giao dịch và số dư.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-017",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Chuyển khoản chi sang danh mục/tháng khác cập nhật spent cả phạm vi cũ/mới, xóa tính lại.",
+      "remaining": "Chưa kiểm tra đầy đủ chính sách chống lặp thông báo ngân sách."
+    },
+    {
+      "id": "WB-018",
+      "status": "PASS",
+      "evidence": "S+F",
+      "observed": "Hàm tổng ưu tiên ngân sách tổng tháng và không cộng lại ngân sách danh mục con.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-020",
+      "status": "PASS",
+      "evidence": "S+F",
+      "observed": "USER không sửa được danh mục hệ thống, xóa danh mục đang dùng bị chặn. UI read-only tương ứng.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-022",
+      "status": "PASS",
+      "evidence": "S+E",
+      "observed": "Góp tiền giảm ví, tăng mục tiêu, không tăng chi thường. Luồng UI được đối chiếu API.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-023",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Chặn góp tiền không hợp lệ/quá số dư và ví hoặc mục tiêu B, không ghi dở.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-025",
+      "status": "PASS",
+      "evidence": "S+E",
+      "observed": "Hoàn đúng current vào ví, sai ví rollback. Không hoàn trả kết quả rõ. Xóa đồng thời không hoàn hai lần.",
+      "remaining": "—"
+    },
+    {
+      "id": "WB-026",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Góp tiền và chuyển tiền cạnh tranh cùng nguồn không tiêu hai lần, bảo toàn tiền sau các lệnh thành công.",
+      "remaining": "—"
+    },
+    {
+      "id": "SYS-006",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Receipt thông báo broadcast tách riêng. A đọc/xóa không đổi thông báo của B.",
+      "remaining": "—"
+    },
+    {
+      "id": "SYS-008",
+      "status": "PARTIAL",
+      "evidence": "E",
+      "observed": "Offline trước lưu giữ draft và hiển thị lỗi trong dialog, không tự lưu sau reconnect. Mất response sau commit đã kiểm tra.",
+      "remaining": "Chưa kiểm tra offline search và tất cả form khác ngoài giao dịch."
+    },
+    {
+      "id": "SYS-011",
+      "status": "PASS",
+      "evidence": "F+E",
+      "observed": "Storage event khi đổi tài khoản xóa màn hình/cache/token tab cũ mà không xóa phiên mới ở tab khác.",
+      "remaining": "—"
+    },
+    {
+      "id": "SYS-017",
+      "status": "PARTIAL",
+      "evidence": "S+F",
+      "observed": "API hồ sơ không lộ hash/token, cookie/token storage được kiểm tra. Nội dung React dùng cơ chế escape hiện có.",
+      "remaining": "Chưa chạy bộ payload hiển thị HTML trên toàn bộ note/tên/chat/support và rà soát log đầy đủ."
+    },
+    {
+      "id": "SYS-018",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Nguồn không được phép bị chặn trước khi ghi, đã đổi phản hồi CORS từ 500 sang 403.",
+      "remaining": "Chưa kiểm tra cookie-auth từ hai origin HTTPS thực trên trình duyệt."
+    },
+    {
+      "id": "CHAT-001",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "16 regression chatbot đọc DB thật với provider mock, đối chiếu phạm vi ví/kỳ/tổng, không chỉ trang gần nhất.",
+      "remaining": "Provider AI được mock. Kết quả này xác nhận tầng truy xuất và grounding, không xác nhận dịch vụ AI ngoài."
+    },
+    {
+      "id": "CHAT-002",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Câu hỏi giao dịch lớn nhất trả một kết quả đúng trọng tâm, hỗ trợ thu/chi và ngôn ngữ.",
+      "remaining": "Chưa có assertion riêng tình huống hai giao dịch đồng hạng."
+    },
+    {
+      "id": "CHAT-003",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Kỳ trống, ví không biết, ngày sai không bị mở rộng sang tất cả dữ liệu và không bịa giao dịch.",
+      "remaining": "Chưa tách ca hai ví trùng tên cần hỏi lại."
+    },
+    {
+      "id": "CHAT-005",
+      "status": "PASS",
+      "evidence": "S",
+      "observed": "Chặn đọc/gửi/xóa session B. Kế hoạch do AI trả về có userId/where ngoài phép bị loại.",
+      "remaining": "—"
+    },
+    {
+      "id": "ADM-002",
+      "status": "PARTIAL",
+      "evidence": "S",
+      "observed": "Thay role ở DB có hiệu lực với access token đã cấp. Profile không tự nâng quyền và LOCKED bị chặn.",
+      "remaining": "Chưa chạy toàn chuỗi admin UI tự đổi quyền, mở khóa và audit theo chính sách."
+    },
+    {
+      "id": "ADM-005",
+      "status": "PASS",
+      "evidence": "S+F+E",
+      "observed": "Ba regression UI đạt. Lưu ticket thật cập nhật trạng thái/notes, popup đóng, danh sách hiển thị notes mới.",
+      "remaining": "—"
+    },
+    {
+      "id": "ADM-008",
+      "status": "PARTIAL",
+      "evidence": "S+G",
+      "observed": "18 kiểm tra guest/USER trên GET/POST/PATCH/DELETE admin/support/broadcast/chat trả đúng 401/403.",
+      "remaining": "Nhánh thành công cho ADMIN đã có ticket/broadcast trong suite, chưa bao phủ mọi thao tác admin chat."
+    },
+    {
+      "id": "RESP-001",
+      "status": "PARTIAL",
+      "evidence": "E+G",
+      "observed": "Chrome 159.0.8154.113 headless chạy luồng chính, admin, CSV, nhiều tab và viewport 390x844. Không pageerror trong vòng E.",
+      "remaining": "Chưa kiểm tra Chrome phiên bản trước và toàn bộ đăng ký/chat bằng trình duyệt thật."
+    },
+    {
+      "id": "RESP-004",
+      "status": "BLOCKED",
+      "evidence": "—",
+      "observed": "Đã có kiểm tra viewport mobile bằng Chrome desktop.",
+      "remaining": "Không có iPhone/Safari iOS thật để kiểm tra bàn phím, safe-area và download."
+    },
+    {
+      "id": "RESP-005",
+      "status": "BLOCKED",
+      "evidence": "—",
+      "observed": "Đã có kiểm tra viewport mobile bằng Chrome desktop.",
+      "remaining": "Không có Android/Chrome thiết bị thật để kiểm tra cảm ứng, Back và tải file."
+    },
+    {
+      "id": "RESP-014",
+      "status": "BLOCKED",
+      "evidence": "—",
+      "observed": "Lượt này dùng localhost riêng cho QA.",
+      "remaining": "Chưa có domain HTTPS triển khai và mạng ngoài Wi-Fi/4G để xác nhận online."
+    }
+  ]
+}

@@ -44,6 +44,10 @@ const AdminSupportPage = lazyPage(() => import('@/pages/admin/AdminSupportPage')
 // Khởi tạo React Query Client
 const queryClient = new QueryClient({
   defaultOptions: {
+    mutations: {
+      networkMode: 'always',
+      retry: false
+    },
     queries: {
       retry: 1,
       refetchOnWindowFocus: false,

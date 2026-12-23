@@ -1,0 +1,79 @@
+{
+  "numPassedTests": 12,
+  "numFailedTests": 1,
+  "numTotalTests": 13,
+  "success": false,
+  "testResults": [
+    {
+      "name": "client/src/test/FinancePages.test.jsx",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "title": "[TX-041] returns from an empty page to the remaining last page",
+          "status": "failed",
+          "duration": 1155.278000000002
+        },
+        {
+          "title": "[TX-027] cancelling delete never sends a delete request",
+          "status": "passed",
+          "duration": 416.6843000000008
+        },
+        {
+          "title": "keeps system categories read-only and filters Vietnamese labels without accents",
+          "status": "passed",
+          "duration": 131.41599999999744
+        },
+        {
+          "title": "previews and saves the selected category icon, color and type",
+          "status": "passed",
+          "duration": 291.28740000000107
+        },
+        {
+          "title": "names the selected category in the confirmation and passes just its ID to the API",
+          "status": "passed",
+          "duration": 105.4400999999998
+        },
+        {
+          "title": "keeps the finance theme when navigating from categories to the dashboard in dark mode",
+          "status": "passed",
+          "duration": 238.75370000000112
+        },
+        {
+          "title": "removes a single filter, resets pagination, and keeps the search and sort",
+          "status": "passed",
+          "duration": 139.39170000000013
+        },
+        {
+          "title": "groups wallets of the same type without counting a balance twice",
+          "status": "passed",
+          "duration": 67.79270000000542
+        },
+        {
+          "title": "avoids reporting misleading percentages when a wallet is negative",
+          "status": "passed",
+          "duration": 35.83429999999498
+        },
+        {
+          "title": "formats projected dates and translates completed goal status",
+          "status": "passed",
+          "duration": 33.5905999999959
+        },
+        {
+          "title": "provides a single create action for an empty month",
+          "status": "passed",
+          "duration": 27.096300000004703
+        },
+        {
+          "title": "shows overspending even if the remaining amount is zero",
+          "status": "passed",
+          "duration": 47.039599999996426
+        },
+        {
+          "title": "keeps the monthly snapshot separate when the selected report period changes",
+          "status": "passed",
+          "duration": 91.0425000000032
+        }
+      ]
+    }
+  ]
+}

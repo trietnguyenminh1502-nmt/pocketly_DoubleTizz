@@ -1,4 +1,24 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+describe('P1 registration boundaries',()=>{
+ it.each([1,2,100,101])('[AUTH-003] name length %i',length=>{
+  renderAuth();
+  change('Họ và tên','á'.repeat(length));fireEvent.blur(screen.getByLabelText('Họ và tên'));
+  expect(screen.getByLabelText('Họ và tên')).toHaveAttribute('aria-invalid',length>=2&&length<=100?'false':'true');
+ });
+ it.each(['abcdefg1','a'.repeat(49)+'1','abcdef1','a'.repeat(50)+'1','abcdefgh','12345678'])('[AUTH-005 AUTH-004] approved password policy %p',password=>{
+  renderAuth();
+  change('Mật khẩu',password);fireEvent.blur(screen.getByLabelText('Mật khẩu'));
+  const valid=password.length>=8&&password.length<=50&&/[a-z]/i.test(password)&&/\d/.test(password);
+  expect(screen.getByLabelText('Mật khẩu')).toHaveAttribute('aria-invalid',valid?'false':'true');
+ });
+ it.each(['abc','a@','   '])('[AUTH-005] rejects email %p without calling register',email=>{
+  renderAuth();change('Địa chỉ email',email);fireEvent.blur(screen.getByLabelText('Địa chỉ email'));
+  expect(screen.getByLabelText('Địa chỉ email')).toHaveAttribute('aria-invalid','true');
+  expect(auth.register).not.toHaveBeenCalled();
+ });
+});
+
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { LoginPage } from '@/pages/auth/LoginPage';

@@ -1,0 +1,932 @@
+{
+  "numPassedTests": 162,
+  "numFailedTests": 0,
+  "numTotalTests": 162,
+  "success": true,
+  "testResults": [
+    {
+      "name": "client/src/test/AdminAuditLogsPage.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[ADM-003] shows actual backend audit actions and applies server filters",
+          "status": "passed",
+          "duration": 150.48210000000017
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/AdminSupportPage.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "closes the detail dialog after saving and refreshes the ticket list",
+          "status": "passed",
+          "duration": 974.7849000000006
+        },
+        {
+          "title": "keeps the dialog and edited values when saving fails",
+          "status": "passed",
+          "duration": 270.02199999999993
+        },
+        {
+          "title": "keeps another ticket open when an earlier save finishes",
+          "status": "passed",
+          "duration": 293.1781000000001
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/AppearanceButton.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "applies palette choices independently from mode and persists effects across mounts",
+          "status": "passed",
+          "duration": 775.8253000000004
+        },
+        {
+          "title": "keeps the snow preference for Noel separate from the other palettes",
+          "status": "passed",
+          "duration": 342.27400000000034
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/Button.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "renders button with label",
+          "status": "passed",
+          "duration": 207.61079999999993
+        },
+        {
+          "title": "handles click events",
+          "status": "passed",
+          "duration": 22.04320000000007
+        },
+        {
+          "title": "disables the button when disabled prop is true",
+          "status": "passed",
+          "duration": 17.270300000000134
+        },
+        {
+          "title": "renders spinner and disables button when isLoading is true",
+          "status": "passed",
+          "duration": 12.444300000000112
+        },
+        {
+          "title": "applies custom variant classes correctly",
+          "status": "passed",
+          "duration": 85.61500000000024
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/chartComponents.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "formats tooltip currency with the shared VND formatter",
+          "status": "passed",
+          "duration": 39.82499999999982
+        },
+        {
+          "title": "allows the statistic card to show localized counts without a currency suffix",
+          "status": "passed",
+          "duration": 20.710700000000088
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/chartTheme.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "uses the saved category palette color consistently for chart and transaction data",
+          "status": "passed",
+          "duration": 1.6028999999998632
+        },
+        {
+          "title": "uses a stable fallback color for the same category regardless of list order",
+          "status": "passed",
+          "duration": 0.39780000000018845
+        },
+        {
+          "title": "uses the shared named palette when category data has no saved color",
+          "status": "passed",
+          "duration": 0.26519999999982247
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/ChatInterface.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "opens quick chat on demand and preserves drafts when collapsed with Escape",
+          "status": "passed",
+          "duration": 714.0165999999999
+        },
+        {
+          "title": "focuses the existing composer on the full chat page",
+          "status": "passed",
+          "duration": 87.01839999999993
+        },
+        {
+          "title": "keeps drafts separate and waits for a first message before creating a session",
+          "status": "passed",
+          "duration": 136.96529999999984
+        },
+        {
+          "title": "preserves the message after an error and ignores Shift+Enter",
+          "status": "passed",
+          "duration": 174.92090000000007
+        },
+        {
+          "title": "allows cancelling before clearing a conversation",
+          "status": "passed",
+          "duration": 186.0054
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/financeConsistency.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "prioritizes the overall budget instead of double counting categories",
+          "status": "passed",
+          "duration": 2.1648999999997613
+        },
+        {
+          "title": "uses only budgeted categories without an overall budget",
+          "status": "passed",
+          "duration": 0.3351999999999862
+        },
+        {
+          "title": "invalidates filtered reports and monthly data without flushing unrelated queries",
+          "status": "passed",
+          "duration": 4.33159999999998
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/FinancePages.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[TX-038 SYS-009] ledger explains invalid filter fields instead of a generic load failure",
+          "status": "passed",
+          "duration": 331.08609999999953
+        },
+        {
+          "title": "[DASH-010 SYS-009] summary error variant",
+          "status": "passed",
+          "duration": 181.5764999999992
+        },
+        {
+          "title": "[DASH-010 SYS-009] summary error variant",
+          "status": "passed",
+          "duration": 56.5007999999998
+        },
+        {
+          "title": "[DASH-010 SYS-009] summary error variant",
+          "status": "passed",
+          "duration": 46.21069999999963
+        },
+        {
+          "title": "[DASH-010 SYS-009] summary error variant",
+          "status": "passed",
+          "duration": 52.120600000000195
+        },
+        {
+          "title": "[DASH-010 SYS-009] categories error variant",
+          "status": "passed",
+          "duration": 49.96010000000024
+        },
+        {
+          "title": "[DASH-010 SYS-009] categories error variant",
+          "status": "passed",
+          "duration": 45.86250000000018
+        },
+        {
+          "title": "[DASH-010 SYS-009] categories error variant",
+          "status": "passed",
+          "duration": 44.75980000000072
+        },
+        {
+          "title": "[DASH-010 SYS-009] categories error variant",
+          "status": "passed",
+          "duration": 52.97530000000006
+        },
+        {
+          "title": "[DASH-010 SYS-009] trends error variant",
+          "status": "passed",
+          "duration": 62.532100000000355
+        },
+        {
+          "title": "[DASH-010 SYS-009] trends error variant",
+          "status": "passed",
+          "duration": 43.705700000000434
+        },
+        {
+          "title": "[DASH-010 SYS-009] trends error variant",
+          "status": "passed",
+          "duration": 47.57159999999931
+        },
+        {
+          "title": "[DASH-010 SYS-009] trends error variant",
+          "status": "passed",
+          "duration": 44.14879999999994
+        },
+        {
+          "title": "[DASH-010 SYS-009] budgets error variant",
+          "status": "passed",
+          "duration": 65.64990000000034
+        },
+        {
+          "title": "[DASH-010 SYS-009] budgets error variant",
+          "status": "passed",
+          "duration": 44.309299999999894
+        },
+        {
+          "title": "[DASH-010 SYS-009] budgets error variant",
+          "status": "passed",
+          "duration": 71.50749999999971
+        },
+        {
+          "title": "[DASH-010 SYS-009] budgets error variant",
+          "status": "passed",
+          "duration": 58.86369999999988
+        },
+        {
+          "title": "[DASH-010 SYS-009] goals error variant",
+          "status": "passed",
+          "duration": 39.740999999999985
+        },
+        {
+          "title": "[DASH-010 SYS-009] goals error variant",
+          "status": "passed",
+          "duration": 31.831199999999626
+        },
+        {
+          "title": "[DASH-010 SYS-009] goals error variant",
+          "status": "passed",
+          "duration": 48.035499999999956
+        },
+        {
+          "title": "[DASH-010 SYS-009] goals error variant",
+          "status": "passed",
+          "duration": 51.277899999999136
+        },
+        {
+          "title": "[DASH-010 SYS-009] transactions error variant",
+          "status": "passed",
+          "duration": 78.85009999999966
+        },
+        {
+          "title": "[DASH-010 SYS-009] transactions error variant",
+          "status": "passed",
+          "duration": 43.20749999999953
+        },
+        {
+          "title": "[DASH-010 SYS-009] transactions error variant",
+          "status": "passed",
+          "duration": 43.391200000000026
+        },
+        {
+          "title": "[DASH-010 SYS-009] transactions error variant",
+          "status": "passed",
+          "duration": 75.34660000000076
+        },
+        {
+          "title": "[DASH-010] getSpendingByCategory failure does not masquerade as an empty dataset",
+          "status": "passed",
+          "duration": 62.70749999999953
+        },
+        {
+          "title": "[DASH-010] getTrends failure does not masquerade as an empty dataset",
+          "status": "passed",
+          "duration": 44.91889999999967
+        },
+        {
+          "title": "[DASH-010] summary failure leaves other data visible and supports recovery",
+          "status": "passed",
+          "duration": 69.15309999999954
+        },
+        {
+          "title": "[TX-041] returns from an empty page to the remaining last page",
+          "status": "passed",
+          "duration": 98.79840000000058
+        },
+        {
+          "title": "[TX-027] cancelling delete never sends a delete request",
+          "status": "passed",
+          "duration": 129.21920000000046
+        },
+        {
+          "title": "keeps system categories read-only and filters Vietnamese labels without accents",
+          "status": "passed",
+          "duration": 110.09580000000005
+        },
+        {
+          "title": "previews and saves the selected category icon, color and type",
+          "status": "passed",
+          "duration": 229.78459999999995
+        },
+        {
+          "title": "names the selected category in the confirmation and passes just its ID to the API",
+          "status": "passed",
+          "duration": 57.92830000000049
+        },
+        {
+          "title": "keeps the finance theme when navigating from categories to the dashboard in dark mode",
+          "status": "passed",
+          "duration": 111.47879999999986
+        },
+        {
+          "title": "removes a single filter, resets pagination, and keeps the search and sort",
+          "status": "passed",
+          "duration": 54.337500000000546
+        },
+        {
+          "title": "groups wallets of the same type without counting a balance twice",
+          "status": "passed",
+          "duration": 42.55580000000009
+        },
+        {
+          "title": "avoids reporting misleading percentages when a wallet is negative",
+          "status": "passed",
+          "duration": 25.059799999999996
+        },
+        {
+          "title": "formats projected dates and translates completed goal status",
+          "status": "passed",
+          "duration": 26.28439999999955
+        },
+        {
+          "title": "provides a single create action for an empty month",
+          "status": "passed",
+          "duration": 19.904999999999745
+        },
+        {
+          "title": "shows overspending even if the remaining amount is zero",
+          "status": "passed",
+          "duration": 48.757400000000416
+        },
+        {
+          "title": "keeps the monthly snapshot separate when the selected report period changes",
+          "status": "passed",
+          "duration": 93.06710000000021
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/FinanceUi.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "renders the same wallet symbol for Banknote in the list and the ledger",
+          "status": "passed",
+          "duration": 45.04559999999992
+        },
+        {
+          "title": "renders the same wallet symbol for CreditCard in the list and the ledger",
+          "status": "passed",
+          "duration": 5.579400000000078
+        },
+        {
+          "title": "renders the same wallet symbol for Smartphone in the list and the ledger",
+          "status": "passed",
+          "duration": 4.420799999999872
+        },
+        {
+          "title": "renders the same wallet symbol for undefined in the list and the ledger",
+          "status": "passed",
+          "duration": 4.319100000000162
+        },
+        {
+          "title": "preserves a custom category color in the icon",
+          "status": "passed",
+          "duration": 63.35120000000006
+        },
+        {
+          "title": "uses the existing pagination callback for shortcuts and arrows",
+          "status": "passed",
+          "duration": 307.36180000000013
+        },
+        {
+          "title": "only displays a single-page footer for the numbered variant",
+          "status": "passed",
+          "duration": 10.63340000000062
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/formatters.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[DASH-005 SYS-003] compact chart amount %p remains distinguishable",
+          "status": "passed",
+          "duration": 2.2620999999999185
+        },
+        {
+          "title": "[DASH-005 SYS-003] compact chart amount %p remains distinguishable",
+          "status": "passed",
+          "duration": 0.5402999999996609
+        },
+        {
+          "title": "[DASH-005 SYS-003] compact chart amount %p remains distinguishable",
+          "status": "passed",
+          "duration": 0.4362999999998465
+        },
+        {
+          "title": "[DASH-005 SYS-003] compact chart amount %p remains distinguishable",
+          "status": "passed",
+          "duration": 0.2919000000001688
+        },
+        {
+          "title": "[DASH-005 SYS-003] compact chart amount %p remains distinguishable",
+          "status": "passed",
+          "duration": 0.2114000000001397
+        },
+        {
+          "title": "[DASH-005 SYS-003] compact chart amount %p remains distinguishable",
+          "status": "passed",
+          "duration": 0.2800999999999476
+        },
+        {
+          "title": "[DASH-005 SYS-003] compact chart amount %p remains distinguishable",
+          "status": "passed",
+          "duration": 0.1428000000000793
+        },
+        {
+          "title": "formats VND with a space before the currency symbol",
+          "status": "passed",
+          "duration": 0.8342999999999847
+        },
+        {
+          "title": "formats dates as day/month/year",
+          "status": "passed",
+          "duration": 0.6368999999999687
+        },
+        {
+          "title": "formats percentages with a decimal comma",
+          "status": "passed",
+          "duration": 0.6495999999997366
+        },
+        {
+          "title": "renders a neutral zero for income",
+          "status": "passed",
+          "duration": 37.6246000000001
+        },
+        {
+          "title": "renders a neutral zero for expense",
+          "status": "passed",
+          "duration": 3.685399999999845
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/insights.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "calculates budget usage without capping overspending",
+          "status": "passed",
+          "duration": 2.684400000000096
+        },
+        {
+          "title": "counts calendar days after the given day in the current month",
+          "status": "passed",
+          "duration": 0.501299999999901
+        },
+        {
+          "title": "forecasts month-end spending using the current daily rate",
+          "status": "passed",
+          "duration": 0.3550000000000182
+        },
+        {
+          "title": "groups spending into calendar weeks and highlights the current week",
+          "status": "passed",
+          "duration": 1.7047999999999774
+        },
+        {
+          "title": "aggregates expense transactions by category and ignores income",
+          "status": "passed",
+          "duration": 0.8973000000000866
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/LoginForm.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "renders login form with inputs and submit button",
+          "status": "passed",
+          "duration": 367.28560000000016
+        },
+        {
+          "title": "updates form inputs when typed into",
+          "status": "passed",
+          "duration": 84.27700000000004
+        },
+        {
+          "title": "keeps both fields intact when changing the background photo",
+          "status": "passed",
+          "duration": 140.78329999999914
+        },
+        {
+          "title": "only fills a demo account on request and masks its password without submitting",
+          "status": "passed",
+          "duration": 180.6277
+        },
+        {
+          "title": "forwards only the email to the password recovery page",
+          "status": "passed",
+          "duration": 115.02360000000044
+        },
+        {
+          "title": "calls login function upon form submission",
+          "status": "passed",
+          "duration": 60.97009999999955
+        },
+        {
+          "title": "displays error message when login fails",
+          "status": "passed",
+          "duration": 81.04050000000007
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/passwordPolicy.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "all entry points enforce length 7",
+          "status": "passed",
+          "duration": 6.158199999999852
+        },
+        {
+          "title": "all entry points enforce length 8",
+          "status": "passed",
+          "duration": 1.0657000000001062
+        },
+        {
+          "title": "all entry points enforce length 50",
+          "status": "passed",
+          "duration": 0.5371000000000095
+        },
+        {
+          "title": "all entry points enforce length 51",
+          "status": "passed",
+          "duration": 0.27919999999994616
+        },
+        {
+          "title": "rejects password without both letters and digits %p",
+          "status": "passed",
+          "duration": 0.34979999999995925
+        },
+        {
+          "title": "rejects password without both letters and digits %p",
+          "status": "passed",
+          "duration": 0.2452000000002954
+        },
+        {
+          "title": "rejects password without both letters and digits %p",
+          "status": "passed",
+          "duration": 0.3512000000000626
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/PublicPages.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "keeps feature links, sample report, theme control and auth entry points on the homepage",
+          "status": "passed",
+          "duration": 584.4697999999999
+        },
+        {
+          "title": "scrolls to the three tools from the main navigation on /",
+          "status": "passed",
+          "duration": 138.41699999999946
+        },
+        {
+          "title": "scrolls to the three tools from the main navigation on /features",
+          "status": "passed",
+          "duration": 118.5048999999999
+        },
+        {
+          "title": "scrolls to the three tools from the main navigation on /support",
+          "status": "passed",
+          "duration": 96.16520000000037
+        },
+        {
+          "title": "scrolls to the three tools from the main navigation on /login",
+          "status": "passed",
+          "duration": 77.90149999999994
+        },
+        {
+          "title": "scrolls on opening a bookmark and on a repeated click from the hero",
+          "status": "passed",
+          "duration": 121.63670000000002
+        },
+        {
+          "title": "returns to the selected tool after signing in from the features page",
+          "status": "passed",
+          "duration": 233.80809999999929
+        },
+        {
+          "title": "switches between both legal pages without losing the article",
+          "status": "passed",
+          "duration": 55.03350000000046
+        },
+        {
+          "title": "opens and closes the FAQ on / while keeping footer controls available",
+          "status": "passed",
+          "duration": 76.52970000000005
+        },
+        {
+          "title": "opens and closes the FAQ on /support while keeping footer controls available",
+          "status": "passed",
+          "duration": 73.50910000000022
+        },
+        {
+          "title": "opens and closes the FAQ on /contact while keeping footer controls available",
+          "status": "passed",
+          "duration": 65.88630000000012
+        },
+        {
+          "title": "links both Pocketly logos to the homepage and keeps the setup guide in one section",
+          "status": "passed",
+          "duration": 48.82409999999982
+        },
+        {
+          "title": "retains the support form on photo changes and resets it after sending",
+          "status": "passed",
+          "duration": 146.07449999999972
+        },
+        {
+          "title": "links the support form to the contact section on /support",
+          "status": "passed",
+          "duration": 40.40949999999975
+        },
+        {
+          "title": "links the support form to the contact section on /contact",
+          "status": "passed",
+          "duration": 41.64270000000033
+        },
+        {
+          "title": "offers a working return link on /403",
+          "status": "passed",
+          "duration": 19.216699999999946
+        },
+        {
+          "title": "offers a working return link on /missing",
+          "status": "passed",
+          "duration": 19.387700000000223
+        },
+        {
+          "title": "keeps the email from login and lets the user correct it after submission",
+          "status": "passed",
+          "duration": 91.25579999999991
+        },
+        {
+          "title": "offers a new recovery request if the reset link has no token",
+          "status": "passed",
+          "duration": 58.34810000000016
+        },
+        {
+          "title": "clears the # token from the URL and validates password confirmation",
+          "status": "passed",
+          "duration": 96.05149999999958
+        },
+        {
+          "title": "clears the ? token from the URL and validates password confirmation",
+          "status": "passed",
+          "duration": 80.90350000000035
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/RegisterForm.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[AUTH-003] name length 1",
+          "status": "passed",
+          "duration": 243.33300000000054
+        },
+        {
+          "title": "[AUTH-003] name length 2",
+          "status": "passed",
+          "duration": 55.08150000000023
+        },
+        {
+          "title": "[AUTH-003] name length 100",
+          "status": "passed",
+          "duration": 90.63659999999982
+        },
+        {
+          "title": "[AUTH-003] name length 101",
+          "status": "passed",
+          "duration": 70.95900000000074
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 134.01239999999962
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 89.07720000000063
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 41.958700000000135
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 34.68010000000049
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 36.94959999999992
+        },
+        {
+          "title": "[AUTH-005 AUTH-004] approved password policy %p",
+          "status": "passed",
+          "duration": 43.32980000000043
+        },
+        {
+          "title": "[AUTH-005] rejects email %p without calling register",
+          "status": "passed",
+          "duration": 60.08809999999994
+        },
+        {
+          "title": "[AUTH-005] rejects email %p without calling register",
+          "status": "passed",
+          "duration": 41.41530000000057
+        },
+        {
+          "title": "[AUTH-005] rejects email %p without calling register",
+          "status": "passed",
+          "duration": 30.380299999999806
+        },
+        {
+          "title": "keeps the selected photo when switching between login and registration",
+          "status": "passed",
+          "duration": 245.74169999999958
+        },
+        {
+          "title": "validates both passwords, requires consent and preserves the scene through OTP",
+          "status": "passed",
+          "duration": 190.9341999999997
+        },
+        {
+          "title": "opens verification directly and allows retry after a rejected OTP",
+          "status": "passed",
+          "duration": 116.22609999999986
+        },
+        {
+          "title": "enables resend after 60 seconds and restarts the countdown",
+          "status": "passed",
+          "duration": 86.07690000000002
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/session.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "retries concurrent unauthorized requests using the same refreshed token",
+          "status": "passed",
+          "duration": 12.580600000000231
+        },
+        {
+          "title": "cleans up legacy credentials and uses one cookie refresh under StrictMode",
+          "status": "passed",
+          "duration": 53.12400000000025
+        },
+        {
+          "title": "[SYS-011 AUTH-016] clears stale account data when another tab signs in without logging out the new account",
+          "status": "passed",
+          "duration": 36.848199999999906
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/sharedUiComponents.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[SYS-004] shows select helper text without passing it to the DOM",
+          "status": "passed",
+          "duration": 288.93359999999984
+        },
+        {
+          "title": "renders summary cards in the requested grid and stretches their slots",
+          "status": "passed",
+          "duration": 42.04959999999983
+        },
+        {
+          "title": "omits an insight panel when no data is available",
+          "status": "passed",
+          "duration": 4.522400000000289
+        },
+        {
+          "title": "renders category icons using the chart palette tint",
+          "status": "passed",
+          "duration": 32.32639999999992
+        },
+        {
+          "title": "supports emphasized headers and hover-revealed action cells",
+          "status": "passed",
+          "duration": 42.84760000000006
+        }
+      ]
+    },
+    {
+      "name": "client/src/test/TransactionForm.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[TX-011] note length 254 is accepted without truncation",
+          "status": "passed",
+          "duration": 446.1148999999996
+        },
+        {
+          "title": "[TX-011] note length 255 is accepted without truncation",
+          "status": "passed",
+          "duration": 163.02069999999912
+        },
+        {
+          "title": "[TX-011] note length 256 is accepted without truncation",
+          "status": "passed",
+          "duration": 114.32459999999992
+        },
+        {
+          "title": "[TX-011] note length 499 is accepted without truncation",
+          "status": "passed",
+          "duration": 93.55450000000019
+        },
+        {
+          "title": "[TX-011] note length 500 is accepted without truncation",
+          "status": "passed",
+          "duration": 67.27620000000024
+        },
+        {
+          "title": "[TX-011] keeps a historical 500-character note when changing another field",
+          "status": "passed",
+          "duration": 65.64609999999993
+        },
+        {
+          "title": "[TX-011] schema rejects 501 characters even when native maxlength is bypassed",
+          "status": "passed",
+          "duration": 98.73169999999936
+        },
+        {
+          "title": "renders form fields: type tabs, amount, category, wallet, date, note",
+          "status": "passed",
+          "duration": 47.99659999999949
+        },
+        {
+          "title": "switches between Expense and Income tabs",
+          "status": "passed",
+          "duration": 42.40970000000016
+        },
+        {
+          "title": "validates that amount must be positive",
+          "status": "passed",
+          "duration": 64.3078000000005
+        },
+        {
+          "title": "does not silently assign a new wallet for historical transactions",
+          "status": "passed",
+          "duration": 25.264000000000124
+        },
+        {
+          "title": "fills inputs when initialData is provided for edit mode",
+          "status": "passed",
+          "duration": 41.541299999999865
+        },
+        {
+          "title": "[TX-015] preserves the local calendar day when editing a transaction near midnight",
+          "status": "passed",
+          "duration": 21.39430000000084
+        }
+      ]
+    }
+  ]
+}

@@ -1,22 +1,20 @@
 import { prisma } from '../config/prisma.js';
+import { financialTransaction } from '../utils/financialTransaction.js';
 
 const visibleTo = (userId) => ({
-  OR: [
-    { userId },
-    { userId: null, receipts: { none: { userId, deleted: true } } }
-  ]
+  OR: [{ userId }, { userId: null, receipts: { none: { userId, deleted: true } } }],
 });
 
 const unreadBy = (userId) => ({
   OR: [
     { userId, isRead: false },
-    { userId: null, receipts: { none: { userId } } }
-  ]
+    { userId: null, receipts: { none: { userId } } },
+  ],
 });
 
 const findVisible = async (userId, id) => {
   const notification = await prisma.notification.findFirst({
-    where: { id, ...visibleTo(userId) }
+    where: { id, ...visibleTo(userId) },
   });
   if (!notification) {
     const err = new Error('Thông báo không tồn tại');
@@ -30,7 +28,7 @@ const saveReceipt = (userId, notificationId, deleted = false) =>
   prisma.broadcastReceipt.upsert({
     where: { userId_notificationId: { userId, notificationId } },
     create: { userId, notificationId, deleted },
-    update: deleted ? { deleted: true } : {}
+    update: deleted ? { deleted: true } : {},
   });
 
 export class NotificationService {
@@ -43,17 +41,17 @@ export class NotificationService {
         skip: (page - 1) * limit,
         take: limit,
         orderBy: { createdAt: 'desc' },
-        include: { receipts: { where: { userId }, select: { userId: true } } }
+        include: { receipts: { where: { userId }, select: { userId: true } } },
       }),
-      prisma.notification.count({ where: unreadBy(userId) })
+      prisma.notification.count({ where: unreadBy(userId) }),
     ]);
 
     return {
       notifications: rows.map(({ receipts, ...notification }) => ({
         ...notification,
-        isRead: notification.userId === null ? receipts.length > 0 : notification.isRead
+        isRead: notification.userId === null ? receipts.length > 0 : notification.isRead,
       })),
-      meta: { total, unreadCount, page, limit, totalPages: Math.ceil(total / limit) }
+      meta: { total, unreadCount, page, limit, totalPages: Math.ceil(total / limit) },
     };
   }
 
@@ -70,7 +68,7 @@ export class NotificationService {
     }
     return prisma.notification.update({
       where: { id: notificationId, userId },
-      data: { isRead: true }
+      data: { isRead: true },
     });
   }
 
@@ -78,17 +76,17 @@ export class NotificationService {
     return prisma.$transaction(async (tx) => {
       const personal = await tx.notification.updateMany({
         where: { userId, isRead: false },
-        data: { isRead: true }
+        data: { isRead: true },
       });
       const broadcasts = await tx.notification.findMany({
         where: { userId: null, receipts: { none: { userId } } },
-        select: { id: true }
+        select: { id: true },
       });
       if (!broadcasts.length) return { updatedCount: personal.count };
 
       const receipts = await tx.broadcastReceipt.createMany({
         data: broadcasts.map(({ id }) => ({ userId, notificationId: id })),
-        skipDuplicates: true
+        skipDuplicates: true,
       });
       return { updatedCount: personal.count + receipts.count };
     });
@@ -104,36 +102,45 @@ export class NotificationService {
     return true;
   }
 
-  static async createBudgetAlertIfNotExists({ userId, title, message, type = 'BUDGET_ALERT', month, year }) {
+  static async createBudgetAlertIfNotExists({
+    userId,
+    title,
+    message,
+    type = 'BUDGET_ALERT',
+    month,
+    year,
+  }) {
     // Kiểm tra xem trong tháng này đã gửi thông báo tương tự chưa để tránh spam
     const startOfMonth = new Date(year, month - 1, 1);
     const endOfMonth = new Date(year, month, 0, 23, 59, 59);
 
-    const existing = await prisma.notification.findFirst({
-      where: {
-        userId,
-        title,
-        type,
-        createdAt: {
-          gte: startOfMonth,
-          lte: endOfMonth
-        }
-      }
-    });
-
-    if (!existing) {
-      await prisma.notification.create({
-        data: {
+    const periodTitle = `${title} · ${month}/${year}`;
+    return financialTransaction(async (tx) => {
+      const existing = await tx.notification.findFirst({
+        where: {
           userId,
-          title,
-          message,
           type,
-          isRead: false
-        }
+          OR: [
+            { title: periodTitle },
+            { title, createdAt: { gte: startOfMonth, lte: endOfMonth } },
+          ],
+        },
       });
-      return true;
-    }
 
-    return false;
+      if (!existing) {
+        await tx.notification.create({
+          data: {
+            userId,
+            title: periodTitle,
+            message,
+            type,
+            isRead: false,
+          },
+        });
+        return true;
+      }
+
+      return false;
+    });
   }
 }

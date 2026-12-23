@@ -1,4 +1,10 @@
 import React from 'react';
+
+import {formatCompactVND} from '../../../shared/formatters.js';
+it.each([[0,'0'],[750,'750'],[7000,'7k'],[28000,'28k'],[-28000,'-28k'],[1200000,'1,2M'],[1200000000,'1,2 tỷ']])('[DASH-005 SYS-003] compact chart amount %p remains distinguishable',(amount,label)=>{
+ expect(formatCompactVND(amount)).toBe(label);
+});
+
 import { render } from '@testing-library/react';
 import { Money } from '@/components/ui/Money';
 import { describe, expect, it } from 'vitest';

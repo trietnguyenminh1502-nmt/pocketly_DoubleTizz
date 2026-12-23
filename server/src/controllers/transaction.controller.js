@@ -1,4 +1,5 @@
 import { TransactionService } from '../services/transaction.service.js';
+import { z } from 'zod';
 import { successResponse } from '../utils/response.js';
 import {
   createTransactionSchema,
@@ -24,7 +25,7 @@ export class TransactionController {
 
   static async getById(req, res, next) {
     try {
-      const { id } = req.params;
+      const id = z.string().uuid('Mã giao dịch không hợp lệ').parse(req.params.id);
       const transaction = await TransactionService.getTransactionById(req.user.id, id);
 
       return successResponse(res, {
@@ -53,7 +54,7 @@ export class TransactionController {
 
   static async update(req, res, next) {
     try {
-      const { id } = req.params;
+      const id = z.string().uuid('Mã giao dịch không hợp lệ').parse(req.params.id);
       const validated = updateTransactionSchema.parse(req.body);
       const transaction = await TransactionService.updateTransaction(req.user.id, id, validated);
 
@@ -68,7 +69,7 @@ export class TransactionController {
 
   static async delete(req, res, next) {
     try {
-      const { id } = req.params;
+      const id = z.string().uuid('Mã giao dịch không hợp lệ').parse(req.params.id);
       await TransactionService.deleteTransaction(req.user.id, id);
 
       return successResponse(res, {

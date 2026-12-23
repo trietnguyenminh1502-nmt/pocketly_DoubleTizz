@@ -1,0 +1,384 @@
+{
+  "numPassedTests": 74,
+  "numFailedTests": 0,
+  "numTotalTests": 74,
+  "success": true,
+  "testResults": [
+    {
+      "name": "server/tests/p1.validation.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[DASH-012] getSpendingByCategory rejects malformed query before service use",
+          "status": "passed",
+          "duration": 5
+        },
+        {
+          "title": "[DASH-012] getTrends rejects malformed query before service use",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[DASH-012] getTopCategories rejects malformed query before service use",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] exportExcel rejects malformed query before service use",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[AUTH-012] blocks request 31 at the shared auth limiter",
+          "status": "passed",
+          "duration": 2750
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"month\": 0}",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"month\": 13}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"year\": 2019}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"year\": 2101}",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"fromMonth\": 12, \"toMonth\": 1}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"fromMonth\": 1}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"months\": 13}",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"limit\": 0}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"month\": \"1oops\"}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] valid report query {\"month\": 1, \"year\": 2020}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] valid report query {\"month\": 12, \"year\": 2100}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] valid report query {\"fromMonth\": 1, \"toMonth\": 12}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] valid report query {}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-044] neutralizes CSV formula prefix =1+1",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-044] neutralizes CSV formula prefix +1",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-044] neutralizes CSV formula prefix -1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-044] neutralizes CSV formula prefix @SUM(1,2)",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-044] neutralizes CSV formula prefix   =1+1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-002] normalizes uppercase email",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-003] name length 1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-003] name length 2",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-003] name length 100",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-003] name length 101",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-003] rejects whitespace-only names",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-020] rejects whitespace-only names",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-002] rejects whitespace-only names",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[WB-019] rejects whitespace-only names",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-021] rejects whitespace-only names",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-009] rejects wrong amount type \"abc\"",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-009] rejects wrong amount type null",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-009] rejects wrong amount type true",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-009] rejects wrong amount type \"100\"",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-014] calendar date 2028-02-29",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-014] calendar date 2027-02-29",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-014] calendar date 2026-04-31",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-014] calendar date 2026-12-01oops",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-014] calendar date not-a-date",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-011] API note length 499",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-011] API note length 500",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-011] API note length 501",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] page 0",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-042] page 1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] page -1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] page 1.5",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] limit 0",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] limit 1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] limit 100",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] limit 101",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-038] rejects invalid range {\"startDate\": \"bad\"}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-038] rejects invalid range {\"startDate\": \"2027-02-29\"}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-038] rejects invalid range {\"endDate\": \"2026-12-01\", \"startDate\": \"2026-12-31\"}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-038] rejects invalid range {\"maxAmount\": 100, \"minAmount\": 200}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-038] rejects invalid range {\"minAmount\": -1}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget month 0",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget month 1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget month 12",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget month 13",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget year 2019",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget year 2020",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget year 2100",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget year 2101",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-013] threshold 0",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[WB-013] threshold 1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-013] threshold 80",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-013] threshold 100",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-013] threshold 101",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-013] threshold 1.5",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-040] ties use stable secondary ordering",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-044] CSV escapes every text cell and neutralizes spreadsheet formulas",
+          "status": "passed",
+          "duration": 0
+        }
+      ]
+    }
+  ]
+}

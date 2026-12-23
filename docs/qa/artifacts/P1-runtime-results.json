@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "ids": "SYS-016",
+      "label": "restart preserves ledger, cookie refresh and avatar; old in-memory OTP requires resend",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-017",
+      "label": "local SMTP captures reset link for configured environment; public response does not reveal account existence",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-009 SYS-015",
+      "label": "real nodemailer transport reports SMTP failure and can recover using resend",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-009",
+      "label": "slow SMTP response keeps request pending and account unverified until user verifies OTP",
+      "status": "PASS"
+    }
+  ]
+}

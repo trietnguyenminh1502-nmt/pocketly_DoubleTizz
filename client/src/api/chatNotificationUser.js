@@ -4,7 +4,7 @@ export const chatApi = {
   listSessions: () => api.get('/chat/sessions'),
   createSession: (data) => api.post('/chat/sessions', data),
   getMessages: (sessionId) => api.get(`/chat/sessions/${sessionId}/messages`),
-  sendMessage: (sessionId, content) => api.post(`/chat/sessions/${sessionId}/messages`, { content }),
+  sendMessage: (sessionId, content) => api.post(`/chat/sessions/${sessionId}/messages`, { content }, { timeout: 60000 }),
   clearSession: (sessionId) => api.delete(`/chat/sessions/${sessionId}/messages`),
   deleteSession: (sessionId) => api.delete(`/chat/sessions/${sessionId}`)
 };

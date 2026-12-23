@@ -2,6 +2,7 @@ import { AdminService } from '../services/admin.service.js';
 import { successResponse } from '../utils/response.js';
 import {
   userFilterSchema,
+  auditLogFilterSchema,
   updateStatusSchema,
   updateRoleSchema,
   createSystemCategorySchema,
@@ -178,10 +179,8 @@ export class AdminController {
 
   static async listAuditLogs(req, res, next) {
     try {
-      const page = req.query.page ? parseInt(req.query.page, 10) : 1;
-      const limit = req.query.limit ? parseInt(req.query.limit, 10) : 20;
-
-      const data = await AdminService.listAuditLogs({ page, limit });
+      const filters = auditLogFilterSchema.parse(req.query);
+      const data = await AdminService.listAuditLogs(filters);
       return successResponse(res, {
         message: 'Lấy danh sách Audit Log thành công',
         data

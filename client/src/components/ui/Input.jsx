@@ -26,7 +26,7 @@ export const Input = React.forwardRef(
             id={inputId}
             ref={ref}
             className={cn(
-              'w-full bg-surface text-primary border border-border rounded-control px-3.5 py-2 text-sm transition-colors duration-150 outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 placeholder:text-secondary/50 disabled:opacity-50',
+              'w-full bg-surface text-primary border border-border rounded-control px-3.5 py-2 text-sm transition-colors duration-150 outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 placeholder:text-secondary disabled:opacity-50',
               Icon ? 'pl-10' : '',
               error ? 'border-coral focus:border-coral focus:ring-coral/10' : '',
               className
@@ -43,7 +43,7 @@ export const Input = React.forwardRef(
 Input.displayName = 'Input';
 
 export const Select = React.forwardRef(
-  ({ id, label, error, options = [], className = '', containerClassName = '', children, ...props }, ref) => {
+  ({ id, label, error, helperText, options = [], className = '', containerClassName = '', children, ...props }, ref) => {
     const generatedId = useId();
     const selectId = id || (label ? `select-${generatedId}` : undefined);
 
@@ -76,6 +76,7 @@ export const Select = React.forwardRef(
             : children}
         </select>
         {error && <span className="text-xs text-coral font-medium">{error}</span>}
+        {!error && helperText && <span className="text-xs text-secondary">{helperText}</span>}
       </div>
     );
   }
@@ -102,7 +103,7 @@ export const Textarea = React.forwardRef(
           ref={ref}
           rows={rows}
           className={cn(
-            'w-full bg-surface text-primary border border-border rounded-control px-3.5 py-2 text-sm transition-colors duration-150 outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 placeholder:text-secondary/50 resize-y',
+            'w-full bg-surface text-primary border border-border rounded-control px-3.5 py-2 text-sm transition-colors duration-150 outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 placeholder:text-secondary resize-y',
             error ? 'border-coral' : '',
             className
           )}

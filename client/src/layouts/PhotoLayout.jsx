@@ -11,6 +11,7 @@ const scenes = [
   { key: 'friends', name: 'Gặp gỡ bạn bè' },
   { key: 'study', name: 'Góc học tập' },
   { key: 'bay', name: 'Vịnh Hạ Long' },
+  { key: 'portrait', name: 'Ảnh chân dung' },
 ];
 
 function PhotoHeader({ step, scene }) {

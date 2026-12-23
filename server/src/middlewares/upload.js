@@ -28,7 +28,7 @@ const fileFilter = (req, file, cb) => {
   if (allowedMimeTypes.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new Error('Chỉ chấp nhận các định dạng ảnh: JPEG, PNG, WEBP, GIF'), false);
+    cb(Object.assign(new Error('Chỉ chấp nhận các định dạng ảnh: JPEG, PNG, WEBP, GIF'), { statusCode: 400 }), false);
   }
 };
 
@@ -36,6 +36,6 @@ export const uploadAvatar = multer({
   storage,
   fileFilter,
   limits: {
-    fileSize: 3 * 1024 * 1024 // Giới hạn 3MB
+    fileSize: 3 * 1024 * 1024 + 1 // Multer stops at the limit; allow exactly 3 MiB.
   }
 });
