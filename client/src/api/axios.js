@@ -58,6 +58,10 @@ api.interceptors.response.use(
       error.message = ['post', 'put', 'patch', 'delete'].includes(request?.method)
         ? 'Chưa xác nhận được kết quả lưu. Hãy kiểm tra dữ liệu trước khi thử lại để tránh tạo trùng.'
         : 'Kết nối mất quá nhiều thời gian. Vui lòng thử lại.';
+    } else if (error.code === 'ERR_NETWORK' && !error.response) {
+      error.message = ['post', 'put', 'patch', 'delete'].includes(request?.method)
+        ? 'Mất kết nối tới máy chủ, chưa xác nhận được kết quả lưu. Hãy kiểm tra dữ liệu trước khi thử lại để tránh tạo trùng.'
+        : 'Không thể kết nối tới máy chủ. Hãy kiểm tra mạng hoặc máy chạy Pocketly rồi thử lại.';
     }
     if (error.response?.status !== 401 || !request || request._retry ||
         request.url?.startsWith('/auth/') || !accessToken || request.sessionVersion !== sessionVersion) {

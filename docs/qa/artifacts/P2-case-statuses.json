@@ -1,0 +1,26 @@
+{
+  "baselineCommit": "27d96151",
+  "scope": "P2 working tree after network-error copy fix, 2026-12-23",
+  "cases": [
+    {
+      "id": "SYS-014",
+      "status": "PASS",
+      "scope": "Local backend load with deterministic 150ms provider stub; 10001 transactions, 12 verified exports, 12 chats and 12 financial writes",
+      "limitations": "Not a real AI-provider or production SLO benchmark; observed backend RSS peak 788 MiB"
+    },
+    {
+      "id": "RESP-013",
+      "status": "PARTIAL",
+      "completed": "Backend stopped, browser offline, connection-refused; no false success, no replay, draft and manual recovery verified",
+      "blocked": "Physical phone, changed Wi-Fi/IP, stale QR and whole demo machine shutdown require real device/network"
+    },
+    {
+      "id": "RESP-015",
+      "status": "PASS",
+      "scope": "Chrome desktop/mobile emulation, light/dark, reduced-motion and 6x CPU throttling; preferences persist",
+      "limitations": "No physical low-end-device performance claim"
+    }
+  ],
+  "summary": { "PASS": 2, "PARTIAL": 1, "FAIL": 0, "NOT_RUN": 0 },
+  "evidence": ["P2-after.json", "P2-client.json", "../Pocketly-P2-Test-Results.md"]
+}

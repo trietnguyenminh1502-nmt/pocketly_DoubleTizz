@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-23T10:13:22.653Z",
+  "checks": [
+    {
+      "id": "RESP-015",
+      "label": "Noel 1440px Sáng motion=no-preference",
+      "status": "FAIL",
+      "error": "locator.check: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Tùy chỉnh giao diện' }).getByRole('radio', { name: 'Noel', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"radio\" name=\"_r_0_\" class=\"sr-only\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"appearance-palettes\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"appearance-pa"
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 1440px Sáng motion=reduce",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tùy chỉnh giao diện', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-haspopup=\"dialog\" class=\"appearance-trigger\" title=\"Tùy chỉnh giao diện\" aria-label=\"Tùy chỉnh giao diện\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <dialog open=\"\" tabindex=\"-1\" aria-modal=\"true\" aria-labelledby=\"_r_1_\" class=\"m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-card bg-surface p-0 text-primary shadow-modal backdrop:bg-black/45 max-w-lg appearance-dialog\">…</dialog> intercepts poi"
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 1440px Tối motion=no-preference",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tùy chỉnh giao diện', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-haspopup=\"dialog\" class=\"appearance-trigger\" title=\"Tùy chỉnh giao diện\" aria-label=\"Tùy chỉnh giao diện\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <dialog open=\"\" tabindex=\"-1\" aria-modal=\"true\" aria-labelledby=\"_r_1_\" class=\"m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-card bg-surface p-0 text-primary shadow-modal backdrop:bg-black/45 max-w-lg appearance-dialog\">…</dialog> intercepts poi"
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 1440px Tối motion=reduce",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tùy chỉnh giao diện', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-haspopup=\"dialog\" class=\"appearance-trigger\" title=\"Tùy chỉnh giao diện\" aria-label=\"Tùy chỉnh giao diện\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <dialog open=\"\" tabindex=\"-1\" aria-modal=\"true\" aria-labelledby=\"_r_1_\" class=\"m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-card bg-surface p-0 text-primary shadow-modal backdrop:bg-black/45 max-w-lg appearance-dialog\">…</dialog> intercepts poi"
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 390px Sáng motion=no-preference",
+      "status": "FAIL",
+      "error": "locator.check: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Tùy chỉnh giao diện' }).getByRole('radio', { name: 'Noel', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"radio\" name=\"_r_g_\" class=\"sr-only\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"appearance-palettes\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"appearance-pa"
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 390px Sáng motion=reduce",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tùy chỉnh giao diện', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-haspopup=\"dialog\" class=\"appearance-trigger\" title=\"Tùy chỉnh giao diện\" aria-label=\"Tùy chỉnh giao diện\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <dialog open=\"\" tabindex=\"-1\" aria-modal=\"true\" aria-labelledby=\"_r_h_\" class=\"m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-card bg-surface p-0 text-primary shadow-modal backdrop:bg-black/45 max-w-lg appearance-dialog\">…</dialog> intercepts poi"
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 390px Tối motion=no-preference",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tùy chỉnh giao diện', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-haspopup=\"dialog\" class=\"appearance-trigger\" title=\"Tùy chỉnh giao diện\" aria-label=\"Tùy chỉnh giao diện\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <dialog open=\"\" tabindex=\"-1\" aria-modal=\"true\" aria-labelledby=\"_r_h_\" class=\"m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-card bg-surface p-0 text-primary shadow-modal backdrop:bg-black/45 max-w-lg appearance-dialog\">…</dialog> intercepts poi"
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 390px Tối motion=reduce",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tùy chỉnh giao diện', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-haspopup=\"dialog\" class=\"appearance-trigger\" title=\"Tùy chỉnh giao diện\" aria-label=\"Tùy chỉnh giao diện\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <dialog open=\"\" tabindex=\"-1\" aria-modal=\"true\" aria-labelledby=\"_r_h_\" class=\"m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-card bg-surface p-0 text-primary shadow-modal backdrop:bg-black/45 max-w-lg appearance-dialog\">…</dialog> intercepts poi"
+    },
+    {
+      "id": "RESP-015",
+      "label": "6x CPU throttling: settings, snow off persistence and transaction controls",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tùy chỉnh giao diện', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-haspopup=\"dialog\" class=\"appearance-trigger\" title=\"Tùy chỉnh giao diện\" aria-label=\"Tùy chỉnh giao diện\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <dialog open=\"\" tabindex=\"-1\" aria-modal=\"true\" aria-labelledby=\"_r_h_\" class=\"m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-card bg-surface p-0 text-primary shadow-modal backdrop:bg-black/45 max-w-lg appearance-dialog\">…</dialog> intercepts poi"
+    },
+    {
+      "id": "RESP-013",
+      "label": "backend-stopped: no false success, no replay, draft preserved and manual recovery",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Thêm giao dịch', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button data-variant=\"primary\" class=\"inline-flex items-center justify-center font-medium rounded-control transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none bg-primary text-white hover:bg-primary-hover text-sm min-h-10 py-2 gap-2 px-3\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <dialog open=\"\" tabindex=\"-1\" aria-modal=\"true\" aria-labelledby=\"_r_h_\" class=\"m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-card bg-surface p-0 te"
+    },
+    {
+      "id": "RESP-013",
+      "label": "offline: no false success, no replay, draft preserved and manual recovery",
+      "status": "PASS",
+      "ms": 1757
+    },
+    {
+      "id": "RESP-013",
+      "label": "wrong-server: no false success, no replay, draft preserved and manual recovery",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "id": "RUNNER",
+      "status": "FAIL",
+      "error": "Browser exceptions\n\n1 !== 0\n"
+    }
+  ],
+  "apiTimings": [
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 88
+    }
+  ],
+  "latencyMs": {
+    "count": 1,
+    "p95": 88,
+    "max": 88
+  },
+  "resources": {
+    "samples": 638,
+    "peakRssMiB": 117,
+    "peakHeapMiB": 35,
+    "cpuMs": 359,
+    "eventLoopMaxMs": 156
+  },
+  "pageErrors": [
+    "Cannot destructure property 'isAuthenticated' of 'useAuth(...)' as it is undefined."
+  ],
+  "remainingFixtures": 0,
+  "limitations": [
+    "Loopback network failure emulation is not a real Wi-Fi/QR/mobile test.",
+    "6x Chrome CPU throttling is not validation on a physical low-end device.",
+    "AI provider is a deterministic local stub; no real-provider performance claim.",
+    "Reported timing is observational, not an agreed performance SLO."
+  ]
+}

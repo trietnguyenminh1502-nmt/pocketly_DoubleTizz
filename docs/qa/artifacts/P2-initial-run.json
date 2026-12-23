@@ -1,0 +1,480 @@
+{
+  "generatedAt": "2026-12-23T10:10:36.008Z",
+  "checks": [
+    {
+      "id": "SYS-014",
+      "label": "10001 transactions: concurrent CSV/XLSX exports, long-history chat, login and writes",
+      "status": "PASS",
+      "ms": 73709,
+      "details": {
+        "rounds": [
+          {
+            "concurrency": 2,
+            "exports": [
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629002,
+                "ms": 1631
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 1443
+              }
+            ]
+          },
+          {
+            "concurrency": 4,
+            "exports": [
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629003,
+                "ms": 2377
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 977
+              },
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629003,
+                "ms": 2378
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 1573
+              }
+            ]
+          },
+          {
+            "concurrency": 6,
+            "exports": [
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629003,
+                "ms": 3076
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 846
+              },
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629002,
+                "ms": 3072
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 2360
+              },
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629002,
+                "ms": 3069
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 1429
+              }
+            ]
+          }
+        ],
+        "successfulWrites": 12,
+        "longHistoryMessages": 1200,
+        "provider": "local deterministic stub, 150 ms; no real AI/network benchmark"
+      }
+    },
+    {
+      "id": "RUNNER",
+      "status": "FAIL",
+      "error": "locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'Giao dịch', exact: true }) to be visible\u001b[22m\n"
+    }
+  ],
+  "apiTimings": [
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 88
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 83
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 82
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 91
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 93
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 66
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 79
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 37
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 31
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 32
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 24
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 51
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 277
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 364
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 460
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 512
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 507
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 579
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 1142
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 1264
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 20
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 71
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 123
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 126
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 115
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 47
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 27
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 40
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 232
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 17
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 78
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 314
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 162
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 273
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 320
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 444
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 114
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 390
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 425
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 23
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 108
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 110
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 39
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 125
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 127
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 37
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 19
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 37
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 127
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 243
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 24
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 18
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 164
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 137
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 206
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 222
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 191
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 188
+    }
+  ],
+  "latencyMs": {
+    "count": 58,
+    "p95": 579,
+    "max": 1264
+  },
+  "resources": {
+    "samples": 450,
+    "peakRssMiB": 625,
+    "peakHeapMiB": 377,
+    "cpuMs": 3749,
+    "eventLoopMaxMs": 202
+  },
+  "pageErrors": [],
+  "remainingFixtures": 0,
+  "limitations": [
+    "Loopback network failure emulation is not a real Wi-Fi/QR/mobile test.",
+    "6x Chrome CPU throttling is not validation on a physical low-end device.",
+    "AI provider is a deterministic local stub; no real-provider performance claim.",
+    "Reported timing is observational, not an agreed performance SLO."
+  ]
+}
