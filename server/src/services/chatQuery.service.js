@@ -3,6 +3,7 @@ import { normalizeText } from './chatContext.service.js';
 import { isEnglishQuestion, missingInformation } from './chatReplyText.js';
 import { formatDate } from '../../../shared/formatters.js';
 import { localQueryText, extraFilters, readMoney } from './chatLocalFilters.js';
+import { getUsageHelp } from './chatUsageHelp.js';
 
 const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   .map(part => String(part).padStart(2, '0')).join('-');
@@ -186,6 +187,8 @@ ${JSON.stringify(catalog)}`;
 }
 
 export async function resolveQuery(content, history, catalog, now, predict) {
+  const usageHelp = getUsageHelp(content, history);
+  if (usageHelp) return usageHelp;
   const text = localQueryText(content);
   let english = isEnglishQuestion(content);
   const clarify = () => ({ facts: english
