@@ -1,0 +1,15 @@
+{
+  "rule": "floor(1050000 / remaining calendar days inclusive of today)",
+  "checks": [
+    {
+      "scope": "lookup 2026-12-23",
+      "expected": 116666,
+      "status": "PASS"
+    },
+    {
+      "scope": "live 2026-12-25",
+      "expected": 150000,
+      "status": "PASS"
+    }
+  ]
+}

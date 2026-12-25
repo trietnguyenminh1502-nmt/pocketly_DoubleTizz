@@ -40,18 +40,42 @@ async function transactions(userId, plan, period, catalog) {
   const filters = {
     ...period, walletId: wallet?.id, categoryId: category?.id, type,
     search, minAmount: minAmount ?? undefined, maxAmount: maxAmount ?? undefined,
+    excludeCategoryIds: plan.excludedCategories?.map(c => c.id),
+    walletIds: plan.wallets?.map(w => w.id),
+    minExclusive: plan.minExclusive, maxExclusive: plan.maxExclusive,
     limit: list ? DETAIL_LIMIT : 1
   };
   const title = heading([
-    periodLabel(period, english), wallet?.name || (english ? 'All wallets' : 'Tất cả ví'), category?.name,
+    periodLabel(period, english), plan.wallets?.map(w => w.name).join(', ') || wallet?.name || (english ? 'All wallets' : 'Tất cả ví'), category?.name,
     type === 'INCOME' ? (english ? 'Income' : 'Thu nhập') : type === 'EXPENSE' ? (english ? 'Spending' : 'Chi tiêu') : null,
     search && `${english ? 'Note' : 'Ghi chú'} “${search}”`,
-    minAmount != null && `${english ? 'From' : 'Từ'} ${money(minAmount)}`, maxAmount != null && `${english ? 'Up to' : 'Đến'} ${money(maxAmount)}`
+    plan.excludedCategories?.length && `${english ? 'Excluding' : 'Không tính'} ${plan.excludedCategories.map(c => c.name).join(', ')}`,
+    minAmount != null && `${plan.minExclusive ? (english ? 'Above' : 'Trên') : (english ? 'From' : 'Từ')} ${money(minAmount)}`,
+    maxAmount != null && `${plan.maxExclusive ? (english ? 'Below' : 'Dưới') : (english ? 'Up to' : 'Đến')} ${money(maxAmount)}`
   ]);
   if (rank) return rankedTransactions(userId, plan, filters, title);
 
   const { transactions: rows, meta } = await TransactionService.listTransactions(userId, filters);
   const { total, totalIncome, totalExpense } = meta;
+  if (plan.percentage) {
+    if (!category) return { facts: english ? 'Which category should I compare against total spending?' : 'Bạn muốn tính tỷ trọng cho danh mục nào?', empty: true };
+    const denominator = await prisma.transaction.aggregate({ where: TransactionService.buildWhere(userId, { ...filters, categoryId: undefined, type: 'EXPENSE' }), _sum: { amount: true } });
+    const sum = Number(denominator._sum.amount || 0);
+    if (!sum) return { facts: title + '\n\n' + (english ? 'No spending in this scope; the percentage is undefined.' : 'Không có chi tiêu trong phạm vi này nên chưa có tỷ trọng để tính.'), empty: true };
+    return { facts: title + '\n\n' + `${category.name}: **${formatPercent(totalExpense * 100 / sum)}** (${money(totalExpense)} / ${money(sum)}).`, empty: true };
+  }
+  if (plan.averageDaily) {
+    if (!period) return { facts: english ? 'Which date range should I average over?' : 'Bạn muốn tính trung bình mỗi ngày trong khoảng thời gian nào?', empty: true };
+    let days = Math.round((Date.parse(period.endDate + 'T00:00:00Z') - Date.parse(period.startDate + 'T00:00:00Z')) / 86400000) + 1;
+    if (plan.activeDaysOnly) {
+      const dates = await prisma.transaction.findMany({ where: TransactionService.buildWhere(userId, filters), select: { date: true } });
+      days = new Set(dates.map(({ date }) => [date.getFullYear(), date.getMonth(), date.getDate()].join('-'))).size;
+    }
+    if (!days) return { facts: title + '\n\n' + (english ? 'No spending days to average.' : 'Không có ngày phát sinh chi tiêu để tính trung bình.'), empty: true };
+    return { facts: title + '\n\n' + (english
+      ? `Average daily spending: **${money(Math.round(totalExpense / days))}/day**, over ${days} ${plan.activeDaysOnly ? 'days with spending' : 'calendar days (including days with no spending)'}.`
+      : `Trung bình chi **${money(Math.round(totalExpense / days))}/ngày**, ${plan.activeDaysOnly ? `tính trên ${days} ngày có chi tiêu` : `tính trên toàn bộ ${days} ngày lịch, bao gồm ngày không phát sinh chi tiêu`}.`), empty: true };
+  }
   if (!total) return { facts: title + '\n\n' + (english ? 'No transactions match these filters.' : 'Không có giao dịch khớp với bộ lọc này.'), empty: true };
 
   const lines = [title, '', english ? `I found **${total} matching ${total === 1 ? 'transaction' : 'transactions'}**.` : `Có **${total} giao dịch** khớp với bộ lọc.`];
@@ -83,6 +107,7 @@ async function rankedTransactions(userId, plan, filters, scope) {
     where: TransactionService.buildWhere(userId, filters),
     orderBy: [{ amount: plan.view === 'smallest' ? 'asc' : 'desc' }, { date: 'desc' }, { id: 'asc' }],
     take: plan.rankLimit,
+    skip: plan.rankOffset || 0,
     select: {
       amount: true, note: true, date: true, type: true,
       category: { select: { name: true } },
@@ -94,7 +119,8 @@ async function rankedTransactions(userId, plan, filters, scope) {
   const subject = english
     ? (plan.type === 'INCOME' ? 'income payment' : plan.type === 'EXPENSE' ? 'expense' : 'transaction')
     : (plan.type === 'INCOME' ? 'Khoản thu' : plan.type === 'EXPENSE' ? 'Khoản chi' : 'Giao dịch');
-  const order = plan.view === 'smallest' ? (english ? 'smallest' : 'nhỏ nhất') : (english ? 'largest' : 'lớn nhất');
+  const order = (plan.view === 'smallest' ? (english ? 'smallest' : 'nhỏ nhất') : (english ? 'largest' : 'lớn nhất')) +
+    (plan.rankOffset ? (english ? ` at position ${plan.rankOffset + 1}` : ` ở vị trí thứ ${plan.rankOffset + 1}`) : '');
   const describe = tx => {
     const note = markdown(tx.note || tx.category.name);
     const kind = tx.type === 'INCOME' ? (english ? 'Income' : 'Khoản thu') : (english ? 'Expense' : 'Khoản chi');
@@ -127,7 +153,7 @@ function difference(first, second, type, periods, english) {
   return lines.join('\n');
 }
 
-async function budgets(userId, period, category, english) {
+async function budgets(userId, period, category, english, dailyNow) {
   const year = Number(period.startDate.slice(0, 4));
   const month = Number(period.startDate.slice(5, 7));
   const title = heading([english ? `Budget for ${periodLabel(period, true)}` : `Ngân sách tháng ${month}/${year}`, category?.name]);
@@ -135,6 +161,14 @@ async function budgets(userId, period, category, english) {
   const selected = result.budgets.filter(b => !category || category.id === b.categoryId);
   if (!selected.length) return { facts: title + '\n\n' + (english ? 'You have no budget set for this period.' : 'Chưa đặt ngân sách cho phạm vi này.'), empty: true };
   const { limit, spent } = summarizeBudgets(selected);
+  if (dailyNow) {
+    const today = [dailyNow.getFullYear(), String(dailyNow.getMonth() + 1).padStart(2, '0'), String(dailyNow.getDate()).padStart(2, '0')].join('-');
+    if (today < period.startDate || today > period.endDate) return { facts: title + '\n\n' + (english ? 'Choose the current month for a remaining daily allowance.' : 'Bạn chọn tháng hiện tại để tính mức chi mỗi ngày còn lại nhé.'), empty: true };
+    const days = Math.round((Date.parse(period.endDate) - Date.parse(today)) / 86400000) + 1;
+    return { facts: title + '\n\n' + (english
+      ? `Remaining: ${money(Math.max(0, limit - spent))}. Up to ${money(Math.floor(Math.max(0, limit - spent) / days))}/day for ${days} days, including today.`
+      : `Còn lại ${money(Math.max(0, limit - spent))}. Mỗi ngày nên chi tối đa **${money(Math.floor(Math.max(0, limit - spent) / days))}/ngày**, chia đều cho ${days} ngày còn lại, tính cả hôm nay. Chưa tính khoản chi chưa được ghi nhận.`), empty: true };
+  }
   const lines = [title, `- ${english ? 'Budget limit' : 'Tổng hạn mức ngân sách'}: ${money(limit)}`, `- ${english ? 'Spent' : 'Đã chi'}: ${money(spent)}`,
     spent > limit ? `- ${english ? 'Over budget by' : 'Đã vượt'}: ${money(spent - limit)}` : `- ${english ? 'Remaining' : 'Còn lại'}: ${money(limit - spent)}`];
   for (const item of selected.sort((a, b) => b.percentage - a.percentage)) {
@@ -169,9 +203,17 @@ async function execute(userId, plan, catalog, now) {
   const { english } = plan;
   const current = monthRange(now.getFullYear(), now.getMonth() + 1);
   const periods = plan.periods.length ? plan.periods : [plan.topic === 'transactions' ? null : current];
-  const selectedWallets = plan.wallet ? [plan.wallet] : catalog.wallet;
+  const selectedWallets = plan.wallets || (plan.wallet ? [plan.wallet] : catalog.wallet);
   const selectedGoals = plan.goal ? [plan.goal] : catalog.goal;
   switch (plan.topic) {
+    case 'affordability': {
+      const balance = selectedWallets.reduce((sum, wallet) => sum + Number(wallet.balance), 0);
+      const reserve = plan.reserve || 0;
+      const enough = balance - reserve >= plan.price;
+      return [{ facts: english
+        ? `Your current recorded balance is ${money(balance)}. ${enough ? 'It covers' : 'It does not cover'} a purchase of ${money(plan.price)}. This only compares the recorded balance; it does not account for future bills or money reserved for other needs.`
+        : `Số dư hiện tại trên Pocketly là ${money(balance)}.${reserve ? ` Giữ lại ${money(reserve)}, còn dùng được ${money(balance - reserve)}.` : ''} ${enough ? 'Bạn đủ tiền theo số dư ghi nhận' : 'Bạn không đủ tiền theo số dư ghi nhận'} để mua món giá ${money(plan.price)}. Phép so sánh này chưa tính các hóa đơn sắp tới hoặc tiền cần dành cho nhu cầu khác.`, empty: true }];
+    }
     case 'balances':
       if (plan.periods.some(p => p.startDate !== current.startDate || p.endDate !== current.endDate)) {
         return [{ facts: english ? 'I can only see your current wallet balance in Pocketly. I can look up income and spending for that period.'
@@ -184,15 +226,23 @@ async function execute(userId, plan, catalog, now) {
       return [{ facts: [heading([english ? 'Categories' : 'Danh mục']), ...catalog.category.map(c =>
         `- ${markdown(c.name)} · ${c.type === 'INCOME' ? (english ? 'Income' : 'Thu') : (english ? 'Spending' : 'Chi')}`)].join('\n') }];
     case 'budgets':
-      if (plan.wallet || periods.some(p => !isMonth(p))) {
+      if (plan.wallet || plan.wallets || periods.some(p => !isMonth(p))) {
         return [{ facts: english ? 'Pocketly budgets cover all wallets for a month. Which month would you like to see?'
           : 'Ngân sách được đặt theo tháng cho tất cả ví. Bạn muốn xem tháng nào?', empty: true }];
       }
-      return Promise.all(periods.map(period => budgets(userId, period, plan.category, english)));
+      return Promise.all(periods.map(period => budgets(userId, period, plan.category, english, plan.budgetDaily ? now : undefined)));
     case 'overview':
     case 'transactions': {
       const results = await Promise.all(periods.map(p => transactions(userId, plan, p, catalog)));
-      if (results.length === 2) {
+      if (plan.combinePeriods && periods.every(Boolean)) {
+        const scopes = periods.map(period => TransactionService.buildWhere(userId, { ...period, type: plan.type,
+          walletId: plan.wallet?.id, walletIds: plan.wallets?.map(w => w.id), categoryId: plan.category?.id,
+          excludeCategoryIds: plan.excludedCategories?.map(c => c.id), search: plan.search,
+          minAmount: plan.minAmount, maxAmount: plan.maxAmount, minExclusive: plan.minExclusive, maxExclusive: plan.maxExclusive }));
+        const sums = await prisma.transaction.groupBy({ by: ['type'], where: { userId, OR: scopes }, _sum: { amount: true } });
+        results.unshift({ facts: (english ? '**Combined totals (overlapping dates counted once)**' : '**Tổng cộng các kỳ (không đếm trùng ngày giao nhau)**') + '\n' + sums.map(row =>
+          `- ${row.type === 'INCOME' ? (english ? 'Income' : 'Tổng thu') : (english ? 'Spending' : 'Tổng chi')}: ${money(row._sum.amount)}`).join('\n') });
+      } else if (results.length === 2) {
         const delta = difference(results[0], results[1], plan.type, periods, english);
         if (delta) results.push({ facts: delta });
       }
@@ -239,7 +289,13 @@ export function renderFinancialReply(result, insight = '') {
   const denial = /(?:khong|chua|chang).{0,45}(?:giao dich|du lieu|khoan chi|khoan thu|phat sinh)|(?:giao dich|du lieu).{0,20}(?:trong rong|khong co|chua co)|\bno (?:matching )?(?:transactions|data)\b/;
   const invalid = /\d/.test(insight) || (result.hasTransactions && denial.test(normalizeText(insight)));
   const trimmed = insight.trim();
-  const comment = !invalid && trimmed !== 'NO_COMMENT' && trimmed.length <= 650 ? trimmed : '';
+  // Free-form prose cannot be verified by checking for digits. Only allow
+  // neutral, conditional navigation tips; computed statements stay in facts.
+  const safeTips = new Set([
+    'Bạn có thể xem lại từng giao dịch trong trang Giao dịch nếu cần.',
+    'You can review individual entries on the Transactions page if needed.'
+  ]);
+  const comment = !invalid && safeTips.has(trimmed) ? trimmed : '';
   return {
     assistantReply: [result.facts, comment, result.details].filter(Boolean).join('\n\n'),
     usedInsight: Boolean(comment)

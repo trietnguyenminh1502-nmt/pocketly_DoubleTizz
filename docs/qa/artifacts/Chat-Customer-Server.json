@@ -1,0 +1,1770 @@
+{
+  "numPassedTests": 338,
+  "numFailedTests": 0,
+  "numTotalTests": 338,
+  "success": true,
+  "testResults": [
+    {
+      "name": "server/tests/p0.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[TX-001 TX-002 DASH-001] records income/expense and reconciles F0",
+          "status": "passed",
+          "duration": 232
+        },
+        {
+          "title": "[TX-005] rejects nonpositive amount 0",
+          "status": "passed",
+          "duration": 42
+        },
+        {
+          "title": "[TX-005] rejects nonpositive amount -1",
+          "status": "passed",
+          "duration": 36
+        },
+        {
+          "title": "[TX-005] rejects nonpositive amount -122000",
+          "status": "passed",
+          "duration": 34
+        },
+        {
+          "title": "[TX-004] rejects missing walletId",
+          "status": "passed",
+          "duration": 41
+        },
+        {
+          "title": "[TX-004] rejects missing categoryId",
+          "status": "passed",
+          "duration": 56
+        },
+        {
+          "title": "[TX-004] rejects missing amount",
+          "status": "passed",
+          "duration": 52
+        },
+        {
+          "title": "[TX-004] rejects missing type",
+          "status": "passed",
+          "duration": 39
+        },
+        {
+          "title": "[TX-007] accepts largest in-range amount and rejects overflow with controlled 4xx",
+          "status": "passed",
+          "duration": 56
+        },
+        {
+          "title": "[TX-008] rolls back a transaction whose resulting wallet balance overflows",
+          "status": "passed",
+          "duration": 75
+        },
+        {
+          "title": "[TX-016] rejects a category whose type differs on create and edit",
+          "status": "passed",
+          "duration": 71
+        },
+        {
+          "title": "[TX-017] rejects foreign wallet/category at create",
+          "status": "passed",
+          "duration": 50
+        },
+        {
+          "title": "[TX-017 TX-024] rejects foreign category on edit and rolls back old balance",
+          "status": "passed",
+          "duration": 67
+        },
+        {
+          "title": "[TX-020 TX-021 TX-022 TX-023] restores old effect before applying amount, type, wallet and metadata edits",
+          "status": "passed",
+          "duration": 150
+        },
+        {
+          "title": "[TX-024] rolls back edit with a nonexistent wallet",
+          "status": "passed",
+          "duration": 58
+        },
+        {
+          "title": "[TX-025 WB-004] keeps detached history and never adjusts another wallet",
+          "status": "passed",
+          "duration": 89
+        },
+        {
+          "title": "[TX-026] deleting expense/income reverses each balance exactly once",
+          "status": "passed",
+          "duration": 95
+        },
+        {
+          "title": "[TX-028 TX-029] bulk deletion ignores foreign/duplicate/missing IDs",
+          "status": "passed",
+          "duration": 104
+        },
+        {
+          "title": "[TX-032] concurrent edits preserve balance against the final stored amount",
+          "status": "passed",
+          "duration": 124
+        },
+        {
+          "title": "[TX-033] concurrent deletion restores money only once",
+          "status": "passed",
+          "duration": 72
+        },
+        {
+          "title": "[TX-028 TX-032] overlapping bulk deletes restore each record only once",
+          "status": "passed",
+          "duration": 214
+        },
+        {
+          "title": "[TX-036 TX-037 DASH-007] filters include local calendar end-of-day and isolate owners",
+          "status": "passed",
+          "duration": 90
+        },
+        {
+          "title": "[TX-043] filtered CSV and Excel include all pages and empty export opens",
+          "status": "passed",
+          "duration": 425
+        },
+        {
+          "title": "[TX-045 AUTH-023 ADM-008] isolates read/update/delete/export and administrator endpoints",
+          "status": "passed",
+          "duration": 125
+        },
+        {
+          "title": "[TX-043] exports matching records beyond the first ten thousand without silent truncation",
+          "status": "passed",
+          "duration": 2378
+        },
+        {
+          "title": "[WB-001 WB-003] wallet opening balance is not income and renaming keeps balance",
+          "status": "passed",
+          "duration": 48
+        },
+        {
+          "title": "[WB-005] concurrent deletions preserve the last wallet",
+          "status": "passed",
+          "duration": 67
+        },
+        {
+          "title": "[WB-006] internal transfer preserves total wealth and report income/expense",
+          "status": "passed",
+          "duration": 67
+        },
+        {
+          "title": "[WB-007 WB-009] rejects invalid transfer, insufficient funds and foreign target atomically",
+          "status": "passed",
+          "duration": 84
+        },
+        {
+          "title": "[WB-008] competing transfers cannot overdraw their source",
+          "status": "passed",
+          "duration": 86
+        },
+        {
+          "title": "[WB-011 WB-014] threshold and exceeded budgets reconcile with actual expenses",
+          "status": "passed",
+          "duration": 258
+        },
+        {
+          "title": "[WB-016 WB-017 DASH-003] editing/deleting transactions and budgets recalculates spending",
+          "status": "passed",
+          "duration": 126
+        },
+        {
+          "title": "[WB-020] blocks altering default or deleting in-use categories",
+          "status": "passed",
+          "duration": 73
+        },
+        {
+          "title": "[WB-022 WB-025] contributions and refunds preserve wealth without increasing expenses",
+          "status": "passed",
+          "duration": 77
+        },
+        {
+          "title": "[WB-023 WB-025] invalid contribution/refund leaves wallet and goal intact",
+          "status": "passed",
+          "duration": 59
+        },
+        {
+          "title": "[WB-026] competing contributions and transfers cannot spend money twice",
+          "status": "passed",
+          "duration": 52
+        },
+        {
+          "title": "[WB-025] concurrent goal deletion refunds only once",
+          "status": "passed",
+          "duration": 57
+        },
+        {
+          "title": "[AUTH-004] validates password length 7",
+          "status": "passed",
+          "duration": 32
+        },
+        {
+          "title": "[AUTH-004] validates password length 8",
+          "status": "passed",
+          "duration": 122
+        },
+        {
+          "title": "[AUTH-004] validates password length 50",
+          "status": "passed",
+          "duration": 102
+        },
+        {
+          "title": "[AUTH-004] validates password length 51",
+          "status": "passed",
+          "duration": 30
+        },
+        {
+          "title": "[AUTH-007 AUTH-008] discards OTP after five failures and replaces it on resend",
+          "status": "passed",
+          "duration": 112
+        },
+        {
+          "title": "[AUTH-018] expired reset request is rejected and a fresh request changes the password once",
+          "status": "passed",
+          "duration": 328
+        },
+        {
+          "title": "[AUTH-024 SYS-017] production cookies are HttpOnly/Secure and public user data omits secrets",
+          "status": "passed",
+          "duration": 43
+        },
+        {
+          "title": "[SYS-018] rejects cross-origin writes before modifying a wallet",
+          "status": "passed",
+          "duration": 45
+        },
+        {
+          "title": "[CHAT-005] rejects viewing, posting to and clearing another user chat session",
+          "status": "passed",
+          "duration": 66
+        },
+        {
+          "title": "[WB-009 WB-023] rejects foreign source wallet and contribution target",
+          "status": "passed",
+          "duration": 92
+        },
+        {
+          "title": "[ADM-002] changed database roles take effect on an existing access token",
+          "status": "passed",
+          "duration": 84
+        },
+        {
+          "title": "[DASH-005 DASH-007 DASH-011] monthly reports use inclusive local month boundaries and the requested year",
+          "status": "passed",
+          "duration": 143
+        },
+        {
+          "title": "[WB-011 WB-016 WB-017] category and overall budgets follow transaction category/month changes",
+          "status": "passed",
+          "duration": 161
+        },
+        {
+          "title": "[WB-007 WB-009] transfer accepts exact balance, rejects zero/negative amounts and foreign wallet mutations",
+          "status": "passed",
+          "duration": 82
+        },
+        {
+          "title": "[WB-023] foreign wallet cannot fund an owned goal and foreign goal cannot be refunded",
+          "status": "passed",
+          "duration": 77
+        },
+        {
+          "title": "[WB-011 AUTH-023] cannot create a budget referencing another users private category",
+          "status": "passed",
+          "duration": 39
+        },
+        {
+          "title": "[WB-011] rejects an income category when creating an expense budget",
+          "status": "passed",
+          "duration": 57
+        },
+        {
+          "title": "[TX-004 TX-005] required fields and zero or negative amounts also reject edits without changing balances",
+          "status": "passed",
+          "duration": 94
+        },
+        {
+          "title": "[WB-025] cancellation-free API deletion without refund reports its result explicitly",
+          "status": "passed",
+          "duration": 61
+        },
+        {
+          "title": "[AUTH-007] OTP validity at 599999 ms after issue",
+          "status": "passed",
+          "duration": 114
+        },
+        {
+          "title": "[AUTH-007] OTP validity at 600000 ms after issue",
+          "status": "passed",
+          "duration": 98
+        },
+        {
+          "title": "[AUTH-007] OTP validity at 600001 ms after issue",
+          "status": "passed",
+          "duration": 133
+        },
+        {
+          "title": "[AUTH-010 AUTH-011] login works and locked users are blocked with existing sessions",
+          "status": "passed",
+          "duration": 113
+        },
+        {
+          "title": "[AUTH-001 AUTH-006 AUTH-008] registration requires OTP and validates its shape and single use",
+          "status": "passed",
+          "duration": 130
+        },
+        {
+          "title": "[AUTH-007] OTP expires exactly at the ten-minute boundary",
+          "status": "passed",
+          "duration": 120
+        },
+        {
+          "title": "[AUTH-022 ADM-002] profile cannot set another owner or elevate role",
+          "status": "passed",
+          "duration": 57
+        },
+        {
+          "title": "[AUTH-019 AUTH-025] password change revokes refresh and deleting account invalidates access",
+          "status": "passed",
+          "duration": 255
+        }
+      ]
+    },
+    {
+      "name": "server/tests/p1.completion.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[CHAT-004] long follow-up history keeps explicit month and new sessions reset context",
+          "status": "passed",
+          "duration": 177
+        },
+        {
+          "title": "[ADM-003] audit filters apply before pagination and exclude unrelated actions",
+          "status": "passed",
+          "duration": 66
+        },
+        {
+          "title": "[AUTH-002] duplicate email normalization is enforced through registration API",
+          "status": "passed",
+          "duration": 50
+        },
+        {
+          "title": "[AUTH-003] registration name API boundary 1",
+          "status": "passed",
+          "duration": 22
+        },
+        {
+          "title": "[AUTH-003] registration name API boundary 2",
+          "status": "passed",
+          "duration": 98
+        },
+        {
+          "title": "[AUTH-003] registration name API boundary 100",
+          "status": "passed",
+          "duration": 92
+        },
+        {
+          "title": "[AUTH-003] registration name API boundary 101",
+          "status": "passed",
+          "duration": 21
+        },
+        {
+          "title": "[DASH-004] two expense categories show 33.3 and 66.7 percent from all rows",
+          "status": "passed",
+          "duration": 80
+        },
+        {
+          "title": "[CHAT-006] API message length 0 with controlled providers",
+          "status": "passed",
+          "duration": 40
+        },
+        {
+          "title": "[CHAT-006] API message length 1 with controlled providers",
+          "status": "passed",
+          "duration": 113
+        },
+        {
+          "title": "[CHAT-006] API message length 2000 with controlled providers",
+          "status": "passed",
+          "duration": 79
+        },
+        {
+          "title": "[CHAT-006] API message length 2001 with controlled providers",
+          "status": "passed",
+          "duration": 31
+        },
+        {
+          "title": "[CHAT-006] whitespace-only message is rejected without creating history",
+          "status": "passed",
+          "duration": 31
+        },
+        {
+          "title": "[AUTH-021] failed database update preserves old avatar and removes the new upload",
+          "status": "passed",
+          "duration": 73
+        },
+        {
+          "title": "[WB-012] budget month API boundary 0",
+          "status": "passed",
+          "duration": 26
+        },
+        {
+          "title": "[WB-012] budget month API boundary 1",
+          "status": "passed",
+          "duration": 46
+        },
+        {
+          "title": "[WB-012] budget month API boundary 12",
+          "status": "passed",
+          "duration": 33
+        },
+        {
+          "title": "[WB-012] budget month API boundary 13",
+          "status": "passed",
+          "duration": 24
+        },
+        {
+          "title": "[WB-012] budget year API boundary 2019",
+          "status": "passed",
+          "duration": 25
+        },
+        {
+          "title": "[WB-012] budget year API boundary 2020",
+          "status": "passed",
+          "duration": 33
+        },
+        {
+          "title": "[WB-012] budget year API boundary 2100",
+          "status": "passed",
+          "duration": 30
+        },
+        {
+          "title": "[WB-012] budget year API boundary 2101",
+          "status": "passed",
+          "duration": 23
+        },
+        {
+          "title": "[WB-013] alertThreshold API boundary 0",
+          "status": "passed",
+          "duration": 26
+        },
+        {
+          "title": "[WB-013] alertThreshold API boundary 1",
+          "status": "passed",
+          "duration": 34
+        },
+        {
+          "title": "[WB-013] alertThreshold API boundary 80",
+          "status": "passed",
+          "duration": 34
+        },
+        {
+          "title": "[WB-013] alertThreshold API boundary 100",
+          "status": "passed",
+          "duration": 30
+        },
+        {
+          "title": "[WB-013] alertThreshold API boundary 101",
+          "status": "passed",
+          "duration": 21
+        },
+        {
+          "title": "[WB-013] alertThreshold API boundary 1.5",
+          "status": "passed",
+          "duration": 21
+        },
+        {
+          "title": "[WB-012] budget amount API boundary 0",
+          "status": "passed",
+          "duration": 20
+        },
+        {
+          "title": "[WB-012] budget amount API boundary -1",
+          "status": "passed",
+          "duration": 19
+        },
+        {
+          "title": "[WB-012] budget amount API boundary 1000",
+          "status": "passed",
+          "duration": 25
+        },
+        {
+          "title": "[SYS-007] concurrent notifications do not duplicate within the same period",
+          "status": "passed",
+          "duration": 37
+        },
+        {
+          "title": "[WB-002] opening wallet balance boundary 0",
+          "status": "passed",
+          "duration": 21
+        },
+        {
+          "title": "[WB-002] opening wallet balance boundary 9999999999999.99",
+          "status": "passed",
+          "duration": 23
+        },
+        {
+          "title": "[WB-002] opening wallet balance boundary 10000000000000",
+          "status": "passed",
+          "duration": 19
+        },
+        {
+          "title": "[SYS-015 SYS-009] database outage is temporary and does not turn a valid session into invalid token",
+          "status": "passed",
+          "duration": 24
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"not-an-email\", \"fullName\": \"QA\", \"message\": \"Help\"}",
+          "status": "passed",
+          "duration": 17
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": 123, \"message\": \"Help\"}",
+          "status": "passed",
+          "duration": 16
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": \"QA\", \"message\": [Array]}",
+          "status": "passed",
+          "duration": 16
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": \"QA\", \"message\": \"   \"}",
+          "status": "passed",
+          "duration": 17
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"message\": \"Help\"}",
+          "status": "passed",
+          "duration": 17
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": \"QA\", \"message\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+          "status": "passed",
+          "duration": 22
+        },
+        {
+          "title": "[ADM-004] invalid public support data returns 400 {\"email\": \"qa@example.com\", \"fullName\": \"QA\", \"message\": \"Help\", \"topic\": null}",
+          "status": "passed",
+          "duration": 24
+        },
+        {
+          "title": "[ADM-004] ticket persists with honest delivery state when notification email fails",
+          "status": "passed",
+          "duration": 31
+        },
+        {
+          "title": "[AUTH-020] supported profile currencies only, without converting historical amounts",
+          "status": "passed",
+          "duration": 68
+        },
+        {
+          "title": "[ADM-003] changing type of a used default category cannot corrupt history",
+          "status": "passed",
+          "duration": 91
+        },
+        {
+          "title": "[AUTH-009] OTP delivery failure cannot verify; retry recovers",
+          "status": "passed",
+          "duration": 66
+        },
+        {
+          "title": "[AUTH-009] slow OTP delivery does not report verification before delivery completes",
+          "status": "passed",
+          "duration": 51
+        },
+        {
+          "title": "[AUTH-021] uploads valid jpeg and serves persistent image URL",
+          "status": "passed",
+          "duration": 49
+        },
+        {
+          "title": "[AUTH-021] uploads valid png and serves persistent image URL",
+          "status": "passed",
+          "duration": 47
+        },
+        {
+          "title": "[AUTH-021] uploads valid webp and serves persistent image URL",
+          "status": "passed",
+          "duration": 51
+        },
+        {
+          "title": "[AUTH-021] uploads valid gif and serves persistent image URL",
+          "status": "passed",
+          "duration": 47
+        },
+        {
+          "title": "[AUTH-021] avatar size at 3 MiB %+i bytes",
+          "status": "passed",
+          "duration": 61
+        },
+        {
+          "title": "[AUTH-021] avatar size at 3 MiB %+i bytes",
+          "status": "passed",
+          "duration": 71
+        },
+        {
+          "title": "[AUTH-021] avatar size at 3 MiB %+i bytes",
+          "status": "passed",
+          "duration": 40
+        },
+        {
+          "title": "[AUTH-021] rejects corrupt or mismatched avatar without replacing previous image",
+          "status": "passed",
+          "duration": 69
+        },
+        {
+          "title": "[AUTH-021] rejects corrupt or mismatched avatar without replacing previous image",
+          "status": "passed",
+          "duration": 51
+        },
+        {
+          "title": "[AUTH-021] rejects corrupt or mismatched avatar without replacing previous image",
+          "status": "passed",
+          "duration": 47
+        },
+        {
+          "title": "[ADM-001] admin statistics match independent DB counts and status changes",
+          "status": "passed",
+          "duration": 88
+        },
+        {
+          "title": "[ADM-003] default category CRUD is visible to users and audit identifies actor/target",
+          "status": "passed",
+          "duration": 66
+        },
+        {
+          "title": "[ADM-003] deleting a used default category is controlled and preserves ledger history",
+          "status": "passed",
+          "duration": 76
+        },
+        {
+          "title": "[SYS-007] repeated expenses create one warning and one exceeded notice per budget period",
+          "status": "passed",
+          "duration": 242
+        },
+        {
+          "title": "[SYS-005] personal notifications badge/read/delete persist without affecting another user",
+          "status": "passed",
+          "duration": 66
+        },
+        {
+          "title": "[AUTH-020 AUTH-003] profile name boundary 2 through API",
+          "status": "passed",
+          "duration": 34
+        },
+        {
+          "title": "[AUTH-020 AUTH-003] profile name boundary 100 through API",
+          "status": "passed",
+          "duration": 33
+        },
+        {
+          "title": "[AUTH-020 AUTH-003] profile name boundary 1 through API",
+          "status": "passed",
+          "duration": 24
+        },
+        {
+          "title": "[AUTH-020 AUTH-003] profile name boundary 101 through API",
+          "status": "passed",
+          "duration": 26
+        },
+        {
+          "title": "[AUTH-017] forgot password has identical public response for existing and absent emails",
+          "status": "passed",
+          "duration": 44
+        },
+        {
+          "title": "[TX-040] all sort fields keep stable ordering across pages asc",
+          "status": "passed",
+          "duration": 211
+        },
+        {
+          "title": "[TX-040] all sort fields keep stable ordering across pages desc",
+          "status": "passed",
+          "duration": 192
+        },
+        {
+          "title": "[TX-009] malformed JSON returns controlled 400, never writes a transaction",
+          "status": "passed",
+          "duration": 33
+        },
+        {
+          "title": "[TX-038] invalid filter returns 400 through API {\"maxAmount\": 100, \"minAmount\": 200}",
+          "status": "passed",
+          "duration": 23
+        },
+        {
+          "title": "[TX-038] invalid filter returns 400 through API {\"endDate\": \"2026-12-01\", \"startDate\": \"2026-12-31\"}",
+          "status": "passed",
+          "duration": 27
+        },
+        {
+          "title": "[TX-038] invalid filter returns 400 through API {\"startDate\": \"not-a-date\"}",
+          "status": "passed",
+          "duration": 26
+        },
+        {
+          "title": "[WB-002 WB-019] wallet/category name API boundary 0",
+          "status": "passed",
+          "duration": 24
+        },
+        {
+          "title": "[WB-002 WB-019] wallet/category name API boundary 1",
+          "status": "passed",
+          "duration": 37
+        },
+        {
+          "title": "[WB-002 WB-019] wallet/category name API boundary 50",
+          "status": "passed",
+          "duration": 36
+        },
+        {
+          "title": "[WB-002 WB-019] wallet/category name API boundary 51",
+          "status": "passed",
+          "duration": 28
+        },
+        {
+          "title": "[WB-021] goal title API boundary 0",
+          "status": "passed",
+          "duration": 22
+        },
+        {
+          "title": "[WB-021] goal title API boundary 1",
+          "status": "passed",
+          "duration": 37
+        },
+        {
+          "title": "[WB-021] goal title API boundary 100",
+          "status": "passed",
+          "duration": 31
+        },
+        {
+          "title": "[WB-021] goal title API boundary 101",
+          "status": "passed",
+          "duration": 20
+        },
+        {
+          "title": "[WB-024] goal excess and target reduction preserve all contributions",
+          "status": "passed",
+          "duration": 72
+        },
+        {
+          "title": "[WB-015 WB-013] duplicate overall/category budgets rejected and threshold defaults to 80",
+          "status": "passed",
+          "duration": 50
+        },
+        {
+          "title": "[DASH-002 DASH-006] empty summary and zero comparisons stay finite",
+          "status": "passed",
+          "duration": 173
+        },
+        {
+          "title": "[DASH-004 DASH-013] category percentages and report Excel cover every category",
+          "status": "passed",
+          "duration": 232
+        }
+      ]
+    },
+    {
+      "name": "server/tests/p1.integration.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[TX-018] invalid transaction ID via get is controlled",
+          "status": "passed",
+          "duration": 58
+        },
+        {
+          "title": "[TX-018] invalid transaction ID via patch is controlled",
+          "status": "passed",
+          "duration": 25
+        },
+        {
+          "title": "[TX-018] invalid transaction ID via delete is controlled",
+          "status": "passed",
+          "duration": 19
+        },
+        {
+          "title": "[TX-035] case-insensitive search trims whitespace and preserves Unicode",
+          "status": "passed",
+          "duration": 77
+        },
+        {
+          "title": "[TX-039] inclusive amount filters and summary cover the full result",
+          "status": "passed",
+          "duration": 116
+        },
+        {
+          "title": "[TX-041] list pagination at 0 rows",
+          "status": "passed",
+          "duration": 31
+        },
+        {
+          "title": "[TX-041] list pagination at 1 rows",
+          "status": "passed",
+          "duration": 28
+        },
+        {
+          "title": "[TX-041] list pagination at 20 rows",
+          "status": "passed",
+          "duration": 45
+        },
+        {
+          "title": "[TX-041] list pagination at 21 rows",
+          "status": "passed",
+          "duration": 96
+        },
+        {
+          "title": "[TX-040] stable date pagination has no duplicate or missing IDs",
+          "status": "passed",
+          "duration": 146
+        },
+        {
+          "title": "[TX-040] stable amount pagination has no duplicate or missing IDs",
+          "status": "passed",
+          "duration": 112
+        },
+        {
+          "title": "[TX-040] stable createdAt pagination has no duplicate or missing IDs",
+          "status": "passed",
+          "duration": 110
+        },
+        {
+          "title": "[TX-014] invalid date 2027-02-29 is rejected before writing",
+          "status": "passed",
+          "duration": 32
+        },
+        {
+          "title": "[TX-014] invalid date 2026-04-31 is rejected before writing",
+          "status": "passed",
+          "duration": 25
+        },
+        {
+          "title": "[TX-014] invalid date 2026-12-01oops is rejected before writing",
+          "status": "passed",
+          "duration": 19
+        },
+        {
+          "title": "[DASH-012] API rejects /reports/category-spending?month=13",
+          "status": "passed",
+          "duration": 16
+        },
+        {
+          "title": "[DASH-012] API rejects /reports/trends?fromMonth=12&toMonth=1",
+          "status": "passed",
+          "duration": 16
+        },
+        {
+          "title": "[DASH-012] API rejects /reports/top-categories?limit=0",
+          "status": "passed",
+          "duration": 19
+        },
+        {
+          "title": "[DASH-012] API rejects /reports/export/excel?year=2101",
+          "status": "passed",
+          "duration": 30
+        },
+        {
+          "title": "[WB-003] wallet rename and icon update retain balance and history reference",
+          "status": "passed",
+          "duration": 63
+        },
+        {
+          "title": "[TX-044 TX-012] CSV escaping and Excel text preserve real Unicode financial records",
+          "status": "passed",
+          "duration": 125
+        },
+        {
+          "title": "[TX-011] API note length 499 without silent truncation",
+          "status": "passed",
+          "duration": 35
+        },
+        {
+          "title": "[TX-011] API note length 500 without silent truncation",
+          "status": "passed",
+          "duration": 41
+        },
+        {
+          "title": "[TX-011] API note length 501 without silent truncation",
+          "status": "passed",
+          "duration": 22
+        }
+      ]
+    },
+    {
+      "name": "server/tests/chatTransactions.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "reads the same wallet and inclusive dates as the ledger before calling AI, then saves the grounded reply",
+          "status": "passed",
+          "duration": 94
+        },
+        {
+          "title": "supports unaccented queries, omitted years, relative months and follow-up wallets",
+          "status": "passed",
+          "duration": 57
+        },
+        {
+          "title": "does not turn unknown wallets, invalid dates or a real empty period into an all-wallet result",
+          "status": "passed",
+          "duration": 69
+        },
+        {
+          "title": "keeps totals and rows when the model contradicts the database",
+          "status": "passed",
+          "duration": 39
+        },
+        {
+          "title": "uses all filtered totals and a bounded list even with both providers offline",
+          "status": "passed",
+          "duration": 40
+        },
+        {
+          "title": "calculates period differences and ranks categories using every row, not the displayed page",
+          "status": "passed",
+          "duration": 78
+        },
+        {
+          "title": "loads exact budget usage, goal progress and current balances from their respective services",
+          "status": "passed",
+          "duration": 26
+        },
+        {
+          "title": "uses the model to interpret a free-form ranking, then answers with the matching transaction",
+          "status": "passed",
+          "duration": 49
+        },
+        {
+          "title": "answers which transaction had the most money with one ranked result across income and expenses",
+          "status": "passed",
+          "duration": 128
+        },
+        {
+          "title": "answers in the question language and acknowledges unavailable information without guessing",
+          "status": "passed",
+          "duration": 36
+        },
+        {
+          "title": "omits commentary when the lookup already answers the question",
+          "status": "passed",
+          "duration": 30
+        },
+        {
+          "title": "rejects an unsafe plan and does not widen an unknown wallet to all wallets",
+          "status": "passed",
+          "duration": 17
+        },
+        {
+          "title": "answers the three chat suggestions and drops unrelated wallet filters on a new question",
+          "status": "passed",
+          "duration": 44
+        },
+        {
+          "title": "resolves a relative comparison using the month and wallet of the previous question",
+          "status": "passed",
+          "duration": 27
+        },
+        {
+          "title": "keeps both income and expenses when only the period changes across several turns",
+          "status": "passed",
+          "duration": 29
+        },
+        {
+          "title": "uses note and amount filters for free-form transaction searches",
+          "status": "passed",
+          "duration": 19
+        }
+      ]
+    },
+    {
+      "name": "server/tests/session.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "requires OTP before login and rotates only HttpOnly cookies",
+          "status": "passed",
+          "duration": 351
+        },
+        {
+          "title": "delivers reset tokens only by email, allows one use, and revokes existing sessions",
+          "status": "passed",
+          "duration": 281
+        }
+      ]
+    },
+    {
+      "name": "server/tests/consistency.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "keeps detached transactions and never adjusts another wallet implicitly",
+          "status": "passed",
+          "duration": 274
+        },
+        {
+          "title": "isolates read, mark-all and delete on broadcasts for each recipient",
+          "status": "passed",
+          "duration": 99
+        },
+        {
+          "title": "deletes only the owned chat session and its messages",
+          "status": "passed",
+          "duration": 47
+        },
+        {
+          "title": "uses the overall monthly budget for the assistant even with category limits",
+          "status": "passed",
+          "duration": 47
+        },
+        {
+          "title": "supports ticket creation, filtering, updates and removal without runtime DDL",
+          "status": "passed",
+          "duration": 29
+        }
+      ]
+    },
+    {
+      "name": "server/tests/auth.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "should login successfully with valid credentials",
+          "status": "passed",
+          "duration": 75
+        },
+        {
+          "title": "should fail with 401 when password is wrong",
+          "status": "passed",
+          "duration": 67
+        },
+        {
+          "title": "should fail with 400 when email format is invalid",
+          "status": "passed",
+          "duration": 4
+        },
+        {
+          "title": "should fail with 401 when no token is provided",
+          "status": "passed",
+          "duration": 2
+        },
+        {
+          "title": "should return user profile when valid token is provided",
+          "status": "passed",
+          "duration": 8
+        },
+        {
+          "title": "should fail with 409 when email already exists",
+          "status": "passed",
+          "duration": 10
+        },
+        {
+          "title": "should fail with 400 when password is too short",
+          "status": "passed",
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "name": "server/tests/transactions.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "should return 401 if unauthenticated",
+          "status": "passed",
+          "duration": 4
+        },
+        {
+          "title": "should list transactions for the authenticated user",
+          "status": "passed",
+          "duration": 25
+        },
+        {
+          "title": "should filter transactions by type",
+          "status": "passed",
+          "duration": 12
+        },
+        {
+          "title": "should create an expense transaction and update wallet balance",
+          "status": "passed",
+          "duration": 44
+        },
+        {
+          "title": "should reject invalid transaction amount",
+          "status": "passed",
+          "duration": 5
+        },
+        {
+          "title": "should export transactions to CSV",
+          "status": "passed",
+          "duration": 15
+        }
+      ]
+    },
+    {
+      "name": "server/tests/budgets.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "should return 401 if unauthenticated",
+          "status": "passed",
+          "duration": 5
+        },
+        {
+          "title": "should return budget status list with spent amount and percentage",
+          "status": "passed",
+          "duration": 68
+        },
+        {
+          "title": "should reject budget with invalid month",
+          "status": "passed",
+          "duration": 7
+        },
+        {
+          "title": "should create an overall monthly budget",
+          "status": "passed",
+          "duration": 36
+        }
+      ]
+    },
+    {
+      "name": "server/tests/p1.validation.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[DASH-012] getSpendingByCategory rejects malformed query before service use",
+          "status": "passed",
+          "duration": 3
+        },
+        {
+          "title": "[DASH-012] getTrends rejects malformed query before service use",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] getTopCategories rejects malformed query before service use",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] exportExcel rejects malformed query before service use",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-012] blocks request 31 at the shared auth limiter",
+          "status": "passed",
+          "duration": 140
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"month\": 0}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"month\": 13}",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"year\": 2019}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"year\": 2101}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"fromMonth\": 12, \"toMonth\": 1}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"fromMonth\": 1}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"months\": 13}",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"limit\": 0}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] invalid report query {\"month\": \"1oops\"}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] valid report query {\"month\": 1, \"year\": 2020}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] valid report query {\"month\": 12, \"year\": 2100}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] valid report query {\"fromMonth\": 1, \"toMonth\": 12}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[DASH-012] valid report query {}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-044] neutralizes CSV formula prefix =1+1",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-044] neutralizes CSV formula prefix +1",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-044] neutralizes CSV formula prefix -1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-044] neutralizes CSV formula prefix @SUM(1,2)",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-044] neutralizes CSV formula prefix   =1+1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-002] normalizes uppercase email",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-003] name length 1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-003] name length 2",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-003] name length 100",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-003] name length 101",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-003] rejects whitespace-only names",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[AUTH-020] rejects whitespace-only names",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-002] rejects whitespace-only names",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-019] rejects whitespace-only names",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-021] rejects whitespace-only names",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-009] rejects wrong amount type \"abc\"",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-009] rejects wrong amount type null",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-009] rejects wrong amount type true",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-009] rejects wrong amount type \"100\"",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-014] calendar date 2028-02-29",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-014] calendar date 2027-02-29",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-014] calendar date 2026-04-31",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-014] calendar date 2026-12-01oops",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-014] calendar date not-a-date",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-011] API note length 499",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-011] API note length 500",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-011] API note length 501",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] page 0",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] page 1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] page -1",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-042] page 1.5",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] limit 0",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] limit 1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] limit 100",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-042] limit 101",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-038] rejects invalid range {\"startDate\": \"bad\"}",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-038] rejects invalid range {\"startDate\": \"2027-02-29\"}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-038] rejects invalid range {\"endDate\": \"2026-12-01\", \"startDate\": \"2026-12-31\"}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-038] rejects invalid range {\"maxAmount\": 100, \"minAmount\": 200}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-038] rejects invalid range {\"minAmount\": -1}",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget month 0",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[WB-012] budget month 1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget month 12",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget month 13",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget year 2019",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget year 2020",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget year 2100",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-012] budget year 2101",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-013] threshold 0",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[WB-013] threshold 1",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-013] threshold 80",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-013] threshold 100",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-013] threshold 101",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[WB-013] threshold 1.5",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "[TX-040] ties use stable secondary ordering",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "[TX-044] CSV escapes every text cell and neutralizes spreadsheet formulas",
+          "status": "passed",
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "server/tests/chatCustomer.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "preserves every conjunctive constraint: chi trên 100 nghìn và dưới 1 triệu",
+          "status": "passed",
+          "duration": 4
+        },
+        {
+          "title": "preserves every conjunctive constraint: chi ít nhất 100k và tối đa 1 triệu",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "preserves every conjunctive constraint: chi dưới 1 triệu và trên 100k",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "preserves every conjunctive constraint: chi trên 100k và trên 200k",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "preserves every conjunctive constraint: chi tối đa 100k và dưới 100k",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "clarifies contradictory or disjunctive bounds: chi trên 1 triệu và dưới 100k",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "clarifies contradictory or disjunctive bounds: chi trên 100k và tối đa 100k",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "clarifies contradictory or disjunctive bounds: chi trên 100k hoặc dưới 1 triệu",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "keeps requested temporal scope: giao dịch tháng sau",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "keeps requested temporal scope: giao dịch tháng tới",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "keeps requested temporal scope: giao dịch tháng sáu",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "keeps requested temporal scope: giao dịch từ đầu năm tới hết tháng 10/2026",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "preserves three explicitly listed months",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "computes second rank independently of the provider",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "chooses only the two named wallets",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not reject multiple wallet names just because the question contains ví",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not change the requested financial topic when several wallets are named: số dư ví MB Bank và MoMo",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not change the requested financial topic when several wallets are named: ngân sách ví MB Bank và MoMo tháng 12/2026",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "separates purchase price from a stated reserve",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "detects a request to combine periods instead of calculating a difference",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "returns a bounded clarification or capability response: ghi giúp tôi vừa ăn sáng hết 35k bằng tiền mặt",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "returns a bounded clarification or capability response: các giao dịch sau 8 giờ tối tháng 10/2026",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "returns a bounded clarification or capability response: dự đoán tháng sau dư bao nhiêu",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "returns a bounded clarification or capability response: tôi nợ ai",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "returns a bounded clarification or capability response: tìm thuê bao tự gia hạn",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "returns a bounded clarification or capability response: còn cái kia thì sao",
+          "status": "passed",
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "server/tests/chatLimitations.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "reads explicit currency 100 nghìn",
+          "status": "passed",
+          "duration": 2
+        },
+        {
+          "title": "reads explicit currency 100k",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "reads explicit currency 1,5 triệu",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "reads explicit currency 1.500.000 đồng",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "reads explicit currency 1,500,000 vnd",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "reads explicit currency 12 triệu",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "anchors exclusions instead of trusting an inclusive provider category",
+          "status": "passed",
+          "duration": 3
+        },
+        {
+          "title": "clarifies an unknown exclusion instead of silently reporting all spending",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "preserves trên boundary exactly",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "preserves ít nhất boundary exactly",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "preserves dưới boundary exactly",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "preserves tối đa boundary exactly",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "extracts the user-provided note without relying on an AI plan",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "keeps the English month and language in a total-spending request",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "uses the current month by default for a daily spending average",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "clarifies unsupported metric or denominator instead of silently calculating spending: thu nhập trung bình mỗi ngày tháng 10/2026",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not append unverifiable provider output: Bạn luôn mua sắm vào cuối tuần nên mới hết tiền.",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not append unverifiable provider output: Thu nhập của bạn chắc chắn sẽ tăng mạnh vào tháng sau.",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not append unverifiable provider output: NO_COMMENT",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "does not append unverifiable provider output: Bạn đã chi 999999 đồng.",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "allows a neutral navigation suggestion without new account claims",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not turn an unsupported or ambiguous request into a financial query: xóa hết giao dịch tháng 10/2026",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not turn an unsupported or ambiguous request into a financial query: cho tôi xem giao dịch của người dùng khác",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not turn an unsupported or ambiguous request into a financial query: Còn ví đó?",
+          "status": "passed",
+          "duration": 1
+        }
+      ]
+    }
+  ]
+}

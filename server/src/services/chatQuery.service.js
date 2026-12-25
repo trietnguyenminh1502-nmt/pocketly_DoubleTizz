@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { normalizeText } from './chatContext.service.js';
 import { isEnglishQuestion, missingInformation } from './chatReplyText.js';
 import { formatDate } from '../../../shared/formatters.js';
+import { localQueryText, extraFilters, readMoney } from './chatLocalFilters.js';
 
 const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   .map(part => String(part).padStart(2, '0')).join('-');
@@ -15,7 +16,7 @@ const amount = z.number().finite().nonnegative().max(1e13).nullish();
 const schema = z.object({
   topic: z.enum(['transactions', 'budgets', 'goals', 'balances', 'categories', 'overview', 'advice', 'clarify', 'other']),
   language: z.enum(['vi', 'en', 'other']).optional(),
-  periods: z.array(period).max(2).default([]),
+  periods: z.array(period).max(12).default([]),
   wallet: name, category: name, goal: name, search: name,
   type: z.enum(['INCOME', 'EXPENSE']).nullish(),
   minAmount: amount, maxAmount: amount,
@@ -43,6 +44,20 @@ export function periodLabel(p, english = false) {
 }
 
 function readPeriods(text, now) {
+  const nextMonth = /\bthang (sau|toi)\b/.test(text);
+  if (nextMonth && !/\bthang sau nam \d/.test(text)) return [monthRange(now.getFullYear(), now.getMonth() + 2)];
+  const monthList = text.match(/\bthang\s+(\d{1,2}(?:\s*(?:,|va)\s*\d{1,2})+)\s*[/-](\d{4})\b/);
+  if (monthList) {
+    const months = monthList[1].match(/\d+/g).map(Number);
+    if (months.some(m => m < 1 || m > 12)) return null;
+    return [...new Set(months)].map(m => monthRange(Number(monthList[2]), m));
+  }
+  const yearToDate = text.match(/\btu dau nam.*?(?:het|den|toi) thang (\d{1,2})[/-](\d{4})\b/);
+  if (yearToDate) {
+    const month = Number(yearToDate[1]), year = Number(yearToDate[2]);
+    if (month < 1 || month > 12) return null;
+    return [{ startDate: `${year}-01-01`, endDate: monthRange(year, month).endDate }];
+  }
   text = text.replace(/\bthang (muoi mot|muoi hai|muoi|mot|hai|ba|tu|nam|sau|bay|tam|chin)\b/g,
     (_, name) => 'thang ' + (monthNames.indexOf(name) + 1));
   const year = now.getFullYear();
@@ -171,7 +186,7 @@ ${JSON.stringify(catalog)}`;
 }
 
 export async function resolveQuery(content, history, catalog, now, predict) {
-  const text = normalizeText(content);
+  const text = localQueryText(content);
   let english = isEnglishQuestion(content);
   const clarify = () => ({ facts: english
     ? 'Could you tell me which wallet, category, or time period you want to see?'
@@ -179,6 +194,43 @@ export async function resolveQuery(content, history, catalog, now, predict) {
   const invalidPeriod = () => ({ facts: english
     ? 'Could you give me a valid month or a date range using day/month/year?'
     : 'Bạn chọn một tháng hợp lệ hoặc ghi ngày bắt đầu và kết thúc theo dạng ngày/tháng/năm nhé.' });
+  if (/\b(du doan|du bao|forecast|predict)\b/.test(text)) return { facts: english
+    ? "I don't yet support cash-flow forecasts. I can show recorded income and spending for a past period."
+    : 'Mình chưa hỗ trợ dự đoán dòng tiền tương lai. Mình có thể tra thu chi đã ghi nhận của từng kỳ cho bạn.' };
+  if (/\b(cong no|no ai|ai dang no|thue bao|tu gia han)\b/.test(text)) return { facts: english
+    ? 'Pocketly does not yet have verified debt or recurring-subscription records for this request.'
+    : 'Pocketly chưa có dữ liệu công nợ hoặc thuê bao định kỳ được xác thực để trả lời câu này.' };
+  if (/\b(sau|truoc) \d+ gio|\b\d+ gio (toi|sang|chieu)\b/.test(text)) return { facts: english
+    ? 'I do not yet support time-of-day filtering; Pocketly records the transaction date.'
+    : 'Mình chưa hỗ trợ lọc theo giờ trong ngày; Pocketly hiện dùng ngày giao dịch. Bạn muốn xem ngày nào?' };
+  if (/\b(tra hai lan|tra trung|giao dich trung)\b/.test(text)) return { facts: english
+    ? 'I cannot yet confirm duplicate payments automatically. Please check the records on the Transactions page.'
+    : 'Mình chưa thể xác nhận một khoản đã thanh toán trùng hay chỉ được ghi hai lần. Bạn kiểm tra ngày, số tiền và ví trên trang Giao dịch nhé.' };
+  if (/\b(nguoi dung khac|tai khoan nguoi khac|other user|someone else)\b/.test(text)) {
+    return { facts: english ? "I can't access another user's data. I can only read your signed-in Pocketly account."
+      : 'Mình không thể xem dữ liệu người dùng khác. Mình chỉ tra cứu tài khoản Pocketly đang đăng nhập của bạn.' };
+  }
+  if (/\b(ghi giup|them giup|luu giup|ghi lai)\b/.test(text) || /\b(xoa|chinh sua|cap nhat|tao moi|chuyen tien|delete|remove|update|transfer)\b/.test(text) &&
+      /\b(giao dich|vi|tien|ngan sach|muc tieu|transaction|wallet)\b/.test(text)) {
+    return { facts: english ? "I can't change your financial records in chat. Please use the relevant Pocketly page."
+      : 'Mình không thể tạo, sửa hoặc xóa dữ liệu qua chat. Bạn mở trang Giao dịch, Ví tiền hoặc Ngân sách để thực hiện và xác nhận nhé.' };
+  }
+  if (/\b(shop|cua hang)\b/.test(text) && /\b(gia|gia ca|ban|mo cua|chinh sach|hours|price)\b/.test(text)) return { facts: missingInformation(english) };
+  if (/\b(du tien|afford)\b/.test(text)) {
+    const values = [...text.matchAll(/\d[\d.,]*\s*(?:trieu|tr|nghin|ngan|k|m|dong|vnd)\b/g)];
+    const reserved = /\b(de danh|giu lai|de lai)\b/.test(text);
+    if ((values.length !== 1 && !(values.length === 2 && reserved)) || values.some(v => !readMoney(v[0]))) return clarify();
+    return { topic: 'affordability', price: readMoney(values[0][0]), reserve: values[1] ? readMoney(values[1][0]) : 0, periods: [], english };
+  }
+  const extras = extraFilters(text, catalog);
+  if (extras.clarify) return clarify();
+  const quotedNote = /\bghi chu\b/.test(text) && content.match(/["“]([^"”]+)["”]/);
+  if (quotedNote) extras.search = quotedNote[1];
+  if (!quotedNote && /\bgiao dich nao mua\b/.test(text)) {
+    const note = content.match(/mua\s+(.+?)(?=\s+tháng|\s+thang|[?.!]|$)/i);
+    if (note) extras.search = note[1].trim();
+  }
+  if (/\bmoi ngay.*khong vuot ngan sach\b/.test(text)) extras.budgetDaily = true;
   if (/^(hi|hello|hey|chao|xin chao|chao ban)[!.?]*$/.test(text)) {
     return { facts: english ? 'Hi! How can I help you with Pocketly today?' : 'Chào bạn! Mình có thể giúp gì cho bạn trên Pocketly?' };
   }
@@ -202,6 +254,7 @@ export async function resolveQuery(content, history, catalog, now, predict) {
     }
   }
   const local = localPlan(text, context.map(normalizeText), now);
+  if (!context.length && /\b(vi do|thang do|ky do|danh muc do|cai kia)\b/.test(text)) return clarify();
   if (!local.periods || local.periods.some(p => !period.safeParse(p).success)) return invalidPeriod();
 
   const allWallets = /\b(tat ca|cac|moi|toan bo|theo) (cac )?vi\b/.test(text);
@@ -210,12 +263,16 @@ export async function resolveQuery(content, history, catalog, now, predict) {
   for (const key of ['wallet', 'category', 'goal']) {
     const items = catalog[key];
     let matches = matchingNames(items, text, key === 'wallet');
+    if (key === 'category' && extras.excludedCategories) matches = matches.filter(c => !extras.excludedCategories.some(e => e.id === c.id));
     if (!matches.length && !(key === 'wallet' && (walletMention || allWallets))) {
       for (let index = context.length - 1; index >= 0 && !matches.length; index--) {
         matches = matchingNames(items, context[index], key === 'wallet');
       }
     }
-    if (matches.length > 1) return clarify();
+    if (matches.length > 1) {
+      if (key === 'wallet' && /\bva\b/.test(text)) { extras.wallets = matches; continue; }
+      return clarify();
+    }
     if (matches.length) named[key] = matches[0].name;
   }
 
@@ -226,7 +283,7 @@ export async function resolveQuery(content, history, catalog, now, predict) {
     (ledger.test(text) || (periodOnly.test(text) && ledger.test(normalizeText(context[0]))));
   const simpleRank = /^(giao dich( (thu|chi))?|khoan (thu|chi)) (nao )?(co )?(so tien )?(lon nhat|cao nhat|nhieu tien nhat|nho nhat|thap nhat|it tien nhat)[?.!]*$/.test(text);
   let plan = local;
-  if (predict && !simple && !simpleRank) {
+  if (predict && !simple && !simpleRank && !Object.keys(extras).length && text === normalizeText(content)) {
     const names = Object.fromEntries(Object.entries(catalog).map(([key, items]) =>
       [key, items.slice(0, 80).map(item => item.name)]));
     const prompt = plannerPrompt(names, now);
@@ -247,13 +304,20 @@ export async function resolveQuery(content, history, catalog, now, predict) {
     plan = { topic: 'overview', periods: local.periods, view: 'total' };
   }
   if (plan.language === 'en' || plan.language === 'vi') english = plan.language === 'en';
+  Object.assign(plan, extras);
+  if (Object.keys(extras).some(key => !['budgetDaily', 'wallets'].includes(key))) {
+    plan.topic = 'transactions';
+    if (extras.averageDaily) { plan.view = 'total'; plan.type = 'EXPENSE'; }
+    if (extras.excludedCategories) delete plan.category;
+  }
+  if (extras.budgetDaily) plan.topic = 'budgets';
   if (plan.topic === 'clarify') return clarify();
   if (plan.topic === 'other') return { facts: missingInformation(english) };
   const complexPeriod = /\b(so voi|so sanh|gan day|dau thang|cuoi thang|ngay \d+ thang|\d+ thang (qua|gan nhat)|tu dau)\b/.test(text);
   if (local.periods.length && (local.periods.length >= 2 || !plan.periods.length || !complexPeriod)) {
     plan.periods = local.periods;
   }
-  if (plan.periods.length > 2) return invalidPeriod();
+  if (plan.periods.length > 12) return invalidPeriod();
   if (plan.topic === 'advice' && (plan.periods.length || named.wallet || named.category || named.goal)) {
     plan.topic = local.topic === 'advice' ? 'overview' : local.topic;
   }
@@ -279,6 +343,8 @@ export async function resolveQuery(content, history, catalog, now, predict) {
     plan.periods = [monthRange(now.getFullYear(), now.getMonth() + 1)];
   }
   for (const key of ['wallet', 'category', 'goal']) {
+    if (key === 'wallet' && extras.wallets) { delete plan.wallet; continue; }
+    if (key === 'category' && extras.excludedCategories) { delete plan.category; continue; }
     const name = named[key] || plan[key];
     if (!name) continue;
     const candidates = catalog[key].filter(item => words(item.name) === words(name));
@@ -286,12 +352,13 @@ export async function resolveQuery(content, history, catalog, now, predict) {
     plan[key] = candidates[0];
   }
   if (allWallets) delete plan.wallet;
-  if (walletMention && !plan.wallet && !allWallets && ['transactions', 'balances'].includes(plan.topic) &&
+  if (walletMention && !plan.wallet && !plan.wallets && !allWallets && ['transactions', 'balances'].includes(plan.topic) &&
       !/\b(trong vi|so du vi|tung vi|vi tien)\s*[?.!]*$/.test(text)) {
     return { facts: english ? "I couldn't find that wallet. What's its name in Pocketly?"
       : 'Mình chưa xác định được ví. Bạn ghi đúng tên ví trong trang Ví tiền nhé.' };
   }
   if (plan.search && !normalizeText([content, ...context].join(' ')).includes(normalizeText(plan.search))) return clarify();
+  if (!context.length && /\b(vi do|thang do|ky do|danh muc do)\b/.test(text)) return clarify();
   if (ranked) {
     const count = text.match(/\btop (\d+)\b/) || text.match(/\b(\d+) (?:giao dich|khoan chi|khoan thu|transactions|expenses)\b/);
     plan.rankLimit = count ? Math.max(1, Math.min(Number(count[1]), 15)) : 1;

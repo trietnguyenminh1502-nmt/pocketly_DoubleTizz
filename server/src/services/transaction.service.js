@@ -123,6 +123,13 @@ export class TransactionService {
     }
 
     // Tìm kiếm theo ghi chú
+    // Internal, validated chat constraints. HTTP filter schemas do not expose these fields.
+    if (filters.walletIds?.length) where.walletId = { in: filters.walletIds };
+    if (filters.excludeCategoryIds?.length) {
+      where.AND = [{ categoryId: { notIn: filters.excludeCategoryIds } }];
+    }
+    if (where.amount && filters.minExclusive) { where.amount.gt = where.amount.gte; delete where.amount.gte; }
+    if (where.amount && filters.maxExclusive) { where.amount.lt = where.amount.lte; delete where.amount.lte; }
     if (search && search.trim() !== '') {
       where.note = {
         contains: search.trim(),

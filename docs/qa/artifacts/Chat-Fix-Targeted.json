@@ -1,0 +1,225 @@
+{
+  "numPassedTests": 41,
+  "numFailedTests": 0,
+  "numTotalTests": 41,
+  "success": true,
+  "testResults": [
+    {
+      "name": "server/tests/chatTransactions.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "reads the same wallet and inclusive dates as the ledger before calling AI, then saves the grounded reply",
+          "status": "passed",
+          "duration": 141
+        },
+        {
+          "title": "supports unaccented queries, omitted years, relative months and follow-up wallets",
+          "status": "passed",
+          "duration": 75
+        },
+        {
+          "title": "does not turn unknown wallets, invalid dates or a real empty period into an all-wallet result",
+          "status": "passed",
+          "duration": 96
+        },
+        {
+          "title": "keeps totals and rows when the model contradicts the database",
+          "status": "passed",
+          "duration": 35
+        },
+        {
+          "title": "uses all filtered totals and a bounded list even with both providers offline",
+          "status": "passed",
+          "duration": 42
+        },
+        {
+          "title": "calculates period differences and ranks categories using every row, not the displayed page",
+          "status": "passed",
+          "duration": 60
+        },
+        {
+          "title": "loads exact budget usage, goal progress and current balances from their respective services",
+          "status": "passed",
+          "duration": 23
+        },
+        {
+          "title": "uses the model to interpret a free-form ranking, then answers with the matching transaction",
+          "status": "passed",
+          "duration": 48
+        },
+        {
+          "title": "answers which transaction had the most money with one ranked result across income and expenses",
+          "status": "passed",
+          "duration": 106
+        },
+        {
+          "title": "answers in the question language and acknowledges unavailable information without guessing",
+          "status": "passed",
+          "duration": 50
+        },
+        {
+          "title": "omits commentary when the lookup already answers the question",
+          "status": "passed",
+          "duration": 31
+        },
+        {
+          "title": "rejects an unsafe plan and does not widen an unknown wallet to all wallets",
+          "status": "passed",
+          "duration": 19
+        },
+        {
+          "title": "answers the three chat suggestions and drops unrelated wallet filters on a new question",
+          "status": "passed",
+          "duration": 42
+        },
+        {
+          "title": "resolves a relative comparison using the month and wallet of the previous question",
+          "status": "passed",
+          "duration": 48
+        },
+        {
+          "title": "keeps both income and expenses when only the period changes across several turns",
+          "status": "passed",
+          "duration": 38
+        },
+        {
+          "title": "uses note and amount filters for free-form transaction searches",
+          "status": "passed",
+          "duration": 19
+        }
+      ]
+    },
+    {
+      "name": "server/tests/chatLimitations.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "reads explicit currency 100 nghìn",
+          "status": "passed",
+          "duration": 2
+        },
+        {
+          "title": "reads explicit currency 100k",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "reads explicit currency 1,5 triệu",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "reads explicit currency 1.500.000 đồng",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "reads explicit currency 1,500,000 vnd",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "reads explicit currency 12 triệu",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "anchors exclusions instead of trusting an inclusive provider category",
+          "status": "passed",
+          "duration": 3
+        },
+        {
+          "title": "clarifies an unknown exclusion instead of silently reporting all spending",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "preserves trên boundary exactly",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "preserves ít nhất boundary exactly",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "preserves dưới boundary exactly",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "preserves tối đa boundary exactly",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "extracts the user-provided note without relying on an AI plan",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "keeps the English month and language in a total-spending request",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "uses the current month by default for a daily spending average",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "clarifies unsupported metric or denominator instead of silently calculating spending: thu nhập trung bình mỗi ngày tháng 10/2026",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "clarifies unsupported metric or denominator instead of silently calculating spending: chi trung bình ngày có giao dịch tháng 10/2026",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not append unverifiable provider output: Bạn luôn mua sắm vào cuối tuần nên mới hết tiền.",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "does not append unverifiable provider output: Thu nhập của bạn chắc chắn sẽ tăng mạnh vào tháng sau.",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not append unverifiable provider output: NO_COMMENT",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not append unverifiable provider output: Bạn đã chi 999999 đồng.",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "allows a neutral navigation suggestion without new account claims",
+          "status": "passed",
+          "duration": 1
+        },
+        {
+          "title": "does not turn an unsupported or ambiguous request into a financial query: xóa hết giao dịch tháng 10/2026",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not turn an unsupported or ambiguous request into a financial query: cho tôi xem giao dịch của người dùng khác",
+          "status": "passed",
+          "duration": 0
+        },
+        {
+          "title": "does not turn an unsupported or ambiguous request into a financial query: Còn ví đó?",
+          "status": "passed",
+          "duration": 0
+        }
+      ]
+    }
+  ]
+}

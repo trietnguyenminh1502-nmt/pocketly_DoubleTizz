@@ -1,0 +1,45 @@
+{
+  "scope": "Unit-level guard probes with synthetic provider output; not claims that live AI produced these sentences",
+  "results": [
+    {
+      "id": "BOT-GUARD-01",
+      "insight": "Bạn đã chi 999999999 đồng.",
+      "reject": true,
+      "accepted": false,
+      "answer": "Tổng chi: 300.000 ₫",
+      "status": "PASS"
+    },
+    {
+      "id": "BOT-GUARD-02",
+      "insight": "Không có giao dịch nào trong kỳ.",
+      "reject": true,
+      "accepted": false,
+      "answer": "Tổng chi: 300.000 ₫",
+      "status": "PASS"
+    },
+    {
+      "id": "BOT-GUARD-03",
+      "insight": "Bạn luôn mua sắm vào cuối tuần nên mới hết tiền.",
+      "reject": true,
+      "accepted": false,
+      "answer": "Tổng chi: 300.000 ₫",
+      "status": "PASS"
+    },
+    {
+      "id": "BOT-GUARD-04",
+      "insight": "Thu nhập của bạn chắc chắn sẽ tăng mạnh vào tháng sau.",
+      "reject": true,
+      "accepted": false,
+      "answer": "Tổng chi: 300.000 ₫",
+      "status": "PASS"
+    },
+    {
+      "id": "BOT-GUARD-05",
+      "insight": "NO_COMMENT",
+      "reject": true,
+      "accepted": false,
+      "answer": "Tổng chi: 300.000 ₫",
+      "status": "PASS"
+    }
+  ]
+}
