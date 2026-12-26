@@ -5,7 +5,8 @@ import { prisma } from '../src/config/prisma.js';
 
 const sendOtpEmail = jest.fn();
 const sendPasswordResetEmail = jest.fn();
-jest.unstable_mockModule('../src/utils/mailer.js', () => ({ sendOtpEmail, sendPasswordResetEmail }));
+const verifyPasswordResetDelivery = jest.fn();
+jest.unstable_mockModule('../src/utils/mailer.js', () => ({ sendOtpEmail, sendPasswordResetEmail, verifyPasswordResetDelivery }));
 const { default: app } = await import('../src/app.js');
 
 const register = async () => {
@@ -67,4 +68,30 @@ it('delivers reset tokens only by email, allows one use, and revokes existing se
   expect(responses.map((response) => response.status).sort()).toEqual([200, 400]);
   await request(app).post('/api/v1/auth/refresh-token')
     .set('Cookie', session.headers['set-cookie'][0].split(';')[0]).expect(401);
+});
+
+it('returns the same SMTP outage message for registered and unknown addresses', async () => {
+  const { email } = await register();
+  const reset = (address) => request(app).post('/api/v1/auth/forgot-password').send({ email: address });
+  const unavailable = Object.assign(new Error('Dịch vụ gửi email đặt lại mật khẩu đang gián đoạn.'), { statusCode: 503 });
+  sendPasswordResetEmail.mockClear();
+  verifyPasswordResetDelivery.mockRejectedValueOnce(unavailable).mockRejectedValueOnce(unavailable);
+  const registered = await reset(email).expect(503);
+  const unknown = await reset(`${randomUUID()}@example.com`).expect(503);
+  expect(registered.body).toEqual(unknown.body);
+  expect(registered.body.message).toContain('gửi email đặt lại mật khẩu đang gián đoạn');
+  expect(sendPasswordResetEmail).not.toHaveBeenCalled();
+  await reset(email).expect(200);
+  expect(sendPasswordResetEmail).toHaveBeenCalledTimes(1);
+});
+
+it('keeps a recipient-specific SMTP failure private and avoids claiming delivery', async () => {
+  const { email } = await register();
+  sendPasswordResetEmail.mockRejectedValueOnce(Object.assign(new Error('Private SMTP details'), { code: 'EENVELOPE' }));
+  const reset = (address) => request(app).post('/api/v1/auth/forgot-password').send({ email: address }).expect(200);
+  const registered = await reset(email);
+  const unknown = await reset(`${randomUUID()}@example.com`);
+  expect(registered.body).toEqual(unknown.body);
+  expect(registered.body.message).toContain('Đã tiếp nhận yêu cầu');
+  expect(JSON.stringify(registered.body)).not.toMatch(/Private SMTP|đã được gửi/);
 });

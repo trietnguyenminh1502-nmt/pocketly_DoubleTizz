@@ -240,10 +240,16 @@ JWT_REFRESH_EXPIRES_IN="7d"
 
 # Địa chỉ Web Client (cho CORS)
 CLIENT_URL="http://localhost:5173"
+# Origin HTTPS của web trong email đặt lại mật khẩu (để trống khi chạy local)
+PASSWORD_RESET_PUBLIC_URL=
 
 # Google Gemini API Key (dùng cho AI Chatbot Pocket Assistant)
 GEMINI_API_KEY="YOUR_GEMINI_API_KEY_HERE"
 ```
+
+Để mở link đặt lại mật khẩu từ Wi‑Fi khác hoặc 4G, triển khai frontend và backend tại các địa chỉ truy cập được từ Internet. Đặt `PASSWORD_RESET_PUBLIC_URL` thành origin HTTPS của frontend, ví dụ `https://pocketly.example.com`, và đặt `CLIENT_URL` cùng origin nếu frontend gọi API khác origin. Khởi động lại backend và gửi yêu cầu mới để nhận link mới. Khi chạy local, `PASSWORD_RESET_PUBLIC_URL` để trống và link dùng `CLIENT_URL`.
+
+Nếu cấu hình hoặc kết nối SMTP bị gián đoạn, màn hình báo dịch vụ gửi thư tạm thời gián đoạn và cho thử lại. Khi yêu cầu được tiếp nhận, người dùng có thể kiểm tra cả hộp thư đến và thư rác. Địa chỉ nhận và kết quả gửi riêng lẻ được giữ kín để bảo vệ thông tin tài khoản.
 
 ---
 

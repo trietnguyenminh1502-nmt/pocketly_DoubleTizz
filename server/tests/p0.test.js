@@ -16,6 +16,8 @@ const sendPasswordResetEmail = jest.fn();
 jest.unstable_mockModule('../src/utils/mailer.js', () => ({
   sendOtpEmail,
   sendPasswordResetEmail,
+  verifyPasswordResetDelivery: jest.fn(),
+  verifyPasswordResetDelivery: jest.fn(),
 }));
 const { default: app } = await import('../src/app.js');
 

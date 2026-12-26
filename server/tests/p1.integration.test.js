@@ -24,6 +24,8 @@ const mail = jest.fn().mockResolvedValue();
 jest.unstable_mockModule('../src/utils/mailer.js', () => ({
   sendOtpEmail: mail,
   sendPasswordResetEmail: mail,
+  verifyPasswordResetDelivery: jest.fn(),
+  verifyPasswordResetDelivery: jest.fn(),
 }));
 const { default: app } = await import('../src/app.js');
 let owner, wallet, category, token;

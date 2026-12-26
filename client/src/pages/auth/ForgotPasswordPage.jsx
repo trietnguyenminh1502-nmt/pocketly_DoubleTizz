@@ -31,7 +31,7 @@ export const ForgotPasswordPage = () => {
       <PhotoLayout
         step="forgot"
         title="Kiểm tra email"
-        subtitle={<>Nếu <strong>{email}</strong> đã đăng ký Pocketly, bạn sẽ nhận được liên kết đặt lại mật khẩu.</>}
+        subtitle={<>Đã tiếp nhận yêu cầu. Nếu <strong>{email}</strong> đã đăng ký Pocketly, hãy kiểm tra hộp thư và mục Thư rác. Nếu sau ít phút vẫn chưa thấy thư, hãy kiểm tra lại địa chỉ rồi gửi yêu cầu mới.</>}
       >
         <div className="auth-actions">
           <Link to="/login">Đăng nhập</Link>

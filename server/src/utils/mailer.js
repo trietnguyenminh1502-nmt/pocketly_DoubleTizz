@@ -2,6 +2,7 @@ import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { passwordResetOrigin, passwordResetUrl } from './passwordResetUrl.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -14,23 +15,58 @@ const transporter = nodemailer.createTransport({
   port: Number(process.env.SMTP_PORT), // 587
   secure: process.env.SMTP_SECURE === 'true', // false cho port 587
   auth: {
-    user: process.env.SMTP_USER,     // trietnguyenminh1502@gmail.com
+    user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS      // app password
-  }
+  },
+  connectionTimeout: 8000,
+  greetingTimeout: 8000,
+  socketTimeout: 12000
 });
 
-export const sendPasswordResetEmail = async ({ to, fullName, token }) => {
-  try {
-    const resetUrl = `${process.env.CLIENT_URL || 'http://localhost:5173'}/reset-password#token=${token}`;
+const unavailable = () => Object.assign(new Error('Dịch vụ gửi email đặt lại mật khẩu đang gián đoạn. Vui lòng thử lại sau ít phút.'), { statusCode: 503 });
+let readiness;
+let pendingCheck;
 
-    const info = await transporter.sendMail({
-      from: `"Pocketly 🌿" <${process.env.SMTP_USER}>`,
-      to,
-      subject: 'Yêu cầu đặt lại mật khẩu Pocketly',
-      html: `
+export async function verifyPasswordResetDelivery() {
+  try {
+    passwordResetOrigin();
+  } catch {
+    console.warn('[Password reset] Invalid web origin configuration');
+    throw unavailable();
+  }
+  const port = Number(process.env.SMTP_PORT);
+  if (!process.env.SMTP_HOST?.trim() || !process.env.SMTP_USER?.trim() || !process.env.SMTP_PASS?.trim() ||
+      !Number.isInteger(port) || port < 1 || port > 65535) throw unavailable();
+
+  // Probe the transport independently of the address entered by the user.
+  if (!readiness || readiness.expires <= Date.now()) {
+    if (!pendingCheck) {
+      pendingCheck = transporter.verify().then(() => {
+        readiness = { available: true, expires: Date.now() + 30000 };
+      }).catch(error => {
+        console.warn('[Password reset] SMTP readiness failed', { code: error.code, responseCode: error.responseCode });
+        readiness = { available: false, expires: Date.now() + 10000 };
+      }).finally(() => { pendingCheck = undefined; });
+    }
+    await pendingCheck;
+  }
+  if (!readiness?.available) throw unavailable();
+}
+
+export const sendPasswordResetEmail = async ({ to, fullName, token }) => {
+  const resetUrl = passwordResetUrl(token);
+  const safeName = String(fullName || 'bạn').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+
+  const info = await transporter.sendMail({
+    from: `"Pocketly 🌿" <${process.env.SMTP_USER}>`,
+    to,
+    subject: 'Yêu cầu đặt lại mật khẩu Pocketly',
+    html: `
         <div style="font-family: sans-serif; max-width: 540px; margin: 0 auto; padding: 24px; border: 1px solid #E8E2D6; border-radius: 16px; background-color: #F6F2EA;">
           <h2 style="color: #123D2F;">Yêu cầu đặt lại mật khẩu</h2>
-          <p style="color: #16211C; font-size: 15px;">Xin chào <strong>${fullName}</strong>, chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản Pocketly của bạn.</p>
+          <p style="color: #16211C; font-size: 15px;">Xin chào <strong>${safeName}</strong>, chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản Pocketly của bạn.</p>
           <div style="text-align: center; margin: 28px 0;">
             <a href="${resetUrl}" style="background-color: #FF6A2B; color: #FFFFFF; padding: 12px 28px; text-decoration: none; border-radius: 9999px; font-weight: bold; display: inline-block;">
               Đặt lại mật khẩu
@@ -40,17 +76,9 @@ export const sendPasswordResetEmail = async ({ to, fullName, token }) => {
           <p style="color: #666; font-size: 13px;">Link: <a href="${resetUrl}" style="color: #FF6A2B;">${resetUrl}</a></p>
           <p style="color: #aaa; font-size: 12px; margin-top: 24px;">Nếu bạn không gửi yêu cầu này, vui lòng bỏ qua email và mật khẩu của bạn sẽ không thay đổi.</p>
         </div>
-      `
-    });
-
-    console.info(`\n📧 [PASSWORD RESET EMAIL SENT]`);
-    console.info(`To: ${to}`);
-    console.info(`MessageId: ${info.messageId}\n`);
-
-    return { messageId: info.messageId };
-  } catch (error) {
-    console.error('❌ Lỗi khi gửi email reset password:', error.message);
-  }
+    `
+  });
+  return { messageId: info.messageId };
 };
 
 export const sendOtpEmail = async ({ to, fullName, otp }) => {

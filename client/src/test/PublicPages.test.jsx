@@ -234,9 +234,22 @@ describe('Khôi phục mật khẩu', () => {
     openPage({ pathname: '/forgot-password', state: { email: 'an@example.com' } });
     fireEvent.click(button('Gửi liên kết'));
     expect(await screen.findByRole('heading', { name: 'Kiểm tra email' })).toBeInTheDocument();
+    expect(screen.getByText(/mục Thư rác/)).toHaveTextContent('Đã tiếp nhận yêu cầu');
     expect(authApi.forgotPassword).toHaveBeenCalledWith('an@example.com');
     fireEvent.click(button('Đổi email'));
     expect(screen.getByLabelText('Địa chỉ email')).toHaveValue('an@example.com');
+  });
+
+  it('shows a mail outage without losing the email and lets the user retry', async () => {
+    const message = 'Dịch vụ gửi email đặt lại mật khẩu đang gián đoạn. Vui lòng thử lại sau ít phút.';
+    authApi.forgotPassword.mockRejectedValueOnce(new Error(message)).mockResolvedValueOnce({});
+    openPage({ pathname: '/forgot-password', state: { email: 'an@example.com' } });
+    fireEvent.click(button('Gửi liên kết'));
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
+    expect(screen.getByLabelText('Địa chỉ email')).toHaveValue('an@example.com');
+    fireEvent.click(button('Gửi liên kết'));
+    expect(await screen.findByRole('heading', { name: 'Kiểm tra email' })).toBeInTheDocument();
+    expect(authApi.forgotPassword).toHaveBeenNthCalledWith(2, 'an@example.com');
   });
 
   it('offers a new recovery request if the reset link has no token', () => {

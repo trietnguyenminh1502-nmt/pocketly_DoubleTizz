@@ -275,6 +275,8 @@ jest.unstable_mockModule('nodemailer', () => ({
 jest.unstable_mockModule('../src/utils/mailer.js', () => ({
   sendOtpEmail,
   sendPasswordResetEmail,
+  verifyPasswordResetDelivery: jest.fn(),
+  verifyPasswordResetDelivery: jest.fn(),
 }));
 const { default: app } = await import('../src/app.js');
 const { AuthService } = await import('../src/services/auth.service.js');

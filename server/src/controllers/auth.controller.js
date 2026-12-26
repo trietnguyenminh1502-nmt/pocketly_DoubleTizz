@@ -96,7 +96,7 @@ export class AuthController {
       await AuthService.forgotPassword(email);
 
       return successResponse(res, {
-        message: 'Nếu email tồn tại trong hệ thống, hướng dẫn đặt lại mật khẩu đã được gửi.'
+        message: 'Đã tiếp nhận yêu cầu. Nếu email đã đăng ký Pocketly, hãy kiểm tra hộp thư để nhận hướng dẫn đặt lại mật khẩu.'
       });
     } catch (error) {
       next(error);

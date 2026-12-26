@@ -8,7 +8,7 @@ import {
   hashToken,
   generateRandomToken
 } from '../utils/token.js';
-import { sendPasswordResetEmail, sendOtpEmail } from '../utils/mailer.js';
+import { sendPasswordResetEmail, sendOtpEmail, verifyPasswordResetDelivery } from '../utils/mailer.js';
 
 const emailOtpStore = new Map();
 const publicUser = {
@@ -138,6 +138,7 @@ export class AuthService {
   }
 
   static async forgotPassword(email) {
+    await verifyPasswordResetDelivery();
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user || user.status === 'LOCKED') return true;
 
@@ -149,7 +150,9 @@ export class AuthService {
         expiresAt: new Date(Date.now() + 60 * 60 * 1000)
       }
     });
-    sendPasswordResetEmail({ to: user.email, fullName: user.fullName, token: resetToken });
+    // Individual delivery outcomes stay private to avoid revealing account existence.
+    void Promise.resolve(sendPasswordResetEmail({ to: user.email, fullName: user.fullName, token: resetToken }))
+      .catch(error => console.warn('[Password reset] Email delivery failed', { code: error.code, responseCode: error.responseCode }));
     return true;
   }
 
