@@ -6,6 +6,7 @@ import { Button, Modal, ConfirmDialog, Skeleton, useToast } from '@/components/u
 import { cn } from '@/utils/cn';
 import BotMessage from './BotMessage';
 import { getFollowUpSuggestion } from './followUpSuggestion';
+import { getQuickQuestionMenu } from './quickQuestions';
 
 const suggestions = [
   'Tháng này mình còn bao nhiêu tiền?',
@@ -22,8 +23,12 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
   const stream = useRef(null);
   const composer = useRef(null);
   const suggestionId = useId();
+  const quickMenuId = useId();
+  const quickMenuList = useRef(null);
   const [selectedId, setSelectedId] = useState();
   const [drafts, setDrafts] = useState({});
+  const [quickIndex, setQuickIndex] = useState(0);
+  const [quickMenuDismissed, setQuickMenuDismissed] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
 
@@ -37,6 +42,8 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
   const input = drafts[draftKey] || '';
   const setInput = (text) => {
     setDrafts((previous) => ({ ...previous, [draftKey]: text }));
+    setQuickIndex(0);
+    setQuickMenuDismissed(false);
   };
   const messageQuery = useQuery({
     queryKey: ['chatMessages', activeId],
@@ -80,7 +87,11 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
   const busy = send.isPending || clear.isPending;
   const loading = sessionQuery.isLoading || messageQuery.isLoading;
   const failed = sessionQuery.isError ? sessionQuery : messageQuery.isError ? messageQuery : null;
-  const followUp = !input && !busy && !loading && !failed && !messageQuery.isFetching
+  const canCompose = !busy && !loading && !failed;
+  const shortcut = getQuickQuestionMenu(input);
+  const quickMenu = canCompose && !quickMenuDismissed ? shortcut : null;
+  const quickOptionId = quickMenu ? `${quickMenuId}-${quickIndex}` : undefined;
+  const followUp = !input && canCompose && !messageQuery.isFetching
     ? getFollowUpSuggestion(messages)
     : null;
 
@@ -88,15 +99,21 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
     if (stream.current) stream.current.scrollTop = stream.current.scrollHeight;
   }, [activeId, messages.length, send.isPending, loading]);
 
+  useEffect(() => {
+    quickMenuList.current?.children[quickIndex]?.scrollIntoView?.({ block: 'nearest' });
+  }, [quickOptionId, quickIndex, input]);
+
   const selectSession = (sessionId) => {
     setSelectedId(sessionId);
     setShowHistory(false);
+    setQuickIndex(0);
+    setQuickMenuDismissed(false);
     composer.current?.focus();
   };
 
   const submit = (event) => {
     event.preventDefault();
-    if (!input.trim() || busy || loading || failed) return;
+    if (!input.trim() || !canCompose || shortcut) return;
     send.mutate(input.trim());
     setInput('');
     composer.current?.focus();
@@ -108,14 +125,44 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
     composer.current?.focus({ preventScroll: true });
   };
 
+  const chooseQuickOption = (option) => {
+    setInput(option.value);
+    composer.current?.focus({ preventScroll: true });
+  };
+
   const handleComposerKey = (event) => {
     if (event.nativeEvent.isComposing) return;
+    if (quickMenu && event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      setQuickMenuDismissed(true);
+      return;
+    }
+    if (shortcut && canCompose && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      const { key } = event;
+      if (key === 'ArrowDown' || key === 'ArrowUp') {
+        event.preventDefault();
+        if (!quickMenu) {
+          setQuickMenuDismissed(false);
+        } else {
+          const count = quickMenu.options.length;
+          setQuickIndex(index => (index + (key === 'ArrowDown' ? 1 : -1) + count) % count);
+        }
+        return;
+      }
+      if (key === 'Enter') {
+        event.preventDefault();
+        if (!event.repeat && quickMenu) chooseQuickOption(quickMenu.options[quickIndex]);
+        return;
+      }
+    }
     if (followUp && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey &&
         (event.key === 'Tab' || event.key === 'ArrowRight')) {
       event.preventDefault();
       acceptFollowUp();
     } else if (event.key === 'Enter' && !event.shiftKey) {
-      submit(event);
+      event.preventDefault();
+      if (!event.repeat) submit(event);
     }
   };
 
@@ -246,12 +293,36 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
                 <kbd aria-hidden="true" className="chat-follow-up-key hidden shrink-0 rounded border px-1.5 sm:inline-block">Tab</kbd>
               </p>
             )}
-            <form onSubmit={submit} className="chat-composer flex min-w-0 items-end gap-2 rounded-2xl border p-2">
+            <form onSubmit={submit} onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setQuickMenuDismissed(true);
+            }} className="chat-composer relative flex min-w-0 items-end gap-2 rounded-2xl border p-2">
+              {quickMenu && (
+                <div className="chat-quick-menu absolute inset-x-0 bottom-full z-10 mb-2 overflow-hidden rounded-card border">
+                  <p className="chat-meta px-3 pb-1 pt-2 text-xs font-semibold">{quickMenu.title}</p>
+                  <div id={quickMenuId} ref={quickMenuList} role="listbox" aria-label={quickMenu.title}
+                    className="max-h-[min(17rem,42dvh)] overflow-y-auto overscroll-contain p-1.5">
+                    {quickMenu.options.map((option, index) => (
+                      <button key={option.value} id={`${quickMenuId}-${index}`} type="button" role="option" tabIndex={-1}
+                        aria-label={option.shortcut ? `${option.value} ${option.label}` : undefined}
+                        aria-selected={index === quickIndex} onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => chooseQuickOption(option)}
+                        className="chat-quick-option flex min-h-9 w-full min-w-0 items-center gap-2 rounded-control px-2.5 py-2 text-left text-sm [overflow-wrap:anywhere]">
+                        {option.shortcut && <code className="chat-quick-command shrink-0 rounded px-1.5 py-0.5 text-xs">{option.value}</code>}
+                        <span>{option.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <textarea
                 ref={composer} rows={1} maxLength={2000} aria-label="Tin nhắn của bạn"
                 aria-describedby={followUp ? suggestionId : undefined}
-                aria-keyshortcuts={followUp ? 'Tab ArrowRight' : undefined}
-                placeholder="Hỏi về thu chi, số dư…" value={input} readOnly={busy}
+                aria-controls={quickMenu ? quickMenuId : undefined}
+                aria-autocomplete={quickMenu ? 'list' : undefined}
+                aria-activedescendant={quickOptionId}
+                aria-keyshortcuts={followUp ? 'Tab ArrowRight' : quickMenu ? 'ArrowDown ArrowUp Enter Escape' : undefined}
+                placeholder="Nhập câu hỏi hoặc gõ /…" value={input} readOnly={busy}
+                onFocus={() => setQuickMenuDismissed(false)}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleComposerKey}
                 className="max-h-[min(8rem,24dvh)] min-h-10 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 leading-6 [field-sizing:content]"
@@ -262,7 +333,7 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
                   <ArrowRight size={21} aria-hidden="true" />
                 </button>
               ) : (
-                <button key="send" type="submit" aria-label="Gửi tin nhắn" disabled={!input.trim() || busy || loading || !!failed}
+                <button key="send" type="submit" aria-label="Gửi tin nhắn" disabled={!input.trim() || !canCompose || !!shortcut}
                   className="chat-send grid size-10 shrink-0 place-items-center rounded-xl">
                   <ArrowUp size={21} aria-hidden="true" />
                 </button>

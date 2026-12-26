@@ -140,6 +140,68 @@ describe('Trợ lý tài chính', () => {
     expect(chatApi.createSession).not.toHaveBeenCalled();
   });
 
+  it('shows five spending questions and sends only the selected question on a separate Enter', async () => {
+    chatApi.sendMessage.mockResolvedValue({});
+    const input = await renderChat();
+    fireEvent.change(input, { target: { value: '/chi' } });
+    const list = screen.getByRole('listbox', { name: 'Câu hỏi nhanh về chi tiêu' });
+    const options = within(list).getAllByRole('option');
+    expect(options).toHaveLength(5);
+    expect(options[0]).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('button', { name: 'Gửi tin nhắn' })).toBeDisabled();
+
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    expect(options[1]).toHaveAttribute('aria-selected', 'true');
+    expect(input).toHaveAttribute('aria-activedescendant', options[1].id);
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(input).toHaveValue('Khoản chi lớn nhất tháng này là khoản nào?');
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(chatApi.sendMessage).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(input, { key: 'Enter', repeat: true });
+    expect(chatApi.sendMessage).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: 'Enter' });
+    await waitFor(() => expect(chatApi.sendMessage).toHaveBeenCalledWith(session.id, 'Khoản chi lớn nhất tháng này là khoản nào?'));
+  });
+
+  it('discovers finance shortcuts with slash and inserts questions with the pointer', async () => {
+    const input = await renderChat();
+    fireEvent.change(input, { target: { value: '/' } });
+    const commands = screen.getByRole('listbox', { name: 'Lệnh hỏi nhanh' });
+    expect(within(commands).getAllByRole('option')).toHaveLength(8);
+    fireEvent.click(within(commands).getByRole('option', { name: '/ngansach Ngân sách' }));
+    expect(input).toHaveValue('/ngansach');
+    expect(within(screen.getByRole('listbox', { name: 'Câu hỏi nhanh về ngân sách' })).getAllByRole('option')).toHaveLength(5);
+
+    fireEvent.change(input, { target: { value: '/số dư' } });
+    const wallets = screen.getByRole('listbox', { name: 'Câu hỏi nhanh về ví tiền và số dư' });
+    fireEvent.click(within(wallets).getByRole('option', { name: 'Cho mình xem số dư hiện tại của tất cả ví.' }));
+    expect(input).toHaveValue('Cho mình xem số dư hiện tại của tất cả ví.');
+    expect(input).toHaveFocus();
+    expect(chatApi.sendMessage).not.toHaveBeenCalled();
+
+    fireEvent.change(input, { target: { value: 'Mình muốn hỏi về /chi' } });
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Gửi tin nhắn' })).toBeEnabled();
+  });
+
+  it('dismisses the shortcut menu before Escape collapses quick chat', async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={client}><ToastProvider><FloatingChatWidget /></ToastProvider></QueryClientProvider>);
+    fireEvent.click(screen.getByRole('button', { name: 'Mở chat nhanh' }));
+    await screen.findByText(message.content);
+    const input = screen.getByRole('textbox', { name: 'Tin nhắn của bạn' });
+    fireEvent.change(input, { target: { value: '/thu' } });
+    expect(screen.getByRole('listbox', { name: 'Câu hỏi nhanh về thu nhập' })).toBeVisible();
+    fireEvent.keyDown(input, { key: 'Escape' });
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Chat nhanh' })).toBeVisible();
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(chatApi.sendMessage).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    expect(screen.getByRole('listbox', { name: 'Câu hỏi nhanh về thu nhập' })).toBeVisible();
+  });
+
   it('allows cancelling before clearing a conversation', async () => {
     await renderChat();
     const clear = screen.getByRole('button', { name: 'Xóa nội dung trò chuyện' });

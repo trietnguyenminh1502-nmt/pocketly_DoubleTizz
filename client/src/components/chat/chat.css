@@ -123,6 +123,19 @@
 }
 .chat-follow-up-button:hover { background: var(--chat-bot-icon-bg); }
 
+.chat-quick-menu {
+  border-color: var(--chat-border);
+  background: var(--chat-surface);
+  box-shadow: var(--chat-shadow);
+}
+
+.chat-quick-option:hover,
+.chat-quick-option[aria-selected="true"] { background: var(--chat-user-bg); }
+.chat-quick-command {
+  background: var(--chat-bot-icon-bg);
+  color: var(--chat-bot-mark);
+}
+
 .chat-send,
 .chat-launcher {
   background: var(--chat-accent);
