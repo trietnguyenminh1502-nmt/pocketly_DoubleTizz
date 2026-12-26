@@ -18,14 +18,18 @@ export function readMoney(value) {
   const scale = /^(trieu|million|tr|m)$/.test(unit) ? 1e6 : /^(nghin|ngan|thousand|k)$/.test(unit) ? 1e3 : 1;
   const decimal = scale > 1 ? raw.replace(',', '.') : raw.replace(/[.,](?=\d{3}(?:[.,]|$))/g, '').replace(',', '.');
   const amount = Number(decimal) * scale;
-  return Number.isFinite(amount) && amount > 0 && amount < 1e13 ? Math.round(amount * 100) / 100 : null;
+  return Number.isFinite(amount) && amount >= 0 && amount < 1e13 ? Math.round(amount * 100) / 100 : null;
 }
 
-const moneyToken = String.raw`\d+(?:[.,]\d+)*(?:\s*(?:trieu|million|tr|nghin|ngan|thousand|k|m|dong|vnd|₫))?(?![\p{L}\p{N}/-]|[.,]\d)`;
-const explicitMoney = /\b\d+(?:[.,]\d+)*\s*(?:(?:trieu|million|tr|nghin|ngan|thousand|k|m|dong|vnd)\b|₫)/g;
+const negativeSign = String.raw`(?:[-−]\s*|am\s+)`;
+const moneyToken = String.raw`${negativeSign}?\d+(?:[.,]\d+)*(?:\s*(?:trieu|million|tr|nghin|ngan|thousand|k|m|dong|vnd|₫))?(?![\p{L}\p{N}/-]|[.,]\d)`;
+const moneyWithUnit = new RegExp(String.raw`(?<![\p{L}\p{N}])${negativeSign}?\d+(?:[.,]\d+)*\s*(?:(?:trieu|million|tr|nghin|ngan|thousand|k|m|dong|vnd)\b|₫)`, 'gu');
+const amountLimits = new RegExp(String.raw`\b(tren|hon|duoi|it nhat|toi da)\s+(${moneyToken})`, 'gu');
+const amountRange = new RegExp(String.raw`\btu\s+(${moneyToken})\s+(?:den|toi)\s+(${moneyToken})`, 'gu');
+const negativeQuantity = new RegExp(String.raw`\b(?:chi(?: tieu)?|tong thu|tiet kiem|so tien)\s+${negativeSign}\d`);
 
 export function readPurchaseAmounts(text) {
-  const amounts = [...text.matchAll(explicitMoney)];
+  const amounts = [...text.matchAll(moneyWithUnit)];
   const reservePhrase = /\b(?:de danh|giu lai|de lai|set aside|reserve|keep)\s*(?:(?:khoan|so tien)\s+)?$/;
   const reserved = amounts.filter(({ index }) => reservePhrase.test(text.slice(0, index)));
   const prices = amounts.filter(amount => !reserved.includes(amount));
@@ -48,18 +52,18 @@ export function extraFilters(text, catalog) {
     if (categories.some((matches) => matches.length !== 1)) return { clarify: true };
     extras.excludedCategories = categories.map(([c]) => c);
   }
-  const limits = [...text.matchAll(/\b(tren|hon|duoi|it nhat|toi da)\s+(\d[\d.,]*\s*(?:trieu|tr|nghin|ngan|k|m|dong|vnd)?)/g)];
+  if (negativeQuantity.test(text)) return { amountError: true };
+  const limits = [...text.matchAll(amountLimits)];
   // A monetary range sets inclusive endpoints. Do not consume date fragments
   // such as 01/10/2026 or 10/2026 as money.
-  const ranges = text.matchAll(new RegExp(`\\btu\\s+(${moneyToken})\\s+(?:den|toi)\\s+(${moneyToken})`, 'gu'));
+  const ranges = text.matchAll(amountRange);
   for (const [, lower, upper] of ranges) {
-    if (readMoney(lower) > readMoney(upper)) return { clarify: true };
     limits.push([null, 'it nhat', lower], [null, 'toi da', upper]);
   }
   if (limits.length > 1 && /\bhoac\b/.test(text)) return { clarify: true };
   for (const limit of limits) {
     const amount = readMoney(limit[2]);
-    if (amount === null) return { clarify: true };
+    if (amount === null) return { amountError: true };
     if (limit[1] === 'duoi' || limit[1] === 'toi da') {
       if (extras.maxAmount == null || amount < extras.maxAmount) {
         extras.maxAmount = amount; extras.maxExclusive = limit[1] === 'duoi';
@@ -69,7 +73,7 @@ export function extraFilters(text, catalog) {
     } else if (amount === extras.minAmount) extras.minExclusive ||= /^(tren|hon)$/.test(limit[1]);
   }
   if (extras.minAmount != null && extras.maxAmount != null &&
-      (extras.minAmount > extras.maxAmount || (extras.minAmount === extras.maxAmount && (extras.minExclusive || extras.maxExclusive)))) return { clarify: true };
+      (extras.minAmount > extras.maxAmount || (extras.minAmount === extras.maxAmount && (extras.minExclusive || extras.maxExclusive)))) return { amountError: true };
   if (/\b(cong lai|cong ca|tong cong .*thang)\b/.test(text)) extras.combinePeriods = true;
   if (/\b(phan tram|ty trong|chiem bao nhieu)\b/.test(text)) extras.percentage = true;
   const ordinal = text.match(/\b(lon|nho)(?: nhat)? thu (hai|ba|tu|nam|\d+)\b/);

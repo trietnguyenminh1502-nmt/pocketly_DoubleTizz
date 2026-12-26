@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "id": "LOCAL-TX-01",
+      "scenario": "Chi 500 từ ví Tiền mặt còn 400, sau đó chi đúng 400",
+      "status": "PASS",
+      "actual": {
+        "rejectedStatus": 400,
+        "unchangedBalance": 400,
+        "rejectedRows": 0,
+        "acceptedStatus": 201,
+        "finalBalance": 0
+      }
+    },
+    {
+      "id": "LOCAL-WALLET",
+      "scenario": "Tạo ví số dư âm và chuyển vượt số dư bị chặn",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL-BUDGET",
+      "scenario": "Hạn mức âm, lẻ, quá lớn hoặc ngưỡng cảnh báo âm đều không hợp lệ",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL-SAVINGS",
+      "scenario": "Mục tiêu và nạp tiền âm, nạp vượt số dư ví bị chặn",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL-FILTER",
+      "scenario": "Khoảng ngày đảo chiều báo lỗi và khóa xuất file",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL-REPORT",
+      "scenario": "Tháng bắt đầu và kết thúc không tạo khoảng đảo chiều",
+      "status": "PASS"
+    }
+  ]
+}

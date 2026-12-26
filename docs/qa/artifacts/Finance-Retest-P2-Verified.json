@@ -1,0 +1,1817 @@
+{
+  "generatedAt": "2026-12-26T08:47:30.914Z",
+  "checks": [
+    {
+      "id": "SYS-014",
+      "label": "10001 transactions: concurrent CSV/XLSX exports, long-history chat, login and writes",
+      "status": "PASS",
+      "ms": 26127,
+      "details": {
+        "rounds": [
+          {
+            "concurrency": 2,
+            "exports": [
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629034,
+                "ms": 1781
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 1688
+              }
+            ]
+          },
+          {
+            "concurrency": 4,
+            "exports": [
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629034,
+                "ms": 2515
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 2211
+              },
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629034,
+                "ms": 2495
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 2064
+              }
+            ]
+          },
+          {
+            "concurrency": 6,
+            "exports": [
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629034,
+                "ms": 11838
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 5768
+              },
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629033,
+                "ms": 11912
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 8321
+              },
+              {
+                "format": "excel",
+                "rows": 10001,
+                "bytes": 629033,
+                "ms": 11733
+              },
+              {
+                "format": "csv",
+                "rows": 10001,
+                "bytes": 5137663,
+                "ms": 6275
+              }
+            ]
+          }
+        ],
+        "successfulWrites": 12,
+        "longHistoryMessages": 1200,
+        "provider": "local deterministic stub, 150 ms; no real AI/network benchmark"
+      }
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 1440px Sáng motion=no-preference",
+      "status": "PASS",
+      "ms": 1663,
+      "details": {
+        "snowDisplay": "block",
+        "visibleFlakes": 30,
+        "pointerEvents": "none",
+        "hiddenFromAT": "true",
+        "coveredControls": 0,
+        "snowTop": 64,
+        "topbarBottom": 64,
+        "animations": [
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 20960,
+            "iterations": null
+          },
+          {
+            "duration": 20960,
+            "iterations": null
+          },
+          {
+            "duration": 19840,
+            "iterations": null
+          },
+          {
+            "duration": 19840,
+            "iterations": null
+          },
+          {
+            "duration": 18720,
+            "iterations": null
+          },
+          {
+            "duration": 18720,
+            "iterations": null
+          },
+          {
+            "duration": 17600,
+            "iterations": null
+          },
+          {
+            "duration": 17600,
+            "iterations": null
+          },
+          {
+            "duration": 16480,
+            "iterations": null
+          },
+          {
+            "duration": 16480,
+            "iterations": null
+          },
+          {
+            "duration": 15360,
+            "iterations": null
+          },
+          {
+            "duration": 15360,
+            "iterations": null
+          },
+          {
+            "duration": 14240,
+            "iterations": null
+          },
+          {
+            "duration": 14240,
+            "iterations": null
+          },
+          {
+            "duration": 13120.000000000002,
+            "iterations": null
+          },
+          {
+            "duration": 13120.000000000002,
+            "iterations": null
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 1440px Sáng motion=reduce",
+      "status": "PASS",
+      "ms": 543,
+      "details": {
+        "snowDisplay": "none",
+        "visibleFlakes": 30,
+        "pointerEvents": "none",
+        "hiddenFromAT": "true",
+        "coveredControls": 0,
+        "snowTop": 0,
+        "topbarBottom": 64,
+        "animations": [],
+        "overflow": false
+      }
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 1440px Tối motion=no-preference",
+      "status": "PASS",
+      "ms": 1350,
+      "details": {
+        "snowDisplay": "block",
+        "visibleFlakes": 30,
+        "pointerEvents": "none",
+        "hiddenFromAT": "true",
+        "coveredControls": 0,
+        "snowTop": 64,
+        "topbarBottom": 64,
+        "animations": [
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 20960,
+            "iterations": null
+          },
+          {
+            "duration": 20960,
+            "iterations": null
+          },
+          {
+            "duration": 19840,
+            "iterations": null
+          },
+          {
+            "duration": 19840,
+            "iterations": null
+          },
+          {
+            "duration": 18720,
+            "iterations": null
+          },
+          {
+            "duration": 18720,
+            "iterations": null
+          },
+          {
+            "duration": 17600,
+            "iterations": null
+          },
+          {
+            "duration": 17600,
+            "iterations": null
+          },
+          {
+            "duration": 16480,
+            "iterations": null
+          },
+          {
+            "duration": 16480,
+            "iterations": null
+          },
+          {
+            "duration": 15360,
+            "iterations": null
+          },
+          {
+            "duration": 15360,
+            "iterations": null
+          },
+          {
+            "duration": 14240,
+            "iterations": null
+          },
+          {
+            "duration": 14240,
+            "iterations": null
+          },
+          {
+            "duration": 13120.000000000002,
+            "iterations": null
+          },
+          {
+            "duration": 13120.000000000002,
+            "iterations": null
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 1440px Tối motion=reduce",
+      "status": "PASS",
+      "ms": 569,
+      "details": {
+        "snowDisplay": "none",
+        "visibleFlakes": 30,
+        "pointerEvents": "none",
+        "hiddenFromAT": "true",
+        "coveredControls": 0,
+        "snowTop": 0,
+        "topbarBottom": 64,
+        "animations": [
+          {
+            "duration": 0.01,
+            "iterations": 1
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 390px Sáng motion=no-preference",
+      "status": "PASS",
+      "ms": 1195,
+      "details": {
+        "snowDisplay": "block",
+        "visibleFlakes": 19,
+        "pointerEvents": "none",
+        "hiddenFromAT": "true",
+        "coveredControls": 0,
+        "snowTop": 64,
+        "topbarBottom": 56,
+        "animations": [
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 200,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 20960,
+            "iterations": null
+          },
+          {
+            "duration": 20960,
+            "iterations": null
+          },
+          {
+            "duration": 19840,
+            "iterations": null
+          },
+          {
+            "duration": 19840,
+            "iterations": null
+          },
+          {
+            "duration": 18720,
+            "iterations": null
+          },
+          {
+            "duration": 18720,
+            "iterations": null
+          },
+          {
+            "duration": 17600,
+            "iterations": null
+          },
+          {
+            "duration": 17600,
+            "iterations": null
+          },
+          {
+            "duration": 16480,
+            "iterations": null
+          },
+          {
+            "duration": 16480,
+            "iterations": null
+          },
+          {
+            "duration": 15360,
+            "iterations": null
+          },
+          {
+            "duration": 15360,
+            "iterations": null
+          },
+          {
+            "duration": 14240,
+            "iterations": null
+          },
+          {
+            "duration": 14240,
+            "iterations": null
+          },
+          {
+            "duration": 13120.000000000002,
+            "iterations": null
+          },
+          {
+            "duration": 13120.000000000002,
+            "iterations": null
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 390px Sáng motion=reduce",
+      "status": "PASS",
+      "ms": 675,
+      "details": {
+        "snowDisplay": "none",
+        "visibleFlakes": 19,
+        "pointerEvents": "none",
+        "hiddenFromAT": "true",
+        "coveredControls": 0,
+        "snowTop": 0,
+        "topbarBottom": 56,
+        "animations": [],
+        "overflow": false
+      }
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 390px Tối motion=no-preference",
+      "status": "PASS",
+      "ms": 1491,
+      "details": {
+        "snowDisplay": "block",
+        "visibleFlakes": 19,
+        "pointerEvents": "none",
+        "hiddenFromAT": "true",
+        "coveredControls": 0,
+        "snowTop": 64,
+        "topbarBottom": 56,
+        "animations": [
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 150,
+            "iterations": 1
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 12000,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 21520.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 20400,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 19280,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 18160,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 17040,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 15920,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 14800,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 13680,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 12560,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 22080.000000000004,
+            "iterations": null
+          },
+          {
+            "duration": 20960,
+            "iterations": null
+          },
+          {
+            "duration": 20960,
+            "iterations": null
+          },
+          {
+            "duration": 19840,
+            "iterations": null
+          },
+          {
+            "duration": 19840,
+            "iterations": null
+          },
+          {
+            "duration": 18720,
+            "iterations": null
+          },
+          {
+            "duration": 18720,
+            "iterations": null
+          },
+          {
+            "duration": 17600,
+            "iterations": null
+          },
+          {
+            "duration": 17600,
+            "iterations": null
+          },
+          {
+            "duration": 16480,
+            "iterations": null
+          },
+          {
+            "duration": 16480,
+            "iterations": null
+          },
+          {
+            "duration": 15360,
+            "iterations": null
+          },
+          {
+            "duration": 15360,
+            "iterations": null
+          },
+          {
+            "duration": 14240,
+            "iterations": null
+          },
+          {
+            "duration": 14240,
+            "iterations": null
+          },
+          {
+            "duration": 13120.000000000002,
+            "iterations": null
+          },
+          {
+            "duration": 13120.000000000002,
+            "iterations": null
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "RESP-015",
+      "label": "Noel 390px Tối motion=reduce",
+      "status": "PASS",
+      "ms": 675,
+      "details": {
+        "snowDisplay": "none",
+        "visibleFlakes": 19,
+        "pointerEvents": "none",
+        "hiddenFromAT": "true",
+        "coveredControls": 0,
+        "snowTop": 0,
+        "topbarBottom": 56,
+        "animations": [
+          {
+            "duration": 0.01,
+            "iterations": 1
+          },
+          {
+            "duration": 0.01,
+            "iterations": 1
+          },
+          {
+            "duration": 0.01,
+            "iterations": 1
+          },
+          {
+            "duration": 0.01,
+            "iterations": 1
+          },
+          {
+            "duration": 0.01,
+            "iterations": 1
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "RESP-015",
+      "label": "6x CPU throttling: settings, snow off persistence and transaction controls",
+      "status": "PASS",
+      "ms": 5332
+    },
+    {
+      "id": "RESP-013",
+      "label": "backend-stopped: no false success, no replay, draft preserved and manual recovery",
+      "status": "PASS",
+      "ms": 3961
+    },
+    {
+      "id": "RESP-013",
+      "label": "offline: no false success, no replay, draft preserved and manual recovery",
+      "status": "PASS",
+      "ms": 4855
+    },
+    {
+      "id": "RESP-013",
+      "label": "wrong-server: no false success, no replay, draft preserved and manual recovery",
+      "status": "PASS",
+      "ms": 5010
+    }
+  ],
+  "apiTimings": [
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 88
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 58
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 66
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 74
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 78
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 50
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 36
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 46
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 19
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 30
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 201
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 23
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 171
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 286
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 212
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 219
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 28
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 148
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 139
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 126
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 13
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 15
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 17
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 18
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 21
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 29
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 65
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 77
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 15
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 85
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 108
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 31
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 7
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 21
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 95
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 47
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 14
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 46
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 91
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 163
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 77
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 167
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 88
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions",
+      "status": 201,
+      "ms": 183
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 23
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 48
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 72
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "status": 200,
+      "ms": 143
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 373
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "ms": 263
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 626
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 555
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 928
+    },
+    {
+      "method": "POST",
+      "route": "/chat/sessions/:id/messages",
+      "status": 200,
+      "ms": 807
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 834
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 830
+    },
+    {
+      "method": "POST",
+      "route": "/transactions",
+      "status": 201,
+      "ms": 8083
+    }
+  ],
+  "latencyMs": {
+    "count": 58,
+    "p95": 834,
+    "max": 8083
+  },
+  "resources": {
+    "samples": 245,
+    "peakRssMiB": 854,
+    "peakHeapMiB": 331,
+    "cpuMs": 11376,
+    "eventLoopMaxMs": 1470
+  },
+  "pageErrors": [],
+  "remainingFixtures": 0,
+  "limitations": [
+    "Loopback network failure emulation is not a real Wi-Fi/QR/mobile test.",
+    "6x Chrome CPU throttling is not validation on a physical low-end device.",
+    "AI provider is a deterministic local stub; no real-provider performance claim.",
+    "Reported timing is observational, not an agreed performance SLO."
+  ]
+}

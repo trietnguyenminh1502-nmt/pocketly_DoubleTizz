@@ -243,9 +243,13 @@ export async function resolveQuery(content, history, catalog, now, predict) {
       : 'Bạn cho mình biết giá món muốn mua và số tiền muốn giữ lại, nếu có, nhé.' };
     return { topic: 'affordability', ...amounts, periods: [], english };
   }
-  const extras = extraFilters(text, catalog);
-  if (extras.clarify) return clarify();
   const quotedNote = /\bghi chu\b/.test(text) && content.match(/["“]([^"”]+)["”]/);
+  const filterText = quotedNote ? text.replace(normalizeText(quotedNote[0]), '') : text;
+  const extras = extraFilters(filterText, catalog);
+  if (extras.amountError) return { facts: english
+    ? 'Enter non-negative amounts and put the lower bound before the upper bound.'
+    : 'Bạn nhập số tiền không âm và đặt mức tối thiểu nhỏ hơn hoặc bằng mức tối đa nhé.' };
+  if (extras.clarify) return clarify();
   if (quotedNote) extras.search = quotedNote[1];
   if (!quotedNote && /\bgiao dich nao mua\b/.test(text)) {
     const note = content.match(/mua\s+(.+?)(?=\s+tháng|\s+thang|[?.!]|$)/i);

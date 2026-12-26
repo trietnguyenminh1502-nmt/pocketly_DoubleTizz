@@ -145,6 +145,30 @@ it('[DEMO-M09 DEMO-M10] rejects an opening overdraft and concurrent expenses exc
   expect(await balance()).toBe(400000);
   expect(await prisma.transaction.count({ where: { userId: owner.id } })).toBe(1);
 });
+it('[TX-019] rejects 500 from a 400 cash balance, then accepts exactly 400', async () => {
+  await prisma.wallet.update({ where: { id: wallets[0].id }, data: { balance: 400 } });
+  await authRequest('post', '/transactions', txData({ amount: 500 })).expect(400);
+  expect(await balance()).toBe(400);
+  expect(await prisma.transaction.count({ where: { userId: owner.id } })).toBe(0);
+  await authRequest('post', '/transactions', txData({ amount: 400 })).expect(201);
+  expect(await balance()).toBe(0);
+});
+it('[SYS-014] an expired database write returns 503 and is not replayed', async () => {
+  const write = jest.spyOn(prisma, '$transaction').mockRejectedValueOnce(Object.assign(
+    new Error('Transaction already closed: expired transaction'), { code: 'P2028' },
+  ));
+  await authRequest('post', '/transactions', txData({ amount: 500 })).expect(503);
+  expect(write).toHaveBeenCalledTimes(1);
+  expect(await balance()).toBe(1000000);
+  expect(await prisma.transaction.count({ where: { userId: owner.id } })).toBe(0);
+});
+it.each(['minAmount=-1', 'maxAmount=-1', 'minAmount=500&maxAmount=400', 'startDate=2026-10-31&endDate=2026-10-01'])(
+  '[TX] rejects invalid bounds in both transaction list and exports: %s', async (query) => {
+    for (const route of ['/transactions', '/transactions/export/csv', '/transactions/export/excel']) {
+      await authRequest('get', route + '?' + query).expect(400);
+    }
+  }
+);
 it('[DEMO-M10] rejects edit, delete and bulk delete that would overdraw, and preserves valid edits', async () => {
   await createTx({ amount: 990000 });
   const income = await createTx({ type: 'INCOME', categoryId: incomeCategory().id, amount: 100000 });
@@ -445,6 +469,13 @@ it('[WB-016 WB-017 DASH-003] editing/deleting transactions and budgets recalcula
   expect((await BudgetService.listBudgetsWithStatus(owner.id, {})).budgets[0].spent).toBe(0);
   await BudgetService.deleteBudget(owner.id, budget.id);
   expect(await balance()).toBe(1000000);
+});
+it('[WB] keeps extreme but valid goal amounts readable, without returning an error after saving', async () => {
+  await authRequest('post', '/saving-goals', { title: 'Mục tiêu QA', targetAmount: MAX_VND_AMOUNT, currentAmount: 1 }).expect(201);
+  const response = await authRequest('get', '/saving-goals').expect(200);
+  expect(response.body.data.goals).toEqual([expect.objectContaining({
+    targetAmount: MAX_VND_AMOUNT, currentAmount: 1, projectedCompletionDate: null,
+  })]);
 });
 it('[WB-020] blocks altering default or deleting in-use categories', async () => {
   await createTx();

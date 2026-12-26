@@ -44,6 +44,27 @@ it('keeps a date range separate from a monetary range', async () => {
   expect(plan.periods).toEqual([{ startDate: '2026-10-01', endDate: '2026-10-31' }]);
   expect(TransactionService.buildWhere('owner', plan).amount).toBeUndefined();
 });
+it.each([
+  'Tổng chi từ -500 đến 1000 tháng 10/2026',
+  'Tổng chi từ 500 đến âm 1000 tháng 10/2026',
+  'Chi trên −500 tháng này',
+  'Tổng chi từ 500 đến 400 tháng này',
+])('stops before guessing an invalid monetary scope: %s', async (text) => {
+  const plan = await resolve(text, async () => JSON.stringify({ topic: 'transactions', periods: [] }));
+  expect(plan.facts).toContain('mức tối thiểu');
+  expect(plan.topic).toBeUndefined();
+});
+it('keeps zero as a valid lower bound for a transaction filter', async () => {
+  expect(await resolve('Chi từ 0 đến 500 tháng này')).toMatchObject({ minAmount: 0, maxAmount: 500 });
+});
+it('does not turn a negative price into a positive purchase', async () => {
+  expect(await resolve('Tôi có đủ tiền mua laptop -10 triệu không?')).toMatchObject({
+    facts: expect.stringContaining('giá món muốn mua'),
+  });
+});
+it('treats a signed amount inside a quoted note as search text', async () => {
+  expect(await resolve('Giao dịch ghi chú “chi -500” tháng này')).toMatchObject({ search: 'chi -500' });
+});
 it('asks for valid dates instead of widening a short range with invalid bounds', async () => {
   expect((await resolve('tổng chi giao dịch từ 31/09 đến 15/10')).facts).toContain('hợp lệ');
 });

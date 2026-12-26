@@ -103,11 +103,14 @@ export const TransactionsPage = () => {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [isBulkDeleteDialogOpen, setIsBulkDeleteDialogOpen] = useState(false);
+  const invalidDateRange = filters.startDate && filters.endDate &&
+    Date.parse(filters.startDate) > Date.parse(filters.endDate);
 
   // 1. Fetch Danh sách Giao dịch
   const { data: txRes, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['transactions', filters],
-    queryFn: () => transactionApi.list(filters)
+    queryFn: () => transactionApi.list(filters),
+    enabled: !invalidDateRange
   });
 
   // 2. Fetch Categories & Wallets cho Form và Filter Select
@@ -193,6 +196,7 @@ export const TransactionsPage = () => {
 
   // Export Excel & CSV
   const handleExport = async (type) => {
+    if (invalidDateRange) return;
     try {
       addToast({ message: `Đang xuất file ${type.toUpperCase()}...`, type: 'info' });
       const res =
@@ -250,7 +254,7 @@ export const TransactionsPage = () => {
           <>
             <Dropdown
               align="left"
-              trigger={<Button variant="outline" className="bg-surface px-3" icon={Download}>Xuất file</Button>}
+              trigger={<Button disabled={invalidDateRange} variant="outline" className="bg-surface px-3" icon={Download}>Xuất file</Button>}
               items={[
                 { label: 'Xuất Excel', icon: FileSpreadsheet, onClick: () => handleExport('excel') },
                 { label: 'Xuất CSV', icon: FileText, onClick: () => handleExport('csv') }
@@ -310,6 +314,9 @@ export const TransactionsPage = () => {
               </Select>
             </div>
           </div>
+          {invalidDateRange && (
+            <p role="alert" className="text-sm text-danger">Ngày kết thúc phải từ ngày bắt đầu trở đi.</p>
+          )}
           {hasFilters && (
             <div role="group" aria-label="Bộ lọc đang áp dụng" className="flex flex-wrap gap-2">
               {activeFilters.map(({ key, label }) => (
@@ -345,7 +352,7 @@ export const TransactionsPage = () => {
         )}
 
         {/* 4. Transactions Table */}
-        {isLoading ? (
+        {invalidDateRange ? null : isLoading ? (
           <div className="p-6 space-y-3">
             <Skeleton className="h-10" />
             <Skeleton className="h-10" />

@@ -1,0 +1,3096 @@
+{
+  "checks": [
+    {
+      "ids": "AUTH-013",
+      "label": "protected deep link survives login including filters",
+      "status": "PASS"
+    },
+    {
+      "ids": "TX-012 SYS-003 RESP-011",
+      "label": "Vietnamese NFC/NFD and literal HTML render with local sans font and tabular numbers",
+      "status": "PASS"
+    },
+    {
+      "ids": "TX-003 SYS-004",
+      "label": "cancel/escape/backdrop do not create transactions, and modal traps and returns keyboard focus",
+      "status": "PASS"
+    },
+    {
+      "ids": "TX-011 TX-009",
+      "label": "transaction notes share the API 500-character limit and numeric input rejects non-numbers",
+      "status": "PASS"
+    },
+    {
+      "ids": "TX-030",
+      "label": "select-all scope resets when moving pages or changing filters",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-001",
+      "label": "desktop sidebar collapses and expands with working navigation",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-002",
+      "label": "every palette persists across light/dark and effects changes",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-010",
+      "label": "filter responses delayed 1/5/15 seconds never overwrite the current filter",
+      "status": "PASS"
+    },
+    {
+      "ids": "SYS-009 SYS-010 DASH-010",
+      "label": "native XHR timeout shows a scoped dashboard error and Retry recovers",
+      "status": "PASS"
+    },
+    {
+      "ids": "RESP-006",
+      "label": "320–1441 px around all configured breakpoints have no document horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "ids": "RESP-008 SYS-004",
+      "label": "mobile chat draft, Escape and navigation controls remain reachable",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-013 ADM-001",
+      "label": "admin login opens administration; USER cannot enter /admin",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-003 AUTH-005 AUTH-002",
+      "label": "registration name/email boundaries and consent gate invalid submissions in browser",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Sáng",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Sáng",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Sáng",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Sáng",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Sáng",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Sáng",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Sáng",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Sáng",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard",
+      "mode": "Tối",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/transactions",
+      "mode": "Tối",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/wallets",
+      "mode": "Tối",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/budgets",
+      "mode": "Tối",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/goals",
+      "mode": "Tối",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/reports",
+      "mode": "Tối",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/categories",
+      "mode": "Tối",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "body": 320,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "body": 360,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "body": 390,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 699,
+      "viewport": 699,
+      "scroll": 699,
+      "body": 699,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 700,
+      "viewport": 700,
+      "scroll": 700,
+      "body": 700,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 701,
+      "viewport": 701,
+      "scroll": 701,
+      "body": 701,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 767,
+      "viewport": 767,
+      "scroll": 767,
+      "body": 767,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "body": 768,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 769,
+      "viewport": 769,
+      "scroll": 769,
+      "body": 769,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 849,
+      "viewport": 849,
+      "scroll": 849,
+      "body": 849,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 850,
+      "viewport": 850,
+      "scroll": 850,
+      "body": 850,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 851,
+      "viewport": 851,
+      "scroll": 851,
+      "body": 851,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 1023,
+      "viewport": 1023,
+      "scroll": 1023,
+      "body": 1023,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 1025,
+      "viewport": 1025,
+      "scroll": 1025,
+      "body": 1025,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 1279,
+      "viewport": 1279,
+      "scroll": 1279,
+      "body": 1279,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 1281,
+      "viewport": 1281,
+      "scroll": 1281,
+      "body": 1281,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 1439,
+      "viewport": 1439,
+      "scroll": 1439,
+      "body": 1439,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "status": "PASS"
+    },
+    {
+      "route": "/profile",
+      "mode": "Tối",
+      "width": 1441,
+      "viewport": 1441,
+      "scroll": 1441,
+      "body": 1441,
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": []
+}

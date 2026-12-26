@@ -150,27 +150,30 @@ export class TransactionService {
     return where;
   }
 
+  static findTransactionRows(where, { sortBy = 'date', order = 'desc' }, pagination = {}) {
+    return prisma.transaction.findMany({
+      where,
+      ...pagination,
+      orderBy: [{ [sortBy]: order }, { id: order }],
+      include: {
+        category: {
+          select: { id: true, name: true, icon: true, color: true, type: true }
+        },
+        wallet: {
+          select: { id: true, name: true, icon: true }
+        }
+      }
+    });
+  }
+
   static async listTransactions(userId, filters, { paginate = true } = {}) {
-    const { sortBy = 'date', order = 'desc', page = 1, limit = 20 } = filters;
+    const { page = 1, limit = 20 } = filters;
     const where = this.buildWhere(userId, filters);
-    const skip = (page - 1) * limit;
+    const pagination = paginate ? { skip: (page - 1) * limit, take: limit } : undefined;
 
     const [total, transactions, summary] = await Promise.all([
       prisma.transaction.count({ where }),
-      prisma.transaction.findMany({
-        where,
-        skip: paginate ? skip : undefined,
-        take: paginate ? limit : undefined,
-        orderBy: [{ [sortBy]: order }, { id: order }],
-        include: {
-          category: {
-            select: { id: true, name: true, icon: true, color: true, type: true }
-          },
-          wallet: {
-            select: { id: true, name: true, icon: true }
-          }
-        }
-      }),
+      this.findTransactionRows(where, filters, pagination),
       // Thống kê tổng thu nhập và tổng chi tiêu theo bộ lọc
       prisma.transaction.groupBy({
         by: ['type'],
@@ -373,7 +376,7 @@ export class TransactionService {
    */
   static async exportToExcel(userId, filters) {
     // Lấy toàn bộ giao dịch thỏa mãn điều kiện lọc
-    const { transactions } = await this.listTransactions(userId, filters, { paginate: false });
+    const transactions = await this.findTransactionRows(this.buildWhere(userId, filters), filters);
 
     const workbook = new ExcelJS.Workbook();
     workbook.creator = 'Pocketly 🌿';
@@ -431,7 +434,7 @@ export class TransactionService {
    * Xuất danh sách giao dịch ra CSV
    */
   static async exportToCSV(userId, filters) {
-    const { transactions } = await this.listTransactions(userId, filters, { paginate: false });
+    const transactions = await this.findTransactionRows(this.buildWhere(userId, filters), filters);
 
     const headers = ['Mã GD', 'Ngày', 'Loại', 'Danh Mục', 'Ví', 'Số Tiền', 'Ghi Chú'];
     const textCell = (value) => {

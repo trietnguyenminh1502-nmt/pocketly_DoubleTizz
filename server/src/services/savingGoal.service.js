@@ -1,6 +1,8 @@
 import { prisma } from '../config/prisma.js';
 import { financialTransaction } from '../utils/financialTransaction.js';
 
+const lastDisplayableDate = Date.UTC(9999, 11, 31, 23, 59, 59, 999);
+
 export class SavingGoalService {
   /**
    * Tính toán tiến độ (%) và ngày dự kiến hoàn thành
@@ -22,8 +24,10 @@ export class SavingGoalService {
       projectedCompletionDate = 'COMPLETED';
     } else if (dailyRate > 0) {
       const daysNeeded = Math.ceil(remaining / dailyRate);
-      const projected = new Date(now.getTime() + daysNeeded * 24 * 60 * 60 * 1000);
-      projectedCompletionDate = projected.toISOString().split('T')[0];
+      const projectedTime = now.getTime() + daysNeeded * 24 * 60 * 60 * 1000;
+      if (projectedTime <= lastDisplayableDate) {
+        projectedCompletionDate = new Date(projectedTime).toISOString().slice(0, 10);
+      }
     }
 
     return {
