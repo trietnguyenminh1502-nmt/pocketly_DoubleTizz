@@ -116,6 +116,13 @@
 .chat-composer textarea::placeholder { color: var(--chat-muted); }
 .chat-composer textarea:focus-visible { outline: none; }
 
+.chat-follow-up-key { border-color: var(--chat-border); }
+.chat-follow-up-button {
+  background: var(--chat-user-bg);
+  color: var(--chat-ink);
+}
+.chat-follow-up-button:hover { background: var(--chat-bot-icon-bg); }
+
 .chat-send,
 .chat-launcher {
   background: var(--chat-accent);

@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useId, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { ArrowUp, History, Trash2, Plus, Loader2, X, MessageCircle, Bot } from 'lucide-react';
+import { ArrowRight, ArrowUp, History, Trash2, Plus, Loader2, X, MessageCircle, Bot } from 'lucide-react';
 import { chatApi } from '@/api/chatNotificationUser';
 import { Button, Modal, ConfirmDialog, Skeleton, useToast } from '@/components/ui';
 import { cn } from '@/utils/cn';
 import BotMessage from './BotMessage';
+import { getFollowUpSuggestion } from './followUpSuggestion';
 
 const suggestions = [
   'Tháng này mình còn bao nhiêu tiền?',
@@ -20,6 +21,7 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
   const { addToast } = useToast();
   const stream = useRef(null);
   const composer = useRef(null);
+  const suggestionId = useId();
   const [selectedId, setSelectedId] = useState();
   const [drafts, setDrafts] = useState({});
   const [showHistory, setShowHistory] = useState(false);
@@ -78,6 +80,9 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
   const busy = send.isPending || clear.isPending;
   const loading = sessionQuery.isLoading || messageQuery.isLoading;
   const failed = sessionQuery.isError ? sessionQuery : messageQuery.isError ? messageQuery : null;
+  const followUp = !input && !busy && !loading && !failed && !messageQuery.isFetching
+    ? getFollowUpSuggestion(messages)
+    : null;
 
   useEffect(() => {
     if (stream.current) stream.current.scrollTop = stream.current.scrollHeight;
@@ -95,6 +100,23 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
     send.mutate(input.trim());
     setInput('');
     composer.current?.focus();
+  };
+
+  const acceptFollowUp = () => {
+    if (!followUp) return;
+    setInput(followUp);
+    composer.current?.focus({ preventScroll: true });
+  };
+
+  const handleComposerKey = (event) => {
+    if (event.nativeEvent.isComposing) return;
+    if (followUp && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey &&
+        (event.key === 'Tab' || event.key === 'ArrowRight')) {
+      event.preventDefault();
+      acceptFollowUp();
+    } else if (event.key === 'Enter' && !event.shiftKey) {
+      submit(event);
+    }
   };
 
   const historyList = (
@@ -214,21 +236,39 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
         </div>
 
         <div className="chat-footer flex shrink-0 items-end gap-2 px-3 pb-3 pt-2 sm:gap-4 sm:px-5 sm:pb-5">
-          <form onSubmit={submit} className="chat-composer mx-auto flex min-w-0 max-w-[45rem] flex-1 items-end gap-2 rounded-2xl border p-2">
-            <textarea
-              ref={composer} rows={1} maxLength={2000} aria-label="Tin nhắn của bạn"
-              placeholder="Hỏi về thu chi, số dư…" value={input} readOnly={busy}
-              onChange={(event) => setInput(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) submit(event);
-              }}
-              className="max-h-[min(8rem,24dvh)] min-h-10 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 leading-6 [field-sizing:content]"
-            />
-            <button type="submit" aria-label="Gửi tin nhắn" disabled={!input.trim() || busy || loading || !!failed}
-              className="chat-send grid size-10 shrink-0 place-items-center rounded-xl">
-              <ArrowUp size={21} />
-            </button>
-          </form>
+          <div className="mx-auto flex min-w-0 max-w-[45rem] flex-1 flex-col gap-1.5">
+            {followUp && (
+              <p id={suggestionId} className="chat-meta flex items-start gap-2 px-2 text-xs leading-relaxed">
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                  <span className="chat-bot-name font-semibold">Gợi ý</span>{' '}{followUp}
+                  <span className="sr-only"> Nhấn Tab hoặc phím mũi tên phải để chèn vào ô nhập.</span>
+                </span>
+                <kbd aria-hidden="true" className="chat-follow-up-key hidden shrink-0 rounded border px-1.5 sm:inline-block">Tab</kbd>
+              </p>
+            )}
+            <form onSubmit={submit} className="chat-composer flex min-w-0 items-end gap-2 rounded-2xl border p-2">
+              <textarea
+                ref={composer} rows={1} maxLength={2000} aria-label="Tin nhắn của bạn"
+                aria-describedby={followUp ? suggestionId : undefined}
+                aria-keyshortcuts={followUp ? 'Tab ArrowRight' : undefined}
+                placeholder="Hỏi về thu chi, số dư…" value={input} readOnly={busy}
+                onChange={(event) => setInput(event.target.value)}
+                onKeyDown={handleComposerKey}
+                className="max-h-[min(8rem,24dvh)] min-h-10 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 leading-6 [field-sizing:content]"
+              />
+              {followUp ? (
+                <button key="follow-up" type="button" aria-label="Chèn câu gợi ý" title="Chèn câu gợi ý (Tab)" onClick={acceptFollowUp}
+                  className="chat-follow-up-button grid size-10 shrink-0 place-items-center rounded-xl">
+                  <ArrowRight size={21} aria-hidden="true" />
+                </button>
+              ) : (
+                <button key="send" type="submit" aria-label="Gửi tin nhắn" disabled={!input.trim() || busy || loading || !!failed}
+                  className="chat-send grid size-10 shrink-0 place-items-center rounded-xl">
+                  <ArrowUp size={21} aria-hidden="true" />
+                </button>
+              )}
+            </form>
+          </div>
           {!isWidget && (
             <button
               type="button"

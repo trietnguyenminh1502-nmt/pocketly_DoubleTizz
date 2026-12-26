@@ -20,6 +20,8 @@ vi.mock('@/api/chatNotificationUser', () => ({
 const timestamp = '2026-11-19T09:15:00.000Z';
 const session = { id: 'first', title: 'Mua sách', updatedAt: timestamp, _count: { messages: 1 } };
 const message = { id: 'question', role: 'user', content: 'Chi tiêu tháng này?', createdAt: timestamp };
+const reply = (content) => ({ id: 'reply', role: 'assistant', content, createdAt: timestamp });
+const comparison = 'So sánh tổng chi tháng này với tháng trước.';
 
 const renderChat = async () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
@@ -89,6 +91,53 @@ describe('Trợ lý tài chính', () => {
     await screen.findByText('Chưa kết nối');
     expect(chatApi.sendMessage).toHaveBeenCalledWith(session.id, 'Số dư hôm nay?');
     expect(input).toHaveValue('Số dư hôm nay?');
+  });
+
+  it('previews a contextual follow-up and inserts it with Tab without sending', async () => {
+    chatApi.getMessages.mockResolvedValue({ data: { messages: [message, reply('Bạn đã chi tiêu trong tháng này.')] } });
+    const input = await renderChat();
+    expect(screen.getByText(comparison, { exact: false })).toBeVisible();
+    expect(fireEvent.keyDown(input, { key: 'Tab', shiftKey: true })).toBe(true);
+    expect(input).toHaveValue('');
+    expect(fireEvent.keyDown(input, { key: 'Tab' })).toBe(false);
+    expect(input).toHaveValue(comparison);
+    expect(input).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Gửi tin nhắn' })).toBeEnabled();
+    expect(chatApi.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('uses the right arrow to insert a budget follow-up and leaves an existing draft alone', async () => {
+    const budgetQuestion = { ...message, content: 'Ngân sách tháng này của mình thế nào?' };
+    const suggestion = 'Mỗi ngày mình có thể chi bao nhiêu để không vượt ngân sách tháng này?';
+    chatApi.getMessages.mockResolvedValue({ data: { messages: [budgetQuestion, reply('Ngân sách của bạn vẫn trong hạn mức.')] } });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={client}><ToastProvider><ChatInterface /></ToastProvider></QueryClientProvider>);
+    await screen.findByText(budgetQuestion.content);
+    const input = screen.getByRole('textbox', { name: 'Tin nhắn của bạn' });
+
+    fireEvent.change(input, { target: { value: 'Bản nháp khác' } });
+    expect(screen.queryByRole('button', { name: 'Chèn câu gợi ý' })).not.toBeInTheDocument();
+    expect(fireEvent.keyDown(input, { key: 'ArrowRight' })).toBe(true);
+    expect(input).toHaveValue('Bản nháp khác');
+
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Chèn câu gợi ý' }));
+    expect(input).toHaveValue(suggestion);
+    expect(input).toHaveFocus();
+    expect(chatApi.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('handles ArrowRight only after a reply in the current conversation', async () => {
+    chatApi.getMessages.mockImplementation(async () => ({ data: { messages: [message, reply('Đây là chi tiêu của bạn.')] } }));
+    const input = await renderChat();
+    expect(fireEvent.keyDown(input, { key: 'ArrowRight' })).toBe(false);
+    expect(input).toHaveValue(comparison);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Trò chuyện mới' })[0]);
+    expect(input).toHaveValue('');
+    expect(screen.queryByRole('button', { name: 'Chèn câu gợi ý' })).not.toBeInTheDocument();
+    expect(fireEvent.keyDown(input, { key: 'Tab' })).toBe(true);
+    expect(chatApi.createSession).not.toHaveBeenCalled();
   });
 
   it('allows cancelling before clearing a conversation', async () => {
