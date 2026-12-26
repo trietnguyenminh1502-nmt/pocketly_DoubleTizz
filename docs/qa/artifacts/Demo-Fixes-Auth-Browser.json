@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "ids": "SYS-016",
+      "label": "restart preserves ledger, cookie refresh and avatar; old in-memory OTP requires resend",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-017",
+      "label": "local SMTP captures reset link for configured environment; public response does not reveal account existence",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-009 SYS-015",
+      "label": "real nodemailer transport reports SMTP failure and can recover using resend",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-009",
+      "label": "slow SMTP response keeps request pending and account unverified until user verifies OTP",
+      "status": "PASS"
+    },
+    {
+      "ids": "DEMO-A03",
+      "label": "Chrome creates account, receives OTP and enters dashboard",
+      "status": "PASS"
+    },
+    {
+      "ids": "DEMO-A01",
+      "label": "Chrome recovers from rejected initial OTP using immediate resend",
+      "status": "PASS"
+    },
+    {
+      "ids": "DEMO-A04",
+      "label": "Chrome rejects the wrong password and accepts the correct one",
+      "status": "PASS"
+    },
+    {
+      "ids": "DEMO-A02",
+      "label": "Chrome requests email, opens one-time reset link and only accepts new password",
+      "status": "PASS"
+    },
+    {
+      "ids": "DEMO-UI1",
+      "label": "Chrome rejects fractional VND and saves 25,500 VND unchanged",
+      "status": "PASS"
+    }
+  ]
+}

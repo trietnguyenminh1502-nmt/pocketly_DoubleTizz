@@ -1,0 +1,167 @@
+{
+  "mode": "Isolated QA with provider-free chatbot lookup",
+  "checks": [
+    {
+      "id": "DEMO-M01",
+      "scenario": "/transactions rejects -1000",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M02",
+      "scenario": "/transactions rejects 0",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M03",
+      "scenario": "/wallets/transfer rejects -1000",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M04",
+      "scenario": "/budgets rejects -1000",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M05",
+      "scenario": "/saving-goals rejects -1000",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M06",
+      "scenario": "/saving-goals rejects -1000",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M07",
+      "scenario": "/wallets/transfer rejects 10001",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M08",
+      "scenario": "Reject negative contribution",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M09",
+      "scenario": "Start wallet with negative balance",
+      "status": "POLICY",
+      "actual": {
+        "http": 201,
+        "input": -10000
+      }
+    },
+    {
+      "id": "DEMO-M10",
+      "scenario": "Record expense exceeding available balance",
+      "status": "POLICY",
+      "actual": {
+        "http": 201,
+        "balance": -1000
+      }
+    },
+    {
+      "id": "DEMO-M11",
+      "scenario": "Positive amount below database precision",
+      "status": "FAIL",
+      "actual": {
+        "input": 0.001,
+        "http": 201,
+        "stored": 0
+      }
+    },
+    {
+      "id": "DEMO-M12",
+      "scenario": "Fractional VND entry and display",
+      "status": "POLICY",
+      "actual": {
+        "http": 201,
+        "stored": 10000.75,
+        "displayed": "10.001 ₫"
+      }
+    },
+    {
+      "id": "DEMO-M13",
+      "scenario": "Amount above Decimal(15,2) range",
+      "status": "FAIL",
+      "actual": {
+        "route": "/budgets",
+        "http": 500,
+        "message": "\nInvalid `prisma.budget.create()` invocation:\n\n\nError occurred during query execution:\nConnectorError(ConnectorError { user_facing_error: None, kind: QueryError(PostgresError { code: \"22003\", message: \"numeric field overflow\", severity: \"ERROR\", detail: Some(\"A field with precision 15, scale 2 must round to an absolute value less than 10^13.\"), column: None, hint: None }), transient: false })"
+      }
+    },
+    {
+      "id": "DEMO-M14",
+      "scenario": "Amount above Decimal(15,2) range",
+      "status": "FAIL",
+      "actual": {
+        "route": "/saving-goals",
+        "http": 500,
+        "message": "\nInvalid `prisma.savingGoal.create()` invocation:\n\n\nError occurred during query execution:\nConnectorError(ConnectorError { user_facing_error: None, kind: QueryError(PostgresError { code: \"22003\", message: \"numeric field overflow\", severity: \"ERROR\", detail: Some(\"A field with precision 15, scale 2 must round to an absolute value less than 10^13.\"), column: None, hint: None }), transient: false })"
+      }
+    },
+    {
+      "id": "DEMO-C01",
+      "scenario": "Tổng chi giao dịch từ 01/10 đến 31/10",
+      "status": "FAIL",
+      "actual": {
+        "answer": "**Tất cả thời gian · Tất cả ví · Chi tiêu**\n\nCó **4 giao dịch** khớp với bộ lọc.\n- Tổng chi: 71.001 ₫\n\n**Chi tiết**\n- 15/11/2026 · QA outside October · Ví MoMo · -50.000 ₫\n- 15/10/2026 · Bữa ăn QA · Tiền mặt · -11.000 ₫\n- 15/10/2026 · QA precision · Ví MoMo · -0 ₫\n- 15/10/2026 · QA fractional VND · Ví MoMo · -10.001 ₫"
+      }
+    },
+    {
+      "id": "DEMO-C02",
+      "scenario": "Tổng chi tháng 10/2026 chỉ tính ví MoMo và ví Vietcombank",
+      "status": "FAIL",
+      "actual": {
+        "answer": "**Tháng 10/2026 · Ví MoMo · Chi tiêu**\n\nCó **2 giao dịch** khớp với bộ lọc.\n- Tổng chi: 10.001 ₫"
+      }
+    },
+    {
+      "id": "DEMO-C03",
+      "scenario": "Làm thế nào để thêm ví mới?",
+      "status": "PASS",
+      "actual": {
+        "answer": "Để thêm ví mới trong Pocketly:\n\n1. Mở trang **Ví tiền**, chọn **Thêm ví**.\n2. Nhập **Tên ví** và **Số dư ban đầu (VND)**. Nếu ví chưa có tiền, bạn có thể để 0.\n3. Chọn **Biểu tượng loại ví**, rồi nhấn **Tạo ví ngay**."
+      }
+    },
+    {
+      "id": "DEMO-C04",
+      "scenario": "Chi từ 100 nghìn đến 1 triệu tháng 10/2026",
+      "status": "PASS",
+      "actual": {
+        "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Từ 100.000 ₫ · Đến 1.000.000 ₫**\n\nKhông có giao dịch khớp với bộ lọc này."
+      }
+    },
+    {
+      "id": "DEMO-C05",
+      "scenario": "Tổng chi tháng 13/2026",
+      "status": "PASS",
+      "actual": {
+        "answer": "Bạn chọn một tháng hợp lệ hoặc ghi ngày bắt đầu và kết thúc theo dạng ngày/tháng/năm nhé."
+      }
+    }
+  ]
+}

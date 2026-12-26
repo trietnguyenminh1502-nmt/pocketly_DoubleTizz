@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FinanceMetrics } from '@/components/finance/FinanceMetrics';
 import { summarizeBudgets } from '../../../shared/budgets.js';
+import { MAX_VND_AMOUNT } from '../../../shared/validationLimits.js';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { budgetApi, categoryApi, transactionApi } from '@/api/finance';
 import {
@@ -269,7 +270,7 @@ export const BudgetsPage = () => {
     mutationFn: ({ data, record, mode }) => {
       if (mode === 'edit') {
         return budgetApi.update(record.id, {
-          amount: data.amount,
+          amount: data.amount === Number(record.amount) ? undefined : data.amount,
           alertThreshold: data.alertThreshold
         });
       }
@@ -296,6 +297,8 @@ export const BudgetsPage = () => {
       addToast({ message: err.message || 'Không thể xóa ngân sách', type: 'error' });
     }
   });
+
+  const unchangedBudgetAmount = Number(crudModal.formData.amount) === Number(crudModal.record?.amount);
 
   const handleSave = async (event) => {
     event.preventDefault();
@@ -492,7 +495,9 @@ export const BudgetsPage = () => {
           <Input
             label="Hạn mức số tiền (VND) (*)"
             type="number"
-            step="10000"
+            min={unchangedBudgetAmount ? 0 : 1}
+            max={MAX_VND_AMOUNT}
+            step={unchangedBudgetAmount ? 'any' : 1}
             placeholder="VD: 2.000.000"
             value={crudModal.formData.amount}
             onChange={(e) => crudModal.setField('amount', e.target.value)}

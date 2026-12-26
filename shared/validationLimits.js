@@ -1,1 +1,2 @@
 export const TRANSACTION_NOTE_LIMIT = 500;
+export const MAX_VND_AMOUNT = 9_999_999_999_999;

@@ -1,4 +1,5 @@
 import ExcelJS from 'exceljs';
+import { Prisma } from '@prisma/client';
 import { prisma } from '../config/prisma.js';
 import { BudgetService } from './budget.service.js';
 import { formatDate } from '../../../shared/formatters.js';
@@ -9,6 +10,22 @@ import { financialTransaction } from '../utils/financialTransaction.js';
 function dateBoundary(value, endOfDay = false) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return new Date(value);
   return new Date(value + (endOfDay ? 'T23:59:59.999' : 'T00:00:00'));
+}
+
+function walletDelta(type, amount) {
+  const value = new Prisma.Decimal(amount);
+  return type === 'INCOME' ? value : value.negated();
+}
+
+async function adjustWalletBalance(tx, walletId, delta) {
+  if (!walletId || delta.isZero()) return;
+  const { count } = await tx.wallet.updateMany({
+    where: { id: walletId, ...(delta.isNegative() && { balance: { gte: delta.abs() } }) },
+    data: { balance: { increment: delta } }
+  });
+  if (!count) {
+    throw Object.assign(new Error('Số dư ví không đủ để thực hiện thao tác này'), { statusCode: 400 });
+  }
 }
 
 export class TransactionService {
@@ -44,6 +61,8 @@ export class TransactionService {
         throw Object.assign(new Error('Danh mục không phù hợp với loại giao dịch'), { statusCode: 400 });
       }
 
+      await adjustWalletBalance(tx, wallet.id, walletDelta(data.type, data.amount));
+
       // 3. Tạo bản ghi giao dịch
       const newTx = await tx.transaction.create({
         data: {
@@ -62,15 +81,6 @@ export class TransactionService {
           wallet: {
             select: { id: true, name: true, icon: true }
           }
-        }
-      });
-
-      // 4. Cập nhật số dư ví: Thu nhập thì cộng thêm, Chi tiêu thì trừ bớt
-      const balanceChange = data.type === 'INCOME' ? data.amount : -data.amount;
-      await tx.wallet.update({
-        where: { id: data.walletId },
-        data: {
-          balance: { increment: balanceChange }
         }
       });
 
@@ -240,19 +250,9 @@ export class TransactionService {
         throw Object.assign(new Error('Danh mục không phù hợp với loại giao dịch'), { statusCode: 400 });
       }
 
-      // 2. Hoàn lại số dư ví cũ trước khi cập nhật
-      if (oldTx.walletId) {
-        const oldRevertDelta = oldTx.type === 'INCOME' ? -Number(oldTx.amount) : Number(oldTx.amount);
-        await tx.wallet.update({
-          where: { id: oldTx.walletId },
-          data: { balance: { increment: oldRevertDelta } }
-        });
-      }
-
-      // 3. Xác định thông tin mới
       const targetWalletId = data.walletId || oldTx.walletId;
       const targetType = data.type || oldTx.type;
-      const targetAmount = data.amount !== undefined ? data.amount : Number(oldTx.amount);
+      const targetAmount = data.amount ?? oldTx.amount;
 
       // Kiểm tra ví mới nếu có thay đổi
       if (data.walletId && data.walletId !== oldTx.walletId) {
@@ -266,13 +266,14 @@ export class TransactionService {
         }
       }
 
-      // 4. Áp dụng số dư mới vào ví mới
-      if (targetWalletId) {
-        const newDelta = targetType === 'INCOME' ? targetAmount : -targetAmount;
-        await tx.wallet.update({
-          where: { id: targetWalletId },
-          data: { balance: { increment: newDelta } }
-        });
+      const oldDelta = walletDelta(oldTx.type, oldTx.amount);
+      const newDelta = walletDelta(targetType, targetAmount);
+      // For edits within one wallet, validate the final balance in one write.
+      if (oldTx.walletId === targetWalletId) {
+        await adjustWalletBalance(tx, targetWalletId, newDelta.minus(oldDelta));
+      } else {
+        await adjustWalletBalance(tx, oldTx.walletId, oldDelta.negated());
+        await adjustWalletBalance(tx, targetWalletId, newDelta);
       }
 
       // 5. Cập nhật bản ghi giao dịch
@@ -317,14 +318,7 @@ export class TransactionService {
         throw err;
       }
 
-      // Hoàn lại tiền vào ví
-      if (transaction.walletId) {
-        const revertDelta = transaction.type === 'INCOME' ? -Number(transaction.amount) : Number(transaction.amount);
-        await tx.wallet.update({
-          where: { id: transaction.walletId },
-          data: { balance: { increment: revertDelta } }
-        });
-      }
+      await adjustWalletBalance(tx, transaction.walletId, walletDelta(transaction.type, transaction.amount).negated());
 
       await tx.transaction.delete({
         where: { id: transactionId }
@@ -351,19 +345,15 @@ export class TransactionService {
       }
 
       // Nhóm hoàn trả số dư theo từng ví
-      const walletAdjustments = {};
-      transactions.forEach((t) => {
-        if (!t.walletId) return;
-        const delta = t.type === 'INCOME' ? -Number(t.amount) : Number(t.amount);
-        walletAdjustments[t.walletId] = (walletAdjustments[t.walletId] || 0) + delta;
-      });
+      const walletAdjustments = new Map();
+      for (const transaction of transactions) {
+        if (!transaction.walletId) continue;
+        const delta = walletDelta(transaction.type, transaction.amount).negated();
+        walletAdjustments.set(transaction.walletId, delta.plus(walletAdjustments.get(transaction.walletId) ?? 0));
+      }
 
-      // Cập nhật từng ví
-      for (const [wId, adj] of Object.entries(walletAdjustments)) {
-        await tx.wallet.update({
-          where: { id: wId },
-          data: { balance: { increment: adj } }
-        });
+      for (const walletId of [...walletAdjustments.keys()].sort()) {
+        await adjustWalletBalance(tx, walletId, walletAdjustments.get(walletId));
       }
 
       // Xóa tất cả các giao dịch đã chọn

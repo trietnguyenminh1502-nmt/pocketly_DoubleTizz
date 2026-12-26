@@ -45,7 +45,7 @@ const sendOtp = async (user) => {
     await sendOtpEmail({ to: user.email, fullName: user.fullName, otp });
   } catch {
     if (emailOtpStore.get(user.email) === record) emailOtpStore.delete(user.email);
-    throw authError(503, 'Chưa gửi được mã xác thực. Vui lòng đăng nhập lại để nhận mã mới.');
+    throw authError(503, 'Chưa gửi được mã xác thực. Bạn có thể gửi lại mã để tiếp tục.', 'OTP_DELIVERY_FAILED');
   }
 };
 

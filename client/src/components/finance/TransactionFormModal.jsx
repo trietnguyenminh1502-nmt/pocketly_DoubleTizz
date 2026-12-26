@@ -8,11 +8,11 @@ import { transactionApi } from '@/api/finance';
 import { Modal, Button, Input, Select, Textarea, useToast, SegmentedControl } from '@/components/ui';
 import { formatVND, formatDateInput } from '../../../../shared/formatters.js';
 import { Plus, Edit2 } from 'lucide-react';
-import { TRANSACTION_NOTE_LIMIT } from '../../../../shared/validationLimits.js';
+import { MAX_VND_AMOUNT, TRANSACTION_NOTE_LIMIT } from '../../../../shared/validationLimits.js';
 
 const transactionSchema = z.object({
   type: z.enum(['EXPENSE', 'INCOME']),
-  amount: z.coerce.number().positive('Số tiền phải lớn hơn 0'),
+  amount: z.coerce.number().finite(),
   categoryId: z.string().min(1, 'Vui lòng chọn danh mục'),
   walletId: z.string().min(1, 'Vui lòng chọn ví thanh toán'),
   date: z.string().min(1, 'Vui lòng chọn ngày giao dịch'),
@@ -29,6 +29,8 @@ export const TransactionFormModal = ({
   const queryClient = useQueryClient();
   const { addToast } = useToast();
   const isEdit = !!initialData;
+  const originalAmount = Number(initialData?.amount);
+  const legacyAmount = isEdit && (!Number.isInteger(originalAmount) || originalAmount <= 0);
 
   const defaultValues = {
     type: initialData?.type || 'EXPENSE',
@@ -46,6 +48,7 @@ export const TransactionFormModal = ({
     handleSubmit,
     watch,
     setValue,
+    setError,
     reset,
     formState: { errors }
   } = useForm({
@@ -85,6 +88,7 @@ export const TransactionFormModal = ({
       if (isEdit) {
         return transactionApi.update(initialData.id, {
           ...data,
+          amount: legacyAmount && data.amount === originalAmount ? undefined : data.amount,
           walletId: data.walletId === 'deleted' ? undefined : data.walletId
         });
       }
@@ -108,6 +112,16 @@ export const TransactionFormModal = ({
   });
 
   const onSubmit = (data) => {
+    if (!(legacyAmount && data.amount === originalAmount)) {
+      if (data.amount <= 0) {
+        setError('amount', { message: 'Số tiền phải lớn hơn 0' });
+        return;
+      }
+      if (!Number.isInteger(data.amount) || data.amount > MAX_VND_AMOUNT) {
+        setError('amount', { message: 'Nhập số tiền nguyên từ 1 đến 9.999.999.999.999 ₫' });
+        return;
+      }
+    }
     mutation.mutate(data);
   };
 
@@ -118,7 +132,7 @@ export const TransactionFormModal = ({
       title={isEdit ? 'Sửa giao dịch' : 'Thêm giao dịch'}
       maxWidth="max-w-md"
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
         {mutation.isError && (
           <p role="alert" className="text-sm text-danger">
             {mutation.error?.message || 'Không thể lưu giao dịch. Vui lòng kiểm tra kết nối và thử lại.'}
@@ -143,7 +157,9 @@ export const TransactionFormModal = ({
         <Input
           label="Số tiền (VND) (*)"
           type="number"
-          step="1000"
+          min={legacyAmount ? 0 : 1}
+          max={MAX_VND_AMOUNT}
+          step={legacyAmount ? 'any' : 1}
           placeholder="VD: 50.000"
           error={errors.amount?.message}
           {...register('amount')}

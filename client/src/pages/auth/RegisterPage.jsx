@@ -18,7 +18,7 @@ export const RegisterPage = () => {
   const { register: registerUser, handleAuthSuccess } = useAuth();
   const { addToast } = useToast();
   const navigate = useNavigate();
-  const verifyEmail = useLocation().state?.verifyEmail;
+  const { verifyEmail, otpDeliveryFailed } = useLocation().state ?? {};
 
   // Màn hình: 'form' (Form đăng ký) | 'otp' (Xác nhận email 6 số)
   const [screen, setScreen] = useState(verifyEmail ? 'otp' : 'form');
@@ -44,7 +44,8 @@ export const RegisterPage = () => {
   const [otpValue, setOtpValue] = useState('');
   const [otpError, setOtpError] = useState('');
   const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
-  const [resendCooldown, setResendCooldown] = useState(60);
+  const [resendCooldown, setResendCooldown] = useState(otpDeliveryFailed ? 0 : 60);
+  const [awaitingOtpDelivery, setAwaitingOtpDelivery] = useState(Boolean(otpDeliveryFailed));
   const [isResending, setIsResending] = useState(false);
   const [isOtpFocused, setIsOtpFocused] = useState(false);
   const otpInputRef = useRef(null);
@@ -147,6 +148,7 @@ export const RegisterPage = () => {
     }
 
     setIsSubmitting(true);
+    let deliveryFailed = false;
     try {
       // 1. Gọi backend register API thực tế
       await registerUser({
@@ -156,21 +158,25 @@ export const RegisterPage = () => {
         currency: 'VND'
       });
 
-      // 2. Chuyển sang màn hình xác nhận OTP
-      setShowPassword(false);
-      setShowConfirmPassword(false);
-      setScreen('otp');
-      setResendCooldown(60);
-      setOtpValue('');
-      setOtpError('');
     } catch (err) {
-      setErrors((prev) => ({
-        ...prev,
-        email: err.message || 'Không thể đăng ký tài khoản. Vui lòng thử lại.'
-      }));
+      if (err.errors?.code !== 'OTP_DELIVERY_FAILED') {
+        setErrors((prev) => ({
+          ...prev,
+          email: err.message || 'Không thể đăng ký tài khoản. Vui lòng thử lại.'
+        }));
+        return;
+      }
+      deliveryFailed = true;
     } finally {
       setIsSubmitting(false);
     }
+    setShowPassword(false);
+    setShowConfirmPassword(false);
+    setScreen('otp');
+    setAwaitingOtpDelivery(deliveryFailed);
+    setResendCooldown(deliveryFailed ? 0 : 60);
+    setOtpValue('');
+    setOtpError('');
   };
 
   /* ═══════════════════════════════════════════════════════════════
@@ -243,6 +249,7 @@ export const RegisterPage = () => {
     setOtpValue('');
     try {
       await authApi.resendOtp({ email: formData.email.trim().toLowerCase() });
+      setAwaitingOtpDelivery(false);
       setResendCooldown(60);
       addToast({
         message: `Đã gửi mã xác nhận đến ${formData.email}.`,
@@ -271,9 +278,11 @@ export const RegisterPage = () => {
     <PhotoLayout
       step={isForm ? 'register' : 'otp'}
       title={isForm ? 'Tạo tài khoản' : 'Xác nhận email'}
-      subtitle={isForm
-        ? 'Bắt đầu quản lý chi tiêu cùng Pocketly.'
-        : <>Nhập mã 6 chữ số đã gửi đến <strong>{maskEmail(formData.email.trim())}</strong>.</>}
+      subtitle={isForm ? 'Bắt đầu quản lý chi tiêu cùng Pocketly.' : <>
+        {awaitingOtpDelivery ? 'Chưa gửi được mã xác thực đến ' : 'Nhập mã 6 chữ số đã gửi đến '}
+        <strong>{maskEmail(formData.email.trim())}</strong>.
+        {awaitingOtpDelivery && ' Chọn Gửi lại mã để tiếp tục.'}
+      </>}
     >
       {isForm ? (
         <form onSubmit={handleSubmitRegister} noValidate aria-busy={isSubmitting}>

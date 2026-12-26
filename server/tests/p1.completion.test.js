@@ -184,11 +184,11 @@ it('[SYS-007] concurrent notifications do not duplicate within the same period',
     await prisma.notification.count({ where: { userId: owner.id, type: 'BUDGET_ALERT' } })
   ).toBe(1);
 });
-it.each([0, 9999999999999.99, 10000000000000])(
+it.each([[0, 201], [9999999999999, 201], [-1, 400], [0.01, 400], [10000000000000, 400]])(
   '[WB-002] opening wallet balance boundary %p',
-  async (balance) => {
+  async (balance, status) => {
     const response = await api('post', '/wallets', { name: 'QA boundary', balance });
-    expect(response.status).toBe(balance <= 9999999999999.99 ? 201 : 400);
+    expect(response.status).toBe(status);
   }
 );
 

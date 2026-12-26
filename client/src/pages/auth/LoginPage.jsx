@@ -36,8 +36,12 @@ export const LoginPage = () => {
         : (user.role === 'ADMIN' ? '/admin' : '/dashboard');
       navigate(from, { replace: true });
     } catch (err) {
-      if (err.errors?.code === 'EMAIL_NOT_VERIFIED') {
-        navigate('/register', { state: { verifyEmail: formData.email.trim().toLowerCase() } });
+      const code = err.errors?.code;
+      if (['EMAIL_NOT_VERIFIED', 'OTP_DELIVERY_FAILED'].includes(code)) {
+        navigate('/register', { state: {
+          verifyEmail: formData.email.trim().toLowerCase(),
+          otpDeliveryFailed: code === 'OTP_DELIVERY_FAILED'
+        } });
         return;
       }
       setError(err.message || 'Đăng nhập không thành công');

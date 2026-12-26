@@ -16,6 +16,7 @@ import {
   useToast
 } from '@/components/ui';
 import { formatDate, formatPercent, formatVND } from '../../../shared/formatters.js';
+import { MAX_VND_AMOUNT } from '../../../shared/validationLimits.js';
 import {
   Plus,
   Coins,
@@ -108,7 +109,10 @@ export const SavingGoalsPage = () => {
   const saveMutation = useMutation({
     mutationFn: ({ data, record, mode }) => {
       if (mode === 'edit') {
-        return savingGoalApi.update(record.id, data);
+        return savingGoalApi.update(record.id, {
+          ...data,
+          targetAmount: data.targetAmount === Number(record.targetAmount) ? undefined : data.targetAmount
+        });
       }
       return savingGoalApi.create(data);
     },
@@ -154,6 +158,8 @@ export const SavingGoalsPage = () => {
       addToast({ message: err.message || 'Không thể xóa mục tiêu', type: 'error' });
     }
   });
+
+  const unchangedTargetAmount = Number(crudModal.formData.targetAmount) === Number(crudModal.record?.targetAmount);
 
   const handleSave = async (event) => {
     event.preventDefault();
@@ -293,7 +299,9 @@ export const SavingGoalsPage = () => {
           <Input
             label="Số tiền mục tiêu (VND) (*)"
             type="number"
-            step="10000"
+            min={unchangedTargetAmount ? 0 : 1}
+            max={MAX_VND_AMOUNT}
+            step={unchangedTargetAmount ? 'any' : 1}
             placeholder="VD: 15.000.000"
             value={crudModal.formData.targetAmount}
             onChange={(e) => crudModal.setField('targetAmount', e.target.value)}
@@ -304,6 +312,9 @@ export const SavingGoalsPage = () => {
             <Input
               label="Số tiền đã có sẵn (VND)"
               type="number"
+              min={0}
+              max={MAX_VND_AMOUNT}
+              step={1}
               placeholder="0"
               value={crudModal.formData.currentAmount}
               onChange={(e) => crudModal.setField('currentAmount', e.target.value)}
@@ -346,7 +357,9 @@ export const SavingGoalsPage = () => {
           <Input
             label="Số tiền nạp thêm (VND) (*)"
             type="number"
-            step="10000"
+            min={1}
+            max={MAX_VND_AMOUNT}
+            step={1}
             placeholder="VD: 500.000"
             value={contributeData.amount}
             onChange={(e) => setContributeData({ ...contributeData, amount: e.target.value })}

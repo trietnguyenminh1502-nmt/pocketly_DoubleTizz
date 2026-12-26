@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { walletApi } from '@/api/finance';
 import { formatPercent, formatVND } from '../../../shared/formatters.js';
+import { MAX_VND_AMOUNT } from '../../../shared/validationLimits.js';
 import {
   Button,
   PageHeader,
@@ -301,6 +302,9 @@ export const WalletsPage = () => {
             <Input
               label="Số dư ban đầu (VND)"
               type="number"
+              min={0}
+              max={MAX_VND_AMOUNT}
+              step={1}
               placeholder="0"
               value={crudModal.formData.balance}
               onChange={(e) => crudModal.setField('balance', parseFloat(e.target.value) || 0)}
@@ -384,7 +388,9 @@ export const WalletsPage = () => {
           <Input
             label="Số tiền chuyển (VND) (*)"
             type="number"
-            step="1000"
+            min={1}
+            max={MAX_VND_AMOUNT}
+            step={1}
             placeholder="Ví dụ: 200.000"
             value={transferData.amount}
             onChange={(e) => setTransferData({ ...transferData, amount: e.target.value })}

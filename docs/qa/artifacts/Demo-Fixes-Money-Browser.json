@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "ids": "DEMO-UI2",
+      "label": "Chrome amount 55500 on /budgets",
+      "status": "PASS"
+    },
+    {
+      "ids": "DEMO-UI3",
+      "label": "Chrome amount 125500 on /goals",
+      "status": "PASS"
+    },
+    {
+      "ids": "DEMO-UI4",
+      "label": "Chrome amount 25500 on /wallets",
+      "status": "PASS"
+    },
+    {
+      "ids": "DEMO-UI5",
+      "label": "Chrome amount -1000 on /wallets",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [],
+  "pageErrors": []
+}

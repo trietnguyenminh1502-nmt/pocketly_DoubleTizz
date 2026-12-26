@@ -27,6 +27,8 @@ it.each([
   ['giao dịch tháng tới', '2027-01-01', '2027-01-31'],
   ['giao dịch tháng sáu', '2026-06-01', '2026-06-30'],
   ['giao dịch từ đầu năm tới hết tháng 10/2026', '2026-01-01', '2026-10-31'],
+  ['tổng chi giao dịch từ 01/10 đến 31/10', '2026-10-01', '2026-10-31'],
+  ['tổng chi từ ngày 01/10 đến ngày 31/10/2025', '2025-10-01', '2025-10-31'],
 ])('keeps requested temporal scope: %s', async (text, startDate, endDate) => {
   expect((await resolve(text)).periods).toEqual([{ startDate, endDate }]);
 });
@@ -42,6 +44,9 @@ it('keeps a date range separate from a monetary range', async () => {
   expect(plan.periods).toEqual([{ startDate: '2026-10-01', endDate: '2026-10-31' }]);
   expect(TransactionService.buildWhere('owner', plan).amount).toBeUndefined();
 });
+it('asks for valid dates instead of widening a short range with invalid bounds', async () => {
+  expect((await resolve('tổng chi giao dịch từ 31/09 đến 15/10')).facts).toContain('hợp lệ');
+});
 it('computes second rank independently of the provider', async () => {
   expect(await resolve('giao dịch lớn thứ hai là giao dịch nào')).toMatchObject({ rankOffset: 1, view: 'largest', rankLimit: 1 });
 });
@@ -54,6 +59,14 @@ it('does not reject multiple wallet names just because the question contains ví
   const plan = await resolve('giao dịch ví MB Bank và MoMo tháng 10/2026');
   expect(plan.facts).toBeUndefined();
   expect(plan.wallets.map(w => w.id)).toEqual(['bank', 'momo']);
+});
+it.each([
+  'Tổng chi tháng 10/2026 chỉ tính ví MoMo và ví Vietcombank',
+  'Tổng chi theo ví Vietcombank và MoMo tháng 10/2026',
+])('asks about the missing wallet before using a partial wallet filter: %s', async (question) => {
+  const plan = await resolve(question, async () => JSON.stringify({ topic: 'transactions', wallet: 'Ví MoMo' }));
+  expect(plan.facts).toContain('vietcombank');
+  expect(plan.topic).toBeUndefined();
 });
 it.each([['số dư ví MB Bank và MoMo', 'balances'], ['ngân sách ví MB Bank và MoMo tháng 12/2026', 'budgets']])(
   'does not change the requested financial topic when several wallets are named: %s', async (text, topic) => {

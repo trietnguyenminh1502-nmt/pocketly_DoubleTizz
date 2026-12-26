@@ -10,6 +10,7 @@ import { WalletService } from '../src/services/wallet.service.js';
 import { SavingGoalService } from '../src/services/savingGoal.service.js';
 import { BudgetService } from '../src/services/budget.service.js';
 import { ReportService } from '../src/services/report.service.js';
+import { MAX_VND_AMOUNT } from '../../shared/validationLimits.js';
 
 const sendOtpEmail = jest.fn();
 const sendPasswordResetEmail = jest.fn();
@@ -114,9 +115,10 @@ it('[TX-001 TX-002 DASH-001] records income/expense and reconciles F0', async ()
     currentMonth: { income: 500000, expense: 300000, netSavings: 200000 },
   });
 });
-it.each([0, -1, -122000])('[TX-005] rejects nonpositive amount %s', async (amount) => {
+it.each([0, -1, -122000, 0.001, 10000.75])('[TX-005 DEMO-M11] rejects invalid VND amount %s', async (amount) => {
   await authRequest('post', '/transactions', txData({ amount })).expect(400);
   expect(await balance()).toBe(1000000);
+  expect(await prisma.transaction.count({ where: { userId: owner.id } })).toBe(0);
 });
 it.each(['walletId', 'categoryId', 'amount', 'type'])(
   '[TX-004] rejects missing %s',
@@ -128,11 +130,34 @@ it.each(['walletId', 'categoryId', 'amount', 'type'])(
   }
 );
 it('[TX-007] accepts largest in-range amount and rejects overflow with controlled 4xx', async () => {
-  const max = 9999999999999.99;
-  const result = await authRequest('post', '/transactions', txData({ amount: max }));
-  expect(result.status).toBe(201);
+  await prisma.wallet.update({ where: { id: wallets[0].id }, data: { balance: 0 } });
+  await authRequest('post', '/transactions', txData({
+    type: 'INCOME', categoryId: incomeCategory().id, amount: MAX_VND_AMOUNT,
+  })).expect(201);
+  expect(await balance()).toBe(MAX_VND_AMOUNT);
   const overflow = await authRequest('post', '/transactions', txData({ amount: 10000000000000 }));
   expect(overflow.status).toBe(400);
+});
+it('[DEMO-M09 DEMO-M10] rejects an opening overdraft and concurrent expenses exceeding a shared balance', async () => {
+  await authRequest('post', '/wallets', { name: 'Ví âm QA', balance: -1 }).expect(400);
+  const attempts = await Promise.all([1, 2].map(() => authRequest('post', '/transactions', txData({ amount: 600000 }))));
+  expect(attempts.map(res => res.status).sort()).toEqual([201, 400]);
+  expect(await balance()).toBe(400000);
+  expect(await prisma.transaction.count({ where: { userId: owner.id } })).toBe(1);
+});
+it('[DEMO-M10] rejects edit, delete and bulk delete that would overdraw, and preserves valid edits', async () => {
+  await createTx({ amount: 990000 });
+  const income = await createTx({ type: 'INCOME', categoryId: incomeCategory().id, amount: 100000 });
+  const expense = await createTx({ amount: 85000 });
+  expect(await balance()).toBe(25000);
+  await authRequest('patch', '/transactions/' + expense.id, { amount: 110001 }).expect(400);
+  await authRequest('delete', '/transactions/' + income.id).expect(400);
+  await authRequest('post', '/transactions/bulk-delete', { ids: [income.id] }).expect(400);
+  await authRequest('patch', '/transactions/' + income.id, { note: 'Chỉ đổi ghi chú' }).expect(200);
+  expect(await balance()).toBe(25000);
+  expect(await prisma.transaction.count({ where: { userId: owner.id } })).toBe(3);
+  await authRequest('post', '/transactions/bulk-delete', { ids: [income.id, expense.id] }).expect(200);
+  expect(await balance()).toBe(10000);
 });
 it('[TX-008] rolls back a transaction whose resulting wallet balance overflows', async () => {
   await prisma.wallet.update({
@@ -386,6 +411,7 @@ it('[WB-008] competing transfers cannot overdraw their source', async () => {
 });
 it('[WB-011 WB-014] threshold and exceeded budgets reconcile with actual expenses', async () => {
   const now = new Date();
+  await prisma.wallet.update({ where: { id: wallets[0].id }, data: { balance: 1000001 } });
   await BudgetService.createBudget(owner.id, {
     amount: 1000000,
     month: now.getMonth() + 1,

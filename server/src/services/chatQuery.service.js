@@ -65,6 +65,14 @@ function readPeriods(text, now) {
   const month = now.getMonth() + 1;
   const yearMatch = text.match(/\bnam (\d{4}|nay|ngoai|truoc)\b/);
   const y = !yearMatch ? year : Number(yearMatch[1]) || year - Number(yearMatch[1] !== 'nay');
+  const dateSpans = [...text.matchAll(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\s*(?:den|toi|to|and|–)\s*(?:ngay\s+)?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?![\d/])/g)];
+  if (dateSpans.length) {
+    const dateKey = (yyyy, mm, dd) => `${yyyy}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}`;
+    return dateSpans.map(([, startDay, startMonth, startYear, endDay, endMonth, endYear]) => ({
+      startDate: dateKey(startYear || endYear || y, startMonth, startDay),
+      endDate: dateKey(endYear || startYear || y, endMonth, endDay)
+    }));
+  }
   const dates = [...text.matchAll(/\b(\d{1,2})[/-](\d{1,2})[/-](\d{4})\b/g)];
   if (dates.length) {
     const keys = dates.map(([, d, m, yyyy]) => [yyyy, m.padStart(2, '0'), d.padStart(2, '0')].join('-'));
@@ -114,18 +122,27 @@ function readPeriods(text, now) {
 }
 
 const words = text => normalizeText(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const walletAlias = name => name.replace(/^(vi dien tu|tai khoan|vi|wallet) /, '');
 
 function matchingNames(items, text, wallet = false) {
   const question = ' ' + words(text) + ' ';
   const matches = items.flatMap(item => {
     const full = words(item.name);
-    const alias = wallet ? full.replace(/^(vi dien tu|tai khoan|vi) /, '') : full;
+    const alias = wallet ? walletAlias(full) : full;
     const key = [full, alias].find(key => key && question.includes(' ' + key + ' '));
     return key ? [{ item, key }] : [];
   });
   return matches.filter(({ key }) => !matches.some(other =>
     other.key !== key && (' ' + other.key + ' ').includes(' ' + key + ' ')
   )).map(match => match.item);
+}
+
+function requestedWalletList(text, wallets) {
+  const group = text.match(/\b(?:vi|wallets?)\s+(.+?)(?=\s+(?:va\s+)?(?:(?:trong\s+)?(?:thang|nam|quy|tuan|hom|ngay)|tu\s+(?:ngay|\d)|danh muc|ghi chu|voi|co (?:tong chi|so tien)|tren\s+\d|duoi\s+\d)\b|[?.!]|$)/);
+  if (!group) return [];
+  if (wallets.some(wallet => walletAlias(words(wallet.name)) === walletAlias(words(group[1])))) return [];
+  const names = group[1].split(/\s+(?:va|and)\s+|,\s*(?:va\s+|and\s+)?/).map(name => words(name));
+  return names.length > 1 ? names : [];
 }
 
 function localTopic(text) {
@@ -261,10 +278,26 @@ export async function resolveQuery(content, history, catalog, now, predict) {
   if (!context.length && /\b(vi do|thang do|ky do|danh muc do|cai kia)\b/.test(text)) return clarify();
   if (!local.periods || local.periods.some(p => !period.safeParse(p).success)) return invalidPeriod();
 
-  const allWallets = /\b(tat ca|cac|moi|toan bo|theo) (cac )?vi\b/.test(text);
+  const allWallets = /\b(tat ca|cac|moi|toan bo) (cac )?vi\b/.test(text) ||
+    /\btheo vi(?:\s*[?.!]*$|\s+(?:thang|nam|quy|tuan|hom|ngay)\b)/.test(text);
   const walletMention = /\b(vi|tien mat|qua the)\b/.test(text) && !/\b(vi nao|vi sao|vi du)\b/.test(text);
+  const walletNames = walletMention && !allWallets ? requestedWalletList(text, catalog.wallet) : [];
+  if (walletNames.length && ['transactions', 'balances', 'budgets'].includes(local.topic)) {
+    const selected = [];
+    for (const name of walletNames) {
+      const exact = catalog.wallet.filter(wallet => words(wallet.name) === name);
+      const matches = exact.length ? exact : catalog.wallet.filter(wallet => walletAlias(words(wallet.name)) === walletAlias(name));
+      if (matches.length > 1) return clarify();
+      if (!matches.length) return { facts: english
+        ? `I couldn't find the wallet “${walletAlias(name)}”. Could you confirm its name in Pocketly?`
+        : `Mình chưa xác định được ví “${walletAlias(name)}”. Bạn kiểm tra tên ví trong Pocketly rồi hỏi lại nhé.` };
+      selected.push(matches[0]);
+    }
+    extras.wallets = [...new Set(selected)];
+  }
   const named = {};
   for (const key of ['wallet', 'category', 'goal']) {
+    if (key === 'wallet' && extras.wallets) continue;
     const items = catalog[key];
     let matches = matchingNames(items, text, key === 'wallet');
     if (key === 'category' && extras.excludedCategories) matches = matches.filter(c => !extras.excludedCategories.some(e => e.id === c.id));

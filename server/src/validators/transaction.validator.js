@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { dateStringSchema } from './date.validator.js';
+import { vndAmount } from './money.validator.js';
 import { TRANSACTION_NOTE_LIMIT } from '../../../shared/validationLimits.js';
 
 export const createTransactionSchema = z.object({
@@ -8,8 +9,7 @@ export const createTransactionSchema = z.object({
   type: z.enum(['INCOME', 'EXPENSE'], {
     errorMap: () => ({ message: 'Loại giao dịch phải là INCOME hoặc EXPENSE' })
   }),
-  amount: z.number().finite().positive('Số tiền giao dịch phải lớn hơn 0')
-    .max(9999999999999.99, 'Số tiền giao dịch vượt giới hạn cho phép'),
+  amount: vndAmount.positive('Số tiền giao dịch phải lớn hơn 0'),
   note: z.string().max(TRANSACTION_NOTE_LIMIT).optional().nullable(),
   date: dateStringSchema.optional()
 });

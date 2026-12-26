@@ -1,0 +1,175 @@
+{
+  "mode": "Isolated QA with provider-free chatbot lookup",
+  "checks": [
+    {
+      "id": "DEMO-M01",
+      "scenario": "/transactions rejects -1000",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M02",
+      "scenario": "/transactions rejects 0",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M03",
+      "scenario": "/wallets/transfer rejects -1000",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M04",
+      "scenario": "/budgets rejects -1000",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M05",
+      "scenario": "/saving-goals rejects -1000",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M06",
+      "scenario": "/saving-goals rejects -1000",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M07",
+      "scenario": "/wallets/transfer rejects 10001",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M08",
+      "scenario": "Reject negative contribution",
+      "status": "PASS",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "id": "DEMO-M09",
+      "scenario": "Start wallet with negative balance",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "input": -10000
+      }
+    },
+    {
+      "id": "DEMO-M10",
+      "scenario": "Record expense exceeding available balance",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "balance": 10000
+      }
+    },
+    {
+      "id": "DEMO-M11",
+      "scenario": "Positive amount below database precision",
+      "status": "PASS",
+      "actual": {
+        "input": 0.001,
+        "http": 400,
+        "stored": null
+      }
+    },
+    {
+      "id": "DEMO-M12",
+      "scenario": "Reject fractional VND",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "stored": null
+      }
+    },
+    {
+      "id": "DEMO-M13",
+      "scenario": "Amount above Decimal(15,2) range",
+      "status": "PASS",
+      "actual": {
+        "route": "/budgets",
+        "http": 400,
+        "message": "Dữ liệu không hợp lệ"
+      }
+    },
+    {
+      "id": "DEMO-M14",
+      "scenario": "Amount above Decimal(15,2) range",
+      "status": "PASS",
+      "actual": {
+        "route": "/saving-goals",
+        "http": 400,
+        "message": "Dữ liệu không hợp lệ"
+      }
+    },
+    {
+      "id": "DEMO-M15",
+      "scenario": "Store a valid integer amount unchanged",
+      "status": "PASS",
+      "actual": {
+        "http": 201,
+        "stored": 25500
+      }
+    },
+    {
+      "id": "DEMO-C01",
+      "scenario": "Tổng chi giao dịch từ 01/10 đến 31/10",
+      "status": "PASS",
+      "actual": {
+        "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng chi: 25.500 ₫\n\n**Chi tiết**\n- 15/10/2026 · QA inside October · Ví MoMo · -25.500 ₫"
+      }
+    },
+    {
+      "id": "DEMO-C02",
+      "scenario": "Tổng chi tháng 10/2026 chỉ tính ví MoMo và ví Vietcombank",
+      "status": "PASS",
+      "actual": {
+        "answer": "Mình chưa xác định được ví “vietcombank”. Bạn kiểm tra tên ví trong Pocketly rồi hỏi lại nhé."
+      }
+    },
+    {
+      "id": "DEMO-C03",
+      "scenario": "Làm thế nào để thêm ví mới?",
+      "status": "PASS",
+      "actual": {
+        "answer": "Để thêm ví mới trong Pocketly:\n\n1. Mở trang **Ví tiền**, chọn **Thêm ví**.\n2. Nhập **Tên ví** và **Số dư ban đầu (VND)**. Nếu ví chưa có tiền, bạn có thể để 0.\n3. Chọn **Biểu tượng loại ví**, rồi nhấn **Tạo ví ngay**."
+      }
+    },
+    {
+      "id": "DEMO-C04",
+      "scenario": "Chi từ 100 nghìn đến 1 triệu tháng 10/2026",
+      "status": "PASS",
+      "actual": {
+        "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Từ 100.000 ₫ · Đến 1.000.000 ₫**\n\nKhông có giao dịch khớp với bộ lọc này."
+      }
+    },
+    {
+      "id": "DEMO-C05",
+      "scenario": "Tổng chi tháng 13/2026",
+      "status": "PASS",
+      "actual": {
+        "answer": "Bạn chọn một tháng hợp lệ hoặc ghi ngày bắt đầu và kết thúc theo dạng ngày/tháng/năm nhé."
+      }
+    }
+  ]
+}
