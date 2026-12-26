@@ -21,6 +21,20 @@ export function readMoney(value) {
   return Number.isFinite(amount) && amount > 0 && amount < 1e13 ? Math.round(amount * 100) / 100 : null;
 }
 
+const moneyToken = String.raw`\d+(?:[.,]\d+)*(?:\s*(?:trieu|million|tr|nghin|ngan|thousand|k|m|dong|vnd|₫))?(?![\p{L}\p{N}/-]|[.,]\d)`;
+const explicitMoney = /\b\d+(?:[.,]\d+)*\s*(?:(?:trieu|million|tr|nghin|ngan|thousand|k|m|dong|vnd)\b|₫)/g;
+
+export function readPurchaseAmounts(text) {
+  const amounts = [...text.matchAll(explicitMoney)];
+  const reservePhrase = /\b(?:de danh|giu lai|de lai|set aside|reserve|keep)\s*(?:(?:khoan|so tien)\s+)?$/;
+  const reserved = amounts.filter(({ index }) => reservePhrase.test(text.slice(0, index)));
+  const prices = amounts.filter(amount => !reserved.includes(amount));
+  if (prices.length !== 1 || reserved.length > 1) return null;
+  const price = readMoney(prices[0][0]);
+  const reserve = reserved.length ? readMoney(reserved[0][0]) : 0;
+  return price && reserve !== null ? { price, reserve } : null;
+}
+
 export function extraFilters(text, catalog) {
   const extras = {};
   const exclusion = text.match(/\b(?:tru|khong tinh|ngoai tru|bo qua)\s+(.+?)(?=\s+(?:thang|tu ngay|tu \d|quy)|[?.!]|$)/);
@@ -35,6 +49,13 @@ export function extraFilters(text, catalog) {
     extras.excludedCategories = categories.map(([c]) => c);
   }
   const limits = [...text.matchAll(/\b(tren|hon|duoi|it nhat|toi da)\s+(\d[\d.,]*\s*(?:trieu|tr|nghin|ngan|k|m|dong|vnd)?)/g)];
+  // A monetary range sets inclusive endpoints. Do not consume date fragments
+  // such as 01/10/2026 or 10/2026 as money.
+  const ranges = text.matchAll(new RegExp(`\\btu\\s+(${moneyToken})\\s+(?:den|toi)\\s+(${moneyToken})`, 'gu'));
+  for (const [, lower, upper] of ranges) {
+    if (readMoney(lower) > readMoney(upper)) return { clarify: true };
+    limits.push([null, 'it nhat', lower], [null, 'toi da', upper]);
+  }
   if (limits.length > 1 && /\bhoac\b/.test(text)) return { clarify: true };
   for (const limit of limits) {
     const amount = readMoney(limit[2]);

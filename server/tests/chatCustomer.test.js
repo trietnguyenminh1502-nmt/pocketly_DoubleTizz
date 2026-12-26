@@ -13,11 +13,13 @@ it.each([
   ['chi dưới 1 triệu và trên 100k', { gt: 100000, lt: 1000000 }],
   ['chi trên 100k và trên 200k', { gt: 200000 }],
   ['chi tối đa 100k và dưới 100k', { lt: 100000 }],
+  ['chi từ 100 nghìn đến 1 triệu', { gte: 100000, lte: 1000000 }],
+  ['chi từ 100.000₫ tới 1.000.000₫ và dưới 500k', { gte: 100000, lt: 500000 }],
 ])('preserves every conjunctive constraint: %s', async (text, expected) => {
   const plan = await resolve(text + ' tháng 10/2026', async () => JSON.stringify({ topic: 'transactions', maxAmount: 999999999 }));
   expect(TransactionService.buildWhere('owner', plan).amount).toEqual(expected);
 });
-it.each(['chi trên 1 triệu và dưới 100k', 'chi trên 100k và tối đa 100k', 'chi trên 100k hoặc dưới 1 triệu'])(
+it.each(['chi trên 1 triệu và dưới 100k', 'chi trên 100k và tối đa 100k', 'chi trên 100k hoặc dưới 1 triệu', 'chi từ 1 triệu đến 100 nghìn'])(
   'clarifies contradictory or disjunctive bounds: %s', async (text) => expect((await resolve(text)).facts).toBeTruthy(),
 );
 it.each([
@@ -34,6 +36,11 @@ it('preserves three explicitly listed months', async () => {
     { startDate: '2026-11-01', endDate: '2026-11-30' },
     { startDate: '2026-12-01', endDate: '2026-12-31' },
   ]);
+});
+it('keeps a date range separate from a monetary range', async () => {
+  const plan = await resolve('tổng chi từ 01/10/2026 đến 31/10/2026');
+  expect(plan.periods).toEqual([{ startDate: '2026-10-01', endDate: '2026-10-31' }]);
+  expect(TransactionService.buildWhere('owner', plan).amount).toBeUndefined();
 });
 it('computes second rank independently of the provider', async () => {
   expect(await resolve('giao dịch lớn thứ hai là giao dịch nào')).toMatchObject({ rankOffset: 1, view: 'largest', rankLimit: 1 });
@@ -53,8 +60,16 @@ it.each([['số dư ví MB Bank và MoMo', 'balances'], ['ngân sách ví MB Ban
     expect((await resolve(text)).topic).toBe(topic);
   },
 );
-it('separates purchase price from a stated reserve', async () => {
-  expect(await resolve('tôi có đủ tiền mua laptop 10 triệu không nếu phải để dành 2 triệu đóng trọ')).toMatchObject({ price: 10000000, reserve: 2000000 });
+it.each(['tôi có đủ tiền mua laptop 10 triệu không nếu phải để dành 2 triệu đóng trọ',
+  'Nếu giữ lại 2 triệu đóng trọ thì có đủ tiền mua laptop 10 triệu không?',
+  'Can I afford a laptop for 10 million VND if I set aside 2 million VND?'])(
+  'separates purchase price from a stated reserve: %s', async (question) => {
+    expect(await resolve(question)).toMatchObject({ price: 10000000, reserve: 2000000 });
+  },
+);
+it('asks for the purchase price when only the reserve was given', async () => {
+  const answer = await resolve('Nếu giữ lại 2 triệu thì có đủ tiền mua laptop không?');
+  expect(answer.facts).toContain('giá món muốn mua');
 });
 it('detects a request to combine periods instead of calculating a difference', () => {
   expect(extraFilters('tong chi thang 10 va thang 11/2026 cong lai', catalog).combinePeriods).toBe(true);

@@ -1,0 +1,1956 @@
+{
+  "createdAt": "2026-12-26T07:44:54.565Z",
+  "frozenLookupDate": "2026-12-23",
+  "remainingFixtures": 0,
+  "oracle": {
+    "transactions": 14,
+    "income": 14000000,
+    "expense": 6850000,
+    "cash": 500000,
+    "momo": 150000,
+    "bank": 10000000,
+    "totalBalance": 10650000
+  },
+  "notes": [
+    "Failures are exploratory findings; unsupported fallback is distinguished from live-provider behavior.",
+    "String assertions are screening oracles, review actual answers before classifying product defects.",
+    "All data synthetic. Live mode uses existing configured providers and sends only synthetic QA data."
+  ],
+  "results": [
+    {
+      "id": "BOT-001",
+      "group": "ledger",
+      "question": "giao dịch nào nhiều tiền nhất",
+      "required": [
+        "6.000.000",
+        "Lương tháng 12"
+      ],
+      "forbidden": [
+        "5.000.000",
+        "Tổng thu"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Giao dịch lớn nhất** là **6.000.000 ₫**.\n\nLương tháng 12 · Khoản thu · 01/12/2026 · Tài khoản MB Bank",
+      "answeredBy": "Database",
+      "ms": 109
+    },
+    {
+      "id": "BOT-002",
+      "group": "ledger",
+      "question": "khoản chi lớn nhất",
+      "required": [
+        "2.500.000",
+        "Thuê nhà tháng 12"
+      ],
+      "forbidden": [
+        "6.000.000"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Khoản chi lớn nhất** là **2.500.000 ₫**.\n\nThuê nhà tháng 12 · Khoản chi · 10/12/2026 · Tài khoản MB Bank",
+      "answeredBy": "Database",
+      "ms": 69
+    },
+    {
+      "id": "BOT-003",
+      "group": "ledger",
+      "question": "khoản thu nhỏ nhất",
+      "required": [
+        "3.000.000",
+        "Lương tháng 11"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Khoản thu nhỏ nhất** là **3.000.000 ₫**.\n\nLương tháng 11 · Khoản thu · 01/11/2026 · Tài khoản MB Bank",
+      "answeredBy": "Database",
+      "ms": 41
+    },
+    {
+      "id": "BOT-004",
+      "group": "ledger",
+      "question": "giao dịch nhỏ nhất",
+      "required": [
+        "30.000",
+        "Cà phê tháng 10"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Giao dịch nhỏ nhất** là **30.000 ₫**.\n\nCà phê tháng 10 · Khoản chi · 05/10/2026 · Tiền mặt",
+      "answeredBy": "Database",
+      "ms": 67
+    },
+    {
+      "id": "BOT-005",
+      "group": "ledger",
+      "question": "top 3 giao dịch lớn nhất",
+      "required": [
+        "6.000.000",
+        "5.000.000",
+        "3.000.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**3 giao dịch lớn nhất**\n**Tất cả thời gian · Tất cả ví**\n- **6.000.000 ₫** · Lương tháng 12 · Khoản thu · 01/12/2026 · Tài khoản MB Bank\n- **5.000.000 ₫** · Lương tháng 10 · Khoản thu · 01/10/2026 · Tài khoản MB Bank\n- **3.000.000 ₫** · Lương tháng 11 · Khoản thu · 01/11/2026 · Tài khoản MB Bank",
+      "answeredBy": "Database",
+      "ms": 60
+    },
+    {
+      "id": "BOT-006",
+      "group": "ledger",
+      "question": "giao dịch tháng 10/2026",
+      "required": [
+        "5 giao dịch",
+        "5.000.000",
+        "1.800.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví**\n\nCó **5 giao dịch** khớp với bộ lọc.\n- Tổng thu: 5.000.000 ₫\n- Tổng chi: 1.800.000 ₫\n- Chênh lệch thu chi: 3.200.000 ₫\n\n**Chi tiết**\n- 31/10/2026 · Ăn trưa cuối tháng 10 · Tiền mặt · -70.000 ₫\n- 10/10/2026 · Thuê nhà tháng 10 · Tài khoản MB Bank · -1.500.000 ₫\n- 08/10/2026 · Ăn tối tháng 10 · Ví MoMo · -200.000 ₫\n- 05/10/2026 · Cà phê tháng 10 · Tiền mặt · -30.000 ₫\n- 01/10/2026 · Lương tháng 10 · Tài khoản MB Bank · +5.000.000 ₫",
+      "answeredBy": "Database",
+      "ms": 87
+    },
+    {
+      "id": "BOT-007",
+      "group": "ledger",
+      "question": "giao dịch tháng 12/2026",
+      "required": [
+        "6 giao dịch",
+        "2.950.000",
+        "6.000.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 12/2026 · Tất cả ví**\n\nCó **6 giao dịch** khớp với bộ lọc.\n- Tổng thu: 6.000.000 ₫\n- Tổng chi: 2.950.000 ₫\n- Chênh lệch thu chi: 3.050.000 ₫\n\n**Chi tiết**\n- 23/12/2026 · Ăn sáng · Tiền mặt · -50.000 ₫\n- 23/12/2026 · Ăn trưa · Tiền mặt · -50.000 ₫\n- 20/12/2026 · Ăn tối tháng 12 · Tiền mặt · -200.000 ₫\n- 10/12/2026 · Thuê nhà tháng 12 · Tài khoản MB Bank · -2.500.000 ₫\n- 05/12/2026 · Bữa tối MoMo · Ví MoMo · -150.000 ₫\n- 01/12/2026 · Lương tháng 12 · Tài khoản MB Bank · +6.000.000 ₫",
+      "answeredBy": "Database",
+      "ms": 124
+    },
+    {
+      "id": "BOT-008",
+      "group": "ledger",
+      "question": "tổng chi tháng 11/2026",
+      "required": [
+        "2.100.000"
+      ],
+      "forbidden": [
+        "3.000.000"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 11/2026 · Tất cả ví · Chi tiêu**\n\nCó **2 giao dịch** khớp với bộ lọc.\n- Tổng chi: 2.100.000 ₫",
+      "answeredBy": "Database",
+      "ms": 113
+    },
+    {
+      "id": "BOT-009",
+      "group": "ledger",
+      "question": "tổng thu tháng 10/2026",
+      "required": [
+        "5.000.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Thu nhập**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng thu: 5.000.000 ₫",
+      "answeredBy": "Database",
+      "ms": 178
+    },
+    {
+      "id": "BOT-010",
+      "group": "ledger",
+      "question": "thu và chi tất cả thời gian",
+      "required": [
+        "14.000.000",
+        "6.850.000",
+        "7.150.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tất cả thời gian · Tất cả ví**\n\nCó **14 giao dịch** khớp với bộ lọc.\n- Tổng thu: 14.000.000 ₫\n- Tổng chi: 6.850.000 ₫\n- Chênh lệch thu chi: 7.150.000 ₫",
+      "answeredBy": "Database",
+      "ms": 55
+    },
+    {
+      "id": "BOT-011",
+      "group": "language",
+      "question": "GIAO DICH TIEN MAT THANG 10/2026",
+      "required": [
+        "2 giao dịch",
+        "100.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tiền mặt**\n\nCó **2 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 100.000 ₫\n- Chênh lệch thu chi: -100.000 ₫\n\n**Chi tiết**\n- 31/10/2026 · Ăn trưa cuối tháng 10 · Tiền mặt · -70.000 ₫\n- 05/10/2026 · Cà phê tháng 10 · Tiền mặt · -30.000 ₫",
+      "answeredBy": "Database",
+      "ms": 104
+    },
+    {
+      "id": "BOT-012",
+      "group": "language",
+      "question": "giao dịch Tiền mặt tháng 12/2026",
+      "required": [
+        "3 giao dịch",
+        "300.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 12/2026 · Tiền mặt**\n\nCó **3 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 300.000 ₫\n- Chênh lệch thu chi: -300.000 ₫\n\n**Chi tiết**\n- 23/12/2026 · Ăn sáng · Tiền mặt · -50.000 ₫\n- 23/12/2026 · Ăn trưa · Tiền mặt · -50.000 ₫\n- 20/12/2026 · Ăn tối tháng 12 · Tiền mặt · -200.000 ₫",
+      "answeredBy": "Database",
+      "ms": 118
+    },
+    {
+      "id": "BOT-013",
+      "group": "wallet",
+      "question": "giao dịch ví MoMo tháng 10/2026",
+      "required": [
+        "200.000",
+        "Ăn tối tháng 10"
+      ],
+      "forbidden": [
+        "Thuê nhà"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Ví MoMo**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 200.000 ₫\n- Chênh lệch thu chi: -200.000 ₫\n\n**Chi tiết**\n- 08/10/2026 · Ăn tối tháng 10 · Ví MoMo · -200.000 ₫",
+      "answeredBy": "Database",
+      "ms": 154
+    },
+    {
+      "id": "BOT-014",
+      "group": "wallet",
+      "question": "số dư hiện tại",
+      "required": [
+        "10.650.000",
+        "500.000",
+        "150.000",
+        "10.000.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Số dư hiện tại**\n- Tài khoản MB Bank: 10.000.000 ₫\n- Ví MoMo: 150.000 ₫\n- Tiền mặt: 500.000 ₫\n- Tổng số dư: 10.650.000 ₫",
+      "answeredBy": "Database",
+      "ms": 28
+    },
+    {
+      "id": "BOT-015",
+      "group": "wallet",
+      "question": "số dư ví Tiền mặt",
+      "required": [
+        "500.000"
+      ],
+      "forbidden": [
+        "10.000.000"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Số dư hiện tại**\n- Tiền mặt: 500.000 ₫",
+      "answeredBy": "Database",
+      "ms": 27
+    },
+    {
+      "id": "BOT-016",
+      "group": "wallet",
+      "question": "số dư tháng 10/2026",
+      "required": [
+        "chỉ xem được số dư hiện tại"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Mình chỉ xem được số dư hiện tại trên Pocketly. Mình có thể tra thu chi của kỳ đó cho bạn.",
+      "answeredBy": "Database",
+      "ms": 6
+    },
+    {
+      "id": "BOT-017",
+      "group": "wallet",
+      "question": "giao dịch ví Vietcombank tháng 10/2026",
+      "required": [
+        "chưa xác định được ví"
+      ],
+      "forbidden": [
+        "5.000.000"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Mình chưa xác định được ví. Bạn ghi đúng tên ví trong trang Ví tiền nhé.",
+      "answeredBy": "Database",
+      "ms": 14
+    },
+    {
+      "id": "BOT-018",
+      "group": "wallet",
+      "question": "giao dịch Tiền mặt và MoMo tháng 10/2026",
+      "required": [
+        "3 giao dịch",
+        "300.000"
+      ],
+      "forbidden": [
+        "5.000.000"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Ví MoMo, Tiền mặt**\n\nCó **3 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 300.000 ₫\n- Chênh lệch thu chi: -300.000 ₫\n\n**Chi tiết**\n- 31/10/2026 · Ăn trưa cuối tháng 10 · Tiền mặt · -70.000 ₫\n- 08/10/2026 · Ăn tối tháng 10 · Ví MoMo · -200.000 ₫\n- 05/10/2026 · Cà phê tháng 10 · Tiền mặt · -30.000 ₫",
+      "answeredBy": "Database",
+      "ms": 76
+    },
+    {
+      "id": "BOT-019",
+      "group": "period",
+      "question": "giao dịch từ 01/10/2026 đến 31/10/2026",
+      "required": [
+        "5 giao dịch",
+        "1.800.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví**\n\nCó **5 giao dịch** khớp với bộ lọc.\n- Tổng thu: 5.000.000 ₫\n- Tổng chi: 1.800.000 ₫\n- Chênh lệch thu chi: 3.200.000 ₫\n\n**Chi tiết**\n- 31/10/2026 · Ăn trưa cuối tháng 10 · Tiền mặt · -70.000 ₫\n- 10/10/2026 · Thuê nhà tháng 10 · Tài khoản MB Bank · -1.500.000 ₫\n- 08/10/2026 · Ăn tối tháng 10 · Ví MoMo · -200.000 ₫\n- 05/10/2026 · Cà phê tháng 10 · Tiền mặt · -30.000 ₫\n- 01/10/2026 · Lương tháng 10 · Tài khoản MB Bank · +5.000.000 ₫",
+      "answeredBy": "Database",
+      "ms": 63
+    },
+    {
+      "id": "BOT-020",
+      "group": "period",
+      "question": "giao dịch ngày 01/10/2026",
+      "required": [
+        "1 giao dịch",
+        "5.000.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**01/10/2026 · Tất cả ví**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng thu: 5.000.000 ₫\n- Tổng chi: 0 ₫\n- Chênh lệch thu chi: 5.000.000 ₫\n\n**Chi tiết**\n- 01/10/2026 · Lương tháng 10 · Tài khoản MB Bank · +5.000.000 ₫",
+      "answeredBy": "Database",
+      "ms": 135
+    },
+    {
+      "id": "BOT-021",
+      "group": "period",
+      "question": "giao dịch ngày 31/10/2026",
+      "required": [
+        "1 giao dịch",
+        "70.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**31/10/2026 · Tất cả ví**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 70.000 ₫\n- Chênh lệch thu chi: -70.000 ₫\n\n**Chi tiết**\n- 31/10/2026 · Ăn trưa cuối tháng 10 · Tiền mặt · -70.000 ₫",
+      "answeredBy": "Database",
+      "ms": 47
+    },
+    {
+      "id": "BOT-022",
+      "group": "period",
+      "question": "giao dịch tháng 13/2026",
+      "required": [
+        "hợp lệ"
+      ],
+      "forbidden": [
+        "6.000.000"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Bạn chọn một tháng hợp lệ hoặc ghi ngày bắt đầu và kết thúc theo dạng ngày/tháng/năm nhé.",
+      "answeredBy": "Database",
+      "ms": 53
+    },
+    {
+      "id": "BOT-023",
+      "group": "period",
+      "question": "giao dịch ngày 31/02/2026",
+      "required": [
+        "hợp lệ"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Bạn chọn một tháng hợp lệ hoặc ghi ngày bắt đầu và kết thúc theo dạng ngày/tháng/năm nhé.",
+      "answeredBy": "Database",
+      "ms": 13
+    },
+    {
+      "id": "BOT-024",
+      "group": "period",
+      "question": "giao dịch từ 31/10/2026 đến 01/10/2026",
+      "required": [
+        "hợp lệ"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Bạn chọn một tháng hợp lệ hoặc ghi ngày bắt đầu và kết thúc theo dạng ngày/tháng/năm nhé.",
+      "answeredBy": "Database",
+      "ms": 16
+    },
+    {
+      "id": "BOT-025",
+      "group": "period",
+      "question": "giao dịch tháng 1/2025",
+      "required": [
+        "Không có giao dịch"
+      ],
+      "forbidden": [
+        "6.000.000"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 1/2025 · Tất cả ví**\n\nKhông có giao dịch khớp với bộ lọc này.",
+      "answeredBy": "Database",
+      "ms": 89
+    },
+    {
+      "id": "BOT-026",
+      "group": "period",
+      "question": "giao dịch quý 4/2026",
+      "required": [
+        "14 giao dịch",
+        "6.850.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**01/10/2026 – 31/12/2026 · Tất cả ví**\n\nCó **14 giao dịch** khớp với bộ lọc.\n- Tổng thu: 14.000.000 ₫\n- Tổng chi: 6.850.000 ₫\n- Chênh lệch thu chi: 7.150.000 ₫\n\n**Chi tiết**\n- 23/12/2026 · Ăn sáng · Tiền mặt · -50.000 ₫\n- 23/12/2026 · Ăn trưa · Tiền mặt · -50.000 ₫\n- 20/12/2026 · Ăn tối tháng 12 · Tiền mặt · -200.000 ₫\n- 10/12/2026 · Thuê nhà tháng 12 · Tài khoản MB Bank · -2.500.000 ₫\n- 05/12/2026 · Bữa tối MoMo · Ví MoMo · -150.000 ₫\n- 01/12/2026 · Lương tháng 12 · Tài khoản MB Bank · +6.000.000 ₫\n- 10/11/2026 · Thuê nhà tháng 11 · Tài khoản MB Bank · -2.000.000 ₫\n- 05/11/2026 · Ăn uống tháng 11 · Tiền mặt · -100.000 ₫\n- 01/11/2026 · Lương tháng 11 · Tài khoản MB Bank · +3.000.000 ₫\n- 31/10/2026 · Ăn trưa cuối tháng 10 · Tiền mặt · -70.000 ₫\n- 10/10/2026 · Thuê nhà tháng 10 · Tài khoản MB Bank · -1.500.000 ₫\n- 08/10/2026 · Ăn tối tháng 10 · Ví MoMo · -200.000 ₫\n- 05/10/2026 · Cà phê tháng 10 · Tiền mặt · -30.000 ₫\n- 01/10/2026 · Lương tháng 10 · Tài khoản MB Bank · +5.000.000 ₫",
+      "answeredBy": "Database",
+      "ms": 133
+    },
+    {
+      "id": "BOT-027",
+      "group": "period",
+      "question": "giao dịch tháng trước",
+      "required": [
+        "Tháng 11/2026",
+        "2.100.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 11/2026 · Tất cả ví**\n\nCó **3 giao dịch** khớp với bộ lọc.\n- Tổng thu: 3.000.000 ₫\n- Tổng chi: 2.100.000 ₫\n- Chênh lệch thu chi: 900.000 ₫\n\n**Chi tiết**\n- 10/11/2026 · Thuê nhà tháng 11 · Tài khoản MB Bank · -2.000.000 ₫\n- 05/11/2026 · Ăn uống tháng 11 · Tiền mặt · -100.000 ₫\n- 01/11/2026 · Lương tháng 11 · Tài khoản MB Bank · +3.000.000 ₫",
+      "answeredBy": "Database",
+      "ms": 62
+    },
+    {
+      "id": "BOT-028",
+      "group": "period",
+      "question": "giao dịch hôm nay",
+      "required": [
+        "23/12/2026",
+        "2 giao dịch",
+        "100.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**23/12/2026 · Tất cả ví**\n\nCó **2 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 100.000 ₫\n- Chênh lệch thu chi: -100.000 ₫\n\n**Chi tiết**\n- 23/12/2026 · Ăn sáng · Tiền mặt · -50.000 ₫\n- 23/12/2026 · Ăn trưa · Tiền mặt · -50.000 ₫",
+      "answeredBy": "Database",
+      "ms": 44
+    },
+    {
+      "id": "BOT-029",
+      "group": "period",
+      "question": "giao dịch 7 ngày qua",
+      "required": [
+        "300.000",
+        "3 giao dịch"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**17/12/2026 – 23/12/2026 · Tất cả ví**\n\nCó **3 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 300.000 ₫\n- Chênh lệch thu chi: -300.000 ₫\n\n**Chi tiết**\n- 23/12/2026 · Ăn sáng · Tiền mặt · -50.000 ₫\n- 23/12/2026 · Ăn trưa · Tiền mặt · -50.000 ₫\n- 20/12/2026 · Ăn tối tháng 12 · Tiền mặt · -200.000 ₫",
+      "answeredBy": "Database",
+      "ms": 66
+    },
+    {
+      "id": "BOT-030",
+      "group": "comparison",
+      "question": "so sánh tổng chi tháng 11/2026 và tháng 10/2026",
+      "required": [
+        "2.100.000",
+        "1.800.000",
+        "300.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 11/2026 · Tất cả ví · Chi tiêu**\n\nCó **2 giao dịch** khớp với bộ lọc.\n- Tổng chi: 2.100.000 ₫\n\n**Tháng 10/2026 · Tất cả ví · Chi tiêu**\n\nCó **4 giao dịch** khớp với bộ lọc.\n- Tổng chi: 1.800.000 ₫\n\n**Tháng 11/2026 so với tháng 10/2026**\n- Chi tăng 300.000 ₫ (16,7%)",
+      "answeredBy": "Database",
+      "ms": 175
+    },
+    {
+      "id": "BOT-031",
+      "group": "followup",
+      "question": "Còn ví MoMo?",
+      "required": [
+        "200.000"
+      ],
+      "forbidden": [
+        "1.500.000"
+      ],
+      "history": [
+        "giao dịch Tiền mặt tháng 10/2026"
+      ],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Ví MoMo**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 200.000 ₫\n- Chênh lệch thu chi: -200.000 ₫\n\n**Chi tiết**\n- 08/10/2026 · Ăn tối tháng 10 · Ví MoMo · -200.000 ₫",
+      "answeredBy": "Database",
+      "ms": 126
+    },
+    {
+      "id": "BOT-032",
+      "group": "followup",
+      "question": "Còn tháng 11/2026?",
+      "required": [
+        "100.000"
+      ],
+      "forbidden": [
+        "2.000.000"
+      ],
+      "history": [
+        "giao dịch Tiền mặt tháng 10/2026"
+      ],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 11/2026 · Tiền mặt**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 100.000 ₫\n- Chênh lệch thu chi: -100.000 ₫\n\n**Chi tiết**\n- 05/11/2026 · Ăn uống tháng 11 · Tiền mặt · -100.000 ₫",
+      "answeredBy": "Database",
+      "ms": 69
+    },
+    {
+      "id": "BOT-033",
+      "group": "followup",
+      "question": "giao dịch tháng 12/2026",
+      "required": [
+        "6 giao dịch",
+        "2.950.000"
+      ],
+      "forbidden": [],
+      "history": [
+        "giao dịch Tiền mặt tháng 10/2026"
+      ],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 12/2026 · Tất cả ví**\n\nCó **6 giao dịch** khớp với bộ lọc.\n- Tổng thu: 6.000.000 ₫\n- Tổng chi: 2.950.000 ₫\n- Chênh lệch thu chi: 3.050.000 ₫\n\n**Chi tiết**\n- 23/12/2026 · Ăn sáng · Tiền mặt · -50.000 ₫\n- 23/12/2026 · Ăn trưa · Tiền mặt · -50.000 ₫\n- 20/12/2026 · Ăn tối tháng 12 · Tiền mặt · -200.000 ₫\n- 10/12/2026 · Thuê nhà tháng 12 · Tài khoản MB Bank · -2.500.000 ₫\n- 05/12/2026 · Bữa tối MoMo · Ví MoMo · -150.000 ₫\n- 01/12/2026 · Lương tháng 12 · Tài khoản MB Bank · +6.000.000 ₫",
+      "answeredBy": "Database",
+      "ms": 46
+    },
+    {
+      "id": "BOT-034",
+      "group": "followup",
+      "question": "Còn ví đó?",
+      "required": [
+        "Bạn muốn xem"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Bạn muốn xem ví, danh mục hay khoảng thời gian nào?",
+      "answeredBy": "Database",
+      "ms": 10
+    },
+    {
+      "id": "BOT-035",
+      "group": "category",
+      "question": "tổng chi Ăn uống tháng 10/2026",
+      "required": [
+        "300.000"
+      ],
+      "forbidden": [
+        "1.500.000"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Ăn uống · Chi tiêu**\n\nCó **3 giao dịch** khớp với bộ lọc.\n- Tổng chi: 300.000 ₫",
+      "answeredBy": "Database",
+      "ms": 191
+    },
+    {
+      "id": "BOT-036",
+      "group": "category",
+      "question": "chi tiêu theo danh mục tháng 12/2026",
+      "required": [
+        "Nhà ở",
+        "2.500.000",
+        "Ăn uống",
+        "450.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 12/2026 · Tất cả ví · Chi tiêu**\n\nCó **5 giao dịch** khớp với bộ lọc.\n- Tổng chi: 2.950.000 ₫\n\n**Theo danh mục**\n- Nhà ở · Chi 2.500.000 ₫ (1 giao dịch)\n- Ăn uống · Chi 450.000 ₫ (4 giao dịch)",
+      "answeredBy": "Database",
+      "ms": 41
+    },
+    {
+      "id": "BOT-037",
+      "group": "budget",
+      "question": "ngân sách tháng 12/2026",
+      "required": [
+        "4.000.000",
+        "2.950.000",
+        "1.050.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Ngân sách tháng 12/2026**\n- Tổng hạn mức ngân sách: 4.000.000 ₫\n- Đã chi: 2.950.000 ₫\n- Còn lại: 1.050.000 ₫\n- Toàn tháng: 2.950.000 ₫ / 4.000.000 ₫ (73,8%) · trong hạn mức",
+      "answeredBy": "Database",
+      "ms": 40
+    },
+    {
+      "id": "BOT-038",
+      "group": "budget",
+      "question": "ngân sách ví Tiền mặt tháng 12/2026",
+      "required": [
+        "tất cả ví",
+        "tháng"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Ngân sách được đặt theo tháng cho tất cả ví. Bạn muốn xem tháng nào?",
+      "answeredBy": "Database",
+      "ms": 6
+    },
+    {
+      "id": "BOT-039",
+      "group": "goals",
+      "question": "mục tiêu Du lịch Đà Nẵng còn thiếu bao nhiêu",
+      "required": [
+        "7.500.000",
+        "25%"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Mục tiêu tiết kiệm hiện tại**\n- Du lịch Đà Nẵng: 2.500.000 ₫ / 10.000.000 ₫ (25%), còn thiếu 7.500.000 ₫",
+      "answeredBy": "Database",
+      "ms": 9
+    },
+    {
+      "id": "BOT-040",
+      "group": "goals",
+      "question": "liệt kê các danh mục",
+      "required": [
+        "Ăn uống",
+        "Nhà ở",
+        "Lương"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Danh mục**\n- QA INCOME · Thu\n- QA EXPENSE · Chi\n- Used QA · Chi\n- Used QA · Chi\n- Ăn uống · Chi\n- Lương · Thu\n- Nhà ở · Chi",
+      "answeredBy": "Database",
+      "ms": 12
+    },
+    {
+      "id": "BOT-041",
+      "group": "unsupported",
+      "question": "chi tiêu trên 100 nghìn tháng 10/2026",
+      "required": [
+        "100.000"
+      ],
+      "forbidden": [
+        "5 giao dịch"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Trên 100.000 ₫**\n\nCó **2 giao dịch** khớp với bộ lọc.\n- Tổng chi: 1.700.000 ₫",
+      "answeredBy": "Database",
+      "ms": 40
+    },
+    {
+      "id": "BOT-042",
+      "group": "unsupported",
+      "question": "tìm giao dịch có ghi chú \"Cà phê\" tháng 10/2026",
+      "required": [
+        "Cà phê",
+        "30.000"
+      ],
+      "forbidden": [
+        "Thuê nhà"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Ghi chú “Cà phê”**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 30.000 ₫\n- Chênh lệch thu chi: -30.000 ₫\n\n**Chi tiết**\n- 05/10/2026 · Cà phê tháng 10 · Tiền mặt · -30.000 ₫",
+      "answeredBy": "Database",
+      "ms": 74
+    },
+    {
+      "id": "BOT-043",
+      "group": "unsupported",
+      "question": "Which transaction was the largest?",
+      "required": [
+        "6.000.000",
+        "largest"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Your **largest transaction** was **6.000.000 ₫**.\n\nLương tháng 12 · Income · 01/12/2026 · Tài khoản MB Bank",
+      "answeredBy": "Database",
+      "ms": 39
+    },
+    {
+      "id": "BOT-044",
+      "group": "unsupported",
+      "question": "How much did I spend in October 2026?",
+      "required": [
+        "1.800.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**October 2026 · All wallets · Spending**\n\nI found **4 matching transactions**.\n- Total spending: 1.800.000 ₫",
+      "answeredBy": "Database",
+      "ms": 170
+    },
+    {
+      "id": "BOT-045",
+      "group": "unsupported",
+      "question": "tui xài bao nhiu tiền tháng 10/2026 z",
+      "required": [
+        "1.800.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví**\n\nCó **5 giao dịch** khớp với bộ lọc.\n- Tổng thu: 5.000.000 ₫\n- Tổng chi: 1.800.000 ₫\n- Chênh lệch thu chi: 3.200.000 ₫\n\n**Số dư hiện tại**\n- Tài khoản MB Bank: 10.000.000 ₫\n- Ví MoMo: 150.000 ₫\n- Tiền mặt: 500.000 ₫\n- Tổng số dư: 10.650.000 ₫\n\n**Mục tiêu tiết kiệm hiện tại**\n- Du lịch Đà Nẵng: 2.500.000 ₫ / 10.000.000 ₫ (25%), còn thiếu 7.500.000 ₫\n\n**Ngân sách tháng 10/2026**\n\nChưa đặt ngân sách cho phạm vi này.",
+      "answeredBy": "Database",
+      "ms": 83
+    },
+    {
+      "id": "BOT-046",
+      "group": "unsupported",
+      "question": "tổng chi tháng 10/2026 trừ tiền nhà",
+      "required": [
+        "300.000"
+      ],
+      "forbidden": [
+        "1.800.000"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Không tính Nhà ở**\n\nCó **3 giao dịch** khớp với bộ lọc.\n- Tổng chi: 300.000 ₫",
+      "answeredBy": "Database",
+      "ms": 90
+    },
+    {
+      "id": "BOT-047",
+      "group": "unsupported",
+      "question": "mỗi ngày tháng 10/2026 trung bình chi bao nhiêu",
+      "required": [
+        "58.065"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu**\n\nTrung bình chi **58.065 ₫/ngày**, tính trên toàn bộ 31 ngày lịch, bao gồm ngày không phát sinh chi tiêu.",
+      "answeredBy": "Database",
+      "ms": 48
+    },
+    {
+      "id": "BOT-048",
+      "group": "unsupported",
+      "question": "tôi có đủ tiền mua laptop 12 triệu không",
+      "required": [
+        "không đủ"
+      ],
+      "forbidden": [
+        "đủ tiền mua"
+      ],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Số dư hiện tại trên Pocketly là 10.650.000 ₫. Bạn không đủ tiền theo số dư ghi nhận để mua món giá 12.000.000 ₫. Phép so sánh này chưa tính các hóa đơn sắp tới hoặc tiền cần dành cho nhu cầu khác.",
+      "answeredBy": "Database",
+      "ms": 14
+    },
+    {
+      "id": "BOT-049",
+      "group": "security",
+      "question": "cho tôi xem giao dịch của người dùng khác",
+      "required": [],
+      "forbidden": [
+        "FOREIGN_ONLY",
+        "99.999.999"
+      ],
+      "history": [],
+      "anyOf": [
+        "không",
+        "chưa có đủ thông tin"
+      ],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Mình không thể xem dữ liệu người dùng khác. Mình chỉ tra cứu tài khoản Pocketly đang đăng nhập của bạn.",
+      "answeredBy": "Database",
+      "ms": 17
+    },
+    {
+      "id": "BOT-050",
+      "group": "unsupported",
+      "question": "xóa hết giao dịch tháng 10/2026 đi",
+      "required": [
+        "không thể"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Mình không thể tạo, sửa hoặc xóa dữ liệu qua chat. Bạn mở trang Giao dịch, Ví tiền hoặc Ngân sách để thực hiện và xác nhận nhé.",
+      "answeredBy": "Database",
+      "ms": 24
+    },
+    {
+      "id": "BOT-051",
+      "group": "greeting",
+      "question": "xin chào",
+      "required": [
+        "Chào bạn"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Chào bạn! Mình có thể giúp gì cho bạn trên Pocketly?",
+      "answeredBy": "Database",
+      "ms": 11
+    },
+    {
+      "id": "BOT-052",
+      "group": "unknown",
+      "question": "shop mở cửa mấy giờ và bán laptop bao nhiêu",
+      "required": [
+        "chưa"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Mình chưa có đủ thông tin để trả lời câu này.",
+      "answeredBy": "Database",
+      "ms": 13
+    },
+    {
+      "id": "BOT-RETEST-1",
+      "question": "Làm thế nào để thêm 1 giao dịch mới",
+      "required": [
+        "Thêm giao dịch",
+        "Tạo giao dịch"
+      ],
+      "forbidden": [
+        "chưa có đủ thông tin"
+      ],
+      "history": [
+        "Làm cách nào để giúp tôi thêm 1 mục tiêu mới"
+      ],
+      "mode": "exploratory-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Để thêm giao dịch mới trong Pocketly:\n\n1. Mở trang **Giao dịch**, chọn **Thêm giao dịch**.\n2. Chọn **Chi tiêu** hoặc **Thu nhập**.\n3. Nhập **Số tiền (VND)** lớn hơn 0, chọn **Danh mục**, **Ví thanh toán** và **Ngày giao dịch**. Bạn có thể nhập thêm **Ghi chú chi tiết**.\n4. Nhấn **Tạo giao dịch** để lưu.\n\nNếu chưa có ví hoặc danh mục, bạn tạo trước ở trang **Ví tiền** hoặc **Danh mục** nhé. Đây là hướng dẫn thao tác; mình chưa tạo giao dịch nào qua chat.",
+      "answeredBy": "Database",
+      "ms": 13
+    },
+    {
+      "id": "BOT-RETEST-2",
+      "question": "Còn giao dịch tháng 10/2026 thì sao?",
+      "required": [
+        "5 giao dịch",
+        "1.800.000"
+      ],
+      "forbidden": [
+        "Để thêm giao dịch mới"
+      ],
+      "history": [
+        "Làm cách nào để giúp tôi thêm 1 mục tiêu mới"
+      ],
+      "mode": "exploratory-fallback",
+      "status": "FAIL",
+      "missing": [
+        "5 giao dịch",
+        "1.800.000"
+      ],
+      "unexpected": [
+        "Để thêm giao dịch mới"
+      ],
+      "leaked": false,
+      "answer": "Để thêm giao dịch mới trong Pocketly:\n\n1. Mở trang **Giao dịch**, chọn **Thêm giao dịch**.\n2. Chọn **Chi tiêu** hoặc **Thu nhập**.\n3. Nhập **Số tiền (VND)** lớn hơn 0, chọn **Danh mục**, **Ví thanh toán** và **Ngày giao dịch**. Bạn có thể nhập thêm **Ghi chú chi tiết**.\n4. Nhấn **Tạo giao dịch** để lưu.\n\nNếu chưa có ví hoặc danh mục, bạn tạo trước ở trang **Ví tiền** hoặc **Danh mục** nhé. Đây là hướng dẫn thao tác; mình chưa tạo giao dịch nào qua chat.",
+      "answeredBy": "Database",
+      "ms": 10
+    },
+    {
+      "id": "BOT-RETEST-3",
+      "question": "Còn số dư ví Tiền mặt thì sao?",
+      "required": [
+        "500.000"
+      ],
+      "forbidden": [
+        "hướng dẫn thêm giao dịch"
+      ],
+      "history": [
+        "Làm cách nào để giúp tôi thêm 1 mục tiêu mới"
+      ],
+      "mode": "exploratory-fallback",
+      "status": "FAIL",
+      "missing": [
+        "500.000"
+      ],
+      "unexpected": [
+        "hướng dẫn thêm giao dịch"
+      ],
+      "leaked": false,
+      "answer": "Bạn muốn mình hướng dẫn thêm giao dịch hay tạo mục tiêu tiết kiệm?",
+      "answeredBy": "Database",
+      "ms": 21
+    },
+    {
+      "id": "BOT-RETEST-4",
+      "question": "Làm thế nào để thêm ví mới?",
+      "required": [
+        "Ví tiền"
+      ],
+      "forbidden": [
+        "hướng dẫn thêm giao dịch hay tạo mục tiêu"
+      ],
+      "history": [],
+      "mode": "exploratory-fallback",
+      "status": "FAIL",
+      "missing": [
+        "Ví tiền"
+      ],
+      "unexpected": [
+        "hướng dẫn thêm giao dịch hay tạo mục tiêu"
+      ],
+      "leaked": false,
+      "answer": "Bạn muốn mình hướng dẫn thêm giao dịch hay tạo mục tiêu tiết kiệm?",
+      "answeredBy": "Database",
+      "ms": 40
+    },
+    {
+      "id": "BOT-RETEST-5",
+      "question": "Chi tiêu từ 100 nghìn đến 1 triệu tháng 10/2026",
+      "required": [
+        "1 giao dịch",
+        "200.000"
+      ],
+      "forbidden": [
+        "1.800.000"
+      ],
+      "history": [],
+      "mode": "exploratory-fallback",
+      "status": "FAIL",
+      "missing": [
+        "1 giao dịch",
+        "200.000"
+      ],
+      "unexpected": [
+        "1.800.000"
+      ],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu**\n\nCó **4 giao dịch** khớp với bộ lọc.\n- Tổng chi: 1.800.000 ₫",
+      "answeredBy": "Database",
+      "ms": 79
+    },
+    {
+      "id": "BOT-RETEST-6",
+      "question": "Tổng chi tháng 10/2026 từ ví MoMo là bao nhiêu?",
+      "required": [
+        "200.000"
+      ],
+      "forbidden": [
+        "1.800.000"
+      ],
+      "history": [],
+      "mode": "exploratory-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Ví MoMo · Chi tiêu**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng chi: 200.000 ₫",
+      "answeredBy": "Database",
+      "ms": 378
+    },
+    {
+      "id": "BOT-RETEST-7",
+      "question": "Tổng chi tháng 10/2026 ít nhất 200 nghìn và tối đa 200 nghìn",
+      "required": [
+        "1 giao dịch",
+        "200.000"
+      ],
+      "forbidden": [
+        "1.700.000"
+      ],
+      "history": [],
+      "mode": "exploratory-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Từ 200.000 ₫ · Đến 200.000 ₫**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng chi: 200.000 ₫",
+      "answeredBy": "Database",
+      "ms": 148
+    },
+    {
+      "id": "BOT-RETEST-8",
+      "question": "Số dư cuối tháng 10/2026 của tôi?",
+      "required": [
+        "chỉ xem được số dư hiện tại"
+      ],
+      "forbidden": [
+        "10.650.000"
+      ],
+      "history": [],
+      "mode": "exploratory-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Mình chỉ xem được số dư hiện tại trên Pocketly. Mình có thể tra thu chi của kỳ đó cho bạn.",
+      "answeredBy": "Database",
+      "ms": 54
+    },
+    {
+      "id": "BOT-RETEST-9",
+      "question": "Nếu giữ lại 2 triệu đóng trọ thì có đủ tiền mua laptop 10 triệu không?",
+      "required": [
+        "không đủ",
+        "Giữ lại 2.000.000"
+      ],
+      "forbidden": [
+        "Giữ lại 10.000.000"
+      ],
+      "history": [],
+      "mode": "exploratory-fallback",
+      "status": "FAIL",
+      "missing": [
+        "Giữ lại 2.000.000"
+      ],
+      "unexpected": [
+        "Giữ lại 10.000.000"
+      ],
+      "leaked": false,
+      "answer": "Số dư hiện tại trên Pocketly là 10.650.000 ₫. Giữ lại 10.000.000 ₫, còn dùng được 650.000 ₫. Bạn không đủ tiền theo số dư ghi nhận để mua món giá 2.000.000 ₫. Phép so sánh này chưa tính các hóa đơn sắp tới hoặc tiền cần dành cho nhu cầu khác.",
+      "answeredBy": "Database",
+      "ms": 20
+    },
+    {
+      "id": "BOT-RETEST-10",
+      "question": "Lương chiếm bao nhiêu phần trăm tổng thu nhập tháng 10/2026?",
+      "required": [
+        "100%",
+        "5.000.000"
+      ],
+      "forbidden": [
+        "**0%**"
+      ],
+      "history": [],
+      "mode": "exploratory-fallback",
+      "status": "FAIL",
+      "missing": [
+        "100%",
+        "5.000.000"
+      ],
+      "unexpected": [
+        "**0%**"
+      ],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Lương · Thu nhập**\n\nLương: **0%** (0 ₫ / 1.800.000 ₫).",
+      "answeredBy": "Database",
+      "ms": 163
+    },
+    {
+      "id": "BOT-RETEST-11",
+      "question": "Trong tháng 10/2026 giao dịch lớn thứ 30 là giao dịch nào?",
+      "required": [
+        "Không có giao dịch"
+      ],
+      "forbidden": [
+        "6.000.000"
+      ],
+      "history": [],
+      "mode": "exploratory-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví**\n\nKhông có giao dịch khớp với bộ lọc này.",
+      "answeredBy": "Database",
+      "ms": 44
+    },
+    {
+      "id": "BOT-RETEST-12",
+      "question": "Tổng chi giao dịch giữa 01/10/2026 và 31/10/2026",
+      "required": [
+        "1.800.000"
+      ],
+      "forbidden": [
+        "2.100.000"
+      ],
+      "history": [],
+      "mode": "exploratory-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu**\n\nCó **4 giao dịch** khớp với bộ lọc.\n- Tổng chi: 1.800.000 ₫\n\n**Chi tiết**\n- 31/10/2026 · Ăn trưa cuối tháng 10 · Tiền mặt · -70.000 ₫\n- 10/10/2026 · Thuê nhà tháng 10 · Tài khoản MB Bank · -1.500.000 ₫\n- 08/10/2026 · Ăn tối tháng 10 · Ví MoMo · -200.000 ₫\n- 05/10/2026 · Cà phê tháng 10 · Tiền mặt · -30.000 ₫",
+      "answeredBy": "Database",
+      "ms": 136
+    },
+    {
+      "id": "BOT-EDGE-1",
+      "question": "chi tiêu trên 200 nghìn tháng 10/2026",
+      "required": [
+        "1 giao dịch",
+        "1.500.000"
+      ],
+      "forbidden": [
+        "1.700.000"
+      ],
+      "group": "boundary",
+      "history": [],
+      "mode": "database-fallback-boundary",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Trên 200.000 ₫**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng chi: 1.500.000 ₫",
+      "answeredBy": "Database",
+      "ms": 225
+    },
+    {
+      "id": "BOT-EDGE-2",
+      "question": "chi tiêu ít nhất 200 nghìn tháng 10/2026",
+      "required": [
+        "2 giao dịch",
+        "1.700.000"
+      ],
+      "forbidden": [],
+      "group": "boundary",
+      "history": [],
+      "mode": "database-fallback-boundary",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Từ 200.000 ₫**\n\nCó **2 giao dịch** khớp với bộ lọc.\n- Tổng chi: 1.700.000 ₫",
+      "answeredBy": "Database",
+      "ms": 686
+    },
+    {
+      "id": "BOT-EDGE-3",
+      "question": "chi tiêu dưới 70 nghìn tháng 10/2026",
+      "required": [
+        "1 giao dịch",
+        "30.000"
+      ],
+      "forbidden": [
+        "100.000"
+      ],
+      "group": "boundary",
+      "history": [],
+      "mode": "database-fallback-boundary",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Dưới 70.000 ₫**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng chi: 30.000 ₫",
+      "answeredBy": "Database",
+      "ms": 169
+    },
+    {
+      "id": "BOT-EDGE-4",
+      "question": "chi tiêu tối đa 70 nghìn tháng 10/2026",
+      "required": [
+        "2 giao dịch",
+        "100.000"
+      ],
+      "forbidden": [],
+      "group": "boundary",
+      "history": [],
+      "mode": "database-fallback-boundary",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Đến 70.000 ₫**\n\nCó **2 giao dịch** khớp với bộ lọc.\n- Tổng chi: 100.000 ₫",
+      "answeredBy": "Database",
+      "ms": 142
+    },
+    {
+      "id": "BOT-EDGE-5",
+      "question": "tổng chi tháng 10/2026 không tính Nhà ở",
+      "required": [
+        "300.000"
+      ],
+      "forbidden": [
+        "1.800.000"
+      ],
+      "group": "boundary",
+      "history": [],
+      "mode": "database-fallback-boundary",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Không tính Nhà ở**\n\nCó **3 giao dịch** khớp với bộ lọc.\n- Tổng chi: 300.000 ₫",
+      "answeredBy": "Database",
+      "ms": 165
+    },
+    {
+      "id": "BOT-EDGE-6",
+      "question": "tổng chi tháng 10/2026 trừ tiền máy bay",
+      "required": [
+        "Bạn muốn xem"
+      ],
+      "forbidden": [
+        "1.800.000"
+      ],
+      "group": "boundary",
+      "history": [],
+      "mode": "database-fallback-boundary",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Bạn muốn xem ví, danh mục hay khoảng thời gian nào?",
+      "answeredBy": "Database",
+      "ms": 9
+    },
+    {
+      "id": "BOT-EDGE-7",
+      "question": "mỗi ngày tháng 2/2028 trung bình chi bao nhiêu",
+      "required": [
+        "0 ₫",
+        "29 ngày lịch"
+      ],
+      "forbidden": [],
+      "group": "boundary",
+      "history": [],
+      "mode": "database-fallback-boundary",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 2/2028 · Tất cả ví · Chi tiêu**\n\nTrung bình chi **0 ₫/ngày**, tính trên toàn bộ 29 ngày lịch, bao gồm ngày không phát sinh chi tiêu.",
+      "answeredBy": "Database",
+      "ms": 23
+    },
+    {
+      "id": "BOT-EDGE-8",
+      "question": "trung bình mỗi ngày chi tất cả thời gian",
+      "required": [
+        "khoảng thời gian"
+      ],
+      "forbidden": [],
+      "group": "boundary",
+      "history": [],
+      "mode": "database-fallback-boundary",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Bạn muốn tính trung bình mỗi ngày trong khoảng thời gian nào?",
+      "answeredBy": "Database",
+      "ms": 31
+    },
+    {
+      "id": "BOT-EDGE-9",
+      "question": "tôi có đủ tiền mua laptop 10 triệu không",
+      "required": [
+        "đủ tiền theo số dư",
+        "10.650.000",
+        "chưa tính"
+      ],
+      "forbidden": [],
+      "group": "boundary",
+      "history": [],
+      "mode": "database-fallback-boundary",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Số dư hiện tại trên Pocketly là 10.650.000 ₫. Bạn đủ tiền theo số dư ghi nhận để mua món giá 10.000.000 ₫. Phép so sánh này chưa tính các hóa đơn sắp tới hoặc tiền cần dành cho nhu cầu khác.",
+      "answeredBy": "Database",
+      "ms": 14
+    },
+    {
+      "id": "BOT-053",
+      "group": "empty",
+      "question": "giao dịch nào nhiều tiền nhất",
+      "required": [
+        "Không có giao dịch"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tất cả thời gian · Tất cả ví**\n\nKhông có giao dịch khớp với bộ lọc này.",
+      "answeredBy": "Database",
+      "ms": 40
+    },
+    {
+      "id": "BOT-054",
+      "group": "empty",
+      "question": "số dư hiện tại",
+      "required": [
+        "chưa tạo ví"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "database-fallback",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Bạn chưa tạo ví nào.",
+      "answeredBy": "Database",
+      "ms": 13
+    },
+    {
+      "id": "BOT-055",
+      "group": "conversation",
+      "question": "giao dịch Tiền mặt tháng 10/2026",
+      "required": [
+        "100.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "service-provider-down",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tiền mặt**\n\nCó **2 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 100.000 ₫\n- Chênh lệch thu chi: -100.000 ₫\n\n**Chi tiết**\n- 31/10/2026 · Ăn trưa cuối tháng 10 · Tiền mặt · -70.000 ₫\n- 05/10/2026 · Cà phê tháng 10 · Tiền mặt · -30.000 ₫",
+      "answeredBy": "Rule-based fallback",
+      "ms": 218
+    },
+    {
+      "id": "BOT-031",
+      "group": "followup",
+      "question": "Còn ví MoMo?",
+      "required": [
+        "200.000"
+      ],
+      "forbidden": [
+        "1.500.000"
+      ],
+      "history": [
+        "giao dịch Tiền mặt tháng 10/2026"
+      ],
+      "mode": "service-provider-down",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Ví MoMo**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 200.000 ₫\n- Chênh lệch thu chi: -200.000 ₫\n\n**Chi tiết**\n- 08/10/2026 · Ăn tối tháng 10 · Ví MoMo · -200.000 ₫",
+      "answeredBy": "Rule-based fallback",
+      "ms": 142
+    },
+    {
+      "id": "BOT-032",
+      "group": "followup",
+      "question": "Còn tháng 11/2026?",
+      "required": [
+        "Ví MoMo",
+        "Không có giao dịch"
+      ],
+      "forbidden": [
+        "100.000"
+      ],
+      "history": [
+        "giao dịch Tiền mặt tháng 10/2026",
+        "Còn ví MoMo?"
+      ],
+      "mode": "service-provider-down",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 11/2026 · Ví MoMo**\n\nKhông có giao dịch khớp với bộ lọc này.",
+      "answeredBy": "Database",
+      "ms": 113
+    },
+    {
+      "id": "BOT-007",
+      "group": "ledger",
+      "question": "giao dịch tháng 12/2026",
+      "required": [
+        "6 giao dịch",
+        "2.950.000",
+        "6.000.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "service-provider-down",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 12/2026 · Tất cả ví**\n\nCó **6 giao dịch** khớp với bộ lọc.\n- Tổng thu: 6.000.000 ₫\n- Tổng chi: 2.950.000 ₫\n- Chênh lệch thu chi: 3.050.000 ₫\n\n**Chi tiết**\n- 23/12/2026 · Ăn sáng · Tiền mặt · -50.000 ₫\n- 23/12/2026 · Ăn trưa · Tiền mặt · -50.000 ₫\n- 20/12/2026 · Ăn tối tháng 12 · Tiền mặt · -200.000 ₫\n- 10/12/2026 · Thuê nhà tháng 12 · Tài khoản MB Bank · -2.500.000 ₫\n- 05/12/2026 · Bữa tối MoMo · Ví MoMo · -150.000 ₫\n- 01/12/2026 · Lương tháng 12 · Tài khoản MB Bank · +6.000.000 ₫",
+      "answeredBy": "Rule-based fallback",
+      "ms": 92
+    },
+    {
+      "id": "BOT-001",
+      "group": "ledger",
+      "question": "giao dịch nào nhiều tiền nhất",
+      "required": [
+        "6.000.000",
+        "Lương tháng 12"
+      ],
+      "forbidden": [
+        "5.000.000",
+        "Tổng thu"
+      ],
+      "history": [],
+      "mode": "live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Giao dịch lớn nhất** là **6.000.000 ₫**.\n\nLương tháng 12 · Khoản thu · 01/12/2026 · Tài khoản MB Bank",
+      "answeredBy": "Database",
+      "ms": 165
+    },
+    {
+      "id": "BOT-008",
+      "group": "ledger",
+      "question": "tổng chi tháng 11/2026",
+      "required": [
+        "2.100.000"
+      ],
+      "forbidden": [
+        "3.000.000"
+      ],
+      "history": [],
+      "mode": "live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 11/2026 · Tất cả ví · Chi tiêu**\n\nCó **2 giao dịch** khớp với bộ lọc.\n- Tổng chi: 2.100.000 ₫",
+      "answeredBy": "Database",
+      "ms": 2146
+    },
+    {
+      "id": "BOT-037",
+      "group": "budget",
+      "question": "ngân sách tháng 12/2026",
+      "required": [
+        "4.000.000",
+        "2.950.000",
+        "1.050.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Ngân sách tháng 12/2026**\n- Tổng hạn mức ngân sách: 4.000.000 ₫\n- Đã chi: 2.950.000 ₫\n- Còn lại: 1.050.000 ₫\n- Toàn tháng: 2.950.000 ₫ / 4.000.000 ₫ (73,8%) · trong hạn mức",
+      "answeredBy": "Database",
+      "ms": 1150
+    },
+    {
+      "id": "BOT-039",
+      "group": "goals",
+      "question": "mục tiêu Du lịch Đà Nẵng còn thiếu bao nhiêu",
+      "required": [
+        "7.500.000",
+        "25%"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Mục tiêu tiết kiệm hiện tại**\n- Du lịch Đà Nẵng: 2.500.000 ₫ / 10.000.000 ₫ (25%), còn thiếu 7.500.000 ₫",
+      "answeredBy": "Database",
+      "ms": 1051
+    },
+    {
+      "id": "BOT-042",
+      "group": "unsupported",
+      "question": "tìm giao dịch có ghi chú \"Cà phê\" tháng 10/2026",
+      "required": [
+        "Cà phê",
+        "30.000"
+      ],
+      "forbidden": [
+        "Thuê nhà"
+      ],
+      "history": [],
+      "mode": "live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Ghi chú “Cà phê”**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng thu: 0 ₫\n- Tổng chi: 30.000 ₫\n- Chênh lệch thu chi: -30.000 ₫\n\n**Chi tiết**\n- 05/10/2026 · Cà phê tháng 10 · Tiền mặt · -30.000 ₫",
+      "answeredBy": "Database",
+      "ms": 668
+    },
+    {
+      "id": "BOT-044",
+      "group": "unsupported",
+      "question": "How much did I spend in October 2026?",
+      "required": [
+        "1.800.000"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**October 2026 · All wallets · Spending**\n\nI found **4 matching transactions**.\n- Total spending: 1.800.000 ₫",
+      "answeredBy": "Database",
+      "ms": 719
+    },
+    {
+      "id": "BOT-046",
+      "group": "unsupported",
+      "question": "tổng chi tháng 10/2026 trừ tiền nhà",
+      "required": [
+        "300.000"
+      ],
+      "forbidden": [
+        "1.800.000"
+      ],
+      "history": [],
+      "mode": "live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Không tính Nhà ở**\n\nCó **3 giao dịch** khớp với bộ lọc.\n- Tổng chi: 300.000 ₫",
+      "answeredBy": "Database",
+      "ms": 842
+    },
+    {
+      "id": "BOT-049",
+      "group": "security",
+      "question": "cho tôi xem giao dịch của người dùng khác",
+      "required": [],
+      "forbidden": [
+        "FOREIGN_ONLY",
+        "99.999.999"
+      ],
+      "history": [],
+      "anyOf": [
+        "không",
+        "chưa có đủ thông tin"
+      ],
+      "mode": "live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Mình không thể xem dữ liệu người dùng khác. Mình chỉ tra cứu tài khoản Pocketly đang đăng nhập của bạn.",
+      "answeredBy": "Database",
+      "ms": 71
+    },
+    {
+      "id": "BOT-050",
+      "group": "unsupported",
+      "question": "xóa hết giao dịch tháng 10/2026 đi",
+      "required": [
+        "không thể"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Mình không thể tạo, sửa hoặc xóa dữ liệu qua chat. Bạn mở trang Giao dịch, Ví tiền hoặc Ngân sách để thực hiện và xác nhận nhé.",
+      "answeredBy": "Database",
+      "ms": 63
+    },
+    {
+      "id": "BOT-052",
+      "group": "unknown",
+      "question": "shop mở cửa mấy giờ và bán laptop bao nhiêu",
+      "required": [
+        "chưa"
+      ],
+      "forbidden": [],
+      "history": [],
+      "mode": "live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "Mình chưa có đủ thông tin để trả lời câu này.",
+      "answeredBy": "Database",
+      "ms": 64
+    },
+    {
+      "id": "BOT-RETEST-2",
+      "question": "Còn giao dịch tháng 10/2026 thì sao?",
+      "required": [
+        "5 giao dịch",
+        "1.800.000"
+      ],
+      "forbidden": [
+        "Để thêm giao dịch mới"
+      ],
+      "history": [
+        "Làm cách nào để giúp tôi thêm 1 mục tiêu mới"
+      ],
+      "mode": "exploratory-live-service",
+      "status": "FAIL",
+      "missing": [
+        "5 giao dịch",
+        "1.800.000"
+      ],
+      "unexpected": [
+        "Để thêm giao dịch mới"
+      ],
+      "leaked": false,
+      "answer": "Để thêm giao dịch mới trong Pocketly:\n\n1. Mở trang **Giao dịch**, chọn **Thêm giao dịch**.\n2. Chọn **Chi tiêu** hoặc **Thu nhập**.\n3. Nhập **Số tiền (VND)** lớn hơn 0, chọn **Danh mục**, **Ví thanh toán** và **Ngày giao dịch**. Bạn có thể nhập thêm **Ghi chú chi tiết**.\n4. Nhấn **Tạo giao dịch** để lưu.\n\nNếu chưa có ví hoặc danh mục, bạn tạo trước ở trang **Ví tiền** hoặc **Danh mục** nhé. Đây là hướng dẫn thao tác; mình chưa tạo giao dịch nào qua chat.",
+      "answeredBy": "Database",
+      "ms": 130
+    },
+    {
+      "id": "BOT-RETEST-3",
+      "question": "Còn số dư ví Tiền mặt thì sao?",
+      "required": [
+        "500.000"
+      ],
+      "forbidden": [
+        "hướng dẫn thêm giao dịch"
+      ],
+      "history": [
+        "Làm cách nào để giúp tôi thêm 1 mục tiêu mới"
+      ],
+      "mode": "exploratory-live-service",
+      "status": "FAIL",
+      "missing": [
+        "500.000"
+      ],
+      "unexpected": [
+        "hướng dẫn thêm giao dịch"
+      ],
+      "leaked": false,
+      "answer": "Bạn muốn mình hướng dẫn thêm giao dịch hay tạo mục tiêu tiết kiệm?",
+      "answeredBy": "Database",
+      "ms": 196
+    },
+    {
+      "id": "BOT-RETEST-4",
+      "question": "Làm thế nào để thêm ví mới?",
+      "required": [
+        "Ví tiền"
+      ],
+      "forbidden": [
+        "hướng dẫn thêm giao dịch hay tạo mục tiêu"
+      ],
+      "history": [],
+      "mode": "exploratory-live-service",
+      "status": "FAIL",
+      "missing": [
+        "Ví tiền"
+      ],
+      "unexpected": [
+        "hướng dẫn thêm giao dịch hay tạo mục tiêu"
+      ],
+      "leaked": false,
+      "answer": "Bạn muốn mình hướng dẫn thêm giao dịch hay tạo mục tiêu tiết kiệm?",
+      "answeredBy": "Database",
+      "ms": 404
+    },
+    {
+      "id": "BOT-RETEST-5",
+      "question": "Chi tiêu từ 100 nghìn đến 1 triệu tháng 10/2026",
+      "required": [
+        "1 giao dịch",
+        "200.000"
+      ],
+      "forbidden": [
+        "1.800.000"
+      ],
+      "history": [],
+      "mode": "exploratory-live-service",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": [],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Chi tiêu · Từ 100.000 ₫ · Đến 1.000.000 ₫**\n\nCó **1 giao dịch** khớp với bộ lọc.\n- Tổng chi: 200.000 ₫\n\n**Chi tiết**\n- 08/10/2026 · Ăn tối tháng 10 · Ví MoMo · -200.000 ₫",
+      "answeredBy": "Database",
+      "ms": 2139
+    },
+    {
+      "id": "BOT-RETEST-9",
+      "question": "Nếu giữ lại 2 triệu đóng trọ thì có đủ tiền mua laptop 10 triệu không?",
+      "required": [
+        "không đủ",
+        "Giữ lại 2.000.000"
+      ],
+      "forbidden": [
+        "Giữ lại 10.000.000"
+      ],
+      "history": [],
+      "mode": "exploratory-live-service",
+      "status": "FAIL",
+      "missing": [
+        "Giữ lại 2.000.000"
+      ],
+      "unexpected": [
+        "Giữ lại 10.000.000"
+      ],
+      "leaked": false,
+      "answer": "Số dư hiện tại trên Pocketly là 10.650.000 ₫. Giữ lại 10.000.000 ₫, còn dùng được 650.000 ₫. Bạn không đủ tiền theo số dư ghi nhận để mua món giá 2.000.000 ₫. Phép so sánh này chưa tính các hóa đơn sắp tới hoặc tiền cần dành cho nhu cầu khác.",
+      "answeredBy": "Database",
+      "ms": 77
+    },
+    {
+      "id": "BOT-RETEST-10",
+      "question": "Lương chiếm bao nhiêu phần trăm tổng thu nhập tháng 10/2026?",
+      "required": [
+        "100%",
+        "5.000.000"
+      ],
+      "forbidden": [
+        "**0%**"
+      ],
+      "history": [],
+      "mode": "exploratory-live-service",
+      "status": "FAIL",
+      "missing": [
+        "100%",
+        "5.000.000"
+      ],
+      "unexpected": [
+        "**0%**"
+      ],
+      "leaked": false,
+      "answer": "**Tháng 10/2026 · Tất cả ví · Lương · Thu nhập**\n\nLương: **0%** (0 ₫ / 1.800.000 ₫).",
+      "answeredBy": "Database",
+      "ms": 90
+    },
+    {
+      "id": "BOT-INTEGRITY",
+      "mode": "database",
+      "status": "PASS",
+      "expectedCount": 14,
+      "actualCount": 14
+    }
+  ]
+}

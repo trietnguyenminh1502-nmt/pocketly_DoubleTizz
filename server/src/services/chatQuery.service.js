@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { normalizeText } from './chatContext.service.js';
 import { isEnglishQuestion, missingInformation } from './chatReplyText.js';
 import { formatDate } from '../../../shared/formatters.js';
-import { localQueryText, extraFilters, readMoney } from './chatLocalFilters.js';
+import { localQueryText, extraFilters, readPurchaseAmounts } from './chatLocalFilters.js';
 import { getUsageHelp } from './chatUsageHelp.js';
 
 const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
@@ -220,10 +220,11 @@ export async function resolveQuery(content, history, catalog, now, predict) {
   }
   if (/\b(shop|cua hang)\b/.test(text) && /\b(gia|gia ca|ban|mo cua|chinh sach|hours|price)\b/.test(text)) return { facts: missingInformation(english) };
   if (/\b(du tien|afford)\b/.test(text)) {
-    const values = [...text.matchAll(/\d[\d.,]*\s*(?:trieu|tr|nghin|ngan|k|m|dong|vnd)\b/g)];
-    const reserved = /\b(de danh|giu lai|de lai)\b/.test(text);
-    if ((values.length !== 1 && !(values.length === 2 && reserved)) || values.some(v => !readMoney(v[0]))) return clarify();
-    return { topic: 'affordability', price: readMoney(values[0][0]), reserve: values[1] ? readMoney(values[1][0]) : 0, periods: [], english };
+    const amounts = readPurchaseAmounts(text);
+    if (!amounts) return { facts: english
+      ? 'What is the purchase price, and how much do you want to set aside?'
+      : 'Bạn cho mình biết giá món muốn mua và số tiền muốn giữ lại, nếu có, nhé.' };
+    return { topic: 'affordability', ...amounts, periods: [], english };
   }
   const extras = extraFilters(text, catalog);
   if (extras.clarify) return clarify();
@@ -286,7 +287,8 @@ export async function resolveQuery(content, history, catalog, now, predict) {
     (ledger.test(text) || (periodOnly.test(text) && ledger.test(normalizeText(context[0]))));
   const simpleRank = /^(giao dich( (thu|chi))?|khoan (thu|chi)) (nao )?(co )?(so tien )?(lon nhat|cao nhat|nhieu tien nhat|nho nhat|thap nhat|it tien nhat)[?.!]*$/.test(text);
   let plan = local;
-  if (predict && !simple && !simpleRank && !Object.keys(extras).length && text === normalizeText(content)) {
+  const needsNote = /\bghi chu\b/.test(text) && !extras.search;
+  if (predict && !simple && !simpleRank && (!Object.keys(extras).length || needsNote) && text === normalizeText(content)) {
     const names = Object.fromEntries(Object.entries(catalog).map(([key, items]) =>
       [key, items.slice(0, 80).map(item => item.name)]));
     const prompt = plannerPrompt(names, now);

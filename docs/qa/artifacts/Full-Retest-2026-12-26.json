@@ -1,0 +1,1311 @@
+{
+  "commit": "b93d676d170e4f4fd7e24b60d099e70ec900c0d2",
+  "backend": {
+    "tests": 352,
+    "passed": 352,
+    "failed": 0,
+    "suites": 13
+  },
+  "frontend": {
+    "tests": 170,
+    "passed": 170,
+    "failed": 0,
+    "suites": 20,
+    "build": "PASS",
+    "lintErrors": 0,
+    "lintWarnings": 5
+  },
+  "browser": {
+    "flows": [
+      {
+        "ids": "AUTH-013",
+        "label": "protected deep link survives login including filters",
+        "status": "PASS"
+      },
+      {
+        "ids": "TX-012 SYS-003 RESP-011",
+        "label": "Vietnamese NFC/NFD and literal HTML render with local sans font and tabular numbers",
+        "status": "PASS"
+      },
+      {
+        "ids": "TX-003 SYS-004",
+        "label": "cancel/escape/backdrop do not create transactions, and modal traps and returns keyboard focus",
+        "status": "PASS"
+      },
+      {
+        "ids": "TX-011 TX-009",
+        "label": "transaction notes share the API 500-character limit and numeric input rejects non-numbers",
+        "status": "PASS"
+      },
+      {
+        "ids": "TX-030",
+        "label": "select-all scope resets when moving pages or changing filters",
+        "status": "PASS"
+      },
+      {
+        "ids": "SYS-001",
+        "label": "desktop sidebar collapses and expands with working navigation",
+        "status": "PASS"
+      },
+      {
+        "ids": "SYS-002",
+        "label": "every palette persists across light/dark and effects changes",
+        "status": "PASS"
+      },
+      {
+        "ids": "SYS-010",
+        "label": "filter responses delayed 1/5/15 seconds never overwrite the current filter",
+        "status": "PASS"
+      },
+      {
+        "ids": "SYS-009 SYS-010 DASH-010",
+        "label": "native XHR timeout shows a scoped dashboard error and Retry recovers",
+        "status": "PASS"
+      },
+      {
+        "ids": "RESP-008 SYS-004",
+        "label": "mobile chat draft, Escape and navigation controls remain reachable",
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-013 ADM-001",
+        "label": "admin login opens administration; USER cannot enter /admin",
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-003 AUTH-005 AUTH-002",
+        "label": "registration name/email boundaries and consent gate invalid submissions in browser",
+        "status": "PASS"
+      },
+      {
+        "ids": "CHAT-RETEST",
+        "label": "goal and transaction instructions render in the same browser chat session",
+        "status": "PASS"
+      }
+    ],
+    "layoutChecks": [
+      {
+        "ids": "AUTH-013",
+        "label": "admin deep link returns to support after login",
+        "status": "PASS"
+      },
+      {
+        "ids": "DASH-008 DASH-009",
+        "label": "dashboard recent rows and 80% budget / 50% goal agree with independent fixture",
+        "status": "PASS"
+      },
+      {
+        "ids": "AUTH-020",
+        "label": "profile save/reload updates Vietnamese name and supported currency",
+        "status": "PASS"
+      },
+      {
+        "ids": "SYS-005",
+        "label": "notification read/delete updates badge and persists without affecting another account",
+        "status": "PASS"
+      },
+      {
+        "ids": "SYS-002",
+        "label": "all six palettes in both modes keep readable financial content and theme preferences",
+        "status": "PASS"
+      },
+      {
+        "ids": "RESP-006",
+        "label": "27 public/user/admin routes at 21 widths in both modes have no horizontal document overflow",
+        "status": "PASS"
+      },
+      {
+        "ids": "RESP-006",
+        "label": "layout scans contain no API failures or page exceptions",
+        "status": "PASS"
+      }
+    ],
+    "layoutMeasurements": 1134,
+    "layoutFailures": 0,
+    "httpFailures": [],
+    "pageErrors": []
+  },
+  "localSmtp": [
+    {
+      "ids": "SYS-016",
+      "label": "restart preserves ledger, cookie refresh and avatar; old in-memory OTP requires resend",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-017",
+      "label": "local SMTP captures reset link for configured environment; public response does not reveal account existence",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-009 SYS-015",
+      "label": "real nodemailer transport reports SMTP failure and can recover using resend",
+      "status": "PASS"
+    },
+    {
+      "ids": "AUTH-009",
+      "label": "slow SMTP response keeps request pending and account unverified until user verifies OTP",
+      "status": "PASS"
+    }
+  ],
+  "loadAndRecovery": {
+    "checks": [
+      {
+        "id": "SYS-014",
+        "label": "10001 transactions: concurrent CSV/XLSX exports, long-history chat, login and writes",
+        "status": "PASS",
+        "ms": 16475,
+        "details": {
+          "rounds": [
+            {
+              "concurrency": 2,
+              "exports": [
+                {
+                  "format": "excel",
+                  "rows": 10001,
+                  "bytes": 628976,
+                  "ms": 1938
+                },
+                {
+                  "format": "csv",
+                  "rows": 10001,
+                  "bytes": 5137663,
+                  "ms": 1641
+                }
+              ]
+            },
+            {
+              "concurrency": 4,
+              "exports": [
+                {
+                  "format": "excel",
+                  "rows": 10001,
+                  "bytes": 628976,
+                  "ms": 3290
+                },
+                {
+                  "format": "csv",
+                  "rows": 10001,
+                  "bytes": 5137663,
+                  "ms": 1396
+                },
+                {
+                  "format": "excel",
+                  "rows": 10001,
+                  "bytes": 628976,
+                  "ms": 3285
+                },
+                {
+                  "format": "csv",
+                  "rows": 10001,
+                  "bytes": 5137663,
+                  "ms": 2247
+                }
+              ]
+            },
+            {
+              "concurrency": 6,
+              "exports": [
+                {
+                  "format": "excel",
+                  "rows": 10001,
+                  "bytes": 628976,
+                  "ms": 5612
+                },
+                {
+                  "format": "csv",
+                  "rows": 10001,
+                  "bytes": 5137663,
+                  "ms": 4674
+                },
+                {
+                  "format": "excel",
+                  "rows": 10001,
+                  "bytes": 628976,
+                  "ms": 5606
+                },
+                {
+                  "format": "csv",
+                  "rows": 10001,
+                  "bytes": 5137663,
+                  "ms": 3987
+                },
+                {
+                  "format": "excel",
+                  "rows": 10001,
+                  "bytes": 628976,
+                  "ms": 5611
+                },
+                {
+                  "format": "csv",
+                  "rows": 10001,
+                  "bytes": 5137663,
+                  "ms": 4930
+                }
+              ]
+            }
+          ],
+          "successfulWrites": 12,
+          "longHistoryMessages": 1200,
+          "provider": "local deterministic stub, 150 ms; no real AI/network benchmark"
+        }
+      },
+      {
+        "id": "RESP-015",
+        "label": "Noel 1440px Sáng motion=no-preference",
+        "status": "PASS",
+        "ms": 1451,
+        "details": {
+          "snowDisplay": "block",
+          "visibleFlakes": 30,
+          "pointerEvents": "none",
+          "hiddenFromAT": "true",
+          "coveredControls": 0,
+          "snowTop": 64,
+          "topbarBottom": 64,
+          "animations": [
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 20960,
+              "iterations": null
+            },
+            {
+              "duration": 20960,
+              "iterations": null
+            },
+            {
+              "duration": 19840,
+              "iterations": null
+            },
+            {
+              "duration": 19840,
+              "iterations": null
+            },
+            {
+              "duration": 18720,
+              "iterations": null
+            },
+            {
+              "duration": 18720,
+              "iterations": null
+            },
+            {
+              "duration": 17600,
+              "iterations": null
+            },
+            {
+              "duration": 17600,
+              "iterations": null
+            },
+            {
+              "duration": 16480,
+              "iterations": null
+            },
+            {
+              "duration": 16480,
+              "iterations": null
+            },
+            {
+              "duration": 15360,
+              "iterations": null
+            },
+            {
+              "duration": 15360,
+              "iterations": null
+            },
+            {
+              "duration": 14240,
+              "iterations": null
+            },
+            {
+              "duration": 14240,
+              "iterations": null
+            },
+            {
+              "duration": 13120.000000000002,
+              "iterations": null
+            },
+            {
+              "duration": 13120.000000000002,
+              "iterations": null
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            }
+          ],
+          "overflow": false
+        }
+      },
+      {
+        "id": "RESP-015",
+        "label": "Noel 1440px Sáng motion=reduce",
+        "status": "PASS",
+        "ms": 801,
+        "details": {
+          "snowDisplay": "none",
+          "visibleFlakes": 30,
+          "pointerEvents": "none",
+          "hiddenFromAT": "true",
+          "coveredControls": 0,
+          "snowTop": 0,
+          "topbarBottom": 64,
+          "animations": [],
+          "overflow": false
+        }
+      },
+      {
+        "id": "RESP-015",
+        "label": "Noel 1440px Tối motion=no-preference",
+        "status": "PASS",
+        "ms": 1592,
+        "details": {
+          "snowDisplay": "block",
+          "visibleFlakes": 30,
+          "pointerEvents": "none",
+          "hiddenFromAT": "true",
+          "coveredControls": 0,
+          "snowTop": 64,
+          "topbarBottom": 64,
+          "animations": [
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 20960,
+              "iterations": null
+            },
+            {
+              "duration": 20960,
+              "iterations": null
+            },
+            {
+              "duration": 19840,
+              "iterations": null
+            },
+            {
+              "duration": 19840,
+              "iterations": null
+            },
+            {
+              "duration": 18720,
+              "iterations": null
+            },
+            {
+              "duration": 18720,
+              "iterations": null
+            },
+            {
+              "duration": 17600,
+              "iterations": null
+            },
+            {
+              "duration": 17600,
+              "iterations": null
+            },
+            {
+              "duration": 16480,
+              "iterations": null
+            },
+            {
+              "duration": 16480,
+              "iterations": null
+            },
+            {
+              "duration": 15360,
+              "iterations": null
+            },
+            {
+              "duration": 15360,
+              "iterations": null
+            },
+            {
+              "duration": 14240,
+              "iterations": null
+            },
+            {
+              "duration": 14240,
+              "iterations": null
+            },
+            {
+              "duration": 13120.000000000002,
+              "iterations": null
+            },
+            {
+              "duration": 13120.000000000002,
+              "iterations": null
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            }
+          ],
+          "overflow": false
+        }
+      },
+      {
+        "id": "RESP-015",
+        "label": "Noel 1440px Tối motion=reduce",
+        "status": "PASS",
+        "ms": 587,
+        "details": {
+          "snowDisplay": "none",
+          "visibleFlakes": 30,
+          "pointerEvents": "none",
+          "hiddenFromAT": "true",
+          "coveredControls": 0,
+          "snowTop": 0,
+          "topbarBottom": 64,
+          "animations": [],
+          "overflow": false
+        }
+      },
+      {
+        "id": "RESP-015",
+        "label": "Noel 390px Sáng motion=no-preference",
+        "status": "PASS",
+        "ms": 1252,
+        "details": {
+          "snowDisplay": "block",
+          "visibleFlakes": 19,
+          "pointerEvents": "none",
+          "hiddenFromAT": "true",
+          "coveredControls": 0,
+          "snowTop": 64,
+          "topbarBottom": 56,
+          "animations": [
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 20960,
+              "iterations": null
+            },
+            {
+              "duration": 20960,
+              "iterations": null
+            },
+            {
+              "duration": 19840,
+              "iterations": null
+            },
+            {
+              "duration": 19840,
+              "iterations": null
+            },
+            {
+              "duration": 18720,
+              "iterations": null
+            },
+            {
+              "duration": 18720,
+              "iterations": null
+            },
+            {
+              "duration": 17600,
+              "iterations": null
+            },
+            {
+              "duration": 17600,
+              "iterations": null
+            },
+            {
+              "duration": 16480,
+              "iterations": null
+            },
+            {
+              "duration": 16480,
+              "iterations": null
+            },
+            {
+              "duration": 15360,
+              "iterations": null
+            },
+            {
+              "duration": 15360,
+              "iterations": null
+            },
+            {
+              "duration": 14240,
+              "iterations": null
+            },
+            {
+              "duration": 14240,
+              "iterations": null
+            },
+            {
+              "duration": 13120.000000000002,
+              "iterations": null
+            },
+            {
+              "duration": 13120.000000000002,
+              "iterations": null
+            }
+          ],
+          "overflow": false
+        }
+      },
+      {
+        "id": "RESP-015",
+        "label": "Noel 390px Sáng motion=reduce",
+        "status": "PASS",
+        "ms": 598,
+        "details": {
+          "snowDisplay": "none",
+          "visibleFlakes": 19,
+          "pointerEvents": "none",
+          "hiddenFromAT": "true",
+          "coveredControls": 0,
+          "snowTop": 0,
+          "topbarBottom": 56,
+          "animations": [
+            {
+              "duration": 0.01,
+              "iterations": 1
+            },
+            {
+              "duration": 0.01,
+              "iterations": 1
+            },
+            {
+              "duration": 0.01,
+              "iterations": 1
+            },
+            {
+              "duration": 0.01,
+              "iterations": 1
+            },
+            {
+              "duration": 0.01,
+              "iterations": 1
+            }
+          ],
+          "overflow": false
+        }
+      },
+      {
+        "id": "RESP-015",
+        "label": "Noel 390px Tối motion=no-preference",
+        "status": "PASS",
+        "ms": 1221,
+        "details": {
+          "snowDisplay": "block",
+          "visibleFlakes": 19,
+          "pointerEvents": "none",
+          "hiddenFromAT": "true",
+          "coveredControls": 0,
+          "snowTop": 64,
+          "topbarBottom": 56,
+          "animations": [
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 150,
+              "iterations": 1
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 12000,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 21520.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 20400,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 19280,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 18160,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 17040,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 15920,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 14800,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 13680,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 12560,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 22080.000000000004,
+              "iterations": null
+            },
+            {
+              "duration": 20960,
+              "iterations": null
+            },
+            {
+              "duration": 20960,
+              "iterations": null
+            },
+            {
+              "duration": 19840,
+              "iterations": null
+            },
+            {
+              "duration": 19840,
+              "iterations": null
+            },
+            {
+              "duration": 18720,
+              "iterations": null
+            },
+            {
+              "duration": 18720,
+              "iterations": null
+            },
+            {
+              "duration": 17600,
+              "iterations": null
+            },
+            {
+              "duration": 17600,
+              "iterations": null
+            },
+            {
+              "duration": 16480,
+              "iterations": null
+            },
+            {
+              "duration": 16480,
+              "iterations": null
+            },
+            {
+              "duration": 15360,
+              "iterations": null
+            },
+            {
+              "duration": 15360,
+              "iterations": null
+            },
+            {
+              "duration": 14240,
+              "iterations": null
+            },
+            {
+              "duration": 14240,
+              "iterations": null
+            },
+            {
+              "duration": 13120.000000000002,
+              "iterations": null
+            },
+            {
+              "duration": 13120.000000000002,
+              "iterations": null
+            }
+          ],
+          "overflow": false
+        }
+      },
+      {
+        "id": "RESP-015",
+        "label": "Noel 390px Tối motion=reduce",
+        "status": "PASS",
+        "ms": 554,
+        "details": {
+          "snowDisplay": "none",
+          "visibleFlakes": 19,
+          "pointerEvents": "none",
+          "hiddenFromAT": "true",
+          "coveredControls": 0,
+          "snowTop": 0,
+          "topbarBottom": 56,
+          "animations": [
+            {
+              "duration": 0.01,
+              "iterations": 1
+            },
+            {
+              "duration": 0.01,
+              "iterations": 1
+            },
+            {
+              "duration": 0.01,
+              "iterations": 1
+            },
+            {
+              "duration": 0.01,
+              "iterations": 1
+            },
+            {
+              "duration": 0.01,
+              "iterations": 1
+            }
+          ],
+          "overflow": false
+        }
+      },
+      {
+        "id": "RESP-015",
+        "label": "6x CPU throttling: settings, snow off persistence and transaction controls",
+        "status": "PASS",
+        "ms": 15014
+      },
+      {
+        "id": "RESP-013",
+        "label": "backend-stopped: no false success, no replay, draft preserved and manual recovery",
+        "status": "PASS",
+        "ms": 3805
+      },
+      {
+        "id": "RESP-013",
+        "label": "offline: no false success, no replay, draft preserved and manual recovery",
+        "status": "PASS",
+        "ms": 5581
+      },
+      {
+        "id": "RESP-013",
+        "label": "wrong-server: no false success, no replay, draft preserved and manual recovery",
+        "status": "PASS",
+        "ms": 5363
+      }
+    ],
+    "latencyMs": {
+      "count": 58,
+      "p95": 831,
+      "max": 2579
+    },
+    "resources": {
+      "samples": 288,
+      "peakRssMiB": 804,
+      "peakHeapMiB": 525,
+      "cpuMs": 7015,
+      "eventLoopMaxMs": 901
+    },
+    "remainingFixtures": 0,
+    "limitations": [
+      "Loopback network failure emulation is not a real Wi-Fi/QR/mobile test.",
+      "6x Chrome CPU throttling is not validation on a physical low-end device.",
+      "AI provider is a deterministic local stub; no real-provider performance claim.",
+      "Reported timing is observational, not an agreed performance SLO."
+    ]
+  }
+}

@@ -289,9 +289,30 @@ it('keeps both income and expenses when only the period changes across several t
 it('uses note and amount filters for free-form transaction searches', async () => {
   const prompt = 'Giao dịch ghi chú Cuối tháng từ 15k tới 25k tháng 10/2026';
   const result = await lookupFinancialData(userId, prompt, [], async () => JSON.stringify({
-    topic: 'transactions', view: 'list', search: 'Cuối tháng', minAmount: 15000, maxAmount: 25000
+    topic: 'transactions', view: 'list', search: 'Cuối tháng', minAmount: 25000, maxAmount: 35000
   }));
   expect(result.facts).toContain('1 giao dịch');
   expect(result.details).toContain('Cuối tháng');
   expect(result.details).not.toContain('Đầu tháng');
+});
+
+it('calculates income share from income only and retains the chosen time and wallet', async () => {
+  const { userId: owner, walletId, momoId, categoryId } = await createOwner();
+  const [salary, bonus] = await Promise.all(['Lương', 'Thưởng'].map(name => prisma.category.create({
+    data: { userId: owner, name, type: 'INCOME', icon: 'Tag', color: '#abcdef' }
+  })));
+  const date = new Date(2026, 9, 10, 12);
+  await prisma.transaction.createMany({ data: [
+    { userId: owner, walletId, date, type: 'INCOME', categoryId: salary.id, amount: 300000 },
+    { userId: owner, walletId, date, type: 'INCOME', categoryId: bonus.id, amount: 100000 },
+    { userId: owner, walletId: momoId, date, type: 'INCOME', categoryId: bonus.id, amount: 500000 },
+    { userId: owner, walletId, date, type: 'EXPENSE', categoryId, amount: 800000 },
+    { userId: owner, walletId, date: new Date(2026, 10, 10, 12), type: 'INCOME', categoryId: bonus.id, amount: 600000 },
+  ] });
+  const share = await lookupFinancialData(owner, 'Lương chiếm bao nhiêu phần trăm tổng thu nhập ví Tiền mặt tháng 10/2026?');
+  expect(share.facts).toContain('**75%**');
+  expect(share.facts).toContain('300.000 ₫ / 400.000 ₫ tổng thu nhập');
+  const empty = await lookupFinancialData(owner, 'Lương chiếm bao nhiêu phần trăm tổng thu nhập ví Tiền mặt tháng 9/2026?');
+  expect(empty.facts).toContain('Không có tổng thu nhập');
+  expect(empty.facts).not.toMatch(/NaN|Infinity/);
 });

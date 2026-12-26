@@ -1,0 +1,142 @@
+{
+  "backend": {
+    "passed": 364,
+    "failed": 0,
+    "suites": 13,
+    "suiteResults": [
+      {
+        "file": "p1.completion.test.js",
+        "status": "passed",
+        "tests": 86
+      },
+      {
+        "file": "p0.test.js",
+        "status": "passed",
+        "tests": 64
+      },
+      {
+        "file": "chatTransactions.test.js",
+        "status": "passed",
+        "tests": 17
+      },
+      {
+        "file": "p1.integration.test.js",
+        "status": "passed",
+        "tests": 24
+      },
+      {
+        "file": "session.test.js",
+        "status": "passed",
+        "tests": 2
+      },
+      {
+        "file": "auth.test.js",
+        "status": "passed",
+        "tests": 7
+      },
+      {
+        "file": "consistency.test.js",
+        "status": "passed",
+        "tests": 5
+      },
+      {
+        "file": "transactions.test.js",
+        "status": "passed",
+        "tests": 6
+      },
+      {
+        "file": "budgets.test.js",
+        "status": "passed",
+        "tests": 4
+      },
+      {
+        "file": "chatCustomer.test.js",
+        "status": "passed",
+        "tests": 33
+      },
+      {
+        "file": "p1.validation.test.js",
+        "status": "passed",
+        "tests": 74
+      },
+      {
+        "file": "chatLimitations.test.js",
+        "status": "passed",
+        "tests": 24
+      },
+      {
+        "file": "chatUsageHelp.test.js",
+        "status": "passed",
+        "tests": 18
+      }
+    ]
+  },
+  "chatbot": {
+    "evidence": "Chat-Six-Fixes-After.json",
+    "passed": 96,
+    "failed": 0,
+    "originalIssueReplays": [
+      {
+        "id": "BOT-RETEST-2",
+        "mode": "exploratory-fallback",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-3",
+        "mode": "exploratory-fallback",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-4",
+        "mode": "exploratory-fallback",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-5",
+        "mode": "exploratory-fallback",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-9",
+        "mode": "exploratory-fallback",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-10",
+        "mode": "exploratory-fallback",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-2",
+        "mode": "exploratory-live-service",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-3",
+        "mode": "exploratory-live-service",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-4",
+        "mode": "exploratory-live-service",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-5",
+        "mode": "exploratory-live-service",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-9",
+        "mode": "exploratory-live-service",
+        "status": "PASS"
+      },
+      {
+        "id": "BOT-RETEST-10",
+        "mode": "exploratory-live-service",
+        "status": "PASS"
+      }
+    ],
+    "remainingFixtures": 0
+  }
+}

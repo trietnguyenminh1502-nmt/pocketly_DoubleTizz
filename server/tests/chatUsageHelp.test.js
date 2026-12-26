@@ -42,11 +42,25 @@ it.each(['ghi giúp tôi vừa ăn sáng hết 35k bằng tiền mặt', 'tạo 
     expect(result.facts).not.toContain('đã tạo');
   },
 );
-it('does not turn a financial follow-up into form help', async () => {
-  const result = await resolveQuery('Còn giao dịch tháng 10/2026?', ['giao dịch tháng 11/2026'], catalog, now);
+it.each([
+  ['Còn giao dịch tháng 10/2026 thì sao?', 'transactions'],
+  ['Còn số dư ví Tiền mặt thì sao?', 'balances'],
+])('honors a financial follow-up after help: %s', async (question, topic) => {
+  const cash = { id: 'cash', name: 'Tiền mặt' };
+  const result = await resolveQuery(question, [previous], { ...catalog, wallet: [cash] }, now);
   expect(result.facts).toBeUndefined();
-  expect(result.topic).toBe('transactions');
+  expect(result.topic).toBe(topic);
+  if (topic === 'balances') expect(result.wallet).toEqual(cash);
+  else expect(result.periods).toEqual([{ startDate: '2026-10-01', endDate: '2026-10-31' }]);
 });
+it.each(['Làm thế nào để thêm ví mới?', 'Còn ví thì sao?', 'How do I create a wallet?'])(
+  'uses actual wallet navigation and form labels for %s', async (question) => {
+    const result = await resolveQuery(question, [previous], catalog, now);
+    expect(result.facts).toContain('**Ví tiền**');
+    expect(result.facts).toContain('**Thêm ví**');
+    expect(result.facts).toContain('**Tạo ví ngay**');
+  },
+);
 it('persists both answers from the reported conversation without AI calls or financial writes', async () => {
   if (!process.env.DATABASE_URL?.includes('/pocketly_p0_qa?')) throw Error('Isolated QA database required');
   const user = await prisma.user.create({ data: { fullName: 'QA Usage Help', email: randomUUID() + '@example.invalid', passwordHash: 'disabled' } });

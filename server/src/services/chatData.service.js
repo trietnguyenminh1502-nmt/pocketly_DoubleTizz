@@ -34,7 +34,8 @@ async function breakdown(userId, filters, plan, catalog) {
 }
 
 async function transactions(userId, plan, period, catalog) {
-  const { wallet, category, type, view, search, minAmount, maxAmount, english } = plan;
+  const { wallet, category, view, search, minAmount, maxAmount, english } = plan;
+  const type = plan.type ?? (plan.percentage ? category?.type ?? 'EXPENSE' : undefined);
   const rank = view === 'largest' || view === 'smallest';
   const list = view === 'list';
   const filters = {
@@ -53,17 +54,24 @@ async function transactions(userId, plan, period, catalog) {
     minAmount != null && `${plan.minExclusive ? (english ? 'Above' : 'Trên') : (english ? 'From' : 'Từ')} ${money(minAmount)}`,
     maxAmount != null && `${plan.maxExclusive ? (english ? 'Below' : 'Dưới') : (english ? 'Up to' : 'Đến')} ${money(maxAmount)}`
   ]);
+  if (plan.percentage) {
+    if (!category) return { facts: english ? 'Which category should I calculate the percentage for?' : 'Bạn muốn tính tỷ trọng cho danh mục nào?', empty: true };
+    // Calculate both sides from one grouped query over the same filtered ledger.
+    const groups = await prisma.transaction.groupBy({
+      by: ['categoryId'],
+      where: TransactionService.buildWhere(userId, { ...filters, categoryId: undefined }),
+      _sum: { amount: true }
+    });
+    const sum = groups.reduce((total, row) => total + Number(row._sum.amount || 0), 0);
+    const subtotal = Number(groups.find(row => row.categoryId === category.id)?._sum.amount || 0);
+    const scope = type === 'INCOME' ? (english ? 'total income' : 'tổng thu nhập') : (english ? 'total spending' : 'tổng chi tiêu');
+    if (!sum) return { facts: title + '\n\n' + (english ? `No ${scope} in this period to calculate a percentage.` : `Không có ${scope} trong phạm vi này để tính tỷ trọng.`), empty: true };
+    return { facts: title + '\n\n' + `${markdown(category.name)}: **${formatPercent(subtotal * 100 / sum)}** (${money(subtotal)} / ${money(sum)} ${scope}).`, empty: true };
+  }
   if (rank) return rankedTransactions(userId, plan, filters, title);
 
   const { transactions: rows, meta } = await TransactionService.listTransactions(userId, filters);
   const { total, totalIncome, totalExpense } = meta;
-  if (plan.percentage) {
-    if (!category) return { facts: english ? 'Which category should I compare against total spending?' : 'Bạn muốn tính tỷ trọng cho danh mục nào?', empty: true };
-    const denominator = await prisma.transaction.aggregate({ where: TransactionService.buildWhere(userId, { ...filters, categoryId: undefined, type: 'EXPENSE' }), _sum: { amount: true } });
-    const sum = Number(denominator._sum.amount || 0);
-    if (!sum) return { facts: title + '\n\n' + (english ? 'No spending in this scope; the percentage is undefined.' : 'Không có chi tiêu trong phạm vi này nên chưa có tỷ trọng để tính.'), empty: true };
-    return { facts: title + '\n\n' + `${category.name}: **${formatPercent(totalExpense * 100 / sum)}** (${money(totalExpense)} / ${money(sum)}).`, empty: true };
-  }
   if (plan.averageDaily) {
     if (!period) return { facts: english ? 'Which date range should I average over?' : 'Bạn muốn tính trung bình mỗi ngày trong khoảng thời gian nào?', empty: true };
     let days = Math.round((Date.parse(period.endDate + 'T00:00:00Z') - Date.parse(period.startDate + 'T00:00:00Z')) / 86400000) + 1;
@@ -211,7 +219,7 @@ async function execute(userId, plan, catalog, now) {
       const reserve = plan.reserve || 0;
       const enough = balance - reserve >= plan.price;
       return [{ facts: english
-        ? `Your current recorded balance is ${money(balance)}. ${enough ? 'It covers' : 'It does not cover'} a purchase of ${money(plan.price)}. This only compares the recorded balance; it does not account for future bills or money reserved for other needs.`
+        ? `Your current recorded balance is ${money(balance)}.${reserve ? ` Setting aside ${money(reserve)} leaves ${money(balance - reserve)} available.` : ''} ${enough ? 'The available balance covers' : 'The available balance does not cover'} a purchase of ${money(plan.price)}. This comparison excludes future bills and any other money you need to set aside.`
         : `Số dư hiện tại trên Pocketly là ${money(balance)}.${reserve ? ` Giữ lại ${money(reserve)}, còn dùng được ${money(balance - reserve)}.` : ''} ${enough ? 'Bạn đủ tiền theo số dư ghi nhận' : 'Bạn không đủ tiền theo số dư ghi nhận'} để mua món giá ${money(plan.price)}. Phép so sánh này chưa tính các hóa đơn sắp tới hoặc tiền cần dành cho nhu cầu khác.`, empty: true }];
     }
     case 'balances':

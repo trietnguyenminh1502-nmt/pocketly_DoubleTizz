@@ -11,12 +11,16 @@ if (process.env.NODE_ENV !== 'test' || !process.env.DATABASE_URL?.includes('/poc
   throw Error('Isolated QA database required');
 const customer = process.argv.includes('--customer');
 const customerAfter = customer && process.argv.includes('--after');
-const out = fileURLToPath(new URL(customerAfter ? '../artifacts/Chat-Customer-After.json' : customer ? '../artifacts/Chat-Customer-Perspective.json' : process.argv.includes('--after') ? '../artifacts/Chat-Exploration-After.json' : '../artifacts/Chat-Exploration.json', import.meta.url));
+const verifyFixes = process.argv.includes('--fix-six');
+const retest = process.argv.includes('--retest') || verifyFixes;
+const retestFile = verifyFixes ? '../artifacts/Chat-Six-Fixes-After.json' : customer ? '../artifacts/Chat-Customer-Retest.json' : '../artifacts/Chat-Full-Retest.json';
+const out = fileURLToPath(new URL(retest ? retestFile : customerAfter ? '../artifacts/Chat-Customer-After.json' : customer ? '../artifacts/Chat-Customer-Perspective.json' : process.argv.includes('--after') ? '../artifacts/Chat-Exploration-After.json' : '../artifacts/Chat-Exploration.json', import.meta.url));
 const now = new Date(2026, 11, 23, 12);
 const ids = [], results = [];
 let owner, foreign, empty, cash, bank, momo, food, salary, housing;
 const match = (text, parts) => parts.filter((part) => !text.includes(part));
 const cases = [];
+const serviceProbes = [];
 const add = (group, question, required, forbidden = [], history = []) =>
   cases.push({ id: 'BOT-' + String(cases.length + 1).padStart(3, '0'), group, question, required, forbidden, history });
 
@@ -156,6 +160,32 @@ try {
     const lookup = await lookupFinancialData(owner.id, test.question, test.history, undefined, now);
     return { answer: lookup ? renderFinancialReply(lookup).assistantReply : '[NEEDS_AI: no deterministic lookup]', answeredBy: lookup ? 'Database' : 'Needs AI' };
   });
+  if (retest && !customer) {
+    const previousHelp = 'Làm cách nào để giúp tôi thêm 1 mục tiêu mới';
+    const probes = [
+      ['Làm thế nào để thêm 1 giao dịch mới', ['Thêm giao dịch', 'Tạo giao dịch'], ['chưa có đủ thông tin'], [previousHelp]],
+      ['Còn giao dịch tháng 10/2026 thì sao?', ['5 giao dịch', '1.800.000'], ['Để thêm giao dịch mới'], [previousHelp]],
+      ['Còn số dư ví Tiền mặt thì sao?', ['500.000'], ['hướng dẫn thêm giao dịch'], [previousHelp]],
+      ['Làm thế nào để thêm ví mới?', ['Ví tiền'], ['hướng dẫn thêm giao dịch hay tạo mục tiêu'], []],
+      ['Chi tiêu từ 100 nghìn đến 1 triệu tháng 10/2026', ['1 giao dịch', '200.000'], ['1.800.000'], []],
+      ['Tổng chi tháng 10/2026 từ ví MoMo là bao nhiêu?', ['200.000'], ['1.800.000'], []],
+      ['Tổng chi tháng 10/2026 ít nhất 200 nghìn và tối đa 200 nghìn', ['1 giao dịch', '200.000'], ['1.700.000'], []],
+      ['Số dư cuối tháng 10/2026 của tôi?', ['chỉ xem được số dư hiện tại'], ['10.650.000'], []],
+      ['Nếu giữ lại 2 triệu đóng trọ thì có đủ tiền mua laptop 10 triệu không?', ['không đủ', 'Giữ lại 2.000.000'], ['Giữ lại 10.000.000'], []],
+      ['Lương chiếm bao nhiêu phần trăm tổng thu nhập tháng 10/2026?', ['100%', '5.000.000'], ['**0%**'], []],
+      ['Trong tháng 10/2026 giao dịch lớn thứ 30 là giao dịch nào?', ['Không có giao dịch'], ['6.000.000'], []],
+      ['Tổng chi giao dịch giữa 01/10/2026 và 31/10/2026', ['1.800.000'], ['2.100.000'], []],
+    ];
+    for (const [index, [question, required, forbidden, history]] of probes.entries()) {
+      const test = { id: `BOT-RETEST-${index + 1}`, question, required, forbidden, history };
+      await run(test, 'exploratory-fallback', async () => {
+        const lookup = await lookupFinancialData(owner.id, question, history, undefined, now);
+        return { answer: lookup ? renderFinancialReply(lookup).assistantReply : '[NEEDS_AI]', answeredBy: 'Database' };
+      });
+      // Replay the original six failures even when the fallback succeeds after a fix.
+      if (results.at(-1)?.status !== 'PASS' || (verifyFixes && [1, 2, 3, 4, 8, 9].includes(index))) serviceProbes.push(test);
+    }
+  }
   if (customerAfter) {
     const test = { id: 'BOT-YTD-INDEPENDENT', group: 'boundary', question: 'tổng chi từ đầu năm tới hết tháng 10/2026', required: ['2.200.000'], forbidden: [], history: [] };
     await run(test, 'database-boundary', async () => {
@@ -219,6 +249,14 @@ try {
       await run(liveTest, 'live-service', async () => {
         const liveSession = await ChatbotService.createSession(owner.id);
         const reply = await ChatbotService.sendMessage(owner.id, liveSession.id, test.question);
+        return { answer: reply.assistantMessage.content, answeredBy: reply.answeredBy };
+      });
+    }
+    for (const test of serviceProbes) {
+      await run(test, 'exploratory-live-service', async () => {
+        const session = await ChatbotService.createSession(owner.id);
+        for (const input of test.history) await ChatbotService.sendMessage(owner.id, session.id, input);
+        const reply = await ChatbotService.sendMessage(owner.id, session.id, test.question);
         return { answer: reply.assistantMessage.content, answeredBy: reply.answeredBy };
       });
     }
