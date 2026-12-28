@@ -26,7 +26,7 @@ import {
 } from '@/components/ui';
 import { WalletIcon } from '@/components/finance/WalletIcon';
 import { TransactionFormModal } from '@/components/finance/TransactionFormModal';
-import { formatDate } from '../../../shared/formatters.js';
+import { formatDate, formatVND } from '../../../shared/formatters.js';
 import { getCategoryColorInfo } from '@/utils/chartTheme';
 import {
   Search,
@@ -74,13 +74,27 @@ export const TransactionsPage = () => {
   const [params, setParams] = useSearchParams();
   const [expanded, setExpanded] = useState(false);
   const [selectedIds, setSelectedIds] = useState([]);
+  const [isBulkDeleteDialogOpen, setIsBulkDeleteDialogOpen] = useState(false);
+  const scope = params.toString();
+  const [selectionScope, setSelectionScope] = useState(scope);
+  if (selectionScope !== scope) {
+    setSelectionScope(scope);
+    setSelectedIds([]);
+    setIsBulkDeleteDialogOpen(false);
+  }
   const filters = {
     search: params.get('search') || '',
     type: params.get('type') || '',
     categoryId: params.get('categoryId') || '',
     walletId: params.get('walletId') || '',
+    walletIds: params.get('walletIds') || undefined,
+    excludeCategoryIds: params.get('excludeCategoryIds') || undefined,
     startDate: params.get('startDate') || '',
     endDate: params.get('endDate') || '',
+    minAmount: params.get('minAmount') || undefined,
+    maxAmount: params.get('maxAmount') || undefined,
+    minExclusive: params.get('minExclusive') || undefined,
+    maxExclusive: params.get('maxExclusive') || undefined,
     sortBy: params.get('sortBy') === 'amount' ? 'amount' : 'date',
     order: params.get('order') === 'asc' ? 'asc' : 'desc',
     page: Math.max(1, parseInt(params.get('page'), 10) || 1),
@@ -102,7 +116,6 @@ export const TransactionsPage = () => {
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
-  const [isBulkDeleteDialogOpen, setIsBulkDeleteDialogOpen] = useState(false);
   const invalidDateRange = filters.startDate && filters.endDate &&
     Date.parse(filters.startDate) > Date.parse(filters.endDate);
 
@@ -136,11 +149,12 @@ export const TransactionsPage = () => {
       if (lastPage === 1) next.delete('page');
       else next.set('page', String(lastPage));
       setParams(next, { replace: true });
-      setSelectedIds([]);
     }
   }, [txRes, isLoading, filters.page, meta.totalPages, params, setParams]);
 
   const sortKey = filters.sortBy + '-' + filters.order;
+  const namesFor = (ids, options, fallback) => ids.split(',')
+    .map(id => options.find(option => String(option.id) === id)?.name || fallback).join(', ');
   const activeFilters = [
     filters.type && {
       key: 'type',
@@ -154,14 +168,28 @@ export const TransactionsPage = () => {
       key: 'walletId',
       label: wallets.find((wallet) => String(wallet.id) === filters.walletId)?.name || 'Ví tiền'
     },
+    filters.walletIds && { key: 'walletIds', label: namesFor(filters.walletIds, wallets, 'Ví tiền') },
+    filters.excludeCategoryIds && {
+      key: 'excludeCategoryIds', label: 'Không tính ' + namesFor(filters.excludeCategoryIds, categories, 'Danh mục')
+    },
     filters.startDate && { key: 'startDate', label: 'Từ ' + filterDate(filters.startDate) },
     filters.endDate && { key: 'endDate', label: 'Đến ' + filterDate(filters.endDate) },
+    filters.minAmount && {
+      key: 'minAmount', label: (filters.minExclusive === 'true' ? 'Trên ' : 'Từ ') + formatVND(filters.minAmount)
+    },
+    filters.maxAmount && {
+      key: 'maxAmount', label: (filters.maxExclusive === 'true' ? 'Dưới ' : 'Đến ') + formatVND(filters.maxAmount)
+    },
     sortKey !== 'date-desc' && { key: 'sortBy', label: sortLabels[sortKey] }
   ].filter(Boolean);
   const hasFilters = activeFilters.length > 0 || Boolean(filters.search);
 
   const removeFilter = (key) => {
-    const reset = key === 'sortBy' ? { sortBy: 'date', order: 'desc' } : { [key]: '' };
+    const reset = {
+      sortBy: { sortBy: 'date', order: 'desc' },
+      minAmount: { minAmount: '', minExclusive: '' },
+      maxAmount: { maxAmount: '', maxExclusive: '' }
+    }[key] ?? { [key]: '' };
     setFilters({ ...filters, ...reset, page: 1 });
   };
 
@@ -297,8 +325,8 @@ export const TransactionsPage = () => {
                 ))}
               </Select>
               <Select label="Ví tiền" value={filters.walletId}
-                onChange={(event) => setFilters({ ...filters, walletId: event.target.value, page: 1 })}>
-                <option value="">Tất cả các ví</option>
+                onChange={(event) => setFilters({ ...filters, walletIds: '', walletId: event.target.value, page: 1 })}>
+                {filters.walletIds ? <option value="">Đang lọc nhiều ví</option> : <option value="">Tất cả các ví</option>}
                 {wallets.map((wallet) => <option key={wallet.id} value={wallet.id}>{wallet.name}</option>)}
               </Select>
               <Input label="Từ ngày" type="date" value={filters.startDate} max={filters.endDate || undefined}
@@ -502,7 +530,7 @@ export const TransactionsPage = () => {
 
       {/* Confirm Dialog Xóa hàng loạt */}
       <ConfirmDialog
-        isOpen={isBulkDeleteDialogOpen}
+        isOpen={isBulkDeleteDialogOpen && selectedIds.length > 0}
         onClose={() => setIsBulkDeleteDialogOpen(false)}
         onConfirm={() => bulkDeleteMutation.mutate(selectedIds)}
         title="Xóa hàng loạt giao dịch"

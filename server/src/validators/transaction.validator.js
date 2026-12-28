@@ -21,6 +21,11 @@ export const bulkDeleteTransactionSchema = z.object({
 });
 
 const emptyToUndefined = (val) => (typeof val === 'string' && val.trim() === '' ? undefined : val);
+const uuidListFilter = z.preprocess(value => {
+  const input = emptyToUndefined(value);
+  return typeof input === 'string' ? input.split(',') : input;
+}, z.array(z.string().uuid()).min(1).optional());
+const booleanFilter = z.preprocess(emptyToUndefined, z.enum(['true', 'false']).transform(value => value === 'true').optional());
 
 export const transactionFilterSchema = z.object({
   startDate: z.preprocess(emptyToUndefined, dateStringSchema.optional()),
@@ -28,14 +33,27 @@ export const transactionFilterSchema = z.object({
   categoryId: z.preprocess(emptyToUndefined, z.string().uuid().optional()),
   type: z.preprocess(emptyToUndefined, z.enum(['INCOME', 'EXPENSE']).optional()),
   walletId: z.preprocess(emptyToUndefined, z.string().uuid().optional()),
+  walletIds: uuidListFilter,
+  excludeCategoryIds: uuidListFilter,
   minAmount: z.preprocess(emptyToUndefined, z.coerce.number().finite().nonnegative().optional()),
   maxAmount: z.preprocess(emptyToUndefined, z.coerce.number().finite().nonnegative().optional()),
+  minExclusive: booleanFilter,
+  maxExclusive: booleanFilter,
   search: z.preprocess(emptyToUndefined, z.string().optional()),
   sortBy: z.preprocess(emptyToUndefined, z.enum(['date', 'amount', 'createdAt']).default('date').optional()),
   order: z.preprocess(emptyToUndefined, z.enum(['asc', 'desc']).default('desc').optional()),
   page: z.preprocess(emptyToUndefined, z.coerce.number().int().positive().default(1).optional()),
   limit: z.preprocess(emptyToUndefined, z.coerce.number().int().positive().max(100).default(20).optional())
 }).superRefine((value, context) => {
+  if (value.walletId && value.walletIds) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['walletIds'], message: 'Chỉ dùng một bộ lọc ví' });
+  }
+  if (value.minExclusive && value.minAmount === undefined) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['minAmount'], message: 'Cần nhập số tiền tối thiểu' });
+  }
+  if (value.maxExclusive && value.maxAmount === undefined) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['maxAmount'], message: 'Cần nhập số tiền tối đa' });
+  }
   if (value.minAmount !== undefined && value.maxAmount !== undefined && value.minAmount > value.maxAmount) {
     context.addIssue({ code: z.ZodIssueCode.custom, path: ['maxAmount'], message: 'Số tiền tối đa phải lớn hơn hoặc bằng tối thiểu' });
   }

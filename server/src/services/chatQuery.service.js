@@ -162,6 +162,33 @@ function isFollowUp(text) {
   return !/\b(ngan sach|muc tieu|han muc|so du|con bao nhieu tien|giao dich|thu chi|thu nhap|chi tieu|tiet kiem|chi(?! tiet)|tieu|ton)\b/.test(text);
 }
 
+const spendingWords = /\b(chi|tieu|xai|ton|spend|spending|expenses?)\b/;
+const categoryWords = /\b(danh muc|nhom (?:chi|nao)|khoan nao|categor(?:y|ies))\b/;
+
+function asksWhySpendingIncreased(text, previous) {
+  const change = /\b(tang|nhieu hon|cao hon|chi them|tieu them|chenh lech|increas(?:e|ed)|more|higher)\b/;
+  const explanation = /\b(sao|ly do|giai thich|do dau|vi dau|do gi|why|explain|drove)\b/;
+  if (!change.test(text) || !(explanation.test(text) || categoryWords.test(text))) return false;
+  if (spendingWords.test(text)) return true;
+  if (/\b(thu nhap|tong thu|danh muc thu|khoan thu|so du|han muc|ngan sach|muc tieu|income|balance|budget)\b/.test(text)) return false;
+  return categoryWords.test(text) || spendingWords.test(previous);
+}
+
+function previousComparisonPeriod(target) {
+  const [year, month] = target.startDate.split('-').map(Number);
+  for (const months of [1, 3, 12]) {
+    if ((month - 1) % months === 0 && target.startDate === monthRange(year, month).startDate &&
+        target.endDate === monthRange(year, month + months - 1).endDate) {
+      return { startDate: monthRange(year, month - months).startDate, endDate: monthRange(year, month - 1).endDate };
+    }
+  }
+  const dayMs = 86400000;
+  const start = Date.parse(target.startDate);
+  const span = Date.parse(target.endDate) - start + dayMs;
+  const asDay = time => new Date(time).toISOString().slice(0, 10);
+  return { startDate: asDay(start - span), endDate: asDay(start - dayMs) };
+}
+
 function transactionRank(text) {
   if (!/\b(giao dich|khoan (chi|thu))\b/.test(text)) return;
   if (/\b(nho nhat|thap nhat|it tien nhat)\b/.test(text)) return 'smallest';
@@ -268,8 +295,13 @@ export async function resolveQuery(content, history, catalog, now, predict) {
       type: { expense: 'EXPENSE', 'income payment': 'INCOME' }[subject]
     };
   }
+  const previous = localQueryText(history.at(-1) ?? '');
+  const explainSpendingChange = !extras.combinePeriods && !extras.percentage && !extras.averageDaily &&
+    asksWhySpendingIncreased(filterText, previous);
+  const followsComparison = explainSpendingChange && spendingWords.test(previous) &&
+    (categoryWords.test(filterText) || !spendingWords.test(filterText)) && readPeriods(filterText, now)?.length === 0;
   const context = [];
-  if (isFollowUp(text)) {
+  if (isFollowUp(text) || followsComparison) {
     for (const message of history.slice(-20).reverse()) {
       context.unshift(message);
       if (!isFollowUp(normalizeText(message))) break;
@@ -281,11 +313,25 @@ export async function resolveQuery(content, history, catalog, now, predict) {
   const local = localPlan(text, context.map(normalizeText), now);
   if (!context.length && /\b(vi do|thang do|ky do|danh muc do|cai kia)\b/.test(text)) return clarify();
   if (!local.periods || local.periods.some(p => !period.safeParse(p).success)) return invalidPeriod();
+  const previousPlan = followsComparison ? await resolveQuery(history.at(-1), [], catalog, now) : null;
+  if (explainSpendingChange) {
+    const periods = previousPlan?.topic === 'transactions' ? previousPlan.periods : local.periods;
+    const [target = monthRange(now.getFullYear(), now.getMonth() + 1), explicitBaseline] = periods;
+    const precedingMonth = /\bthang (?:\d{1,2}|truoc|vua roi)(?:[/-]\d{4})?.*\bso voi thang truoc\b/.test(text);
+    const baseline = !explicitBaseline || precedingMonth ? previousComparisonPeriod(target) : explicitBaseline;
+    if (periods.length > 2 || (target.startDate === baseline.startDate && target.endDate === baseline.endDate)) {
+      return { facts: english
+        ? 'Which two distinct periods would you like me to compare?'
+        : 'Bạn muốn mình so sánh hai khoảng thời gian nào để giải thích mức tăng?' };
+    }
+    Object.assign(local, { topic: 'transactions', type: 'EXPENSE', view: 'total', periods: [target, baseline], explainSpendingChange });
+  }
 
   const allWallets = /\b(tat ca|cac|moi|toan bo) (cac )?vi\b/.test(text) ||
     /\btheo vi(?:\s*[?.!]*$|\s+(?:thang|nam|quy|tuan|hom|ngay)\b)/.test(text);
-  const walletMention = /\b(vi|tien mat|qua the)\b/.test(text) && !/\b(vi nao|vi sao|vi du)\b/.test(text);
-  const walletNames = walletMention && !allWallets ? requestedWalletList(text, catalog.wallet) : [];
+  const walletText = localQueryText(content.replace(/\bvì\s/giu, ' ')).replace(/\b(vi nao|vi sao|vi du|vi dau|vi gi)\b/g, ' ');
+  const walletMention = /\b(vi|tien mat|qua the)\b/.test(walletText);
+  const walletNames = walletMention && !allWallets ? requestedWalletList(walletText, catalog.wallet) : [];
   if (walletNames.length && ['transactions', 'balances', 'budgets'].includes(local.topic)) {
     const selected = [];
     for (const name of walletNames) {
@@ -305,7 +351,7 @@ export async function resolveQuery(content, history, catalog, now, predict) {
     const items = catalog[key];
     let matches = matchingNames(items, text, key === 'wallet');
     if (key === 'category' && extras.excludedCategories) matches = matches.filter(c => !extras.excludedCategories.some(e => e.id === c.id));
-    if (!matches.length && !(key === 'wallet' && (walletMention || allWallets))) {
+    if (!matches.length && !followsComparison && !(key === 'wallet' && (walletMention || allWallets))) {
       for (let index = context.length - 1; index >= 0 && !matches.length; index--) {
         matches = matchingNames(items, context[index], key === 'wallet');
       }
@@ -316,6 +362,25 @@ export async function resolveQuery(content, history, catalog, now, predict) {
     }
     if (matches.length) named[key] = matches[0].name;
   }
+  if (previousPlan?.topic === 'transactions') {
+    if (!walletMention && !allWallets && !named.wallet) {
+      if (previousPlan.wallets) extras.wallets = previousPlan.wallets;
+      else named.wallet = previousPlan.wallet?.name;
+    }
+    if (!named.category && !extras.excludedCategories) {
+      if (previousPlan.excludedCategories) extras.excludedCategories = previousPlan.excludedCategories;
+      else named.category = previousPlan.category?.name;
+    }
+    if (!extras.search && !/\bghi chu\b/.test(text) && previousPlan.search) extras.search = previousPlan.search;
+    if (extras.minAmount == null && extras.maxAmount == null) {
+      for (const [bound, exclusive] of [['minAmount', 'minExclusive'], ['maxAmount', 'maxExclusive']]) {
+        if (previousPlan[bound] != null) {
+          extras[bound] = previousPlan[bound];
+          extras[exclusive] = previousPlan[exclusive];
+        }
+      }
+    }
+  }
 
   // Use exact filters for simple ledger requests. Resolve complex phrasing with AI.
   const ledger = /^((liet ke|xem|cac) )*giao dich (bang |qua |trong )?(vi [\p{L}\d ]+ |tien mat )?thang (nay|truoc|\d{1,2}(?:[/-]\d{4}| nam \d{4})?)[?.!]*$/u;
@@ -325,7 +390,7 @@ export async function resolveQuery(content, history, catalog, now, predict) {
   const simpleRank = /^(giao dich( (thu|chi))?|khoan (thu|chi)) (nao )?(co )?(so tien )?(lon nhat|cao nhat|nhieu tien nhat|nho nhat|thap nhat|it tien nhat)[?.!]*$/.test(text);
   let plan = local;
   const needsNote = /\bghi chu\b/.test(text) && !extras.search;
-  if (predict && !simple && !simpleRank && (!Object.keys(extras).length || needsNote) && text === normalizeText(content)) {
+  if (predict && !explainSpendingChange && !simple && !simpleRank && (!Object.keys(extras).length || needsNote) && text === normalizeText(content)) {
     const names = Object.fromEntries(Object.entries(catalog).map(([key, items]) =>
       [key, items.slice(0, 80).map(item => item.name)]));
     const prompt = plannerPrompt(names, now);
@@ -342,7 +407,7 @@ export async function resolveQuery(content, history, catalog, now, predict) {
     }
   }
   // Keep explicit requests anchored even if the model has picked an adjacent intent.
-  if (/\bcon bao nhieu tien\b/.test(text) && local.topic === 'balances' && /\bthang nay\b/.test(text)) {
+  if (!explainSpendingChange && /\bcon bao nhieu tien\b/.test(text) && local.topic === 'balances' && /\bthang nay\b/.test(text)) {
     plan = { topic: 'overview', periods: local.periods, view: 'total' };
   }
   if (plan.language === 'en' || plan.language === 'vi') english = plan.language === 'en';
@@ -364,13 +429,13 @@ export async function resolveQuery(content, history, catalog, now, predict) {
     plan.topic = local.topic === 'advice' ? 'overview' : local.topic;
   }
   if (plan.topic === 'transactions') {
-    const rankView = transactionRank(text);
+    const rankView = explainSpendingChange ? undefined : transactionRank(text);
     if (rankView && local.view === rankView) {
       plan.view = rankView;
       plan.type = local.type;
     } else if (local.type && local.topic === 'transactions') plan.type = local.type;
-    if (/\bthu (va )?chi\b/.test(text)) delete plan.type;
-    if (plan.view === 'total' && local.view === 'byCategory' && /\b(nhieu nhat|vao dau)\b/.test(text)) plan.view = 'byCategory';
+    if (!explainSpendingChange && /\bthu (va )?chi\b/.test(text)) delete plan.type;
+    if (!explainSpendingChange && plan.view === 'total' && local.view === 'byCategory' && /\b(nhieu nhat|vao dau)\b/.test(text)) plan.view = 'byCategory';
     if (/\bghi chu\b/.test(text) && !plan.search) return { facts: english
       ? 'What would you like me to look for in the transaction notes?'
       : 'Bạn muốn tìm cụm từ nào trong ghi chú giao dịch?' };

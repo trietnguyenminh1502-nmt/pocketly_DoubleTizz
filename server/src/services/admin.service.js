@@ -313,7 +313,8 @@ export class AdminService {
             select: { messages: true }
           },
           messages: {
-            orderBy: { createdAt: 'asc' }
+            orderBy: { createdAt: 'asc' },
+            select: { id: true, sessionId: true, role: true, content: true, createdAt: true }
           }
         }
       })

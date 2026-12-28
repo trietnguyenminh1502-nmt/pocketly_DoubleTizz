@@ -18,7 +18,7 @@ const getCurrencyFormatter = (currency) => {
 const normalizeCurrencySpacing = (value) => value.replace(/[\u00a0\u202f]/g, ' ');
 
 export const formatCurrency = (amount, currency = 'VND') => {
-  const numericAmount = Number(amount) || 0;
+  const numericAmount = typeof amount === 'bigint' ? amount : Number(amount) || 0;
   return normalizeCurrencySpacing(getCurrencyFormatter(currency).format(numericAmount));
 };
 

@@ -2,10 +2,19 @@ import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { FloatingChatWidget } from '@/components/chat/FloatingChatWidget';
 import { ChatInterface } from '@/components/chat/ChatInterface';
+import { TransactionsPage } from '@/pages/TransactionsPage';
 import { ToastProvider } from '@/components/ui';
 import { chatApi } from '@/api/chatNotificationUser';
+import { transactionApi, categoryApi, walletApi } from '@/api/finance';
+
+vi.mock('@/api/finance', () => ({
+  transactionApi: { list: vi.fn() },
+  categoryApi: { list: vi.fn() },
+  walletApi: { list: vi.fn() }
+}));
 
 vi.mock('@/api/chatNotificationUser', () => ({
   chatApi: {
@@ -156,6 +165,60 @@ describe('Trợ lý tài chính', () => {
     fireEvent.keyDown(input, { key: 'Tab' });
     expect(input).toHaveValue(suggestion);
     expect(chatApi.sendMessage).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    { linkName: 'Xem giao dịch', compare: false },
+    { linkName: 'Xem giao dịch · Ăn uống', compare: true }
+  ])('opens the real transaction page from $linkName and closes the floating panel', async ({ linkName, compare }) => {
+    const wallet = { id: 'cash', name: 'Tiền mặt' };
+    const category = { id: 'food', name: 'Ăn uống', type: 'EXPENSE', icon: 'Tag' };
+    const filters = { walletId: wallet.id, startDate: '2026-10-01', endDate: '2026-10-31', type: 'EXPENSE' };
+    const expected = { ...filters, ...(compare && { categoryId: category.id }) };
+    const tx = { id: 'tx', type: 'EXPENSE', note: 'Cà phê đúng bộ lọc', amount: 40000, date: '2026-10-12', wallet, category };
+    const oldTx = { ...tx, id: 'old', type: 'INCOME', note: 'Khoản thu trước khi đổi bộ lọc' };
+    transactionApi.list.mockImplementation(async applied => ({
+      data: {
+        transactions: applied.page === 7 ? [oldTx] : [tx],
+        meta: { page: applied.page, total: 1, totalPages: applied.page === 7 ? 7 : 1 }
+      }
+    }));
+    walletApi.list.mockResolvedValue({ data: { wallets: [wallet] } });
+    categoryApi.list.mockResolvedValue({ data: { categories: [category] } });
+    const transactionLinks = compare ? [
+      { label: 'Tháng 10/2026', filters },
+      { label: 'Tháng 9/2026', filters: { ...filters, startDate: '2026-09-01', endDate: '2026-09-30' } },
+      { label: category.name, filters: expected },
+      { label: 'Đi lại', filters: { ...filters, categoryId: 'travel' } }
+    ] : [{ filters }];
+    chatApi.getMessages.mockResolvedValue({ data: { messages: [
+      message, reply('Lịch sử cũ chưa có liên kết.'),
+      { ...reply('Đã tìm thấy một khoản chi.'), id: 'new-reply', transactionLinks }
+    ] } });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <MemoryRouter initialEntries={['/transactions?page=7&type=INCOME']}>
+        <QueryClientProvider client={client}>
+          <ToastProvider>
+            <Routes><Route path="/transactions" element={<TransactionsPage />} /></Routes>
+            <FloatingChatWidget />
+          </ToastProvider>
+        </QueryClientProvider>
+      </MemoryRouter>
+    );
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Chọn ' + oldTx.note }));
+    expect(screen.getByText(/Đã chọn/)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Mở chat nhanh' }));
+    const link = await screen.findByRole('link', { name: linkName });
+    if (compare) expect(screen.getByRole('link', { name: 'Xem giao dịch · Đi lại' })).toBeVisible();
+    fireEvent.click(link);
+    await waitFor(() => expect(transactionApi.list).toHaveBeenLastCalledWith(expect.objectContaining({ ...expected, page: 1 })));
+    expect(await screen.findByText(tx.note)).toBeVisible();
+    expect(screen.queryByText(/Đã chọn/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mở chat nhanh' })).toHaveAttribute('aria-expanded', 'false');
+    for (const label of ['Chi tiêu', 'Tiền mặt', 'Từ 01/10/2026', 'Đến 31/10/2026', ...(compare ? [category.name] : [])]) {
+      expect(screen.getByRole('button', { name: 'Bỏ lọc ' + label })).toBeVisible();
+    }
   });
 
   it('handles ArrowRight only after a reply in the current conversation', async () => {

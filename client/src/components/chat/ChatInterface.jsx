@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useId, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { ArrowRight, ArrowUp, History, Trash2, Plus, Loader2, X, MessageCircle, Bot } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUp, History, Trash2, Plus, Loader2, X, MessageCircle, Bot, ExternalLink } from 'lucide-react';
 import { chatApi } from '@/api/chatNotificationUser';
 import { Button, Modal, ConfirmDialog, Skeleton, useToast } from '@/components/ui';
 import { cn } from '@/utils/cn';
@@ -16,6 +17,26 @@ const suggestions = [
 const dateFormat = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const timeFormat = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit' });
 const iconStyle = 'chat-icon-button grid size-10 shrink-0 place-items-center rounded-control disabled:opacity-40';
+
+function TransactionLinks({ links, onNavigate }) {
+  if (!links?.length) return null;
+  return (
+    <div className="mt-3 flex flex-wrap gap-2">
+      {links.map(({ label, filters }, index) => (
+        <Link key={index} to={{ pathname: '/transactions', search: new URLSearchParams(filters).toString() }}
+          className="chat-follow-up-button inline-flex min-h-9 items-center gap-2 rounded-control px-3 py-1.5 text-sm font-medium"
+          onClick={(event) => {
+            if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+              onNavigate?.();
+            }
+          }}>
+          Xem giao dịch{links.length > 1 ? ` · ${label}` : ''}
+          <ExternalLink size={14} aria-hidden="true" className="shrink-0" />
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export const ChatInterface = ({ isWidget = false, onClose }) => {
   const queryClient = useQueryClient();
@@ -289,6 +310,7 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
                   ) : (
                     <div className="chat-bot-message rounded-card rounded-tl-sm px-4 py-3">
                       <BotMessage content={message.content} />
+                      <TransactionLinks links={message.transactionLinks} onNavigate={onClose} />
                     </div>
                   )}
                 </article>

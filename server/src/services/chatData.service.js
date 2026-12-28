@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import { prisma } from '../config/prisma.js';
 import { TransactionService } from './transaction.service.js';
 import { BudgetService } from './budget.service.js';
@@ -33,19 +34,33 @@ async function breakdown(userId, filters, plan, catalog) {
   return lines;
 }
 
-async function transactions(userId, plan, period, catalog) {
-  const { wallet, category, view, search, minAmount, maxAmount, english } = plan;
-  const type = plan.type ?? (plan.percentage ? category?.type ?? 'EXPENSE' : undefined);
-  const rank = view === 'largest' || view === 'smallest';
-  const list = view === 'list';
-  const filters = {
-    ...period, walletId: wallet?.id, categoryId: category?.id, type,
-    search, minAmount: minAmount ?? undefined, maxAmount: maxAmount ?? undefined,
+function transactionFilters(plan, period) {
+  return {
+    ...period, walletId: plan.wallet?.id, categoryId: plan.category?.id,
+    type: plan.type ?? (plan.percentage ? plan.category?.type ?? 'EXPENSE' : undefined),
+    search: plan.search, minAmount: plan.minAmount ?? undefined, maxAmount: plan.maxAmount ?? undefined,
     excludeCategoryIds: plan.excludedCategories?.map(c => c.id),
     walletIds: plan.wallets?.map(w => w.id),
-    minExclusive: plan.minExclusive, maxExclusive: plan.maxExclusive,
-    limit: list ? DETAIL_LIMIT : 1
+    minExclusive: plan.minExclusive, maxExclusive: plan.maxExclusive
   };
+}
+
+function ledgerLink(label, filters) {
+  return {
+    label,
+    filters: Object.fromEntries(Object.entries(filters).filter(([, value]) => value != null && value !== false))
+  };
+}
+
+async function transactions(userId, plan, period, catalog) {
+  const { wallet, category, view, search, minAmount, maxAmount, english } = plan;
+  const rank = view === 'largest' || view === 'smallest';
+  const list = view === 'list';
+  const filters = transactionFilters(plan, period);
+  const { type } = filters;
+  const transactionLink = ledgerLink(periodLabel(period, english), {
+    ...filters, ...(rank && { sortBy: 'amount', order: view === 'smallest' ? 'asc' : 'desc' })
+  });
   const title = heading([
     periodLabel(period, english), plan.wallets?.map(w => w.name).join(', ') || wallet?.name || (english ? 'All wallets' : 'Tất cả ví'), category?.name,
     type === 'INCOME' ? (english ? 'Income' : 'Thu nhập') : type === 'EXPENSE' ? (english ? 'Spending' : 'Chi tiêu') : null,
@@ -65,12 +80,12 @@ async function transactions(userId, plan, period, catalog) {
     const sum = groups.reduce((total, row) => total + Number(row._sum.amount || 0), 0);
     const subtotal = Number(groups.find(row => row.categoryId === category.id)?._sum.amount || 0);
     const scope = type === 'INCOME' ? (english ? 'total income' : 'tổng thu nhập') : (english ? 'total spending' : 'tổng chi tiêu');
-    if (!sum) return { facts: title + '\n\n' + (english ? `No ${scope} in this period to calculate a percentage.` : `Không có ${scope} trong phạm vi này để tính tỷ trọng.`), empty: true };
-    return { facts: title + '\n\n' + `${markdown(category.name)}: **${formatPercent(subtotal * 100 / sum)}** (${money(subtotal)} / ${money(sum)} ${scope}).`, empty: true };
+    if (!sum) return { facts: title + '\n\n' + (english ? `No ${scope} in this period to calculate a percentage.` : `Không có ${scope} trong phạm vi này để tính tỷ trọng.`), empty: true, transactionLink };
+    return { facts: title + '\n\n' + `${markdown(category.name)}: **${formatPercent(subtotal * 100 / sum)}** (${money(subtotal)} / ${money(sum)} ${scope}).`, empty: true, transactionLink };
   }
-  if (rank) return rankedTransactions(userId, plan, filters, title);
+  if (rank) return { ...await rankedTransactions(userId, plan, filters, title), transactionLink };
 
-  const { transactions: rows, meta } = await TransactionService.listTransactions(userId, filters);
+  const { transactions: rows, meta } = await TransactionService.listTransactions(userId, { ...filters, limit: list ? DETAIL_LIMIT : 1 });
   const { total, totalIncome, totalExpense } = meta;
   const summary = { resultCount: total, total: type === 'INCOME' ? totalIncome : type === 'EXPENSE' ? totalExpense : undefined,
     totalIncome, totalExpense };
@@ -81,12 +96,12 @@ async function transactions(userId, plan, period, catalog) {
       const dates = await prisma.transaction.findMany({ where: TransactionService.buildWhere(userId, filters), select: { date: true } });
       days = new Set(dates.map(({ date }) => [date.getFullYear(), date.getMonth(), date.getDate()].join('-'))).size;
     }
-    if (!days) return { facts: title + '\n\n' + (english ? 'No spending days to average.' : 'Không có ngày phát sinh chi tiêu để tính trung bình.'), empty: true, summary };
+    if (!days) return { facts: title + '\n\n' + (english ? 'No spending days to average.' : 'Không có ngày phát sinh chi tiêu để tính trung bình.'), empty: true, summary, transactionLink };
     return { facts: title + '\n\n' + (english
       ? `Average daily spending: **${money(Math.round(totalExpense / days))}/day**, over ${days} ${plan.activeDaysOnly ? 'days with spending' : 'calendar days (including days with no spending)'}.`
-      : `Trung bình chi **${money(Math.round(totalExpense / days))}/ngày**, ${plan.activeDaysOnly ? `tính trên ${days} ngày có chi tiêu` : `tính trên toàn bộ ${days} ngày lịch, bao gồm ngày không phát sinh chi tiêu`}.`), empty: true, summary };
+      : `Trung bình chi **${money(Math.round(totalExpense / days))}/ngày**, ${plan.activeDaysOnly ? `tính trên ${days} ngày có chi tiêu` : `tính trên toàn bộ ${days} ngày lịch, bao gồm ngày không phát sinh chi tiêu`}.`), empty: true, summary, transactionLink };
   }
-  if (!total) return { facts: title + '\n\n' + (english ? 'No transactions match these filters.' : 'Không có giao dịch khớp với bộ lọc này.'), empty: true, summary };
+  if (!total) return { facts: title + '\n\n' + (english ? 'No transactions match these filters.' : 'Không có giao dịch khớp với bộ lọc này.'), empty: true, summary, transactionLink };
 
   const lines = [title, '', english ? `I found **${total} matching ${total === 1 ? 'transaction' : 'transactions'}**.` : `Có **${total} giao dịch** khớp với bộ lọc.`];
   if (type !== 'EXPENSE') lines.push(`- ${english ? 'Total income' : 'Tổng thu'}: ${money(totalIncome)}`);
@@ -108,7 +123,7 @@ async function transactions(userId, plan, period, catalog) {
   if (['byWallet', 'byCategory'].includes(view) && groups.length) {
     lines.push('', heading([view === 'byWallet' ? (english ? 'By wallet' : 'Theo ví') : (english ? 'By category' : 'Theo danh mục')]), ...groups);
   }
-  return { facts: lines.join('\n'), details, groups, meta, summary };
+  return { facts: lines.join('\n'), details, groups, meta, summary, transactionLink };
 }
 
 async function rankedTransactions(userId, plan, filters, scope) {
@@ -161,6 +176,81 @@ function difference(first, second, type, periods, english) {
     lines.push(!delta ? `- ${label} ${english ? 'was unchanged' : 'không đổi'}` : `- ${label} ${delta > 0 ? (english ? 'rose by' : 'tăng') : (english ? 'fell by' : 'giảm')} ${money(Math.abs(delta))}${rate}`);
   }
   return lines.join('\n');
+}
+
+async function explainSpendingIncrease(userId, plan, catalog) {
+  const { english, periods } = plan;
+  const labels = periods.map(period => periodLabel(period, english));
+  const filters = periods.map(period => transactionFilters(plan, period));
+  // Both periods use one database snapshot, even if a transaction is edited during the comparison.
+  const rowsByPeriod = await prisma.$transaction(filters.map(filter => prisma.transaction.groupBy({
+    by: ['categoryId'],
+    where: TransactionService.buildWhere(userId, filter),
+    _sum: { amount: true },
+    _count: { _all: true }
+  })), { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
+
+  const zero = new Prisma.Decimal(0);
+  const format = value => money(BigInt(value.toFixed(0)));
+  const totals = rowsByPeriod.map(rows => rows.reduce((sum, row) => sum.plus(row._sum.amount ?? zero), zero));
+  const [targetTotal, baselineTotal] = totals;
+  const net = targetTotal.minus(baselineTotal);
+  const [targetMap, baselineMap] = rowsByPeriod.map(rows => new Map(rows.map(row => [row.categoryId, row._sum.amount])));
+  const names = new Map(catalog.category.map(category => [category.id, category.name]));
+  const categories = Array.from(new Set([...targetMap.keys(), ...baselineMap.keys()]), id => {
+    const target = targetMap.get(id) ?? zero;
+    const baseline = baselineMap.get(id) ?? zero;
+    return { id, name: names.get(id) ?? (english ? 'Other' : 'Khác'), target, baseline, increase: target.minus(baseline) };
+  });
+  const increases = categories.filter(category => category.increase.gt(0))
+    .sort((a, b) => b.increase.comparedTo(a.increase) || a.name.localeCompare(b.name, 'vi') || a.id.localeCompare(b.id));
+  const reduction = categories.reduce((sum, { increase }) => increase.lt(0) ? sum.minus(increase) : sum, zero);
+
+  const scope = plan.wallets?.map(wallet => wallet.name).join(', ') || plan.wallet?.name || (english ? 'All wallets' : 'Tất cả ví');
+  const comparison = net.gt(0)
+    ? (english ? `Total spending rose by **${format(net)}**.` : `Tổng chi tăng **${format(net)}**.`)
+    : net.lt(0)
+      ? (english ? `Total spending fell by **${format(net.abs())}**.` : `Tổng chi giảm **${format(net.abs())}**.`)
+      : (english ? 'Total spending was unchanged.' : 'Tổng chi không đổi.');
+  const lines = [
+    heading([labels[0] + (english ? ' vs. ' : ' so với ') + labels[1], scope]),
+    `${comparison} ${english ? 'Current period' : 'Kỳ đang xem'} **${format(targetTotal)}**, ${english ? 'baseline' : 'kỳ đối chiếu'} **${format(baselineTotal)}**.`
+  ];
+  if (!categories.length) {
+    lines.push(english ? 'There are no matching recorded expenses in either period.' : 'Cả hai kỳ đều chưa có giao dịch chi khớp với bộ lọc.');
+  } else if (!increases.length) {
+    lines.push(english ? 'No category recorded higher spending.' : 'Không có danh mục nào tăng chi.');
+  } else {
+    if (!baselineMap.size) lines.push(english ? 'The baseline has no matching recorded expenses.' : 'Kỳ đối chiếu chưa có giao dịch chi khớp với bộ lọc.');
+    const largest = increases[0].increase;
+    const leaders = increases.filter(category => category.increase.eq(largest)).map(category => markdown(category.name));
+    lines.push(
+      english ? `Largest increase: **${leaders.join(', ')}** (+${format(largest)}).`
+        : `Tăng nhiều nhất: **${leaders.join(', ')}** (+${format(largest)}).`,
+      [
+        english ? '**Categories with higher spending**' : '**Danh mục tăng chi**',
+        ...increases.map(({ name, target, baseline, increase }) =>
+          `- **${markdown(name)}** · +${format(increase)} (${format(baseline)} → ${format(target)})`)
+      ].join('\n')
+    );
+    if (reduction.gt(0)) lines.push(english
+      ? `Other categories spent **${format(reduction)}** less in total.`
+      : `Các danh mục giảm chi đã bù lại **${format(reduction)}**.`);
+  }
+
+  return {
+    facts: lines.join('\n\n'),
+    transactionLinks: [
+      ...filters.map((filter, index) => ledgerLink(labels[index], filter)),
+      ...increases.map(({ id, name }) => ledgerLink(name, { ...filters[0], categoryId: id }))
+    ],
+    summaries: rowsByPeriod.map((rows, index) => ({
+      resultCount: rows.reduce((count, row) => count + row._count._all, 0),
+      total: totals[index].toNumber(),
+      totalIncome: 0,
+      totalExpense: totals[index].toNumber()
+    }))
+  };
 }
 
 async function budgets(userId, period, category, english, dailyNow) {
@@ -243,6 +333,7 @@ async function execute(userId, plan, catalog, now) {
       return Promise.all(periods.map(period => budgets(userId, period, plan.category, english, plan.budgetDaily ? now : undefined)));
     case 'overview':
     case 'transactions': {
+      if (plan.explainSpendingChange) return [await explainSpendingIncrease(userId, plan, catalog)];
       const results = await Promise.all(periods.map(p => transactions(userId, plan, p, catalog)));
       if (plan.combinePeriods && periods.every(Boolean)) {
         const scopes = periods.map(period => TransactionService.buildWhere(userId, { ...period, type: plan.type,
@@ -284,7 +375,8 @@ export async function lookupFinancialData(userId, content, history = [], predict
   const sections = await execute(userId, plan, catalog, now);
   const facts = sections.map(s => s.facts).join('\n\n');
   const details = sections.flatMap(s => s.details ? [s.details] : []).join('\n\n');
-  const summaries = sections.flatMap(section => section.summary ? [section.summary] : []);
+  const transactionLinks = sections.flatMap(section => section.transactionLinks ?? (section.transactionLink ? [section.transactionLink] : []));
+  const summaries = sections.flatMap(section => section.summaries ?? (section.summary ? [section.summary] : []));
   const { topic, view, type, minAmount, maxAmount } = plan;
   const suggestionContext = {
     topic, view, type, search: plan.search && plain(plan.search), minAmount, maxAmount,
@@ -294,7 +386,9 @@ export async function lookupFinancialData(userId, content, history = [], predict
     excludedCategories: plan.excludedCategories?.slice(0, 3).map(c => plain(c.name)),
     ...(summaries.length === 1 ? summaries[0] : { summaries: summaries.slice(0, 3) })
   };
-  if (plan.view === 'largest' || plan.view === 'smallest' || sections.every(s => s.empty)) return { facts, suggestionContext };
+  if (plan.explainSpendingChange || plan.view === 'largest' || plan.view === 'smallest' || sections.every(s => s.empty)) {
+    return { facts, suggestionContext, transactionLinks };
+  }
 
   // Only computed facts go to the model. The backend owns the figures and the list.
   const evidence = sections.map(({ facts, groups, details }) => ({ facts, groups, details }));
@@ -302,7 +396,7 @@ export async function lookupFinancialData(userId, content, history = [], predict
 Pocketly đã hiển thị số liệu và chi tiết. Chỉ thêm một hoặc hai câu nếu chúng trực tiếp giúp trả lời câu hỏi. Nếu số liệu đã đủ cho câu tra cứu, chỉ trả về NO_COMMENT. Không lặp số liệu, không viết chữ số và không tự tính. Không suy rộng từ danh sách mẫu hay gán nguyên nhân cho người dùng. Phân biệt thu chi trong kỳ, số dư, ngân sách và tiến độ mục tiêu.
 Dữ liệu tra cứu của lượt này:
 ${JSON.stringify(evidence)}`;
-  return { facts, details, instruction, suggestionContext, hasTransactions: sections.some(s => s.meta?.total) };
+  return { facts, details, instruction, suggestionContext, transactionLinks, hasTransactions: sections.some(s => s.meta?.total) };
 }
 
 export function renderFinancialReply(result, insight = '') {

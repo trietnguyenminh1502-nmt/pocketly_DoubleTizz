@@ -170,7 +170,10 @@ export class ChatbotService {
       : await this.generateReply(userId, content, lookup);
 
     const assistantMessage = await prisma.chatMessage.create({
-      data: { sessionId, role: 'assistant', content: response.assistantReply }
+      data: {
+        sessionId, role: 'assistant', content: response.assistantReply,
+        transactionLinks: lookup?.transactionLinks?.length ? lookup.transactionLinks : undefined
+      }
     });
     rememberSuggestionContext(assistantMessage.id, lookup?.suggestionContext);
     await prisma.chatSession.update({

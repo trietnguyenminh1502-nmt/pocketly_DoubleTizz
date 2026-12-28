@@ -96,6 +96,136 @@ it('reads the same wallet and inclusive dates as the ledger before calling AI, t
   expect(history.messages.at(-1).id).toBe(assistantMessage.id);
 });
 
+const auth = owner => `Bearer ${generateAccessToken({ userId: owner })}`;
+
+it('persists the exact cash, date and expense filters and opens the same ledger rows', async () => {
+  const old = await prisma.chatMessage.create({
+    data: { sessionId: session.id, role: 'assistant', content: 'Lịch sử trước khi có liên kết' }
+  });
+  const messagesUrl = `/api/v1/chat/sessions/${session.id}/messages`;
+  const response = await request(app).post(messagesUrl).set('Authorization', auth(userId))
+    .send({ content: 'Tổng chi bằng tiền mặt tháng 10/2026?' }).expect(200);
+  const assistant = response.body.data.assistantMessage;
+  expect(assistant.transactionLinks).toEqual([{
+    label: 'Tháng 10/2026',
+    filters: { walletId: cashId, startDate: '2026-10-01', endDate: '2026-10-31', type: 'EXPENSE' }
+  }]);
+
+  const history = await request(app).get(messagesUrl).set('Authorization', auth(userId)).expect(200);
+  expect(history.body.data.messages.find(message => message.id === assistant.id).transactionLinks).toEqual(assistant.transactionLinks);
+  expect(history.body.data.messages.find(message => message.id === old.id).transactionLinks).toBeNull();
+  await request(app).get(messagesUrl).set('Authorization', auth(owners[1])).expect(404);
+
+  const url = '/api/v1/transactions?' + new URLSearchParams(assistant.transactionLinks[0].filters);
+  const ledger = await request(app).get(url).set('Authorization', auth(userId)).expect(200);
+  expect(ledger.body.data.meta).toMatchObject({ total: 2, totalExpense: 40000, totalIncome: 0, page: 1 });
+  expect(ledger.body.data.transactions.map(tx => tx.note)).toEqual(['Cuối tháng', 'Đầu tháng']);
+  const other = await request(app).get(url).set('Authorization', auth(owners[1])).expect(200);
+  expect(other.body.data.transactions).toEqual([]);
+});
+
+it('replays multiple wallets and a strict amount boundary without widening an empty result', async () => {
+  const query = 'Tổng chi ví Tiền mặt và MoMo tháng 10/2026 trên 20 nghìn?';
+  const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, query);
+  const [link] = assistantMessage.transactionLinks;
+  expect(link.filters.walletIds).toHaveLength(2);
+  expect(link.filters.walletIds).toContain(cashId);
+  expect(link.filters).toMatchObject({ minAmount: 20000, minExclusive: true, type: 'EXPENSE' });
+  const params = new URLSearchParams(link.filters);
+  const url = '/api/v1/transactions?' + params;
+  const empty = await request(app).get(url).set('Authorization', auth(userId)).expect(200);
+  expect(empty.body.data.meta.total).toBe(0);
+
+  params.set('minAmount', '19000');
+  const ledger = await request(app).get('/api/v1/transactions?' + params).set('Authorization', auth(userId)).expect(200);
+  expect(ledger.body.data.transactions.map(tx => tx.note)).toEqual(['Cuối tháng', 'Ví khác', 'Đầu tháng']);
+});
+
+it('makes one exact ledger link per comparison period and omits links for usage help', async () => {
+  const comparison = await ChatbotService.sendMessage(userId, session.id, 'So sánh chi tiêu tiền mặt tháng 10/2026 với tháng 9/2026');
+  expect(comparison.assistantMessage.transactionLinks.map(({ filters }) => filters)).toEqual([
+    { startDate: '2026-10-01', endDate: '2026-10-31', walletId: cashId, type: 'EXPENSE' },
+    { startDate: '2026-09-01', endDate: '2026-09-30', walletId: cashId, type: 'EXPENSE' }
+  ]);
+  const help = await ChatbotService.sendMessage(userId, session.id, 'Làm thế nào để thêm một giao dịch mới?');
+  expect(help.assistantMessage.transactionLinks).toBeNull();
+});
+
+it('explains the net increase by category and opens each contributing category in the requested wallet and period', async () => {
+  const { userId: owner, walletId, momoId, categoryId: food } = await createOwner();
+  const [travel, housing, income] = await Promise.all([
+    prisma.category.create({ data: { userId: owner, name: 'Đi lại QA', type: 'EXPENSE', icon: 'Tag', color: '#123456' } }),
+    prisma.category.create({ data: { userId: owner, name: 'Nhà ở QA', type: 'EXPENSE', icon: 'Tag', color: '#123456' } }),
+    prisma.category.create({ data: { userId: owner, name: 'Lương QA', type: 'INCOME', icon: 'Tag', color: '#123456' } })
+  ]);
+  const expense = (categoryId, month, amount, note, wallet = walletId) => ({
+    userId: owner, walletId: wallet, categoryId, amount, note, type: 'EXPENSE', date: new Date(2026, month - 1, 10)
+  });
+  await prisma.transaction.createMany({ data: [
+    expense(food, 9, 100000, 'Ăn kỳ trước'),
+    expense(food, 10, 250000, 'Ăn kỳ này'),
+    expense(travel.id, 10, 100000, 'Chuyến đi mới'),
+    expense(housing.id, 9, 500000, 'Nhà kỳ trước'),
+    expense(housing.id, 10, 420000, 'Nhà kỳ này'),
+    expense(travel.id, 10, 999999, 'Ví khác', momoId),
+    expense(travel.id, 11, 999999, 'Ngoài kỳ'),
+    { ...expense(income.id, 10, 999999, 'Khoản thu'), type: 'INCOME' }
+  ] });
+  const chat = await ChatbotService.createSession(owner);
+  const url = `/api/v1/chat/sessions/${chat.id}/messages`;
+  const question = 'Vì sao chi tiêu ví Tiền mặt tháng 10/2026 tăng so với tháng 9/2026?';
+  const { body } = await request(app).post(url).set('Authorization', auth(owner)).send({ content: question }).expect(200);
+  const { assistantMessage, answeredBy } = body.data;
+  expect(answeredBy).toBe('Database');
+  expect(gemini).not.toHaveBeenCalled();
+  expect(groq).not.toHaveBeenCalled();
+  expect(assistantMessage.content).toContain('Tổng chi tăng **170.000 ₫**');
+  expect(assistantMessage.content).toContain('Tăng nhiều nhất: **Bữa trưa thử nghiệm** (+150.000 ₫)');
+  expect(assistantMessage.content).toContain('**Đi lại QA** · +100.000 ₫ (0 ₫ → 100.000 ₫)');
+  expect(assistantMessage.content).toContain('đã bù lại **80.000 ₫**');
+  expect(assistantMessage.content).not.toMatch(/999.999|Nhà ở QA.*\+/);
+
+  const categoryLinks = assistantMessage.transactionLinks.filter(link => link.filters.categoryId);
+  expect(categoryLinks.map(link => link.label)).toEqual(['Bữa trưa thử nghiệm', 'Đi lại QA']);
+  expect(assistantMessage.transactionLinks.slice(0, 2).map(link => link.filters.startDate)).toEqual(['2026-10-01', '2026-09-01']);
+  for (const [index, link] of categoryLinks.entries()) {
+    expect(link.filters).toEqual({
+      categoryId: [food, travel.id][index], walletId, type: 'EXPENSE', startDate: '2026-10-01', endDate: '2026-10-31'
+    });
+    const { body: ledger } = await request(app).get('/api/v1/transactions?' + new URLSearchParams(link.filters))
+      .set('Authorization', auth(owner)).expect(200);
+    expect(ledger.data.transactions.map(tx => tx.note)).toEqual([['Ăn kỳ này', 'Chuyến đi mới'][index]]);
+  }
+  const history = await request(app).get(url).set('Authorization', auth(owner)).expect(200);
+  expect(history.body.data.messages.at(-1).transactionLinks).toEqual(assistantMessage.transactionLinks);
+
+  const followUp = await lookupFinancialData(owner, 'Danh mục nào tăng nhiều nhất?', [question], undefined, new Date(2026, 11, 28));
+  expect(followUp.transactionLinks).toEqual(assistantMessage.transactionLinks);
+
+  const scopedFollowUp = await lookupFinancialData(owner, 'Danh mục nào làm mình chi nhiều hơn?',
+    ['So sánh chi tiêu tiền mặt tháng 10/2026 với tháng 9/2026 trên 150 nghìn'], undefined, new Date(2026, 11, 28));
+  expect(scopedFollowUp.transactionLinks.filter(link => link.filters.categoryId)).toEqual([{
+    label: 'Bữa trưa thử nghiệm',
+    filters: { categoryId: food, walletId, type: 'EXPENSE', minAmount: 150000, minExclusive: true, startDate: '2026-10-01', endDate: '2026-10-31' }
+  }]);
+});
+
+it('handles falling or empty spending periods and uses the previous month when the question gives none', async () => {
+  const now = new Date(2026, 9, 23);
+  const lower = await lookupFinancialData(userId, 'Sao tháng này chi tiêu tiền mặt nhiều hơn tháng trước?', [], undefined, new Date(2026, 8, 23));
+  expect(lower.facts).toContain('Tổng chi tăng **20.000 ₫**');
+  expect(lower.facts).toContain('Kỳ đối chiếu chưa có giao dịch chi');
+  const down = await lookupFinancialData(userId, 'Tại sao chi tiêu tiền mặt tháng 9/2026 tăng so với tháng 10/2026?', [], undefined, now);
+  expect(down.facts).toContain('Tổng chi giảm **20.000 ₫**');
+  expect(down.facts).toContain('Không có danh mục nào tăng chi.');
+  expect(down.transactionLinks).toHaveLength(2);
+  const implicit = await lookupFinancialData(userId, 'Chi tiêu tăng vì sao?', [], undefined, now);
+  expect(implicit.transactionLinks.slice(0, 2).map(link => link.filters.startDate)).toEqual(['2026-10-01', '2026-09-01']);
+  const empty = await lookupFinancialData(userId, 'Vì sao tháng 10/2025 chi tiêu tăng?', [], undefined, now);
+  expect(empty.facts).toContain('Cả hai kỳ đều chưa có giao dịch chi khớp');
+  expect(empty.transactionLinks).toHaveLength(2);
+});
+
 const suggestionEndpoint = '/api/v1/chat/suggest';
 const suggest = (assistantMessageId, owner = userId) => request(app).post(suggestionEndpoint)
   .set('Authorization', `Bearer ${generateAccessToken({ userId: owner })}`)
@@ -293,6 +423,16 @@ it('answers which transaction had the most money with one ranked result across i
   const top = await lookupFinancialData(rankedUser, 'Top 2 giao dịch nhiều tiền nhất tháng 8/2026');
   expect(top.facts).toContain('**2 giao dịch lớn nhất**');
   expect(top.facts.indexOf('Giao dịch đứng đầu')).toBeLessThan(top.facts.indexOf('Giao dịch đứng sau'));
+
+  for (const [questionType, type] of [['thu', 'INCOME'], ['chi', 'EXPENSE']]) {
+    const result = await ChatbotService.sendMessage(rankedUser, rankedSession.id,
+      `Tổng ${questionType} bằng tiền mặt tháng 8/2026?`);
+    const [link] = result.assistantMessage.transactionLinks;
+    expect(link.filters).toMatchObject({ type, walletId, startDate: '2026-08-01', endDate: '2026-08-31' });
+    const ledger = await request(app).get('/api/v1/transactions?' + new URLSearchParams(link.filters))
+      .set('Authorization', auth(rankedUser)).expect(200);
+    expect(ledger.body.data.transactions.map(tx => tx.type)).toEqual([type]);
+  }
 });
 
 it('answers in the question language and acknowledges unavailable information without guessing', async () => {

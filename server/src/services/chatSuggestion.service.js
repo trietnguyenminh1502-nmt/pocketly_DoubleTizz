@@ -11,7 +11,7 @@ const contexts = new Map();
 const suggestions = new Map();
 const categoryScope = userId => ({ OR: [{ userId }, { userId: null }] });
 const capabilities = {
-  transactions: 'Xem chi tiết, tổng và xếp hạng thu chi đã ghi nhận; lọc theo kỳ, ví, danh mục; so sánh hai kỳ.',
+  transactions: 'Xem chi tiết, tổng và xếp hạng thu chi; lọc theo kỳ, ví, danh mục; so sánh hai kỳ và giải thích danh mục làm tăng chi.',
   budgets: 'Xem hạn mức, đã chi, còn lại theo tháng; tính mức chi mỗi ngày còn lại nếu có ngân sách tháng này.',
   goals: 'Xem tiến độ và số tiền còn thiếu của mục tiêu tiết kiệm.',
   balances: 'Xem số dư hiện tại của các ví Pocketly.',
@@ -73,10 +73,10 @@ function comparableQuestion(text) {
 function querySignature(plan) {
   const { topic, view, type, periods, category, wallet, wallets, goal, search, minAmount, maxAmount,
     minExclusive, maxExclusive, excludedCategories, rankLimit, rankOffset, averageDaily,
-    activeDaysOnly, budgetDaily, percentage, combinePeriods } = plan;
+    activeDaysOnly, budgetDaily, percentage, combinePeriods, explainSpendingChange } = plan;
   return JSON.stringify([topic, view, type, periods, category?.id, wallet?.id, wallets?.map(w => w.id),
     goal?.id, search, minAmount, maxAmount, minExclusive, maxExclusive, excludedCategories?.map(c => c.id),
-    rankLimit, rankOffset, averageDaily, activeDaysOnly, budgetDaily, percentage, combinePeriods]);
+    rankLimit, rankOffset, averageDaily, activeDaysOnly, budgetDaily, percentage, combinePeriods, explainSpendingChange]);
 }
 
 async function validateSuggestion(raw, history, userId, now, snapshot) {
