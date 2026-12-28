@@ -157,7 +157,7 @@ export const ProfilePage = () => {
             <span className="text-sm font-medium text-secondary">Giao diện</span>
             <div className="flex flex-wrap items-center justify-between gap-3 border-y border-border py-3">
               <span className="text-sm">Chế độ: {theme === 'dark' ? 'Tối (Dark)' : 'Sáng (Light)'}</span>
-              <AppearanceButton withLabel />
+              <AppearanceButton withLabel showWorkspacePhotos />
             </div>
           </div>
         </Card>

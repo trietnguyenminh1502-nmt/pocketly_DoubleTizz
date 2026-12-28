@@ -1,18 +1,10 @@
 import { useState } from 'react';
+import { photoScenes, photoUrl } from '@/assets/login/photos';
+import { useTheme } from '@/context/ThemeContext';
 import { PocketlyLogo } from '@/components/PocketlyLogo';
 import { AppearanceButton } from '@/components/ui/AppearanceButton';
 import { Link, useLocation } from 'react-router-dom';
 import './photo-layout.css';
-
-const photos = import.meta.glob('../assets/login/*.webp', { eager: true, import: 'default' });
-const photoUrl = (key, width) => photos[`../assets/login/${key}-${width}.webp`];
-const scenes = [
-  { key: 'cafe', name: 'Buổi sáng ở quán cà phê' },
-  { key: 'friends', name: 'Gặp gỡ bạn bè' },
-  { key: 'study', name: 'Góc học tập' },
-  { key: 'bay', name: 'Vịnh Hạ Long' },
-  { key: 'portrait', name: 'Ảnh chân dung' },
-];
 
 function PhotoHeader({ step, scene }) {
   const { hash } = useLocation();
@@ -43,48 +35,51 @@ function PhotoHeader({ step, scene }) {
   );
 }
 
-function PhotoPicker({ active, onSelect }) {
+function PhotoPicker({ scenes, active, onSelect }) {
   return (
     <div className="auth-gallery" role="group" aria-label="Chọn ảnh nền">
       <span className="auth-counter" aria-hidden="true">
-        {String(active + 1).padStart(2, '0')}
+        {String(Math.max(0, scenes.findIndex(scene => scene.key === active) + 1)).padStart(2, '0')}
         <span />
         {String(scenes.length).padStart(2, '0')}
       </span>
-      {scenes.map((scene, index) => (
+      {scenes.map(scene => (
         <button
           key={scene.key}
           type="button"
           aria-label={scene.name}
-          aria-pressed={active === index}
-          onClick={() => onSelect(index)}
+          aria-pressed={active === scene.key}
+          onClick={() => onSelect(scene.key)}
         >
-          <img src={photoUrl(scene.key, 224)} alt="" />
+          <img src={scene.src || photoUrl(scene.key, 224)} alt="" />
         </button>
       ))}
     </div>
   );
 }
 
-export function PhotoLayout({ step, title, subtitle, children, actions, sectionLinks, compact = false, defaultScene = 'cafe' }) {
+export function PhotoLayout({ step, title, subtitle, children, actions, sectionLinks, compact = false }) {
+  const appearance = useTheme();
   const { state } = useLocation();
-  const [active, setActive] = useState(() =>
-    Math.max(0, scenes.findIndex(scene => scene.key === (state?.scene ?? defaultScene)))
-  );
-  const { key } = scenes[active];
+  const [localPhoto, setLocalPhoto] = useState(() => state?.scene || 'bay');
+  const scenes = appearance?.workspacePhotos ?? photoScenes;
+  const active = appearance?.publicPhoto ?? localPhoto;
+  const selected = scenes.find(scene => scene.key === active) || scenes.find(scene => scene.key === 'bay') || scenes[0];
+  const setActive = appearance?.setPublicPhoto ?? setLocalPhoto;
+  const key = selected?.key;
   const isPublic = compact || Boolean(sectionLinks);
   const Content = isPublic ? 'div' : 'main';
 
   return (
     <div className={compact ? 'auth-page photo-banner' : 'auth-page'} data-step={step}>
       <div className="auth-backdrop" data-scene={key}>
-        <img
+        {selected && <img
           alt=""
           fetchPriority="high"
-          src={photoUrl(key, 2048)}
-          srcSet={`${photoUrl(key, 960)} 960w, ${photoUrl(key, 2048)} 2048w`}
+          src={selected.src || photoUrl(key, 2048)}
+          srcSet={selected.src ? undefined : `${photoUrl(key, 960)} 960w, ${photoUrl(key, 2048)} 2048w`}
           sizes="100vw"
-        />
+        />}
       </div>
       <PhotoHeader step={step} scene={key} />
       <Content className="auth-content">
@@ -111,7 +106,7 @@ export function PhotoLayout({ step, title, subtitle, children, actions, sectionL
               </>
             )}
           </div>
-          <PhotoPicker active={active} onSelect={setActive} />
+          <PhotoPicker scenes={scenes} active={selected?.key} onSelect={setActive} />
         </div>
       )}
     </div>

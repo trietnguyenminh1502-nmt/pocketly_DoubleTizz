@@ -8,7 +8,6 @@ import { supportApi } from '@/api/support';
 export const NotFoundPage = () => (
   <PhotoLayout
     step="error"
-    defaultScene="bay"
     title="404"
     subtitle="Trang bạn tìm không tồn tại hoặc đã được chuyển sang địa chỉ khác."
     actions={[{ to: '/', label: 'Về trang chủ' }, { to: '/support', label: 'Liên hệ hỗ trợ' }]}
@@ -18,7 +17,6 @@ export const NotFoundPage = () => (
 export const ForbiddenPage = () => (
   <PhotoLayout
     step="error"
-    defaultScene="study"
     title="403"
     subtitle="Bạn cần quyền quản trị viên để truy cập trang này."
     actions={[{ to: '/dashboard', label: 'Về tổng quan' }, { to: '/support', label: 'Liên hệ hỗ trợ' }]}
@@ -33,7 +31,6 @@ export const LegalPage = ({ type = 'terms' }) => {
         key={type}
         step={type}
         compact
-        defaultScene={isTerms ? 'study' : 'bay'}
         title={isTerms ? 'Điều khoản sử dụng Pocketly' : 'Chính sách bảo mật thông tin'}
         subtitle="Cập nhật lần cuối tháng 11/2026"
       />
@@ -196,7 +193,6 @@ export const ContactSupportPage = () => {
     <>
       <PhotoLayout
         step="support"
-        defaultScene="friends"
         title={submitted ? 'Đã nhận yêu cầu' : 'Liên hệ hỗ trợ'}
         subtitle={submitted
           ? 'Pocketly sẽ phản hồi qua địa chỉ email bạn đã cung cấp.'

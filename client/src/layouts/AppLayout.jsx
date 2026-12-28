@@ -114,7 +114,7 @@ export const AppLayout = () => {
           )}
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <NotificationBellDropdown />
-            <AppearanceButton />
+            <AppearanceButton showWorkspacePhotos />
             <Dropdown
               trigger={
                 <button className="flex items-center rounded-full p-1 hover:bg-background" aria-label="Mở menu tài khoản">

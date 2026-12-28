@@ -445,10 +445,15 @@
 
 .auth-gallery {
   gap: .75rem;
+  min-width: 0;
+  max-width: min(100%, 42rem);
+  overflow-x: auto;
+  padding: .35rem;
 }
 
 .auth-counter {
   gap: .8rem;
+  flex-shrink: 0;
   margin-right: .75rem;
   font-family: var(--font-sans);
   font-size: .875rem;
@@ -465,6 +470,7 @@
 
 .auth-gallery button {
   width: clamp(4.7rem, 5.5vw, 6.375rem);
+  flex-shrink: 0;
   aspect-ratio: 1.6;
   border-radius: .4rem;
   transition: opacity .18s, transform .18s;

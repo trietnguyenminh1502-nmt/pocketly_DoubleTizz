@@ -32,7 +32,6 @@ export function FeaturesPage() {
       <PhotoLayout
         compact
         step="features"
-        defaultScene="study"
         title="Tính năng Pocketly"
         subtitle="Chọn công cụ bạn muốn dùng. Bạn cần đăng nhập để xem dữ liệu cá nhân."
       />

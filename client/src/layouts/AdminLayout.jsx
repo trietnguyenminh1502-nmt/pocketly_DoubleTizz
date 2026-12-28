@@ -100,7 +100,7 @@ export const AdminLayout = () => {
             <option value="/dashboard">Quay lại Pocketly</option>
           </select>
           <div className="flex items-center gap-3">
-            <AppearanceButton />
+            <AppearanceButton showWorkspacePhotos />
             <Dropdown
               trigger={
                 <button

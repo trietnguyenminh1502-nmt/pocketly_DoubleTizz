@@ -222,24 +222,26 @@ describe('Finance pages', () => {
       '/categories'
     );
     const appearance = screen.getByRole('button', { name: 'Tùy chỉnh giao diện' });
-    const setMode = (mode) => {
+    const changeAppearance = (selection, name) => {
       fireEvent.click(appearance);
       const dialog = within(screen.getByRole('dialog', { name: 'Tùy chỉnh giao diện' }));
-      fireEvent.click(dialog.getByRole('button', { name: mode }));
+      fireEvent.click(dialog.getByRole(selection, { name }));
       fireEvent.click(dialog.getByRole('button', { name: 'Đóng hộp thoại' }));
     };
     expect(screen.queryByRole('button', { name: 'Đổi giao diện' })).not.toBeInTheDocument();
-    setMode('Tối');
+    changeAppearance('radio', 'Gặp gỡ bạn bè');
+    changeAppearance('button', 'Tối');
     const navigation = within(screen.getByRole('navigation', { name: 'Điều hướng chính' }));
     fireEvent.click(navigation.getByRole('link', { name: 'Tổng quan' }));
     const summary = await screen.findByRole('region', { name: 'Số dư và dòng tiền' });
     expect(document.documentElement).toHaveClass('dark');
+    expect(document.documentElement.style.getPropertyValue('--workspace-photo')).toContain('friends-2048.webp');
     expect(summary.closest('.finance-ui')).not.toBeNull();
     expect(summary).toHaveClass('finance-panel');
     expect(summary).toHaveTextContent('1.250.000 ₫');
     expect(summary).toHaveTextContent('+250.000 ₫');
     expect(summary).toHaveTextContent('-100.000 ₫');
-    setMode('Sáng');
+    changeAppearance('button', 'Sáng');
     expect(document.documentElement).not.toHaveClass('dark');
     expect(summary.closest('.finance-ui')).not.toBeNull();
   });

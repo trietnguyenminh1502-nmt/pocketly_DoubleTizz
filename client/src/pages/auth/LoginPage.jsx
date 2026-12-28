@@ -60,7 +60,6 @@ export const LoginPage = () => {
   return (
     <PhotoLayout
       step="login"
-      defaultScene="portrait"
       title="Chào mừng trở lại"
       subtitle="Đăng nhập để tiếp tục quản lý chi tiêu của bạn."
     >

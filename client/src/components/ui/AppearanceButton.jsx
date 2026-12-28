@@ -1,9 +1,12 @@
 import React, { useId, useState } from 'react';
-import { Check, Palette, Snowflake, Sparkles } from 'lucide-react';
+import { Check, Palette, Plus, Snowflake, Sparkles, X } from 'lucide-react';
+import { photoUrl } from '@/assets/login/photos';
 import { useTheme } from '@/context/ThemeContext';
 import { palettes } from '@/context/appearance';
 import { cn } from '@/utils/cn';
 import { Modal } from './Modal';
+import { WorkspacePhotoForm } from './WorkspacePhotoForm';
+import { Button } from './Button';
 
 function AppearanceEffect({ icon: Icon, title, description, checked, onChange }) {
   const descriptionId = useId();
@@ -30,12 +33,30 @@ function AppearanceEffect({ icon: Icon, title, description, checked, onChange })
   );
 }
 
-export function AppearanceButton({ withLabel = false, className }) {
+export function AppearanceButton({ withLabel = false, showWorkspacePhotos = false, className }) {
   const [open, setOpen] = useState(false);
-  const groupId = useId();
+  const [addingPhoto, setAddingPhoto] = useState(false);
+  const [photoToDelete, setPhotoToDelete] = useState(null);
+  const [deletingPhoto, setDeletingPhoto] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+  const id = useId();
   const appearance = useTheme();
   if (!appearance) return null;
-  const { theme, toggleTheme, palette, setPalette, effects, setEffects, snow, setSnow } = appearance;
+  const { theme, toggleTheme, palette, setPalette, workspacePhoto, setWorkspacePhoto, workspacePhotos, removeWorkspacePhoto, photosReady, photoStorageError, effects, setEffects, snow, setSnow } = appearance;
+
+  const confirmPhotoDeletion = async () => {
+    if (deletingPhoto) return;
+    setDeletingPhoto(true);
+    setDeleteError('');
+    try {
+      await removeWorkspacePhoto(photoToDelete.key);
+      setPhotoToDelete(null);
+    } catch (error) {
+      setDeleteError(error.message || 'Không xóa được ảnh. Bạn thử lại nhé.');
+    } finally {
+      setDeletingPhoto(false);
+    }
+  };
 
   return (
     <>
@@ -62,25 +83,77 @@ export function AppearanceButton({ withLabel = false, className }) {
 
         <fieldset className="my-4">
           <legend className="mb-2.5 text-sm font-semibold">Bảng màu</legend>
-          <div className="appearance-palettes">
-            {palettes.map(({ id, name }) => (
-              <label key={id} className="appearance-palette">
+          <div className="appearance-options">
+            {palettes.map(({ id: key, name }) => (
+              <label key={key} className="appearance-option">
                 <input
                   type="radio"
                   className="sr-only"
-                  name={groupId}
-                  checked={palette === id}
-                  onChange={() => setPalette(id)}
+                  name={`${id}-palette`}
+                  checked={palette === key}
+                  onChange={() => setPalette(key)}
                 />
-                <span className="appearance-swatch" data-preview-palette={id} aria-hidden="true">
+                <span className="appearance-swatch" data-preview-palette={key} aria-hidden="true">
                   <span /><span /><span />
                 </span>
-                <span className="appearance-palette-name">{name}</span>
-                {palette === id && <Check className="appearance-check" size={14} aria-hidden="true" />}
+                <span className="appearance-option-name">{name}</span>
+                {palette === key && <Check className="appearance-check" size={14} aria-hidden="true" />}
               </label>
             ))}
           </div>
         </fieldset>
+
+        {showWorkspacePhotos && (
+          <fieldset className="my-4" aria-describedby={`${id}-photo-help`}>
+            <legend className="mb-1 text-sm font-semibold">Ảnh nền</legend>
+            <p id={`${id}-photo-help`} className="mb-2.5 text-xs text-secondary">
+              Áp dụng cho tất cả các trang sau khi đăng nhập.
+            </p>
+            <div className="appearance-options">
+              {workspacePhotos.map(({ key, name, position, src }) => (
+                <div key={key} className="appearance-photo-option">
+                  <label className="appearance-option">
+                    <input
+                      type="radio"
+                      className="sr-only"
+                      name={`${id}-photo`}
+                      checked={workspacePhoto === key}
+                      onChange={() => { setWorkspacePhoto(key); setPhotoToDelete(null); }}
+                    />
+                    <img className="appearance-photo" src={src || photoUrl(key, 224)} alt="" style={{ objectPosition: position }} />
+                    <span className="appearance-option-name">{name}</span>
+                    {workspacePhoto === key && <Check className="appearance-check appearance-photo-check" size={14} aria-hidden="true" />}
+                  </label>
+                  {workspacePhoto !== key && <button type="button" className="appearance-delete-photo"
+                    aria-label={`Xóa ảnh ${name}`} title={`Xóa ảnh ${name}`}
+                    disabled={!photosReady || Boolean(photoStorageError) || deletingPhoto}
+                    onClick={() => { setPhotoToDelete({ key, name }); setDeleteError(''); }}>
+                    <X size={14} aria-hidden="true" />
+                  </button>}
+                </div>
+              ))}
+              <button type="button" className="appearance-option appearance-add-photo"
+                aria-label="Thêm ảnh nền" aria-expanded={addingPhoto} aria-controls={`${id}-add-photo`}
+                onClick={() => setAddingPhoto(value => !value)}>
+                <Plus size={28} strokeWidth={1.6} aria-hidden="true" />
+                <span className="appearance-option-name">Thêm ảnh nền</span>
+              </button>
+            </div>
+            {photoToDelete && (
+              <div className="mt-3 space-y-3 rounded-control border border-border p-3" role="group" aria-label="Xác nhận xóa ảnh">
+                <p className="text-sm">Xóa ảnh “{photoToDelete.name}” khỏi danh sách trên trình duyệt này?</p>
+                <div className="flex justify-end gap-2">
+                  <Button type="button" size="sm" variant="secondary" disabled={deletingPhoto}
+                    onClick={() => setPhotoToDelete(null)}>Hủy</Button>
+                  <Button type="button" size="sm" variant="danger" isLoading={deletingPhoto}
+                    onClick={confirmPhotoDeletion}>Xóa ảnh</Button>
+                </div>
+                {deleteError && <p role="alert" className="text-sm text-danger">{deleteError}</p>}
+              </div>
+            )}
+            {addingPhoto && <div id={`${id}-add-photo`}><WorkspacePhotoForm onAdded={() => setAddingPhoto(false)} /></div>}
+          </fieldset>
+        )}
 
         <div className="space-y-3">
           <AppearanceEffect

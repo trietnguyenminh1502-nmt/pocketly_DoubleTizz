@@ -30,7 +30,7 @@ export function PublicLayout() {
     <div className={cn('public-site', hasPhotoSurface && 'photo-surface', isHome && 'home-page')}>
       <main>
         {pathname === '/design-preview' && (
-          <PhotoLayout compact step="preview" title="Giao diện Pocketly" subtitle="Thư viện thành phần" defaultScene="study" />
+          <PhotoLayout compact step="preview" title="Giao diện Pocketly" subtitle="Thư viện thành phần" />
         )}
         <Outlet />
       </main>

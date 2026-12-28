@@ -43,7 +43,7 @@
   --finance-navigation: rgb(var(--color-primary-light));
   --finance-navigation-line: #b0dfd0;
   --finance-glass: rgb(255 255 255 / 88%);
-  --finance-scene: linear-gradient(90deg, #f4f9f7 0%, #f4f9f7ed 27%, #f4f9f7b8 45%, #f4f9f71a 64%, #f4f9f74d);
+  --finance-scene: linear-gradient(90deg, #f4f9f7f0 0%, #f4f9f7d1 24%, #f4f9f773 44%, #f4f9f714 70%, #f4f9f724);
   --shadow-card: 0 2px 4px rgb(13 58 48 / 3%), 0 6px 18px -10px rgb(24 63 55 / 12%);
   --shadow-soft: 0 1px 3px rgb(18 49 41 / 6%);
   --shadow-overlay: 0 12px 36px rgb(21 50 44 / 16%);
@@ -81,8 +81,7 @@
   --finance-navigation: rgb(255 255 255 / 9%);
   --finance-navigation-line: rgb(255 255 255 / 58%);
   --finance-glass: rgb(var(--color-background) / 76%);
-  --finance-scene: linear-gradient(90deg, #071619d9, #07161980 44%, transparent 78%),
-                   linear-gradient(rgb(4 15 16 / 42%), rgb(4 15 16 / 42%));
+  --finance-scene: linear-gradient(90deg, #071619eb 0%, #071619bd 28%, #07161961 55%, #07161942);
   --shadow-card: 0 6px 18px -12px rgb(3 16 18 / 18%);
   --shadow-soft: none;
   --shadow-overlay: 0 14px 38px rgb(3 14 15 / 30%);
@@ -107,8 +106,6 @@
   --finance-control-line: #35434c;
   --finance-navigation: #1a2228;
   --finance-navigation-line: #2c3942;
-  --finance-scene: linear-gradient(180deg, rgb(var(--color-background) / 88%),
-    rgb(var(--color-background) / 84%) 55%, rgb(var(--color-background) / 96%));
   --savings-sidebar-border: #1d262d;
   --savings-label: #748591;
   --savings-accent: var(--palette-accent, 45 212 191);
@@ -138,14 +135,14 @@
 }
 
 .finance-ui .workspace {
-  --scene: url('./assets/login/study-2048.webp');
-  --scene-height: 23rem;
-  --scene-position: 50% 48%;
+  --scene: var(--workspace-photo, url('./assets/login/bay-2048.webp'));
+  --scene-height: 44rem;
+  --scene-position: var(--workspace-photo-position, 50% 48%);
   position: relative;
   isolation: isolate;
 }
 
-/* Use the sign-in photographs behind the page heading, fading out before dense data. */
+/* Fade the selected photo out before dense page content. */
 .finance-ui .workspace::before {
   content: '';
   position: absolute;
@@ -156,23 +153,12 @@
   background:
     var(--finance-scene),
     var(--scene) var(--scene-position) / cover no-repeat;
-  -webkit-mask-image: linear-gradient(black 35%, transparent);
-  mask-image: linear-gradient(black 35%, transparent);
+  -webkit-mask-image: linear-gradient(black 60%, transparent);
+  mask-image: linear-gradient(black 60%, transparent);
 }
 
 .finance-ui[data-page="/dashboard"] .workspace {
-  --scene: url('./assets/login/cafe-2048.webp');
-  --scene-height: 32rem;
-  --scene-position: 50% 22%;
-}
-
-.finance-ui:is([data-page="/transactions"], [data-page="/categories"]) .workspace {
-  --scene: url('./assets/login/friends-2048.webp');
-  --scene-position: center 36%;
-}
-
-.finance-ui:is([data-page="/goals"], [data-page="/reports"]) .workspace {
-  --scene: url('./assets/login/bay-2048.webp');
+  --scene-height: 48rem;
 }
 
 .finance-ui > aside,
@@ -333,25 +319,17 @@
 
 @media (max-width: 767px) {
   :root:not(.dark) .finance-ui .workspace {
-    --finance-scene: linear-gradient(90deg, #f4f9f7 0%, #f4f9f7e6 38%, #f4f9f7c4 58%, #f4f9f72b 78%);
+    --finance-scene: linear-gradient(90deg, #f4f9f7f0 0%, #f4f9f7d6 38%, #f4f9f78c 68%, #f4f9f73d);
   }
   .finance-ui .workspace-title p {
     color: rgb(var(--color-text-primary));
   }
   .finance-ui .workspace {
-    --scene: url('./assets/login/study-960.webp');
-    --scene-height: 20rem;
+    --scene: var(--workspace-photo-compact, url('./assets/login/bay-960.webp'));
+    --scene-height: 32rem;
   }
   .finance-ui[data-page="/dashboard"] .workspace {
-    --scene: url('./assets/login/cafe-960.webp');
-    --scene-height: 27rem;
-    --scene-position: 48% top;
-  }
-  .finance-ui:is([data-page="/transactions"], [data-page="/categories"]) .workspace {
-    --scene: url('./assets/login/friends-960.webp');
-  }
-  .finance-ui:is([data-page="/goals"], [data-page="/reports"]) .workspace {
-    --scene: url('./assets/login/bay-960.webp');
+    --scene-height: 36rem;
   }
   .finance-ui .finance-topbar :is(.appearance-trigger, button[aria-label="Thông báo"]) {
     width: 2.25rem;
