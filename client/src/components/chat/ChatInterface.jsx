@@ -5,7 +5,7 @@ import { chatApi } from '@/api/chatNotificationUser';
 import { Button, Modal, ConfirmDialog, Skeleton, useToast } from '@/components/ui';
 import { cn } from '@/utils/cn';
 import BotMessage from './BotMessage';
-import { getFollowUpSuggestion } from './followUpSuggestion';
+import { getFollowUpSuggestion } from '../../../../shared/chatFollowUp.js';
 import { getQuickQuestionMenu } from './quickQuestions';
 
 const suggestions = [
@@ -65,10 +65,21 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
         queryClient.invalidateQueries({ queryKey: ['chatSessions'] });
       }
       setSelectedId(sessionId);
-      await chatApi.sendMessage(sessionId, content);
-      return sessionId;
+      const response = await chatApi.sendMessage(sessionId, content);
+      return { sessionId, ...response?.data };
     },
-    onSuccess: refresh,
+    onSuccess: async ({ sessionId, userMessage, assistantMessage }) => {
+      if (userMessage && assistantMessage) {
+        const key = ['chatMessages', sessionId];
+        await queryClient.cancelQueries({ queryKey: key });
+        queryClient.setQueryData(key, previous => {
+          const data = previous?.data;
+          const earlier = (data?.messages ?? []).filter(message => message.id !== userMessage.id && message.id !== assistantMessage.id);
+          return { ...previous, data: { ...data, messages: [...earlier, userMessage, assistantMessage] } };
+        });
+      }
+      refresh(sessionId);
+    },
     onError: (error, content) => {
       setInput(content);
       addToast({ message: error.message || 'Chưa gửi được tin nhắn. Hãy thử lại.', type: 'error' });
@@ -78,6 +89,9 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
   const clear = useMutation({
     mutationFn: (sessionId) => chatApi.clearSession(sessionId),
     onSuccess: (_, sessionId) => {
+      queryClient.setQueryData(['chatMessages', sessionId], previous => ({
+        ...previous, data: { ...previous?.data, messages: [] }
+      }));
       refresh(sessionId);
       setConfirmClear(false);
       addToast({ message: 'Đã xóa nội dung hội thoại.', type: 'info' });
@@ -91,8 +105,17 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
   const shortcut = getQuickQuestionMenu(input);
   const quickMenu = canCompose && !quickMenuDismissed ? shortcut : null;
   const quickOptionId = quickMenu ? `${quickMenuId}-${quickIndex}` : undefined;
-  const followUp = !input && canCompose && !messageQuery.isFetching
-    ? getFollowUpSuggestion(messages)
+  const lastMessage = messages.at(-1);
+  const followUpMessageId = lastMessage?.role === 'assistant' && messages.at(-2)?.role === 'user' ? lastMessage.id : null;
+  const suggestionQuery = useQuery({
+    queryKey: ['chatSuggestion', activeId, followUpMessageId],
+    queryFn: ({ signal }) => chatApi.suggest(activeId, followUpMessageId, signal),
+    enabled: Boolean(activeId && followUpMessageId && canCompose),
+    staleTime: 0,
+    retry: false
+  });
+  const followUp = !input && canCompose && followUpMessageId
+    ? suggestionQuery.data?.data?.suggestion ?? getFollowUpSuggestion(messages)
     : null;
 
   useEffect(() => {

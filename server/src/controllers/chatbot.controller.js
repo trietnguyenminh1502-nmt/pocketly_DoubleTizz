@@ -1,6 +1,7 @@
 import { ChatbotService } from '../services/chatbot.service.js';
+import { getChatSuggestion } from '../services/chatSuggestion.service.js';
 import { successResponse } from '../utils/response.js';
-import { createSessionSchema, sendMessageSchema } from '../validators/chat.validator.js';
+import { createSessionSchema, sendMessageSchema, suggestChatSchema } from '../validators/chat.validator.js';
 
 export class ChatbotController {
   static async listSessions(req, res, next) {
@@ -68,6 +69,16 @@ export class ChatbotController {
       return successResponse(res, {
         message: 'Đã xóa toàn bộ nội dung trò chuyện trong phiên này'
       });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  static async suggest(req, res, next) {
+    try {
+      const { sessionId, assistantMessageId } = suggestChatSchema.parse(req.body);
+      const suggestion = await getChatSuggestion(req.user.id, sessionId, assistantMessageId);
+      return successResponse(res, { data: { suggestion } });
     } catch (error) {
       next(error);
     }

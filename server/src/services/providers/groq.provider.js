@@ -11,7 +11,7 @@ export class GroqProvider {
    * @param {string} systemPrompt Lời nhắc hệ thống (System Prompt)
    * @returns {Promise<string>}
    */
-  static async generateReply(messages, systemPrompt, { temperature = 0.7, maxWaitMs = Infinity } = {}) {
+  static async generateReply(messages, systemPrompt, { temperature = 0.7, maxWaitMs = Infinity, maxTokens = 1000, jsonMode = false } = {}) {
     dotenv.config();
     const apiKey = (process.env.GROQ_API_KEY || config.groq?.apiKey || '').trim();
     if (!apiKey) {
@@ -58,7 +58,8 @@ export class GroqProvider {
           model: selectedModel,
           messages: groqMessages,
           temperature,
-          max_tokens: 1000
+          max_completion_tokens: maxTokens,
+          ...(jsonMode && { response_format: { type: 'json_object' } })
         }),
         signal: controller.signal
       });

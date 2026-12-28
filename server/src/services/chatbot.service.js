@@ -4,6 +4,7 @@ import { config } from '../config/index.js';
 import { ChatContextBuilder } from './chatContext.service.js';
 import { isEnglishQuestion, missingInformation, replyGuidelines } from './chatReplyText.js';
 import { lookupFinancialData, renderFinancialReply } from './chatData.service.js';
+import { rememberSuggestionContext } from './chatSuggestion.service.js';
 import { GeminiProvider, GroqProvider } from './providers/index.js';
 
 async function askProviders(messages, instruction, options) {
@@ -171,6 +172,7 @@ export class ChatbotService {
     const assistantMessage = await prisma.chatMessage.create({
       data: { sessionId, role: 'assistant', content: response.assistantReply }
     });
+    rememberSuggestionContext(assistantMessage.id, lookup?.suggestionContext);
     await prisma.chatSession.update({
       where: { id: sessionId },
       data: { updatedAt: new Date() }

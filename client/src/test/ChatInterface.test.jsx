@@ -13,6 +13,7 @@ vi.mock('@/api/chatNotificationUser', () => ({
     getMessages: vi.fn(),
     createSession: vi.fn(),
     sendMessage: vi.fn(),
+    suggest: vi.fn(),
     clearSession: vi.fn()
   }
 }));
@@ -39,6 +40,7 @@ describe('Trợ lý tài chính', () => {
     vi.resetAllMocks();
     chatApi.listSessions.mockResolvedValue({ data: { sessions: [session] } });
     chatApi.getMessages.mockImplementation(async (id) => ({ data: { messages: id === session.id ? [message] : [] } }));
+    chatApi.suggest.mockResolvedValue({ data: { suggestion: null } });
   });
 
   it('opens quick chat on demand and preserves drafts when collapsed with Escape', async () => {
@@ -108,7 +110,7 @@ describe('Trợ lý tài chính', () => {
 
   it('uses the right arrow to insert a budget follow-up and leaves an existing draft alone', async () => {
     const budgetQuestion = { ...message, content: 'Ngân sách tháng này của mình thế nào?' };
-    const suggestion = 'Mỗi ngày mình có thể chi bao nhiêu để không vượt ngân sách tháng này?';
+    const suggestion = 'Mỗi ngày mình chi bao nhiêu để không vượt ngân sách?';
     chatApi.getMessages.mockResolvedValue({ data: { messages: [budgetQuestion, reply('Ngân sách của bạn vẫn trong hạn mức.')] } });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(<QueryClientProvider client={client}><ToastProvider><ChatInterface /></ToastProvider></QueryClientProvider>);
@@ -125,6 +127,35 @@ describe('Trợ lý tài chính', () => {
     expect(input).toHaveValue(suggestion);
     expect(input).toHaveFocus();
     expect(chatApi.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('shows the new reply before its suggestion arrives and never overwrites a draft', async () => {
+    const input = await renderChat();
+    const userMessage = { ...message, id: 'new-question', content: 'Tổng chi tháng này của mình?' };
+    const assistantMessage = reply('Mình tìm thấy một khoản chi trong tháng này.');
+    const suggestion = 'Chi tiết khoản đó của mình?';
+    let completeSuggestion;
+    chatApi.suggest.mockImplementation(() => new Promise(resolve => { completeSuggestion = resolve; }));
+    chatApi.sendMessage.mockImplementation(async () => {
+      chatApi.getMessages.mockResolvedValue({ data: { messages: [message, userMessage, assistantMessage] } });
+      return { data: { userMessage, assistantMessage } };
+    });
+
+    fireEvent.change(input, { target: { value: userMessage.content } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(await screen.findByText(assistantMessage.content)).toBeVisible();
+    await waitFor(() => expect(chatApi.suggest).toHaveBeenCalledWith(session.id, assistantMessage.id, expect.any(AbortSignal)));
+    expect(screen.getByText(comparison, { exact: false })).toBeVisible();
+
+    fireEvent.change(input, { target: { value: 'Mình đang gõ' } });
+    expect(screen.queryByRole('button', { name: 'Chèn câu gợi ý' })).not.toBeInTheDocument();
+    completeSuggestion({ data: { suggestion } });
+    expect(input).toHaveValue('Mình đang gõ');
+    fireEvent.change(input, { target: { value: '' } });
+    expect(await screen.findByText(suggestion, { exact: false })).toBeVisible();
+    fireEvent.keyDown(input, { key: 'Tab' });
+    expect(input).toHaveValue(suggestion);
+    expect(chatApi.sendMessage).toHaveBeenCalledTimes(1);
   });
 
   it('handles ArrowRight only after a reply in the current conversation', async () => {

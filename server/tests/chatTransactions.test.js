@@ -1,11 +1,15 @@
 import { randomUUID } from 'node:crypto';
 import { jest } from '@jest/globals';
+import request from 'supertest';
+import app from '../src/app.js';
+import { config } from '../src/config/index.js';
 import { prisma } from '../src/config/prisma.js';
 import { ChatbotService } from '../src/services/chatbot.service.js';
 import { lookupFinancialData } from '../src/services/chatData.service.js';
 import { TransactionService } from '../src/services/transaction.service.js';
 import { GeminiProvider, GroqProvider } from '../src/services/providers/index.js';
 import { formatVND } from '../../shared/formatters.js';
+import { generateAccessToken } from '../src/utils/token.js';
 
 const owners = [];
 const question = 'giao dịch bằng tiền mặt tháng 10/2026';
@@ -16,7 +20,7 @@ let gemini, groq;
 async function createOwner() {
   const user = await prisma.user.create({
     data: {
-      email: randomUUID() + '@example.com', fullName: 'Test', passwordHash: 'disabled',
+      email: randomUUID() + '@example.com', fullName: 'Test', passwordHash: 'disabled', emailVerified: true,
       wallets: { create: [{ name: 'Tiền mặt' }, { name: 'Ví điện tử MoMo' }] },
       categories: { create: { name: 'Bữa trưa thử nghiệm', type: 'EXPENSE', icon: 'Tag', color: '#abcdef' } }
     },
@@ -91,6 +95,84 @@ it('reads the same wallet and inclusive dates as the ledger before calling AI, t
   const history = await ChatbotService.getSessionMessages(userId, session.id);
   expect(history.messages.at(-1).id).toBe(assistantMessage.id);
 });
+
+const suggestionEndpoint = '/api/v1/chat/suggest';
+const suggest = (assistantMessageId, owner = userId) => request(app).post(suggestionEndpoint)
+  .set('Authorization', `Bearer ${generateAccessToken({ userId: owner })}`)
+  .send({ sessionId: session.id, assistantMessageId });
+
+it('suggests from the executed filters, caches unchanged data and refreshes after a financial edit', async () => {
+  jest.replaceProperty(config, 'aiProvider', 'groq');
+  jest.replaceProperty(config.groq, 'apiKey', 'mock-key');
+  const query = 'Tổng chi tháng 10/2026 của mình?';
+  const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, query);
+  expect(assistantMessage.content).toContain('60.000');
+  expect([...gemini.mock.calls, ...groq.mock.calls].every(([, , options]) => options.maxTokens !== 40)).toBe(true);
+  const suggestion = 'So sánh chi tiêu tháng 10 và tháng 9 của mình?';
+  groq.mockClear().mockResolvedValue(JSON.stringify({ suggestion }));
+  const first = await suggest(assistantMessage.id);
+  expect(first.status).toBe(200);
+  expect(first.body.data).toEqual({ suggestion });
+  const [[messages, prompt, options]] = groq.mock.calls;
+  expect(options).toMatchObject({ temperature: 0.2, maxTokens: 40, jsonMode: true });
+  expect(options.maxWaitMs).toBeGreaterThan(0);
+  expect(options.maxWaitMs).toBeLessThanOrEqual(2000);
+  expect(prompt).toContain('dưới 12 từ');
+  expect(JSON.parse(messages[0].content)).toMatchObject({
+    messages: [{ role: 'user', content: query }, { role: 'assistant' }],
+    filters: {
+      type: 'EXPENSE', resultCount: 3, total: 60000,
+      timeRange: [{ startDate: '2026-10-01', endDate: '2026-10-31' }]
+    },
+    snapshot: { hasSavingsGoals: true, hasMonthlyBudget: expect.any(Boolean) },
+    capabilities: { transactions: expect.any(String), goals: expect.any(String) }
+  });
+  expect(messages[0].content).not.toMatch(/Đầu tháng|Cuối tháng|Ngoài kỳ|Ví khác/);
+  expect((await suggest(assistantMessage.id)).body.data).toEqual({ suggestion });
+  expect(groq).toHaveBeenCalledTimes(1);
+  await prisma.wallet.update({ where: { id: cashId }, data: { updatedAt: new Date(Date.now() + 1000) } });
+  expect((await suggest(assistantMessage.id)).body.data).toEqual({ suggestion });
+  expect(groq).toHaveBeenCalledTimes(2);
+});
+
+it('checks authentication, UUIDs, session ownership and the latest turn before generating', async () => {
+  jest.replaceProperty(config, 'aiProvider', 'groq');
+  jest.replaceProperty(config.groq, 'apiKey', 'mock-key');
+  const current = await ChatbotService.sendMessage(userId, session.id, question);
+  const previous = current.assistantMessage.id;
+  const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, 'Mình còn bao nhiêu tiền?');
+  groq.mockClear();
+  expect((await request(app).post(suggestionEndpoint).send({})).status).toBe(401);
+  expect((await suggest('invalid')).status).toBe(400);
+  expect((await suggest(assistantMessage.id, owners[1])).status).toBe(404);
+  expect((await suggest(previous)).body.data).toEqual({ suggestion: null });
+  expect(groq).not.toHaveBeenCalled();
+});
+
+it.each(['not JSON', '{"suggestion":"Mình dự báo chi tiêu tháng sau thế nào?"}', '{"suggestion":"Mình đã chi bao nhiêu tháng 9/2026?"}'])(
+  'falls back to a supported detail question for a single transaction when given %s', async raw => {
+    jest.replaceProperty(config, 'aiProvider', 'groq');
+    jest.replaceProperty(config.groq, 'apiKey', 'mock-key');
+    const query = 'Tổng chi tháng 9/2026 của mình?';
+    const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, query);
+    groq.mockResolvedValue(raw);
+    const response = await suggest(assistantMessage.id);
+    expect(response.body.data).toEqual({ suggestion: 'Chi tiết khoản đó của mình?' });
+    const lookup = await lookupFinancialData(userId, response.body.data.suggestion, [query]);
+    expect(lookup.details).toContain('Ngoài kỳ');
+    expect(lookup.details).not.toContain('Mới hơn');
+  }
+);
+
+it('uses the rule-based suggestion when the provider never resolves', async () => {
+  jest.replaceProperty(config, 'aiProvider', 'groq');
+  jest.replaceProperty(config.groq, 'apiKey', 'mock-key');
+  const { assistantMessage } = await ChatbotService.sendMessage(userId, session.id, 'Tổng chi tháng 9/2026?');
+  groq.mockImplementation(() => new Promise(() => {}));
+  const response = await suggest(assistantMessage.id);
+  expect(response.status).toBe(200);
+  expect(response.body.data).toEqual({ suggestion: 'Chi tiết khoản đó của mình?' });
+}, 5000);
 
 it('supports unaccented queries, omitted years, relative months and follow-up wallets', async () => {
   const now = new Date(2026, 11, 10);

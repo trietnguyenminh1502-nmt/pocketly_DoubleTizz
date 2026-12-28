@@ -12,7 +12,7 @@ export class GeminiProvider {
    * @param {string} systemPrompt Lời nhắc hệ thống (System Prompt)
    * @returns {Promise<string>}
    */
-  static async generateReply(messages, systemPrompt, { temperature = 0.7, maxWaitMs = Infinity } = {}) {
+  static async generateReply(messages, systemPrompt, { temperature = 0.7, maxWaitMs = Infinity, maxTokens = 1000, jsonMode = false } = {}) {
     dotenv.config();
     const apiKey = (process.env.GEMINI_API_KEY || config.gemini?.apiKey || '').trim();
     if (!apiKey) {
@@ -61,7 +61,11 @@ export class GeminiProvider {
     const generate = (selectedModel) => ai.models.generateContent({
       model: selectedModel,
       contents: normalizedContents,
-      config: { systemInstruction: systemPrompt, temperature, maxOutputTokens: 1000, abortSignal: controller.signal }
+      config: {
+        systemInstruction: systemPrompt, temperature, maxOutputTokens: maxTokens, abortSignal: controller.signal,
+        ...(jsonMode && { responseMimeType: 'application/json' }),
+        ...(jsonMode && /^gemini-2\.5-flash/.test(selectedModel) && { thinkingConfig: { thinkingBudget: 0 } })
+      }
     });
     const request = async () => {
       if (model === unavailableModel) return generate(replacementModel);

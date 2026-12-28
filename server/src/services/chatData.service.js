@@ -72,6 +72,8 @@ async function transactions(userId, plan, period, catalog) {
 
   const { transactions: rows, meta } = await TransactionService.listTransactions(userId, filters);
   const { total, totalIncome, totalExpense } = meta;
+  const summary = { resultCount: total, total: type === 'INCOME' ? totalIncome : type === 'EXPENSE' ? totalExpense : undefined,
+    totalIncome, totalExpense };
   if (plan.averageDaily) {
     if (!period) return { facts: english ? 'Which date range should I average over?' : 'Bạn muốn tính trung bình mỗi ngày trong khoảng thời gian nào?', empty: true };
     let days = Math.round((Date.parse(period.endDate + 'T00:00:00Z') - Date.parse(period.startDate + 'T00:00:00Z')) / 86400000) + 1;
@@ -79,12 +81,12 @@ async function transactions(userId, plan, period, catalog) {
       const dates = await prisma.transaction.findMany({ where: TransactionService.buildWhere(userId, filters), select: { date: true } });
       days = new Set(dates.map(({ date }) => [date.getFullYear(), date.getMonth(), date.getDate()].join('-'))).size;
     }
-    if (!days) return { facts: title + '\n\n' + (english ? 'No spending days to average.' : 'Không có ngày phát sinh chi tiêu để tính trung bình.'), empty: true };
+    if (!days) return { facts: title + '\n\n' + (english ? 'No spending days to average.' : 'Không có ngày phát sinh chi tiêu để tính trung bình.'), empty: true, summary };
     return { facts: title + '\n\n' + (english
       ? `Average daily spending: **${money(Math.round(totalExpense / days))}/day**, over ${days} ${plan.activeDaysOnly ? 'days with spending' : 'calendar days (including days with no spending)'}.`
-      : `Trung bình chi **${money(Math.round(totalExpense / days))}/ngày**, ${plan.activeDaysOnly ? `tính trên ${days} ngày có chi tiêu` : `tính trên toàn bộ ${days} ngày lịch, bao gồm ngày không phát sinh chi tiêu`}.`), empty: true };
+      : `Trung bình chi **${money(Math.round(totalExpense / days))}/ngày**, ${plan.activeDaysOnly ? `tính trên ${days} ngày có chi tiêu` : `tính trên toàn bộ ${days} ngày lịch, bao gồm ngày không phát sinh chi tiêu`}.`), empty: true, summary };
   }
-  if (!total) return { facts: title + '\n\n' + (english ? 'No transactions match these filters.' : 'Không có giao dịch khớp với bộ lọc này.'), empty: true };
+  if (!total) return { facts: title + '\n\n' + (english ? 'No transactions match these filters.' : 'Không có giao dịch khớp với bộ lọc này.'), empty: true, summary };
 
   const lines = [title, '', english ? `I found **${total} matching ${total === 1 ? 'transaction' : 'transactions'}**.` : `Có **${total} giao dịch** khớp với bộ lọc.`];
   if (type !== 'EXPENSE') lines.push(`- ${english ? 'Total income' : 'Tổng thu'}: ${money(totalIncome)}`);
@@ -106,7 +108,7 @@ async function transactions(userId, plan, period, catalog) {
   if (['byWallet', 'byCategory'].includes(view) && groups.length) {
     lines.push('', heading([view === 'byWallet' ? (english ? 'By wallet' : 'Theo ví') : (english ? 'By category' : 'Theo danh mục')]), ...groups);
   }
-  return { facts: lines.join('\n'), details, groups, meta };
+  return { facts: lines.join('\n'), details, groups, meta, summary };
 }
 
 async function rankedTransactions(userId, plan, filters, scope) {
@@ -282,7 +284,17 @@ export async function lookupFinancialData(userId, content, history = [], predict
   const sections = await execute(userId, plan, catalog, now);
   const facts = sections.map(s => s.facts).join('\n\n');
   const details = sections.flatMap(s => s.details ? [s.details] : []).join('\n\n');
-  if (plan.view === 'largest' || plan.view === 'smallest' || sections.every(s => s.empty)) return { facts };
+  const summaries = sections.flatMap(section => section.summary ? [section.summary] : []);
+  const { topic, view, type, minAmount, maxAmount } = plan;
+  const suggestionContext = {
+    topic, view, type, search: plan.search && plain(plan.search), minAmount, maxAmount,
+    timeRange: plan.periods.slice(0, 3),
+    wallet: (plan.wallets ?? (plan.wallet ? [plan.wallet] : [])).slice(0, 3).map(w => plain(w.name)),
+    category: plan.category && plain(plan.category.name),
+    excludedCategories: plan.excludedCategories?.slice(0, 3).map(c => plain(c.name)),
+    ...(summaries.length === 1 ? summaries[0] : { summaries: summaries.slice(0, 3) })
+  };
+  if (plan.view === 'largest' || plan.view === 'smallest' || sections.every(s => s.empty)) return { facts, suggestionContext };
 
   // Only computed facts go to the model. The backend owns the figures and the list.
   const evidence = sections.map(({ facts, groups, details }) => ({ facts, groups, details }));
@@ -290,7 +302,7 @@ export async function lookupFinancialData(userId, content, history = [], predict
 Pocketly đã hiển thị số liệu và chi tiết. Chỉ thêm một hoặc hai câu nếu chúng trực tiếp giúp trả lời câu hỏi. Nếu số liệu đã đủ cho câu tra cứu, chỉ trả về NO_COMMENT. Không lặp số liệu, không viết chữ số và không tự tính. Không suy rộng từ danh sách mẫu hay gán nguyên nhân cho người dùng. Phân biệt thu chi trong kỳ, số dư, ngân sách và tiến độ mục tiêu.
 Dữ liệu tra cứu của lượt này:
 ${JSON.stringify(evidence)}`;
-  return { facts, details, instruction, hasTransactions: sections.some(s => s.meta?.total) };
+  return { facts, details, instruction, suggestionContext, hasTransactions: sections.some(s => s.meta?.total) };
 }
 
 export function renderFinancialReply(result, insight = '') {
