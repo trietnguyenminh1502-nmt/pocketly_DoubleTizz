@@ -1,6 +1,7 @@
 import { prisma } from '../config/prisma.js';
 import { NotificationService } from './notification.service.js';
-import { formatPercent, formatVND } from '../../../shared/formatters.js';
+import { formatDateInput, formatPercent, formatVND } from '../../../shared/formatters.js';
+import { ledgerLink } from '../utils/ledgerLink.js';
 
 export class BudgetService {
   /**
@@ -134,6 +135,7 @@ export class BudgetService {
       }
     });
 
+    await this.refreshConfiguredAlert(userId, budget);
     return budget;
   }
 
@@ -162,6 +164,7 @@ export class BudgetService {
       }
     });
 
+    await this.refreshConfiguredAlert(userId, updated);
     return updated;
   }
 
@@ -244,14 +247,19 @@ export class BudgetService {
       const limit = Number(b.amount);
       const percentage = (spent / limit) * 100;
       const budgetName = b.category ? `mục "${b.category.name}"` : 'toàn tháng';
+      const transactionLinks = [ledgerLink(b.category?.name ?? 'Toàn tháng', {
+        categoryId: b.categoryId, type: 'EXPENSE',
+        startDate: formatDateInput(startOfMonth), endDate: formatDateInput(endOfMonth)
+      })];
 
       if (spent > limit) {
         // Cảnh báo vượt ngân sách
         await NotificationService.createBudgetAlertIfNotExists({
           userId,
           title: `⚠️ Vượt ngân sách ${budgetName}!`,
-          message: `Bạn đã chi ${formatVND(spent)} / ${formatVND(limit)} (${formatPercent(Math.round(percentage))}) ngân sách ${budgetName} tháng ${month}/${year}.`,
+          message: `Bạn đã chi ${formatVND(spent)} / ${formatVND(limit)} (${formatPercent(Math.round(percentage))}) ngân sách ${budgetName} tháng ${month}/${year}. Đã vượt ${formatVND(spent - limit)}.`,
           type: 'BUDGET_ALERT',
+          transactionLinks,
           month,
           year
         });
@@ -260,12 +268,23 @@ export class BudgetService {
         await NotificationService.createBudgetAlertIfNotExists({
           userId,
           title: `🔔 Cảnh báo ngân sách ${budgetName}`,
-          message: `Chi tiêu ${budgetName} đã đạt ${formatPercent(Math.round(percentage))} hạn mức (${formatVND(spent)} / ${formatVND(limit)}). Hãy cân nhắc chi tiêu nhé!`,
+          message: `Chi tiêu ${budgetName} đã đạt ngưỡng nhắc ${formatPercent(b.alertThreshold)} (${formatVND(spent)} / ${formatVND(limit)}). Còn lại ${formatVND(limit - spent)}.`,
           type: 'BUDGET_ALERT',
+          transactionLinks,
           month,
           year
         });
       }
+    }
+  }
+
+  static async refreshConfiguredAlert(userId, budget) {
+    try {
+      await this.checkBudgetAlerts(userId, {
+        type: 'EXPENSE', categoryId: budget.categoryId, date: new Date(budget.year, budget.month - 1, 1)
+      });
+    } catch (error) {
+      console.warn('Không thể kiểm tra ngưỡng ngân sách mới', error.code || error.name);
     }
   }
 }

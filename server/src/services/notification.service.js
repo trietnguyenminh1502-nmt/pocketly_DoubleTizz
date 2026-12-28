@@ -1,5 +1,6 @@
 import { prisma } from '../config/prisma.js';
 import { financialTransaction } from '../utils/financialTransaction.js';
+import { weekRange, weeklyRecap } from './weeklyRecap.service.js';
 
 const visibleTo = (userId) => ({
   OR: [{ userId }, { userId: null, receipts: { none: { userId, deleted: true } } }],
@@ -32,7 +33,49 @@ const saveReceipt = (userId, notificationId, deleted = false) =>
   });
 
 export class NotificationService {
+  static async getWeeklyDigestPreference(userId) {
+    const user = await prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { weeklyDigestEnabled: true } });
+    return { enabled: user.weeklyDigestEnabled };
+  }
+
+  static async setWeeklyDigestPreference(userId, enabled) {
+    await prisma.user.update({ where: { id: userId }, data: { weeklyDigestEnabled: enabled } });
+    return { enabled };
+  }
+
+  static async deliverWeeklyDigest(userId, now = new Date()) {
+    const period = weekRange(now, -1);
+    const pending = {
+      id: userId, weeklyDigestEnabled: true,
+      OR: [{ weeklyDigestThrough: null }, { weeklyDigestThrough: { lt: period.startDate } }]
+    };
+    const candidate = await prisma.user.findFirst({ where: pending, select: { id: true } });
+    if (!candidate) return false;
+    return financialTransaction(async tx => {
+      const { count } = await tx.user.updateMany({ where: pending, data: { weeklyDigestThrough: period.startDate } });
+      if (!count) return false;
+      const recap = await weeklyRecap(userId, period, tx);
+      const details = recap.highlights.length
+        ? 'Chi nhiều nhất: ' + recap.highlights.map(group => `${group.name} ${group.amount}`).join(' · ')
+        : (recap.count ? '' : 'Tuần này chưa có giao dịch ghi nhận.');
+      await tx.notification.create({ data: {
+        userId, title: recap.title, message: [recap.totalLine, details].filter(Boolean).join('\n'),
+        type: 'WEEKLY_DIGEST', transactionLinks: recap.transactionLinks
+      } });
+      return true;
+    });
+  }
+
+  static async refreshWeeklyDigest(userId) {
+    try {
+      await this.deliverWeeklyDigest(userId);
+    } catch (error) {
+      console.warn('Không thể tạo bản tổng kết tuần', error.code || error.name);
+    }
+  }
+
   static async listNotifications(userId, { page = 1, limit = 20 } = {}) {
+    await this.refreshWeeklyDigest(userId);
     const where = visibleTo(userId);
     const [total, rows, unreadCount] = await Promise.all([
       prisma.notification.count({ where }),
@@ -56,6 +99,7 @@ export class NotificationService {
   }
 
   static async getUnreadCount(userId) {
+    await this.refreshWeeklyDigest(userId);
     const unreadCount = await prisma.notification.count({ where: unreadBy(userId) });
     return { unreadCount };
   }
@@ -109,6 +153,7 @@ export class NotificationService {
     type = 'BUDGET_ALERT',
     month,
     year,
+    transactionLinks,
   }) {
     // Kiểm tra xem trong tháng này đã gửi thông báo tương tự chưa để tránh spam
     const startOfMonth = new Date(year, month - 1, 1);
@@ -135,6 +180,7 @@ export class NotificationService {
             message,
             type,
             isRead: false,
+            transactionLinks,
           },
         });
         return true;

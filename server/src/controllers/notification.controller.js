@@ -1,7 +1,25 @@
 import { NotificationService } from '../services/notification.service.js';
 import { successResponse } from '../utils/response.js';
+import { z } from 'zod';
 
 export class NotificationController {
+  static async getWeeklyDigest(req, res, next) {
+    try {
+      return successResponse(res, { data: await NotificationService.getWeeklyDigestPreference(req.user.id) });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  static async setWeeklyDigest(req, res, next) {
+    try {
+      const { enabled } = z.object({ enabled: z.boolean() }).strict().parse(req.body);
+      return successResponse(res, { data: await NotificationService.setWeeklyDigestPreference(req.user.id, enabled) });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   static async list(req, res, next) {
     try {
       const page = req.query.page ? parseInt(req.query.page, 10) : 1;

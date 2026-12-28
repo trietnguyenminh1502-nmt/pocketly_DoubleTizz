@@ -8,11 +8,13 @@ import { cn } from '@/utils/cn';
 import BotMessage from './BotMessage';
 import { getFollowUpSuggestion } from '../../../../shared/chatFollowUp.js';
 import { getQuickQuestionMenu } from './quickQuestions';
+import { ChatDraftModal } from './ChatDraftModal';
 
 const suggestions = [
   'Tháng này mình còn bao nhiêu tiền?',
   'Mình chi nhiều nhất cho khoản nào?',
-  'Ngân sách nào sắp hết?'
+  'Ngân sách nào sắp hết?',
+  'Tổng kết thu chi tuần trước giúp mình.'
 ];
 const dateFormat = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const timeFormat = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit' });
@@ -38,7 +40,7 @@ function TransactionLinks({ links, onNavigate }) {
   );
 }
 
-export const ChatInterface = ({ isWidget = false, onClose }) => {
+export const ChatInterface = ({ isWidget = false, onClose, initialPrompt = '' }) => {
   const queryClient = useQueryClient();
   const { addToast } = useToast();
   const stream = useRef(null);
@@ -46,12 +48,13 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
   const suggestionId = useId();
   const quickMenuId = useId();
   const quickMenuList = useRef(null);
-  const [selectedId, setSelectedId] = useState();
-  const [drafts, setDrafts] = useState({});
+  const [selectedId, setSelectedId] = useState(initialPrompt ? null : undefined);
+  const [drafts, setDrafts] = useState(() => initialPrompt ? { new: initialPrompt } : {});
   const [quickIndex, setQuickIndex] = useState(0);
   const [quickMenuDismissed, setQuickMenuDismissed] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [transactionDraft, setTransactionDraft] = useState(null);
 
   const sessionQuery = useQuery({
     queryKey: ['chatSessions'],
@@ -311,6 +314,14 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
                     <div className="chat-bot-message rounded-card rounded-tl-sm px-4 py-3">
                       <BotMessage content={message.content} />
                       <TransactionLinks links={message.transactionLinks} onNavigate={onClose} />
+                      {message.transactionDraft && (
+                        message.draftSavedAt
+                          ? <p className="chat-meta mt-3 text-sm">Đã lưu giao dịch</p>
+                          : <Button className="mt-3" type="button" size="sm" variant="outline"
+                              onClick={() => setTransactionDraft({ ...message.transactionDraft, id: message.id, sessionId: activeId })}>
+                              Kiểm tra bản nháp
+                            </Button>
+                      )}
                     </div>
                   )}
                 </article>
@@ -408,6 +419,14 @@ export const ChatInterface = ({ isWidget = false, onClose }) => {
       <ConfirmDialog isOpen={confirmClear} onClose={() => setConfirmClear(false)}
         title="Xóa nội dung trò chuyện?" message="Tất cả tin nhắn trong cuộc trò chuyện này sẽ bị xóa và không thể khôi phục."
         confirmText="Xóa tin nhắn" isDanger isLoading={clear.isPending} onConfirm={() => clear.mutate(activeId)} />
+      {transactionDraft && <ChatDraftModal draft={transactionDraft} onClose={() => setTransactionDraft(null)} onSaved={() => {
+        const key = ['chatMessages', transactionDraft.sessionId];
+        queryClient.setQueryData(key, old => old && ({
+          ...old, data: { ...old.data, messages: old.data.messages.map(message => message.id === transactionDraft.id
+            ? { ...message, draftSavedAt: new Date().toISOString() } : message) }
+        }));
+        queryClient.invalidateQueries({ queryKey: key });
+      }} />}
     </div>
   );
 };

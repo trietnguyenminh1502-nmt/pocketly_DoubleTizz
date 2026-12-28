@@ -22,7 +22,9 @@ const transactionSchema = z.object({
 export const TransactionFormModal = ({
   isOpen,
   onClose,
+  onSaved,
   initialData = null,
+  draft = null,
   categories = [],
   wallets = []
 }) => {
@@ -68,6 +70,15 @@ export const TransactionFormModal = ({
         date: formatDateInput(initialData.date),
         note: initialData.note || ''
       });
+    } else if (draft) {
+      reset({
+        type: draft.type,
+        amount: draft.amount,
+        categoryId: categories.some(item => item.id === draft.categoryId && item.type === draft.type) ? draft.categoryId : '',
+        walletId: wallets.some(item => item.id === draft.walletId) ? draft.walletId : '',
+        date: draft.date,
+        note: draft.note
+      });
     } else {
       reset({
         type: 'EXPENSE',
@@ -78,7 +89,7 @@ export const TransactionFormModal = ({
         note: ''
       });
     }
-  }, [initialData, categories, wallets, reset, isOpen]);
+  }, [initialData, draft, categories, wallets, reset, isOpen]);
 
   // Lọc danh mục theo loại Thu/Chi
   const filteredCategories = categories.filter((c) => c.type === selectedType);
@@ -92,7 +103,7 @@ export const TransactionFormModal = ({
           walletId: data.walletId === 'deleted' ? undefined : data.walletId
         });
       }
-      return transactionApi.create(data);
+      return transactionApi.create(draft ? { ...data, chatDraftId: draft.id } : data);
     },
     onSuccess: () => {
       invalidateRelated(queryClient, 'transactions');
@@ -101,6 +112,7 @@ export const TransactionFormModal = ({
         message: `Đã ${isEdit ? 'cập nhật' : 'thêm'} giao dịch.`,
         type: 'success'
       });
+      onSaved?.();
       onClose();
     },
     onError: (err) => {
@@ -128,8 +140,8 @@ export const TransactionFormModal = ({
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
-      title={isEdit ? 'Sửa giao dịch' : 'Thêm giao dịch'}
+      onClose={draft && mutation.isPending ? undefined : onClose}
+      title={draft ? 'Kiểm tra bản nháp giao dịch' : isEdit ? 'Sửa giao dịch' : 'Thêm giao dịch'}
       maxWidth="max-w-md"
     >
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
@@ -145,7 +157,8 @@ export const TransactionFormModal = ({
           onChange={(type) => {
             setValue('type', type);
             const firstMatchingCategory = categories.find((category) => category.type === type);
-            if (firstMatchingCategory) setValue('categoryId', firstMatchingCategory.id);
+            if (draft) setValue('categoryId', '');
+            else if (firstMatchingCategory) setValue('categoryId', firstMatchingCategory.id);
           }}
           tabs={[
             { id: 'EXPENSE', label: 'Chi tiêu' },
@@ -172,6 +185,7 @@ export const TransactionFormModal = ({
           error={errors.categoryId?.message}
           {...register('categoryId')}
         >
+          {draft && <option value="">Chọn danh mục</option>}
           {filteredCategories.map((cat) => (
             <option key={cat.id} value={cat.id}>
               {cat.name}
@@ -185,6 +199,7 @@ export const TransactionFormModal = ({
           error={errors.walletId?.message}
           {...register('walletId')}
         >
+          {draft && <option value="">Chọn ví</option>}
           {isEdit && !initialData.walletId && <option value="deleted">Ví đã xóa</option>}
           {wallets.map((w) => (
             <option key={w.id} value={w.id}>

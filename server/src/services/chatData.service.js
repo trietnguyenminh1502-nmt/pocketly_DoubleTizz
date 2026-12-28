@@ -8,6 +8,9 @@ import { normalizeText } from './chatContext.service.js';
 import { resolveQuery, monthRange, periodLabel, isMonth } from './chatQuery.service.js';
 import { formatDate, formatPercent, formatVND as money } from '../../../shared/formatters.js';
 import { summarizeBudgets } from '../../../shared/budgets.js';
+import { ledgerLink } from '../utils/ledgerLink.js';
+import { savingSimulation, transactionDraft } from './chatFinanceActions.service.js';
+import { explicitWeek, weekRange, weeklyRecap } from './weeklyRecap.service.js';
 
 const DETAIL_LIMIT = 15;
 const plain = text => String(text ?? '').replace(/\s+/g, ' ').trim().slice(0, 100);
@@ -42,13 +45,6 @@ function transactionFilters(plan, period) {
     excludeCategoryIds: plan.excludedCategories?.map(c => c.id),
     walletIds: plan.wallets?.map(w => w.id),
     minExclusive: plan.minExclusive, maxExclusive: plan.maxExclusive
-  };
-}
-
-function ledgerLink(label, filters) {
-  return {
-    label,
-    filters: Object.fromEntries(Object.entries(filters).filter(([, value]) => value != null && value !== false))
   };
 }
 
@@ -271,15 +267,20 @@ async function budgets(userId, period, category, english, dailyNow) {
   }
   const lines = [title, `- ${english ? 'Budget limit' : 'Tổng hạn mức ngân sách'}: ${money(limit)}`, `- ${english ? 'Spent' : 'Đã chi'}: ${money(spent)}`,
     spent > limit ? `- ${english ? 'Over budget by' : 'Đã vượt'}: ${money(spent - limit)}` : `- ${english ? 'Remaining' : 'Còn lại'}: ${money(limit - spent)}`];
+  const transactionLinks = [];
   for (const item of selected.sort((a, b) => b.percentage - a.percentage)) {
     const statusLabels = english
       ? { EXCEEDED: 'over budget', WARNING: 'near the limit', HEALTHY: 'within the limit' }
       : { EXCEEDED: 'vượt hạn mức', WARNING: 'sắp hết', HEALTHY: 'trong hạn mức' };
     const status = statusLabels[item.status];
     const label = item.category ? markdown(item.category.name) : (english ? 'Full month' : 'Toàn tháng');
-    lines.push(`- ${label}: ${money(item.spent)} / ${money(item.limit)} (${formatPercent(item.percentage)}) · ${status}`);
+    const atRisk = item.status !== 'HEALTHY';
+    const remaining = atRisk ? ` · ${english ? 'Remaining' : 'Còn lại'} ${money(item.remaining)}` : '';
+    lines.push(`- ${label}: ${money(item.spent)} / ${money(item.limit)} (${formatPercent(item.percentage)}) · ${status}${remaining}`);
+    if (atRisk) transactionLinks.push(ledgerLink(item.category?.name ?? (english ? 'Full month' : 'Toàn tháng'),
+      { ...period, type: 'EXPENSE', categoryId: item.categoryId }));
   }
-  return { facts: lines.join('\n') };
+  return { facts: lines.join('\n'), transactionLinks };
 }
 
 function balances(wallets, english) {
@@ -364,10 +365,28 @@ async function execute(userId, plan, catalog, now) {
 export async function lookupFinancialData(userId, content, history = [], predict, now = new Date()) {
   const [wallet, category, goals] = await Promise.all([
     prisma.wallet.findMany({ where: { userId }, select: { id: true, name: true, balance: true } }),
-    prisma.category.findMany({ where: { OR: [{ userId }, { userId: null }] }, select: { id: true, name: true, type: true } }),
+    prisma.category.findMany({ where: { OR: [{ userId }, { userId: null }] }, select: { id: true, name: true, type: true, userId: true } }),
     SavingGoalService.listGoals(userId)
   ]);
   const catalog = { wallet, category, goal: goals.map(g => ({ ...g, name: g.title })) };
+  const draft = transactionDraft(content, catalog, now);
+  if (draft) return draft;
+  const simulation = savingSimulation(content, history, catalog.goal, now);
+  if (simulation) return { ...simulation, suggestionContext: { topic: 'goals', view: 'simulation' } };
+  const request = normalizeText(content);
+  if (/\b(tong ket|tom tat|ban tin|bao cao thu chi)\b.*\btuan\b/.test(request) &&
+      !/\b(so voi|so sanh|theo vi|vi |tuan \d|tuan sau)\b/.test(request)) {
+    const specified = explicitWeek(request);
+    if (specified === null) return { facts: 'Bạn nhập ngày bắt đầu và kết thúc của một tuần 7 ngày nhé.' };
+    const period = specified ?? weekRange(now, /\btuan truoc\b/.test(request) ? -1 : 0);
+    const recap = await weeklyRecap(userId, period);
+    const details = recap.highlights.map(({ name, amount }) => `- ${markdown(name)} · ${amount}`);
+    return {
+      facts: [heading([recap.title]), recap.totalLine, recap.count ? details.join('\n') : 'Kỳ này chưa có giao dịch ghi nhận.'].filter(Boolean).join('\n\n'),
+      transactionLinks: recap.transactionLinks,
+      suggestionContext: { topic: 'transactions', view: 'weekly', timeRange: [period], resultCount: recap.count }
+    };
+  }
   const plan = await resolveQuery(content, history, catalog, now, predict);
   if (plan.facts) return plan;
   if (plan.topic === 'advice') return null;

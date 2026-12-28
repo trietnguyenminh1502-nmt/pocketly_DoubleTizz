@@ -11,10 +11,11 @@ export const createTransactionSchema = z.object({
   }),
   amount: vndAmount.positive('Số tiền giao dịch phải lớn hơn 0'),
   note: z.string().max(TRANSACTION_NOTE_LIMIT).optional().nullable(),
-  date: dateStringSchema.optional()
+  date: dateStringSchema.optional(),
+  chatDraftId: z.string().uuid().optional()
 });
 
-export const updateTransactionSchema = createTransactionSchema.partial();
+export const updateTransactionSchema = createTransactionSchema.omit({ chatDraftId: true }).partial();
 
 export const bulkDeleteTransactionSchema = z.object({
   ids: z.array(z.string().uuid()).min(1, 'Danh sách mã giao dịch không được để trống')

@@ -11,7 +11,7 @@ import { chatApi } from '@/api/chatNotificationUser';
 import { transactionApi, categoryApi, walletApi } from '@/api/finance';
 
 vi.mock('@/api/finance', () => ({
-  transactionApi: { list: vi.fn() },
+  transactionApi: { list: vi.fn(), create: vi.fn() },
   categoryApi: { list: vi.fn() },
   walletApi: { list: vi.fn() }
 }));
@@ -80,6 +80,32 @@ describe('Trợ lý tài chính', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Về tin nhắn mới nhất và nhập tin nhắn' }));
     expect(input).toHaveFocus();
     expect(screen.getAllByRole('textbox')).toHaveLength(1);
+  });
+
+  it('opens a prefilled draft and creates a transaction only after form confirmation', async () => {
+    const draft = { type: 'EXPENSE', amount: 55000, walletId: 'cash', categoryId: 'food', date: '2026-11-19', note: 'Trưa nay ăn phở' };
+    const answer = { ...reply('Mình đã soạn bản nháp.'), transactionDraft: draft, draftSavedAt: null };
+    chatApi.getMessages.mockResolvedValue({ data: { messages: [message, answer] } });
+    walletApi.list.mockResolvedValue({ data: { wallets: [{ id: 'cash', name: 'Tiền mặt', balance: 100000 }] } });
+    categoryApi.list.mockResolvedValue({ data: { categories: [{ id: 'food', name: 'Ăn uống', type: 'EXPENSE' }] } });
+    transactionApi.create.mockImplementation(async () => {
+      chatApi.getMessages.mockResolvedValue({ data: { messages: [message, { ...answer, draftSavedAt: timestamp }] } });
+      return { data: { transaction: { id: 'saved' } } };
+    });
+    await renderChat();
+    fireEvent.click(await screen.findByRole('button', { name: 'Kiểm tra bản nháp' }));
+    const amount = await screen.findByRole('spinbutton', { name: /Số tiền/ });
+    expect(amount).toHaveValue(55000);
+    expect(screen.getByLabelText(/Ví thanh toán/)).toHaveValue('cash');
+    expect(screen.getByLabelText(/Danh mục/)).toHaveValue('food');
+    expect(screen.getByLabelText(/Ngày giao dịch/)).toHaveValue('2026-11-19');
+    expect(transactionApi.create).not.toHaveBeenCalled();
+    fireEvent.change(amount, { target: { value: '50000' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Tạo giao dịch' }));
+    await waitFor(() => expect(transactionApi.create).toHaveBeenCalledExactlyOnceWith({
+      ...draft, amount: 50000, chatDraftId: answer.id
+    }));
+    expect(await screen.findByText('Đã lưu giao dịch')).toBeInTheDocument();
   });
 
   it('keeps drafts separate and waits for a first message before creating a session', async () => {

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { notificationApi } from '@/api/chatNotificationUser';
+import { NotificationTransactionLinks } from '@/components/notifications/NotificationTransactionLinks';
 import { formatDateTime } from '../../../shared/formatters.js';
 import {
   PageHeader,
@@ -23,6 +24,17 @@ export const NotificationsPage = () => {
   const queryClient = useQueryClient();
   const { addToast } = useToast();
   const [page, setPage] = useState(1);
+  const weeklyDigest = useQuery({ queryKey: ['weeklyDigestPreference'], queryFn: notificationApi.getWeeklyDigest });
+  const digestEnabled = weeklyDigest.data?.data?.enabled ?? false;
+  const setDigest = useMutation({
+    mutationFn: notificationApi.setWeeklyDigest,
+    onSuccess: response => {
+      queryClient.setQueryData(['weeklyDigestPreference'], response);
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      queryClient.invalidateQueries({ queryKey: ['notificationsUnreadCount'] });
+    },
+    onError: error => addToast({ message: error.message || 'Chưa lưu được cài đặt bản tin.', type: 'error' })
+  });
 
   const { data: res, isLoading } = useQuery({
     queryKey: ['notifications', { page, limit: 15 }],
@@ -75,6 +87,21 @@ export const NotificationsPage = () => {
         )}
       />
 
+      <section className="finance-panel flex flex-wrap items-center justify-between gap-3 p-4">
+        <div>
+          <h2 className="text-sm font-semibold text-primary">Tổng kết thu chi hằng tuần</h2>
+          <p className="mt-1 text-xs text-secondary">Nhận tổng kết tuần trước khi mở Pocketly, kèm liên kết xem giao dịch.</p>
+          {weeklyDigest.isError && <p role="alert" className="mt-1 text-xs text-danger">Chưa tải được cài đặt bản tin.</p>}
+        </div>
+        {weeklyDigest.isError
+          ? <Button type="button" size="sm" variant="outline" onClick={() => weeklyDigest.refetch()}>Tải lại cài đặt</Button>
+          : <Button type="button" size="sm" role="switch" aria-label="Tổng kết thu chi hằng tuần"
+              aria-checked={digestEnabled} variant="outline" disabled={weeklyDigest.isPending}
+              isLoading={setDigest.isPending} onClick={() => setDigest.mutate(!digestEnabled)}>
+              {digestEnabled ? 'Đang bật' : 'Đang tắt'}
+            </Button>}
+      </section>
+
       {/* 2. Notifications List Card */}
       <section className="finance-panel overflow-hidden px-4 sm:px-5">
         {isLoading ? (
@@ -121,7 +148,8 @@ export const NotificationsPage = () => {
                         )}
                       </div>
 
-                      <p className="text-xs text-secondary leading-relaxed">{n.message}</p>
+                      <p className="whitespace-pre-line text-xs text-secondary leading-relaxed">{n.message}</p>
+                      <NotificationTransactionLinks links={n.transactionLinks} weekly={n.type === 'WEEKLY_DIGEST'} />
                       <span className="block pt-1 text-xs text-secondary">
                         {formatDateTime(n.createdAt)}
                       </span>

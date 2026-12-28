@@ -43,6 +43,8 @@ model User {
   status        UserStatus  @default(ACTIVE)
   currency      String      @default("VND")
   emailVerified Boolean     @default(false)
+  weeklyDigestEnabled Boolean @default(false)
+  weeklyDigestThrough String? @db.VarChar(10)
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
 
@@ -199,6 +201,7 @@ model Notification {
   type      String   @default("INFO") // INFO, WARNING, BUDGET_ALERT, SYSTEM
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
+  transactionLinks Json?
 
   user     User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
   receipts BroadcastReceipt[]
@@ -244,6 +247,8 @@ model ChatMessage {
   content   String      @db.Text
   createdAt DateTime    @default(now())
   transactionLinks Json?
+  transactionDraft Json?
+  draftSavedAt DateTime?
 
   session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 

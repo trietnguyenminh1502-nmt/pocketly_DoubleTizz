@@ -4,6 +4,7 @@ import { notificationApi } from '@/api/chatNotificationUser';
 import { formatDate } from '../../../../shared/formatters.js';
 import { Bell, CheckCheck, Info, AlertTriangle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { NotificationTransactionLinks } from './NotificationTransactionLinks';
 
 export const NotificationBellDropdown = () => {
   const queryClient = useQueryClient();
@@ -119,6 +120,8 @@ export const NotificationBellDropdown = () => {
                   <div className="flex-1 min-w-0">
                     <p className="text-xs text-primary leading-snug">{n.title}</p>
                     <p className="text-[11px] text-secondary line-clamp-2 mt-0.5 font-normal">{n.message}</p>
+                    <NotificationTransactionLinks links={n.transactionLinks} weekly={n.type === 'WEEKLY_DIGEST'}
+                      onNavigate={() => setIsOpen(false)} />
                     <span className="mt-1 block text-xs text-secondary">
                       {formatDate(n.createdAt)}
                     </span>

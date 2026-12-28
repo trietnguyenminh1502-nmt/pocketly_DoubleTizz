@@ -1,42 +1,36 @@
 import request from 'supertest';
+import { randomUUID } from 'node:crypto';
 import app from '../src/app.js';
 import { prisma } from '../src/config/prisma.js';
+import { generateAccessToken } from '../src/utils/token.js';
 
 describe('Transaction API Routes (/api/v1/transactions)', () => {
   let authToken;
   let testWalletId;
   let testCategoryId;
-  let createdTransactionId;
+  let testUserId;
 
   beforeAll(async () => {
-    // Login as demo user
-    const loginRes = await request(app)
-      .post('/api/v1/auth/login')
-      .send({
-        email: 'user1@pocketly.com',
-        password: 'User@123'
-      });
-    authToken = loginRes.body.data.accessToken;
-
-    // Get an existing wallet & category
-    const wallet = await prisma.wallet.findFirst({
-      where: { user: { email: 'user1@pocketly.com' } }
+    // Give each run its own balance. Raw deletion of a transaction does not credit an existing wallet.
+    const user = await prisma.user.create({
+      data: {
+        fullName: 'Kiểm thử Giao dịch',
+        email: `${randomUUID()}@example.invalid`,
+        passwordHash: 'disabled',
+        emailVerified: true,
+        wallets: { create: { name: 'Ví kiểm thử', balance: 100000 } },
+        categories: { create: { name: 'Ăn uống kiểm thử', type: 'EXPENSE', icon: 'Tag', color: '#123456' } }
+      },
+      include: { wallets: true, categories: true }
     });
-    testWalletId = wallet.id;
-
-    const category = await prisma.category.findFirst({
-      where: { type: 'EXPENSE' }
-    });
-    testCategoryId = category.id;
+    testUserId = user.id;
+    authToken = generateAccessToken({ userId: user.id });
+    testWalletId = user.wallets[0].id;
+    testCategoryId = user.categories[0].id;
   });
 
   afterAll(async () => {
-    // Cleanup created test transaction if any
-    if (createdTransactionId) {
-      await prisma.transaction.deleteMany({
-        where: { id: createdTransactionId }
-      });
-    }
+    if (testUserId) await prisma.user.delete({ where: { id: testUserId } });
     await prisma.$disconnect();
   });
 
@@ -93,7 +87,8 @@ describe('Transaction API Routes (/api/v1/transactions)', () => {
       expect(res.body.data.transaction.note).toBe('Bữa trưa cơm tấm kiểm thử Jest');
       expect(Number(res.body.data.transaction.amount)).toBe(35000);
 
-      createdTransactionId = res.body.data.transaction.id;
+      const wallet = await prisma.wallet.findUniqueOrThrow({ where: { id: testWalletId } });
+      expect(Number(wallet.balance)).toBe(65000);
     });
 
     it('should reject invalid transaction amount', async () => {

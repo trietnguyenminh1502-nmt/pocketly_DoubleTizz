@@ -11,9 +11,9 @@ const contexts = new Map();
 const suggestions = new Map();
 const categoryScope = userId => ({ OR: [{ userId }, { userId: null }] });
 const capabilities = {
-  transactions: 'Xem chi tiết, tổng và xếp hạng thu chi; lọc theo kỳ, ví, danh mục; so sánh hai kỳ và giải thích danh mục làm tăng chi.',
+  transactions: 'Xem, xếp hạng, so sánh thu chi và tổng kết tuần; lọc theo kỳ, ví, danh mục; giải thích danh mục làm tăng chi.',
   budgets: 'Xem hạn mức, đã chi, còn lại theo tháng; tính mức chi mỗi ngày còn lại nếu có ngân sách tháng này.',
-  goals: 'Xem tiến độ và số tiền còn thiếu của mục tiêu tiết kiệm.',
+  goals: 'Xem tiến độ mục tiêu, số tiền còn thiếu và mô phỏng thời gian đạt mục tiêu với mức góp mỗi tháng.',
   balances: 'Xem số dư hiện tại của các ví Pocketly.',
   categories: 'Xem danh sách danh mục thu và chi.',
   overview: 'Xem tổng quan tài chính trong Pocketly.',

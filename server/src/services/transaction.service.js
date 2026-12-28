@@ -4,13 +4,7 @@ import { prisma } from '../config/prisma.js';
 import { BudgetService } from './budget.service.js';
 import { formatDate } from '../../../shared/formatters.js';
 import { financialTransaction } from '../utils/financialTransaction.js';
-
-// Date inputs on the ledger represent inclusive local calendar days.
-// Preserve exact times for callers that provide an ISO timestamp.
-function dateBoundary(value, endOfDay = false) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return new Date(value);
-  return new Date(value + (endOfDay ? 'T23:59:59.999' : 'T00:00:00'));
-}
+import { dateBoundary } from '../utils/ledgerLink.js';
 
 function walletDelta(type, amount) {
   const value = new Prisma.Decimal(amount);
@@ -34,6 +28,16 @@ export class TransactionService {
    */
   static async createTransaction(userId, data) {
     const transaction = await financialTransaction(async (tx) => {
+      if (data.chatDraftId) {
+        const { count } = await tx.chatMessage.updateMany({
+          where: {
+            id: data.chatDraftId, role: 'assistant', transactionDraft: { not: Prisma.DbNull },
+            draftSavedAt: null, session: { userId }
+          },
+          data: { draftSavedAt: new Date() }
+        });
+        if (!count) throw Object.assign(new Error('Bản nháp đã được lưu hoặc không còn khả dụng'), { statusCode: 409 });
+      }
       // 1. Kiểm tra ví thuộc về user
       const wallet = await tx.wallet.findFirst({
         where: { id: data.walletId, userId }
