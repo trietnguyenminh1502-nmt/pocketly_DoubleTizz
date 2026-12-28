@@ -317,10 +317,20 @@ export const ChatInterface = ({ isWidget = false, onClose, initialPrompt = '' })
                       {message.transactionDraft && (
                         message.draftSavedAt
                           ? <p className="chat-meta mt-3 text-sm">Đã lưu giao dịch</p>
-                          : <Button className="mt-3" type="button" size="sm" variant="outline"
-                              onClick={() => setTransactionDraft({ ...message.transactionDraft, id: message.id, sessionId: activeId })}>
-                              Kiểm tra bản nháp
-                            </Button>
+                          : <div className="mt-3 flex flex-wrap gap-2">
+                              <Button type="button" size="sm" variant="outline"
+                                onClick={() => setTransactionDraft({ ...message.transactionDraft, id: message.id, sessionId: activeId })}>
+                                {message.transactionDraft.confirmationPrompt ? 'Đúng, mở bản nháp' : 'Kiểm tra bản nháp'}
+                              </Button>
+                              {message.transactionDraft.confirmationPrompt && <Button type="button" size="sm" variant="ghost"
+                                disabled={!canCompose || Boolean(input)}
+                                onClick={() => {
+                                  setInput(message.transactionDraft.confirmationPrompt);
+                                  composer.current?.focus();
+                                }}>
+                                Sửa câu gợi ý
+                              </Button>}
+                            </div>
                       )}
                     </div>
                   )}

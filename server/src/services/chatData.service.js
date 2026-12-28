@@ -9,7 +9,7 @@ import { resolveQuery, monthRange, periodLabel, isMonth } from './chatQuery.serv
 import { formatDate, formatPercent, formatVND as money } from '../../../shared/formatters.js';
 import { summarizeBudgets } from '../../../shared/budgets.js';
 import { ledgerLink } from '../utils/ledgerLink.js';
-import { savingSimulation, transactionDraft } from './chatFinanceActions.service.js';
+import { savingSimulation, suggestDraftFromKeywords, transactionDraft } from './chatFinanceActions.service.js';
 import { explicitWeek, weekRange, weeklyRecap } from './weeklyRecap.service.js';
 
 const DETAIL_LIMIT = 15;
@@ -369,7 +369,7 @@ export async function lookupFinancialData(userId, content, history = [], predict
     SavingGoalService.listGoals(userId)
   ]);
   const catalog = { wallet, category, goal: goals.map(g => ({ ...g, name: g.title })) };
-  const draft = transactionDraft(content, catalog, now);
+  const draft = transactionDraft(content, catalog, now) ?? suggestDraftFromKeywords(content, catalog, now);
   if (draft) return draft;
   const simulation = savingSimulation(content, history, catalog.goal, now);
   if (simulation) return { ...simulation, suggestionContext: { topic: 'goals', view: 'simulation' } };

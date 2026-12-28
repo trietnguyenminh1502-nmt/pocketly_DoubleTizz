@@ -118,6 +118,29 @@ describe('Trợ lý tài chính', () => {
     expect(input).toHaveValue('Bản nháp');
   });
 
+  it('lets the user rephrase a keyword suggestion or open its draft without sending or saving', async () => {
+    const draft = {
+      type: 'EXPENSE', amount: 50000, walletId: 'cash', categoryId: 'transport', date: '2026-11-19', note: '',
+      confirmationPrompt: 'Thêm giao dịch chi tiêu 50000 VND bằng ví Tiền mặt, danh mục Di chuyển.'
+    };
+    const answer = { ...reply('Có phải bạn muốn tạo giao dịch chi tiêu 50.000 ₫ không?'), transactionDraft: draft };
+    chatApi.getMessages.mockResolvedValue({ data: { messages: [message, answer] } });
+    walletApi.list.mockResolvedValue({ data: { wallets: [{ id: 'cash', name: 'Tiền mặt', balance: 100000 }] } });
+    categoryApi.list.mockResolvedValue({ data: { categories: [{ id: 'transport', name: 'Di chuyển', type: 'EXPENSE' }] } });
+
+    const input = await renderChat();
+    fireEvent.click(screen.getByRole('button', { name: 'Sửa câu gợi ý' }));
+    expect(input).toHaveValue(draft.confirmationPrompt);
+    expect(input).toHaveFocus();
+    expect(chatApi.sendMessage).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Đúng, mở bản nháp' }));
+    expect(await screen.findByRole('spinbutton', { name: /Số tiền/ })).toHaveValue(50000);
+    expect(screen.getByLabelText(/Ví thanh toán/)).toHaveValue('cash');
+    expect(screen.getByLabelText(/Danh mục/)).toHaveValue('transport');
+    expect(transactionApi.create).not.toHaveBeenCalled();
+  });
+
   it('preserves the message after an error and ignores Shift+Enter', async () => {
     chatApi.sendMessage.mockRejectedValue(new Error('Chưa kết nối'));
     const input = await renderChat();

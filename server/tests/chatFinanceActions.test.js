@@ -74,6 +74,42 @@ it('creates a cash draft, rolls back declined confirmation, rejects another acco
   expect(filterQuery.transactionDraft).toBeUndefined();
 });
 
+it('routes the short Grab statement to an editable draft without guessing the wallet', async () => {
+  const user = await owner();
+  const transport = await prisma.category.create({ data: {
+    userId: user.id, name: 'Di chuyển', type: 'EXPENSE', icon: 'Bus', color: '#123456'
+  } });
+  const session = await prisma.chatSession.create({ data: { userId: user.id } });
+  const url = `${api}/chat/sessions/${session.id}/messages`;
+  const { body } = await request(app).post(url).set('Authorization', user.auth)
+    .send({ content: 'tôi vừa bắt grab lên cty hết 50k' }).expect(200);
+  expect(body.data.assistantMessage.transactionDraft).toMatchObject({
+    type: 'EXPENSE', amount: 50000, walletId: null, categoryId: transport.id
+  });
+  expect(body.data.assistantMessage.content).toContain('chọn ví');
+  expect(await prisma.transaction.count({ where: { userId: user.id } })).toBe(0);
+});
+
+it('asks for confirmation before recording a transaction described by keywords', async () => {
+  const user = await owner();
+  const transport = await prisma.category.create({ data: {
+    userId: user.id, name: 'Di chuyển', type: 'EXPENSE', icon: 'Bus', color: '#123456'
+  } });
+  const session = await prisma.chatSession.create({ data: { userId: user.id } });
+  const url = `${api}/chat/sessions/${session.id}/messages`;
+  const { body } = await request(app).post(url).set('Authorization', user.auth)
+    .send({ content: '50k, tiền mặt, di chuyển' }).expect(200);
+  const answer = body.data.assistantMessage;
+  expect(answer.content).toContain('Có phải bạn muốn tạo');
+  expect(answer.transactionDraft).toMatchObject({
+    type: 'EXPENSE', amount: 50000, walletId: user.walletId, categoryId: transport.id,
+    confirmationPrompt: expect.stringContaining('Di chuyển')
+  });
+  const savedMessage = await prisma.chatMessage.findUnique({ where: { id: answer.id } });
+  expect(savedMessage.transactionDraft).toEqual(answer.transactionDraft);
+  expect(await prisma.transaction.count({ where: { userId: user.id } })).toBe(0);
+});
+
 it('shows a budget warning at the configured threshold and links the matching expense ledger', async () => {
   const user = await owner();
   const today = new Date();
