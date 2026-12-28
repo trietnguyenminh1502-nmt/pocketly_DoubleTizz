@@ -88,6 +88,7 @@ describe('P1 transaction recovery', () => {
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -107,7 +108,7 @@ vi.mock('@/components/notifications/NotificationBellDropdown', () => ({ Notifica
 
 vi.mock('@/api/finance', () => ({
   transactionApi: { list: vi.fn(), delete: vi.fn(), bulkDelete: vi.fn() },
-  walletApi: { list: vi.fn() },
+  walletApi: { list: vi.fn(), create: vi.fn() },
   categoryApi: { list: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn() },
   budgetApi: { list: vi.fn() },
   savingGoalApi: { list: vi.fn() },
@@ -270,6 +271,52 @@ describe('Finance pages', () => {
     expect(overview.getByText('300.000 ₫')).toBeVisible();
     expect(overview.getByText('75%')).toBeVisible();
     expect(overview.getByText('25%')).toBeVisible();
+  });
+
+  it('accepts typed whole VND and rejects a negative or oversized opening balance when creating a wallet', async () => {
+    const user = userEvent.setup();
+    walletApi.create.mockResolvedValue({ data: {} });
+    renderPage(<WalletsPage />);
+    await user.click(screen.getByRole('button', { name: 'Thêm ví', exact: true }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Thêm ví mới' }));
+    await user.type(dialog.getByRole('textbox', { name: /Tên ví/ }), 'Vietcombank');
+    const balance = dialog.getByRole('textbox', { name: /Số dư ban đầu/ });
+    expect(balance).toHaveValue('');
+    expect(balance).toHaveAttribute('inputmode', 'numeric');
+
+    await user.click(balance);
+    await user.paste('-5000000');
+    expect(balance).toHaveValue('');
+    expect(balance).toHaveAttribute('aria-invalid', 'true');
+    await user.click(dialog.getByRole('button', { name: 'Tạo ví ngay' }));
+    expect(walletApi.create).not.toHaveBeenCalled();
+
+    await user.type(balance, '10000000000000');
+    expect(balance).toHaveAttribute('aria-invalid', 'true');
+    await user.click(dialog.getByRole('button', { name: 'Tạo ví ngay' }));
+    expect(walletApi.create).not.toHaveBeenCalled();
+
+    await user.clear(balance);
+    await user.type(balance, '005000000');
+    expect(balance).toHaveValue('5000000');
+    expect(balance).toHaveAttribute('aria-invalid', 'false');
+    await user.click(dialog.getByRole('button', { name: 'Tạo ví ngay' }));
+    await waitFor(() => expect(walletApi.create).toHaveBeenCalledExactlyOnceWith({
+      name: 'Vietcombank', icon: 'Wallet', balance: 5000000
+    }));
+  });
+
+  it('creates a wallet with zero balance when the opening balance is left blank', async () => {
+    const user = userEvent.setup();
+    walletApi.create.mockResolvedValue({ data: {} });
+    renderPage(<WalletsPage />);
+    await user.click(screen.getByRole('button', { name: 'Thêm ví', exact: true }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Thêm ví mới' }));
+    await user.type(dialog.getByRole('textbox', { name: /Tên ví/ }), 'Ví mới');
+    await user.click(dialog.getByRole('button', { name: 'Tạo ví ngay' }));
+    await waitFor(() => expect(walletApi.create).toHaveBeenCalledExactlyOnceWith({
+      name: 'Ví mới', icon: 'Wallet', balance: 0
+    }));
   });
 
   it('avoids reporting misleading percentages when a wallet is negative', async () => {

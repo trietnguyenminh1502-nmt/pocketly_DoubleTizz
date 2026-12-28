@@ -75,15 +75,21 @@ export const WalletsPage = () => {
   const crudModal = useCrudModal({
     initialFormData: {
       name: '',
-      balance: 0,
+      balance: '',
       icon: 'Wallet'
     },
     mapRecordToForm: (wallet) => ({
       name: wallet.name,
-      balance: Number(wallet.balance),
       icon: wallet.icon
     })
   });
+
+  const [invalidBalanceInput, setInvalidBalanceInput] = useState(false);
+  const balanceError = invalidBalanceInput
+    ? 'Số dư ban đầu phải là số nguyên không âm.'
+    : Number(crudModal.formData.balance) > MAX_VND_AMOUNT
+      ? `Số dư ban đầu không được vượt ${formatVND(MAX_VND_AMOUNT)}.`
+      : '';
 
   const [isTransferOpen, setIsTransferOpen] = useState(false);
 
@@ -121,11 +127,11 @@ export const WalletsPage = () => {
   });
 
   const saveMutation = useMutation({
-    mutationFn: ({ data, record, mode }) => {
+    mutationFn: ({ data: { balance, ...wallet }, record, mode }) => {
       if (mode === 'edit') {
-        return walletApi.update(record.id, data);
+        return walletApi.update(record.id, wallet);
       }
-      return walletApi.create(data);
+      return walletApi.create({ ...wallet, balance: Number(balance) });
     },
     onSuccess: (_, variables) => {
       invalidateRelated(queryClient, 'wallets');
@@ -164,6 +170,7 @@ export const WalletsPage = () => {
 
   const handleSave = async (event) => {
     event.preventDefault();
+    if (crudModal.mode === 'create' && balanceError) return;
     try {
       await crudModal.submit((data, record, mode) =>
         saveMutation.mutateAsync({ data, record, mode })
@@ -173,7 +180,10 @@ export const WalletsPage = () => {
     }
   };
 
-  const openCreateModal = () => crudModal.openCreate();
+  const openCreateModal = () => {
+    setInvalidBalanceInput(false);
+    crudModal.openCreate();
+  };
   const openEditModal = (wallet) => crudModal.openEdit(wallet);
 
   const openTransferModal = () => {
@@ -301,13 +311,18 @@ export const WalletsPage = () => {
           {crudModal.mode === 'create' && (
             <Input
               label="Số dư ban đầu (VND)"
-              type="number"
-              min={0}
-              max={MAX_VND_AMOUNT}
-              step={1}
+              type="text"
+              inputMode="numeric"
               placeholder="0"
               value={crudModal.formData.balance}
-              onChange={(e) => crudModal.setField('balance', parseFloat(e.target.value) || 0)}
+              error={balanceError}
+              aria-invalid={Boolean(balanceError)}
+              onChange={(event) => {
+                const value = event.target.value;
+                const invalid = !/^\d*$/.test(value);
+                setInvalidBalanceInput(invalid);
+                if (!invalid) crudModal.setField('balance', value.replace(/^0+(?=\d)/, ''));
+              }}
             />
           )}
 

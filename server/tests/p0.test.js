@@ -726,6 +726,16 @@ it('[WB-011 WB-016 WB-017] category and overall budgets follow transaction categ
     (await BudgetService.listBudgetsWithStatus(owner.id, {})).budgets.find((b) => b.id === food.id)
   ).toMatchObject({ limit: 700000, alertThreshold: 90 });
 });
+it('rejects invalid initial wallet balances and accepts zero or a positive whole VND amount', async () => {
+  for (const balance of [-1, 0.5, MAX_VND_AMOUNT + 1]) {
+    await authRequest('post', '/wallets', { name: 'Ví kiểm thử nhập liệu lỗi', balance }).expect(400);
+  }
+  expect(await prisma.wallet.count({ where: { userId: owner.id, name: 'Ví kiểm thử nhập liệu lỗi' } })).toBe(0);
+  for (const balance of [0, 5000000]) {
+    const res = await authRequest('post', '/wallets', { name: `Ví kiểm thử ${balance}`, balance }).expect(201);
+    expect(Number(res.body.data.wallet.balance)).toBe(balance);
+  }
+});
 it('[WB-007 WB-009] transfer accepts exact balance, rejects zero/negative amounts and foreign wallet mutations', async () => {
   for (const amount of [0, -1]) {
     await authRequest('post', '/wallets/transfer', {
