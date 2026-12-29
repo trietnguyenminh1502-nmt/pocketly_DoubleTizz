@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: pocketly
+    runtime: node
+    plan: free
+    region: singapore
+    branch: dev
+    buildCommand: npm ci --include=dev && npm run build --workspace client && npm run db:generate --workspace server
+    startCommand: node server/render-start.mjs
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.13.0
+      - key: NODE_ENV
+        value: production
+      - key: TZ
+        value: Asia/Ho_Chi_Minh
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: VITE_API_BASE_URL
+        value: /api/v1
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pocketly-db
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MAIL_PROVIDER
+        value: brevo
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+
+databases:
+  - name: pocketly-db
+    plan: free
+    region: singapore
+    databaseName: pocketly
+    user: pocketly
+    postgresMajorVersion: "16"
+    ipAllowList: []

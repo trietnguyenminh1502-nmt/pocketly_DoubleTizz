@@ -10,6 +10,7 @@ import { config } from './config/index.js';
 import { swaggerDocument } from './config/swagger.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import { errorResponse } from './utils/response.js';
+import { serveClient } from './middlewares/serveClient.js';
 
 // Route imports
 import healthRoutes from './routes/health.routes.js';
@@ -31,6 +32,7 @@ const __dirname = path.dirname(__filename);
 const uploadsDir = path.resolve(__dirname, '../uploads');
 
 const app = express();
+if (process.env.RENDER === 'true') app.set('trust proxy', 1);
 
 // Security middlewares (cho phép nạp tài nguyên swagger UI và ảnh đại diện tĩnh đa nguồn an toàn)
 app.use(
@@ -106,6 +108,11 @@ app.use('/api/v1/reports', reportRoutes);
 app.use('/api/v1/chat', chatbotRoutes);
 app.use('/api/v1/admin', adminRoutes);
 app.use('/api/v1/support', supportRoutes);
+
+if (process.env.SERVE_CLIENT === 'true') {
+  const clientDir = path.resolve(__dirname, '../../client/dist');
+  app.use(serveClient(clientDir));
+}
 
 // 404 Handler
 app.use((req, res) => {

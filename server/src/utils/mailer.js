@@ -10,7 +10,7 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config();
 
 // Tạo transporter dùng SMTP thật (Gmail) từ biến môi trường
-const transporter = nodemailer.createTransport({
+const smtpTransporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,       // smtp.gmail.com
   port: Number(process.env.SMTP_PORT), // 587
   secure: process.env.SMTP_SECURE === 'true', // false cho port 587
@@ -22,6 +22,36 @@ const transporter = nodemailer.createTransport({
   greetingTimeout: 8000,
   socketTimeout: 12000
 });
+
+const usesBrevo = () => process.env.MAIL_PROVIDER === 'brevo';
+const senderEmail = () => process.env.MAIL_FROM?.trim() || process.env.SMTP_USER?.trim();
+
+async function brevoRequest(route, options = {}) {
+  const response = await fetch(`https://api.brevo.com/v3/${route}`, {
+    ...options,
+    headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!response.ok) throw Object.assign(new Error('Dịch vụ email chưa sẵn sàng.'), { code: `MAIL_HTTP_${response.status}` });
+  return response.json();
+}
+
+const transporter = {
+  verify: () => usesBrevo() ? brevoRequest('account') : smtpTransporter.verify(),
+  sendMail: async message => {
+    if (!usesBrevo()) return smtpTransporter.sendMail(message);
+    if (!process.env.BREVO_API_KEY?.trim() || !senderEmail()) throw unavailable();
+    return brevoRequest('smtp/email', {
+      method: 'POST',
+      body: JSON.stringify({
+        sender: { email: senderEmail(), name: 'Pocketly' },
+        to: [{ email: message.to }],
+        subject: message.subject,
+        htmlContent: message.html
+      })
+    });
+  }
+};
 
 const unavailable = () => Object.assign(new Error('Dịch vụ gửi email đặt lại mật khẩu đang gián đoạn. Vui lòng thử lại sau ít phút.'), { statusCode: 503 });
 let readiness;
@@ -35,8 +65,11 @@ export async function verifyPasswordResetDelivery() {
     throw unavailable();
   }
   const port = Number(process.env.SMTP_PORT);
-  if (!process.env.SMTP_HOST?.trim() || !process.env.SMTP_USER?.trim() || !process.env.SMTP_PASS?.trim() ||
-      !Number.isInteger(port) || port < 1 || port > 65535) throw unavailable();
+  const mailConfigured = usesBrevo()
+    ? process.env.BREVO_API_KEY?.trim() && senderEmail()
+    : process.env.SMTP_HOST?.trim() && process.env.SMTP_USER?.trim() && process.env.SMTP_PASS?.trim() &&
+      Number.isInteger(port) && port >= 1 && port <= 65535;
+  if (!mailConfigured) throw unavailable();
 
   // Probe the transport independently of the address entered by the user.
   if (!readiness || readiness.expires <= Date.now()) {
